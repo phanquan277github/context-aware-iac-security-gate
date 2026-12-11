@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -186,11 +186,11 @@\n \n # Security Control: Enable VPC Flow Logs for all traffic (accepted and rejected).\n resource \"aws_flow_log\" \"main\" {\n-  iam_role_arn         = aws_iam_role.flow_logs_role.arn\n-  log_destination_type = \"cloud-watch-logs\"\n-  log_group_name       = aws_cloudwatch_log_group.flow_logs.name\n-  traffic_type         = \"ALL\"\n-  vpc_id               = aws_vpc.main.id\n+  iam_role_arn             = aws_iam_role.flow_logs_role.arn\n+  log_destination_type     = \"cloud-watch-logs\"\n+  log_group_name           = aws_cloudwatch_log_group.flow_logs.name\n+  traffic_type             = \"ALL\"\n+  vpc_id                   = aws_vpc.main.id\n   max_aggregation_interval = 60\n \n   tags = merge(\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 94, in resource \"aws_route_table\" \"private_rt\":\n  94:     destination_ipv6_cidr_block = \"::/0\"\n\nAn argument named \"destination_ipv6_cidr_block\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 191, in resource \"aws_flow_log\" \"main\":\n 191:   log_group_name       = aws_cloudwatch_log_group.flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n"
+  },
+  "plan": null
+}

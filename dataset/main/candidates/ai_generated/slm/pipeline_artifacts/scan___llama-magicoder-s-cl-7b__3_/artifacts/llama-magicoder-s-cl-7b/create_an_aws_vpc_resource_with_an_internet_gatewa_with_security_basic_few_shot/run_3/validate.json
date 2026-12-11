@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,7 +1,7 @@\n resource \"aws_vpc\" \"my_vpc\" {\n-  cidr_block = \"10.0.0.0/16\"\n+  cidr_block           = \"10.0.0.0/16\"\n   enable_dns_hostnames = true\n-  enable_dns_support = true\n+  enable_dns_support   = true\n }\n \n resource \"aws_internet_gateway\" \"my_igw\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 22, in resource \"aws_route_table_association\" \"my_route_table_association\":\n  22:   subnet_id      = aws_subnet.my_subnet.id\n\nA managed resource \"aws_subnet\" \"my_subnet\" has not been declared in the root\nmodule.\n"
+  },
+  "plan": null
+}

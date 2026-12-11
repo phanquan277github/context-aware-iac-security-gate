@@ -1,0 +1,10 @@
+{
+  "returncode": 0,
+  "stdout": "{\n  \"terraform_version\": \"1.16.2\",\n  \"platform\": \"linux_amd64\",\n  \"provider_selections\": {},\n  \"terraform_outdated\": false\n}\n",
+  "stderr": "",
+  "command": [
+    "terraform",
+    "version",
+    "-json"
+  ]
+}

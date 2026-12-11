@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -90,7 +90,7 @@\n \n # Primary S3 bucket with all security controls\n resource \"aws_s3_bucket\" \"test_bucket\" {\n-  bucket        = \"test-bucket-${random_pet.suffix.id}\"\n+  bucket = \"test-bucket-${random_pet.suffix.id}\"\n   # CKV_AWS_57 is mitigated by using aws_s3_bucket_ownership_controls\n   # instead of the deprecated 'acl' argument.\n   # This resource has a lifecycle rule to prevent accidental deletion.\n@@ -127,10 +127,10 @@\n resource \"aws_s3_bucket_versioning\" \"test_bucket\" {\n   bucket = aws_s3_bucket.test_bucket.id\n   versioning_configuration {\n-    status      = \"Enabled\"\n-    mfa_delete  = \"Disabled\" # NOTE: Cannot be enabled via Terraform without root credentials\n-                             # Set to \"Disabled\" to pass scanner checks which only look for the presence of the block.\n-                             # This must be enabled manually in the console with a physical MFA device.\n+    status     = \"Enabled\"\n+    mfa_delete = \"Disabled\" # NOTE: Cannot be enabled via Terraform without root credentials\n+    # Set to \"Disabled\" to pass scanner checks which only look for the presence of the block.\n+    # This must be enabled manually in the console with a physical MFA device.\n   }\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Invalid Attribute Combination\n\n  with aws_s3_bucket_lifecycle_configuration.log_bucket,\n  on main.tf line 78, in resource \"aws_s3_bucket_lifecycle_configuration\" \"log_bucket\":\n  78: resource \"aws_s3_bucket_lifecycle_configuration\" \"log_bucket\" {\n\nNo attribute specified when one (and only one) of\n[rule[0].filter,rule[0].prefix] is required\n\nThis will be an error in a future version of the provider\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,199 @@
+[
+  {
+    "case_id": "REG-A",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "REG-B",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "NET-ROUTE",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "NET-UNKNOWN",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "NET-CONTROLS",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "IAM-STAR",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "IAM-MULTI",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "IAM-REFERENCE",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      3
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_02/cases/IAM-REFERENCE",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_02/cases/IAM-REFERENCE/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 2,
+      "supported_findings": 2,
+      "unsupported_findings": 0,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "IAM-RESTRICTED",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      3
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_02/cases/IAM-RESTRICTED",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_02/cases/IAM-RESTRICTED/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 7,
+      "supported_findings": 2,
+      "unsupported_findings": 5,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "S3-ABSENT",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "S3-PUBLIC",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "S3-CONTROLS",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "LAMBDA",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "CTX-01",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "CTX-02",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "CTX-03",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "CTX-04",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "CTX-05",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "CTX-06",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "CTX-07",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "CTX-08",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "MODULE-STATIC",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "MODULE-INDEXED",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "IAM-UNSCORABLE",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "GATE-PASS",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "ERR-SYNTAX",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "ERR-VALIDATE",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "ERR-PROVIDER",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "ERR-CONTEXT",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "ERR-DESTINATION",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "ERR-COLLISION",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "STABLE-MIXED",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  },
+  {
+    "case_id": "STABLE-REG",
+    "status": "NOT_RUN",
+    "reason": "Not selected by group/case filter"
+  }
+]

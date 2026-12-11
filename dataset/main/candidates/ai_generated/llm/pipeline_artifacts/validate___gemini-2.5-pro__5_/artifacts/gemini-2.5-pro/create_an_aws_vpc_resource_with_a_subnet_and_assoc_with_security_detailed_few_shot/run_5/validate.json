@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Invalid resource type\n\n  on main.tf line 57, in resource \"aws_subnet_network_acl_association\" \"secure_nacl_association\":\n  57: resource \"aws_subnet_network_acl_association\" \"secure_nacl_association\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_subnet_network_acl_association\".\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -272,8 +272,8 @@\n \n   rule {\n     default_retention {\n-      mode  = \"COMPLIANCE\"\n-      days  = 7\n+      mode = \"COMPLIANCE\"\n+      days = 7\n     }\n   }\n   depends_on = [\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

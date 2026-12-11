@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -236,12 +236,12 @@\n \n   # Allow inbound IPv6 responses on ephemeral ports\n   ingress {\n-    protocol       = \"tcp\"\n-    rule_no        = 110\n-    action         = \"allow\"\n+    protocol        = \"tcp\"\n+    rule_no         = 110\n+    action          = \"allow\"\n     ipv6_cidr_block = \"::/0\"\n-    from_port      = 1024\n-    to_port        = 65535\n+    from_port       = 1024\n+    to_port         = 65535\n   }\n \n   # Allow all outbound IPv4 traffic\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 46, in data \"aws_iam_policy_document\" \"vpc_flow_logs_kms_policy\":\n  46:       values   = [\"arn:aws:logs:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:log-group:*\"]\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n\n(and one more similar warning elsewhere)\n",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 179, in resource \"aws_route_table\" \"private\":\n 179:     instance_id                    = null\n\nAn argument named \"instance_id\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 189, in resource \"aws_route_table\" \"private\":\n 189:     source_prefix_list_id          = null\n\nAn argument named \"source_prefix_list_id\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 190, in resource \"aws_route_table\" \"private\":\n 190:     managed_prefix_list_id         = null\n\nAn argument named \"managed_prefix_list_id\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 191, in resource \"aws_route_table\" \"private\":\n 191:     transit_gateway_managed_by_arn = null\n\nAn argument named \"transit_gateway_managed_by_arn\" is not expected here.\n"
+  },
+  "plan": null
+}

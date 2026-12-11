@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -150,12 +150,12 @@\n }\n \n resource \"aws_s3_object\" \"order_data2\" {\n-  bucket       = aws_s3_bucket.web_data.id\n-  key          = \"order_data2.csv\"\n-  source       = var.order_data_file_path\n-  kms_key_id   = aws_kms_key.s3.arn\n+  bucket                 = aws_s3_bucket.web_data.id\n+  key                    = \"order_data2.csv\"\n+  source                 = var.order_data_file_path\n+  kms_key_id             = aws_kms_key.s3.arn\n   server_side_encryption = \"aws:kms\"\n-  etag         = filemd5(var.order_data_file_path)\n+  etag                   = filemd5(var.order_data_file_path)\n \n   depends_on = [\n     aws_s3_bucket_server_side_encryption_configuration.web_data\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

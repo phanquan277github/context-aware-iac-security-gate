@@ -1,0 +1,131 @@
+{
+  "allowed_scoring_inputs": [
+    "severity_numeric",
+    "internet_exposure",
+    "public_access",
+    "reachability",
+    "privilege_impact",
+    "wildcard_action",
+    "wildcard_resource",
+    "encryption_missing",
+    "logging_missing",
+    "environment",
+    "asset_criticality",
+    "data_sensitivity"
+  ],
+  "anti_leakage": {
+    "contextual_baseline_performance_used": false,
+    "fold_or_identifier_used_for_score": false,
+    "human_labels_or_targets_used": false,
+    "ml_results_used": false,
+    "severity_baseline_performance_used": false
+  },
+  "authoritative_inputs": {
+    "feature_spec_version": "v1.0",
+    "frozen_features": {
+      "path": "results/main_context_features/features_v1.csv",
+      "sha256": "67295a1742a01a77dd35a3a817e591a6206356a963f5fe46edae6481b6ac9164"
+    },
+    "scenario_context": {
+      "path": "dataset/main/context/phase4_scenario_context_v1.csv",
+      "sha256": "e6cbc4b847b82a6eba09b06deab7375bb8a63ae215029c8354465fdadb7ce95a"
+    },
+    "severity_mapping": {
+      "path": "results/main_benchmark/severity_mapping_v1.csv",
+      "sha256": "6d765ab79b58c11ea1d65eef85f3429d74fef5f7a2ebcec3ff3fcaca160e4b9f"
+    }
+  },
+  "baseline_name": "deterministic context-aware baseline",
+  "business_context": {
+    "A": "1 if asset_criticality == 'high' else 0",
+    "D": "1 if data_sensitivity == 'high' else 0",
+    "E": "1 if environment == 'prod' else 0",
+    "independent_additive_term": false
+  },
+  "decision": "D-025",
+  "excluded_core_feature": {
+    "field": "resource_role",
+    "reason": "Nominal category; no defensible frozen risk ordering"
+  },
+  "interactions": {
+    "M": "max(M_exposure, M_reachability, M_privilege, M_encryption, M_logging)",
+    "M_encryption": "encryption_gap * D",
+    "M_exposure": "direct_public * ((E + A + D) / 3)",
+    "M_logging": "logging_gap * ((E + A) / 2)",
+    "M_privilege": "iam_strength * ((E + A) / 2)",
+    "M_reachability": "0.5 * internet_path * ((E + A + D) / 3)"
+  },
+  "ml_training_or_evaluation_run": false,
+  "policy_version": "contextual-baseline-v1",
+  "primary_score_range": {
+    "max": 1.0,
+    "min": 0.1125
+  },
+  "real_contextual_evaluation_run": false,
+  "score_formula": "contextual_score = weight_S * S + weight_T * T + weight_M * M",
+  "scores": {
+    "primary": {
+      "M": 0.25,
+      "S": 0.45,
+      "T": 0.3,
+      "role": "primary"
+    },
+    "sensitivity_a": {
+      "M": 0.25,
+      "S": 0.5,
+      "T": 0.25,
+      "role": "secondary_robustness_only"
+    },
+    "sensitivity_b": {
+      "M": 0.3,
+      "S": 0.4,
+      "T": 0.3,
+      "role": "secondary_robustness_only"
+    }
+  },
+  "severity": {
+    "invalid_or_missing": "error",
+    "normalization": "S = severity_numeric / 4",
+    "normalized_values": {
+      "CRITICAL": 1.0,
+      "HIGH": 0.75,
+      "LOW": 0.25,
+      "MEDIUM": 0.5
+    },
+    "scale": {
+      "CRITICAL": 4,
+      "HIGH": 3,
+      "LOW": 1,
+      "MEDIUM": 2
+    }
+  },
+  "severity_terminology": "study-defined severity",
+  "status": "frozen",
+  "technical_channels": {
+    "T": "max(direct_public, 0.5 * internet_path, iam_strength, encryption_gap, logging_gap)",
+    "direct_public": "1 if internet_exposure == 'yes' or public_access == 'yes' else 0",
+    "encryption_gap": "1 if encryption_missing == 'yes' else 0",
+    "iam_strength": "max(privilege_level, wildcard_action_flag, wildcard_resource_flag)",
+    "internet_path": "1 if reachability == 'internet' and direct_public == 0 else 0",
+    "logging_gap": "1 if logging_missing == 'yes' else 0",
+    "privilege_level": "int(privilege_impact) / 3 if privilege_impact in {'0','1','2','3'} else 0",
+    "wildcard_action_flag": "1 if wildcard_action == 'yes' else 0",
+    "wildcard_resource_flag": "1 if wildcard_resource == 'yes' else 0"
+  },
+  "tie_policy": {
+    "identifier_or_label_tiebreak": false,
+    "preserve_raw_score_ties": true,
+    "same_frozen_input_vector_same_score": true
+  },
+  "unknown_not_applicable_policy": {
+    "not_applicable": "Outside approved rule applicability; no positive scoring predicate",
+    "not_applicable_equals_no": false,
+    "not_applicable_equals_safe": false,
+    "safety_bonus": false,
+    "semantic_distinction_preserved": true,
+    "uncertainty_penalty": false,
+    "unknown": "Applicable; insufficient static evidence; no positive scoring predicate without established required state",
+    "unknown_equals_no": false,
+    "unknown_equals_safe": false
+  }
+}

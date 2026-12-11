@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -14,8 +14,8 @@\n }\n \n locals {\n-  vpc_id     = var.vpc_id\n-  subnet_id  = var.subnet_id\n+  vpc_id      = var.vpc_id\n+  subnet_id   = var.subnet_id\n   subnet_cidr = var.subnet_cidr\n }\n \n@@ -24,21 +24,21 @@\n   subnet_ids = [local.subnet_id]\n \n   ingress {\n-    from_port   = 0\n-    to_port     = 0\n-    rule_no     = 100\n-    action      = \"allow\"\n-    protocol    = \"all\"\n-    cidr_block  = local.subnet_cidr\n+    from_port  = 0\n+    to_port    = 0\n+    rule_no    = 100\n+    action     = \"allow\"\n+    protocol   = \"all\"\n+    cidr_block = local.subnet_cidr\n   }\n \n   egress {\n-    from_port   = 0\n-    to_port     = 0\n-    rule_no     = 100\n-    action      = \"allow\"\n-    protocol    = \"all\"\n-    cidr_block  = local.subnet_cidr\n+    from_port  = 0\n+    to_port    = 0\n+    rule_no    = 100\n+    action     = \"allow\"\n+    protocol   = \"all\"\n+    cidr_block = local.subnet_cidr\n   }\n \n   tags = {\n@@ -50,21 +50,21 @@\n   network_acl_id = aws_network_acl.public_subnet.id\n \n   egress {\n-    from_port   = 0\n-    to_port     = 0\n-    rule_no     = 100\n-    action      = \"allow\"\n-    protocol    = \"all\"\n-    cidr_block  = local.subnet_cidr\n+    from_port  = 0\n+    to_port    = 0\n+    rule_no    = 100\n+    action     = \"allow\"\n+    protocol   = \"all\"\n+    cidr_block = local.subnet_cidr\n   }\n \n   ingress {\n-    from_port   = 0\n-    to_port     = 0\n-    rule_no     = 100\n-    action      = \"allow\"\n-    protocol    = \"all\"\n-    cidr_block  = local.subnet_cidr\n+    from_port  = 0\n+    to_port    = 0\n+    rule_no    = 100\n+    action     = \"allow\"\n+    protocol   = \"all\"\n+    cidr_block = local.subnet_cidr\n   }\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported Terraform Core version\n\n  on main.tf line 2, in terraform:\n   2:   required_version = \"1.5.0\"\n\nThis configuration does not support Terraform version 1.7.5. To proceed,\neither choose another supported Terraform version or update this version\nconstraint. Version constraints are normally set for good reason, so updating\nthe constraint may lead to other errors or unexpected behavior.\n\n"
+  },
+  "plan": null
+}

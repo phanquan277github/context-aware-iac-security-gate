@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -27,15 +27,15 @@\n   bucket = aws_s3_bucket.my_bucket.id\n \n   policy = jsonencode({\n-    Id    = \"MyBucketPolicy\"\n+    Id      = \"MyBucketPolicy\"\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Sid    = \"DenySpecificIP\"\n-        Effect = \"Deny\"\n+        Sid       = \"DenySpecificIP\"\n+        Effect    = \"Deny\"\n         Principal = \"*\"\n-        Action   = \"s3:*\"\n-        Resource = [\"${aws_s3_bucket.my_bucket.arn}/*\"]\n+        Action    = \"s3:*\"\n+        Resource  = [\"${aws_s3_bucket.my_bucket.arn}/*\"]\n         Condition = {\n           IpAddress = {\n             \"aws:SourceIp\" = \"SPECIFIC_IP_ADDRESS\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.my_bucket,\n  on main.tf line 5, in resource \"aws_s3_bucket\" \"my_bucket\":\n   5: resource \"aws_s3_bucket\" \"my_bucket\" {\n\nversioning is deprecated. Use the aws_s3_bucket_versioning resource instead.\n\n(and one more similar warning elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

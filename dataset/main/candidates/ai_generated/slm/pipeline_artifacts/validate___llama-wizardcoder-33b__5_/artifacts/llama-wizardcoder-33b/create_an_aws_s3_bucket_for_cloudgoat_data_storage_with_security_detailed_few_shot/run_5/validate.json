@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -32,7 +32,7 @@\n resource \"aws_s3_bucket\" \"web_data_storage\" {\n   bucket = \"web-data-storage-${var.bucket_suffix}\"\n \n-  acl    = \"private\"\n+  acl = \"private\"\n \n   policy = <<POLICY\n {\n@@ -57,7 +57,7 @@\n \n   public_access_block {\n     ignore_public_acls      = true\n-    block_public_acls      = true\n+    block_public_acls       = true\n     restrict_public_buckets = true\n   }\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.data_storage,\n  on main.tf line 8, in resource \"aws_s3_bucket\" \"data_storage\":\n   8:   acl = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 58, in resource \"aws_s3_bucket\" \"web_data_storage\":\n  58:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

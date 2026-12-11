@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -10,7 +10,7 @@\n }\n \n provider \"aws\" {\n-  region = \"us-east-1\"  # Set your desired region here\n+  region = \"us-east-1\" # Set your desired region here\n }\n \n variable \"bucket_suffix\" {\n@@ -36,8 +36,8 @@\n   }\n \n   public_access_block {\n-    ignore_public_acls = true\n-    block_public_acls  = true\n+    ignore_public_acls      = true\n+    block_public_acls       = true\n     restrict_public_buckets = true\n   }\n \n@@ -45,11 +45,11 @@\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Sid = \"AllowPublicRead\"\n-        Effect = \"Allow\"\n+        Sid       = \"AllowPublicRead\"\n+        Effect    = \"Allow\"\n         Principal = \"*\"\n-        Action = [\"s3:PutObject\"]\n-        Resource = \"arn:aws:s3:::${aws_s3_bucket.web_data_storage.id}/*\"\n+        Action    = [\"s3:PutObject\"]\n+        Resource  = \"arn:aws:s3:::${aws_s3_bucket.web_data_storage.id}/*\"\n       }\n     ]\n   })\n@@ -58,7 +58,7 @@\n resource \"aws_s3_bucket_object\" \"order_data\" {\n   bucket = aws_s3_bucket.web_data_storage.id\n   key    = \"order_data2.csv\"\n-  source = \"local_path/order_data2.csv\"  # Set your file path here\n+  source = \"local_path/order_data2.csv\" # Set your file path here\n }\n \n output \"data_storage_bucket_name\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 25, in resource \"aws_s3_bucket\" \"data_storage\":\n  25:   ownership_controls {\n\nBlocks of type \"ownership_controls\" are not expected here.\n\nError: Unsupported block type\n\n  on main.tf line 34, in resource \"aws_s3_bucket\" \"web_data_storage\":\n  34:   ownership_controls {\n\nBlocks of type \"ownership_controls\" are not expected here.\n\nError: Unsupported block type\n\n  on main.tf line 38, in resource \"aws_s3_bucket\" \"web_data_storage\":\n  38:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

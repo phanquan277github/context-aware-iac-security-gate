@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -156,8 +156,8 @@\n resource \"aws_vpc\" \"this\" {\n   cidr_block                       = var.vpc_cidr\n   assign_generated_ipv6_cidr_block = true\n-  enable_dns_support              = true\n-  enable_dns_hostnames            = true\n+  enable_dns_support               = true\n+  enable_dns_hostnames             = true\n \n   tags = merge(var.common_tags, {\n     Name = \"${var.environment}-vpc\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 63, in resource \"aws_kms_key\" \"vpc_flow_logs\":\n  63:           Service = \"logs.${data.aws_region.current.name}.amazonaws.com\"\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

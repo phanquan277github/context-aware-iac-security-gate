@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -47,7 +47,7 @@\n       {\n         Action   = \"s3:*\"\n         Effect   = \"Deny\"\n-        Resource  = \"${aws_s3_bucket.main.arn}/*\"\n+        Resource = \"${aws_s3_bucket.main.arn}/*\"\n         Principal = {\n           \"AWS\" = \"${local.aws_account_id}:${var.ip_address}\"\n         }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

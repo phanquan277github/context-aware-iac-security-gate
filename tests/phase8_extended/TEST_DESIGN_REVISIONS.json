@@ -1,0 +1,21 @@
+{
+  "original_execution": "run_20261114_01",
+  "case_expectations_changed": false,
+  "production_changed": false,
+  "corrections": [
+    {
+      "case": "IAM-REFERENCE",
+      "original_evidence": "Raw Checkov emitted only unsupported data.aws_iam_policy_document findings; CKV_AWS_355 on aws_iam_policy.p was not detected.",
+      "correction": "Use scanner-readable JSON heredoc policy to exercise unknown frozen HCL-statement feature state; retain same expected rule/resource/privilege unknown."
+    },
+    {
+      "case": "IAM-RESTRICTED",
+      "original_evidence": "Restricted policy had zero failed checks, so genuine PASS/0; original REVIEW expectation required another failed finding.",
+      "correction": "Add independent S3 review-marker resource, retain exact restricted policy bytes and raw PASSED controls for IAM; no expected gate/control assertions changed."
+    },
+    {
+      "component": "new QA harness verify_run",
+      "correction": "Skip non-result/sentinel output when actual_gate is None; preserve expected output-error test result. Add unit regression."
+    }
+  ]
+}

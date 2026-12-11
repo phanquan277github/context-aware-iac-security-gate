@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -103,9 +103,9 @@\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Effect   = \"Allow\"\n-        Action   = \"s3:PutObject\"\n-        Resource = \"${aws_s3_bucket.web_data_bucket.arn}/*\"\n+        Effect    = \"Allow\"\n+        Action    = \"s3:PutObject\"\n+        Resource  = \"${aws_s3_bucket.web_data_bucket.arn}/*\"\n         Principal = \"*\"\n       }\n     ]\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.cloudgoat_data_logs,\n  on main.tf line 115, in resource \"aws_s3_bucket\" \"cloudgoat_data_logs\":\n 115: resource \"aws_s3_bucket\" \"cloudgoat_data_logs\" {\n\nUse the aws_s3_bucket_server_side_encryption_configuration resource instead\n\n(and 3 more similar warnings elsewhere)\n",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 41, in resource \"aws_s3_bucket\" \"cloudgoat_data_bucket\":\n  41:   ownership_controls {\n\nBlocks of type \"ownership_controls\" are not expected here.\n\nError: Unsupported block type\n\n  on main.tf line 75, in resource \"aws_s3_bucket\" \"web_data_bucket\":\n  75:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

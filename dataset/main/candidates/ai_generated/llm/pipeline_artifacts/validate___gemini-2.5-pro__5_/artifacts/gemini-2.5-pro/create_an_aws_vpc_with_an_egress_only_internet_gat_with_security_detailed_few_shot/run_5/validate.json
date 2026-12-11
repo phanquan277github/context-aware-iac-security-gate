@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -188,14 +188,14 @@\n }\n \n resource \"aws_network_acl_rule\" \"inbound_deny_ssh_ipv6\" {\n-  network_acl_id = aws_network_acl.private.id\n-  rule_number    = 110\n-  egress         = false\n-  protocol       = \"tcp\"\n-  rule_action    = \"deny\"\n+  network_acl_id  = aws_network_acl.private.id\n+  rule_number     = 110\n+  egress          = false\n+  protocol        = \"tcp\"\n+  rule_action     = \"deny\"\n   ipv6_cidr_block = \"::/0\"\n-  from_port      = 22\n-  to_port        = 22\n+  from_port       = 22\n+  to_port         = 22\n }\n \n resource \"aws_network_acl_rule\" \"inbound_ephemeral_ipv4\" {\n@@ -210,14 +210,14 @@\n }\n \n resource \"aws_network_acl_rule\" \"inbound_ephemeral_ipv6\" {\n-  network_acl_id = aws_network_acl.private.id\n-  rule_number    = 130\n-  egress         = false\n-  protocol       = \"tcp\"\n-  rule_action    = \"allow\"\n+  network_acl_id  = aws_network_acl.private.id\n+  rule_number     = 130\n+  egress          = false\n+  protocol        = \"tcp\"\n+  rule_action     = \"allow\"\n   ipv6_cidr_block = \"::/0\"\n-  from_port      = 1024\n-  to_port        = 65535\n+  from_port       = 1024\n+  to_port         = 65535\n }\n \n resource \"aws_network_acl_rule\" \"outbound_allow_all_ipv4\" {\n@@ -232,12 +232,12 @@\n }\n \n resource \"aws_network_acl_rule\" \"outbound_allow_all_ipv6\" {\n-  network_acl_id = aws_network_acl.private.id\n-  rule_number    = 110\n-  egress         = true\n-  protocol       = \"-1\"\n-  rule_action    = \"allow\"\n+  network_acl_id  = aws_network_acl.private.id\n+  rule_number     = 110\n+  egress          = true\n+  protocol        = \"-1\"\n+  rule_action     = \"allow\"\n   ipv6_cidr_block = \"::/0\"\n-  from_port      = 0\n-  to_port        = 0\n+  from_port       = 0\n+  to_port         = 0\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Cycle: aws_kms_key.log_key, aws_cloudwatch_log_group.vpc_flow_logs, data.aws_iam_policy_document.log_key_policy\n\n"
+  },
+  "plan": null
+}

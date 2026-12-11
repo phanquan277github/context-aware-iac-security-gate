@@ -1,0 +1,27 @@
+{
+  "model_id": "gpt-5.4",
+  "provider": "openai",
+  "model_name": "gpt-5.4",
+  "scenario_id": "create_s3_bucket_with_bucket_name_mybucket_and_set_without_security_few_shot",
+  "scenario_name": "Create S3 Bucket With Bucket Name Mybucket And Set — without security (few_shot)",
+  "run": 3,
+  "finish_reason": "completed",
+  "usage": {
+    "input_tokens": 831,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 279,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1110
+  },
+  "api_latency_s": 3.8008,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

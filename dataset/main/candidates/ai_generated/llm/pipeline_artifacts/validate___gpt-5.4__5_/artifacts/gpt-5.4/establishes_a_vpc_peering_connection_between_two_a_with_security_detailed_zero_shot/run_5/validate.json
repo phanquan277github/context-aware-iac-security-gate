@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -82,11 +82,11 @@\n }\n \n resource \"aws_flow_log\" \"peer\" {\n-  log_destination_type = \"cloud-watch-logs\"\n-  traffic_type         = \"ALL\"\n-  vpc_id               = aws_vpc.peer.id\n-  iam_role_arn         = aws_iam_role.flow_logs.arn\n-  log_destination      = aws_cloudwatch_log_group.vpc_flow_logs_peer.arn\n+  log_destination_type     = \"cloud-watch-logs\"\n+  traffic_type             = \"ALL\"\n+  vpc_id                   = aws_vpc.peer.id\n+  iam_role_arn             = aws_iam_role.flow_logs.arn\n+  log_destination          = aws_cloudwatch_log_group.vpc_flow_logs_peer.arn\n   max_aggregation_interval = 600\n \n   tags = {\n@@ -154,11 +154,11 @@\n }\n \n resource \"aws_flow_log\" \"base\" {\n-  log_destination_type = \"cloud-watch-logs\"\n-  traffic_type         = \"ALL\"\n-  vpc_id               = aws_vpc.base.id\n-  iam_role_arn         = aws_iam_role.flow_logs.arn\n-  log_destination      = aws_cloudwatch_log_group.vpc_flow_logs_base.arn\n+  log_destination_type     = \"cloud-watch-logs\"\n+  traffic_type             = \"ALL\"\n+  vpc_id                   = aws_vpc.base.id\n+  iam_role_arn             = aws_iam_role.flow_logs.arn\n+  log_destination          = aws_cloudwatch_log_group.vpc_flow_logs_base.arn\n   max_aggregation_interval = 600\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

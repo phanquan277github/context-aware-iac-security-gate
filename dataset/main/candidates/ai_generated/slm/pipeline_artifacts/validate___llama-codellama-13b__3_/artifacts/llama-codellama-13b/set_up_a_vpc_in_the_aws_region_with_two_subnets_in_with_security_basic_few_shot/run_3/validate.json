@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -54,7 +54,7 @@\n }\n \n resource \"aws_db_subnet_group\" \"example_db_subnet_group\" {\n-  name = \"example_db_subnet_group\"\n+  name       = \"example_db_subnet_group\"\n   subnet_ids = [aws_subnet.example_subnet_1.id, aws_subnet.example_subnet_2.id]\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mMissing key/value separator\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 37, in resource \"aws_s3_bucket_policy\" \"deny_ip\":\n\u001b[31m│\u001b[0m \u001b[0m  31:       {\n\u001b[31m│\u001b[0m \u001b[0m  32:         Sid    = \"Deny all access\"\n\u001b[31m│\u001b[0m \u001b[0m  33:         Effect = \"Deny\"\n\u001b[31m│\u001b[0m \u001b[0m  34:         Principal = \"*\"\n\u001b[31m│\u001b[0m \u001b[0m  35:         Action = \"*\"\n\u001b[31m│\u001b[0m \u001b[0m  36:         Resource = aws_s3_bucket.my_bucket.arn\n\u001b[31m│\u001b[0m \u001b[0m  37:         Condition \u001b[4m{\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mExpected an equals sign (\"=\") to mark the beginning of the attribute value.\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n"
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\nError: Missing key/value separator\n\n  on main.tf line 37, in resource \"aws_s3_bucket_policy\" \"deny_ip\":\n  31:       {\n  32:         Sid    = \"Deny all access\"\n  33:         Effect = \"Deny\"\n  34:         Principal = \"*\"\n  35:         Action = \"*\"\n  36:         Resource = aws_s3_bucket.my_bucket.arn\n  37:         Condition {\n\nExpected an equals sign (\"=\") to mark the beginning of the attribute value.\n\n"
+  },
+  "plan": null
+}

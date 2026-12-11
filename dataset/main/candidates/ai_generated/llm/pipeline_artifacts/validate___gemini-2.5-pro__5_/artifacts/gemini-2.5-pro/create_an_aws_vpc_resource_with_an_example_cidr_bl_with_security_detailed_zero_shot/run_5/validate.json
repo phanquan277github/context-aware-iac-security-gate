@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -158,12 +158,12 @@\n   }\n \n   ingress {\n-    protocol   = \"-1\"\n-    rule_no    = 101\n-    action     = \"deny\"\n+    protocol        = \"-1\"\n+    rule_no         = 101\n+    action          = \"deny\"\n     ipv6_cidr_block = \"::/0\"\n-    from_port  = 0\n-    to_port    = 0\n+    from_port       = 0\n+    to_port         = 0\n   }\n \n   # Explicitly deny all egress traffic\n@@ -177,12 +177,12 @@\n   }\n \n   egress {\n-    protocol   = \"-1\"\n-    rule_no    = 101\n-    action     = \"deny\"\n+    protocol        = \"-1\"\n+    rule_no         = 101\n+    action          = \"deny\"\n     ipv6_cidr_block = \"::/0\"\n-    from_port  = 0\n-    to_port    = 0\n+    from_port       = 0\n+    to_port         = 0\n   }\n \n   tags = merge(\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: expected log_destination_type to be one of [\"cloud-watch-logs\" \"s3\" \"kinesis-data-firehose\"], got cloudwatch-logs\n\n  with aws_flow_log.main,\n  on main.tf line 121, in resource \"aws_flow_log\" \"main\":\n 121:   log_destination_type = \"cloudwatch-logs\"\n\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,20 @@
+{
+  "model_id": "claude-opus-4-5",
+  "provider": "anthropic",
+  "model_name": "claude-opus-4-5",
+  "scenario_id": "create_an_aws_vpc_with_an_egress_only_internet_gat_without_security_zero_shot",
+  "scenario_name": "Create An Aws Vpc With An Egress Only Internet Gat — without security (zero_shot)",
+  "run": 5,
+  "finish_reason": "end_turn",
+  "usage": {
+    "input_tokens": 406,
+    "output_tokens": 683
+  },
+  "api_latency_s": 6.6167,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

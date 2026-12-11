@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -21,7 +21,7 @@\n }\n \n resource \"aws_vpc\" \"main_vpc\" {\n-  cidr_block = var.vpc_cidr_block\n+  cidr_block           = var.vpc_cidr_block\n   enable_dns_support   = true\n   enable_dns_hostnames = true\n \n@@ -34,23 +34,23 @@\n   vpc_id = aws_vpc.main_vpc.id\n \n   ingress {\n-    rule_number   = 100\n-    action        = \"allow\"\n-    protocol      = \"tcp\"\n-    from_port     = 80\n-    to_port       = 80\n-    cidr_block    = var.internal_cidr\n-    egress        = false\n+    rule_number = 100\n+    action      = \"allow\"\n+    protocol    = \"tcp\"\n+    from_port   = 80\n+    to_port     = 80\n+    cidr_block  = var.internal_cidr\n+    egress      = false\n   }\n \n   egress {\n-    rule_number   = 100\n-    action        = \"allow\"\n-    protocol      = \"tcp\"\n-    from_port     = 443\n-    to_port       = 443\n-    cidr_block    = var.internal_cidr\n-    egress        = true\n+    rule_number = 100\n+    action      = \"allow\"\n+    protocol    = \"tcp\"\n+    from_port   = 443\n+    to_port     = 443\n+    cidr_block  = var.internal_cidr\n+    egress      = true\n   }\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "\nInitializing provider plugins...\n- Finding latest version of hashicorp/aws...\n- Installing hashicorp/aws v6.44.0...\n",
+    "stderr": "\nError: Failed to install provider\n\nError while installing hashicorp/aws v6.44.0: write\n/tmp/terraform-provider2646905640: no space left on device\n\n"
+  },
+  "plan": null
+}

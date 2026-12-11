@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -30,8 +30,8 @@\n \n # Public Subnet\n resource \"aws_subnet\" \"public\" {\n-  vpc_id            = aws_vpc.main.id\n-  cidr_block        = var.public_subnet_cidr\n+  vpc_id                  = aws_vpc.main.id\n+  cidr_block              = var.public_subnet_cidr\n   map_public_ip_on_launch = true\n \n   tags = {\n@@ -41,8 +41,8 @@\n \n # Private Subnet\n resource \"aws_subnet\" \"private\" {\n-  vpc_id            = aws_vpc.main.id\n-  cidr_block        = var.private_subnet_cidr\n+  vpc_id                  = aws_vpc.main.id\n+  cidr_block              = var.private_subnet_cidr\n   map_public_ip_on_launch = false\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -74,7 +74,7 @@\n   key    = \"order_data2.csv\"\n   source = \"/path/to/local/order_data2.csv\"\n \n-  acl    = \"public-read\"\n+  acl = \"public-read\"\n }\n \n resource \"aws_s3_bucket_policy\" \"web_data_policy\" {\n@@ -84,8 +84,8 @@\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Effect   = \"Allow\"\n-        Action   = [\"s3:PutObject\"]\n+        Effect    = \"Allow\"\n+        Action    = [\"s3:PutObject\"]\n         Principal = \"*\"\n         Resource = [\n           \"${aws_s3_bucket.web_data_bucket.arn}/*\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 2, in provider \"aws\":\n   2:   version = \"~> 3.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.cloudgoat_bucket,\n  on main.tf line 11, in resource \"aws_s3_bucket\" \"cloudgoat_bucket\":\n  11: resource \"aws_s3_bucket\" \"cloudgoat_bucket\" {\n\nUse the aws_s3_bucket_versioning resource instead\n\n(and 3 more similar warnings elsewhere)\n",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 54, in resource \"aws_s3_bucket\" \"web_data_bucket\":\n  54:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n\nError: Invalid resource type\n\n  on main.tf line 72, in resource \"aws_s3_object\" \"order_data\":\n  72: resource \"aws_s3_object\" \"order_data\" {\n\nThe provider hashicorp/aws does not support resource type \"aws_s3_object\".\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,211 @@
+{
+  "acceptance_id": "D-038-deployment-model-package-acceptance-v1",
+  "accepted_timestamp_utc": "2026-10-07T16:45:54.449593+00:00",
+  "active_policy": {
+    "path": "results/main_benchmark/phase8_prototype_policy_v1.json",
+    "policy_id": "phase8-prototype-policy-v1",
+    "sha256": "735bff1ed574c93f9fe320ac27dd07aadbd06988c2c281346efab0b6262cdec5"
+  },
+  "d037d_protocol_artifacts_sha256": {
+    "docs/phase8_prototype_architecture_v1.md": "2ec6a79e3039c2eb68f6e2b56f99bda223db85276cf6beaabdea7a49fd2044c0",
+    "results/main_benchmark/phase8_prototype_policy_v1.json": "735bff1ed574c93f9fe320ac27dd07aadbd06988c2c281346efab0b6262cdec5",
+    "results/main_benchmark/phase8_prototype_policy_v1.sha256": "6c4104aa6ad88b1f82c5ed998881d9e26180a56f4be6010d1b4201da14a4ec96",
+    "scripts/test_train_deployment_model_v1.py": "f144fbb7a04edf4a7a6e234230f5c39fbcc4b3464b3dd2e8c88ffc542c0e6cea",
+    "scripts/train_deployment_model_v1.py": "ef0c4d75337ae3762ae12095ee8a5f43b899ea22d5c4b7049e430a1b0fb7133f"
+  },
+  "d039_loader_trust_anchors": {
+    "CHECKSUM_RECORD_SHA256": "3bc26fb62422cea2e9b79a42dc3c3e3597f18055d92f82cc71bf534d52f6cbcb",
+    "METADATA_SHA256": "14b0cc27474ace77426e25aaa73daa83302a31558503a39246689e7f7219b70c",
+    "MODEL_SHA256": "5ed8eb2bb44af178a748c1d6902917f5459a4361ba8171a5181960a06c6eb4c1",
+    "POLICY_SHA256": "735bff1ed574c93f9fe320ac27dd07aadbd06988c2c281346efab0b6262cdec5",
+    "fail_closed_on_mismatch": true,
+    "fixed_local_package_paths": true,
+    "verify_before_joblib_load": true
+  },
+  "deployment_model_id": "rf_severity_context_deployment_v1",
+  "deployment_model_scientifically_evaluated": false,
+  "execution": {
+    "command": ".venv/bin/python -B scripts/train_deployment_model_v1.py --run-real",
+    "exit_code": 0,
+    "run_count": 1,
+    "training_timestamp_utc": "2026-10-07T16:26:02.925535+00:00"
+  },
+  "function_transformer_representation_note": "After fit, scikit-learn materializes the configured severity_numeric passthrough branch as a one-to-one FunctionTransformer. This does not change preprocessing semantics; the package was not modified or retrained.",
+  "no_retrain_during_acceptance": true,
+  "package_artifacts_sha256": {
+    "results/prototype/model_v1/deployment_model_v1.joblib": "5ed8eb2bb44af178a748c1d6902917f5459a4361ba8171a5181960a06c6eb4c1",
+    "results/prototype/model_v1/deployment_model_v1.sha256": "3bc26fb62422cea2e9b79a42dc3c3e3597f18055d92f82cc71bf534d52f6cbcb",
+    "results/prototype/model_v1/deployment_model_v1_metadata.json": "14b0cc27474ace77426e25aaa73daa83302a31558503a39246689e7f7219b70c"
+  },
+  "package_files_modified_during_acceptance": false,
+  "predictors": [
+    "environment",
+    "asset_criticality",
+    "data_sensitivity",
+    "internet_exposure",
+    "reachability",
+    "privilege_impact",
+    "resource_role",
+    "public_access",
+    "wildcard_action",
+    "wildcard_resource",
+    "encryption_missing",
+    "logging_missing",
+    "severity_numeric"
+  ],
+  "preprocessing": {
+    "categorical_encoder": {
+      "categories": {
+        "asset_criticality": [
+          "low",
+          "high"
+        ],
+        "data_sensitivity": [
+          "low",
+          "high"
+        ],
+        "encryption_missing": [
+          "yes",
+          "no",
+          "unknown",
+          "not_applicable"
+        ],
+        "environment": [
+          "dev",
+          "prod"
+        ],
+        "internet_exposure": [
+          "yes",
+          "no",
+          "unknown",
+          "not_applicable"
+        ],
+        "logging_missing": [
+          "yes",
+          "no",
+          "unknown",
+          "not_applicable"
+        ],
+        "privilege_impact": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "unknown",
+          "not_applicable"
+        ],
+        "public_access": [
+          "yes",
+          "no",
+          "unknown",
+          "not_applicable"
+        ],
+        "reachability": [
+          "internal",
+          "internet",
+          "unknown",
+          "not_applicable"
+        ],
+        "resource_role": [
+          "identity",
+          "primary_data",
+          "logging",
+          "network",
+          "compute",
+          "other"
+        ],
+        "wildcard_action": [
+          "yes",
+          "no",
+          "unknown",
+          "not_applicable"
+        ],
+        "wildcard_resource": [
+          "yes",
+          "no",
+          "unknown",
+          "not_applicable"
+        ]
+      },
+      "drop": null,
+      "dtype": "float",
+      "handle_unknown": "error",
+      "sparse_output": false,
+      "type": "OneHotEncoder"
+    },
+    "categorical_predictors": [
+      "environment",
+      "asset_criticality",
+      "data_sensitivity",
+      "internet_exposure",
+      "reachability",
+      "privilege_impact",
+      "resource_role",
+      "public_access",
+      "wildcard_action",
+      "wildcard_resource",
+      "encryption_missing",
+      "logging_missing"
+    ],
+    "fit_scope": "full frozen 300-row deployment-training population",
+    "numeric_predictors": [
+      "severity_numeric"
+    ],
+    "remainder": "drop",
+    "severity_handling": "passthrough",
+    "type": "ColumnTransformer"
+  },
+  "purpose": "operational_prototype",
+  "random_forest_parameters": {
+    "bootstrap": true,
+    "criterion": "squared_error",
+    "max_depth": 6,
+    "max_features": 1.0,
+    "min_samples_leaf": 5,
+    "min_samples_split": 10,
+    "n_estimators": 300,
+    "n_jobs": 1,
+    "random_state": 20261006
+  },
+  "random_seed": 20261006,
+  "researcher_reviewed": true,
+  "runtime_versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "python": "3.12.3",
+    "scikit_learn": "1.9.1"
+  },
+  "scientific_deployment_boundary": {
+    "evidence_of_new_generalization_or_performance": false,
+    "formal_inference_authority": "D-033",
+    "new_scientific_evaluation_performed": false,
+    "new_scientific_metrics_calculated": false,
+    "operational_full_data_model_only": true,
+    "phase7_interpretation_authority": "D-036",
+    "replaces_scientific_oof_result": false,
+    "scientific_rf_evaluation_authority": "D-030 OOF"
+  },
+  "scientific_evaluation_source": "D-030 OOF Random Forest result",
+  "scientific_model_identity": "rf_severity_context_v1",
+  "severity_mapping": {
+    "path": "results/main_benchmark/severity_mapping_v1.csv",
+    "sha256": "6d765ab79b58c11ea1d65eef85f3429d74fef5f7a2ebcec3ff3fcaca160e4b9f"
+  },
+  "status": "accepted",
+  "target": {
+    "derivation_freeze_id": "phase4-derived-targets-v1",
+    "name": "priority_target_norm",
+    "role": "deployment_training_target",
+    "source_path": "results/main_annotation/phase4_derived_targets_v1.csv",
+    "source_sha256": "74204c64b2cf4fbda2c130d6afa5ae76248cc6740b075c1ba51f658374c9fbde"
+  },
+  "training_population": {
+    "benchmark_path": "results/main_benchmark/benchmark_v1.csv",
+    "benchmark_sha256": "17dbbc2ac1b909f580b2b1a8a9f5bbf258f1b3ae5cb241227738a110aedcc29a",
+    "families": 10,
+    "rows": 300,
+    "scenarios": 40,
+    "unique_findings": 300
+  }
+}

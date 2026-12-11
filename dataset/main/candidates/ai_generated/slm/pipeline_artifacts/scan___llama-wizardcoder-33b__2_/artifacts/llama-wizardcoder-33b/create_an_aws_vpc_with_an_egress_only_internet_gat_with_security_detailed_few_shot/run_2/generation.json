@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-wizardcoder-33b",
+  "provider": "local",
+  "model_name": "wizardcoder-33b-v1.1-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_vpc_with_an_egress_only_internet_gat_with_security_detailed_few_shot",
+  "scenario_name": "Create An Aws Vpc With An Egress Only Internet Gat — with security detailed (few_shot)",
+  "run": 2,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2500,
+    "completion_tokens": 395
+  },
+  "api_latency_s": 190.4073,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

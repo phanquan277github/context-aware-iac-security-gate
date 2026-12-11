@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_vpc_with_an_egress_only_internet_gat_with_security_detailed_zero_shot",
+  "scenario_name": "Create An Aws Vpc With An Egress Only Internet Gat — with security detailed (zero_shot)",
+  "run": 2,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2549,
+    "completion_tokens": 192
+  },
+  "api_latency_s": 67.3144,
+  "extraction_info": {
+    "method": "fallback_raw",
+    "fence_count": 0,
+    "had_leak": false,
+    "warning": "no_fence_found — raw text used as terraform, results may be invalid"
+  }
+}

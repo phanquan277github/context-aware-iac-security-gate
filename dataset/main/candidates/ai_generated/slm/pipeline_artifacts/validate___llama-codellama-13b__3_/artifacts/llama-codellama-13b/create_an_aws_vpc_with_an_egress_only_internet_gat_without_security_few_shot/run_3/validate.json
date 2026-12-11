@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -17,7 +17,7 @@\n }\n \n resource \"aws_ecs_task_definition\" \"main\" {\n-  family = \"my-task-definition\"\n+  family                = \"my-task-definition\"\n   container_definitions = file(\"container-definition.json\")\n \n   tags = {\n@@ -26,10 +26,10 @@\n }\n \n resource \"aws_ecs_service\" \"main\" {\n-  name = \"my-service\"\n-  cluster = aws_ecs_cluster.main.arn\n+  name            = \"my-service\"\n+  cluster         = aws_ecs_cluster.main.arn\n   task_definition = aws_ecs_task_definition.main.arn\n-  desired_count = 3\n+  desired_count   = 3\n \n   tags = {\n     Name = \"my-service\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Invalid function argument\n\n  on main.tf line 21, in resource \"aws_ecs_task_definition\" \"main\":\n  21:   container_definitions = file(\"container-definition.json\")\n    ├────────────────\n    │ while calling file(path)\n\nInvalid value for \"path\" parameter: no file exists at\n\"container-definition.json\"; this function works only with files that are\ndistributed as part of the configuration source code, so if this file will be\ncreated by a resource in this configuration you must instead obtain this\nresult from an attribute of that resource.\n"
+  },
+  "plan": null
+}

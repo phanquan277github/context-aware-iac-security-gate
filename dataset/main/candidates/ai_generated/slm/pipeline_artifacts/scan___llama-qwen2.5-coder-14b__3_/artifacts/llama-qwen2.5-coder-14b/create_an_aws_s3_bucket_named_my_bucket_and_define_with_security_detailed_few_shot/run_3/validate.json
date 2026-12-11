@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -25,8 +25,8 @@\n \n   public_access_block {\n     block_public_acls       = true\n-    block_public_policy    = true\n-    ignore_public_acls     = true\n+    block_public_policy     = true\n+    ignore_public_acls      = true\n     restrict_public_buckets = true\n   }\n }\n@@ -39,9 +39,9 @@\n     Id      = \"DenySpecificIP\"\n     Statement = [\n       {\n-        Effect   = \"Deny\"\n+        Effect    = \"Deny\"\n         Principal = \"*\"\n-        Action   = \"s3:*\"\n+        Action    = \"s3:*\"\n         Resource = [\n           \"${aws_s3_bucket.my_bucket.arn}\",\n           \"${aws_s3_bucket.my_bucket.arn}/*\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 26, in resource \"aws_s3_bucket\" \"my_bucket\":\n  26:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

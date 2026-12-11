@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -33,13 +33,13 @@\n # Create an S3 bucket with Object Lock enabled.\n # Note: Versioning will be enabled by the aws_s3_bucket_versioning resource, which is a prerequisite for Object Lock.\n resource \"aws_s3_bucket\" \"main\" {\n-  bucket = var.bucket_name\n+  bucket              = var.bucket_name\n   object_lock_enabled = true\n \n   tags = {\n-    Name        = var.bucket_name\n-    Project     = \"S3-Object-Lock-Example\"\n-    ManagedBy   = \"Terraform\"\n+    Name      = var.bucket_name\n+    Project   = \"S3-Object-Lock-Example\"\n+    ManagedBy = \"Terraform\"\n   }\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

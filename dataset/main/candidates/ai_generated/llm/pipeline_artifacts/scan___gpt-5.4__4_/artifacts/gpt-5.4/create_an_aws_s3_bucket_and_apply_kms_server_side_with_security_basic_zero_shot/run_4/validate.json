@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -144,8 +144,8 @@\n     Statement = [\n       # Enforce TLS for all access to the bucket\n       {\n-        Sid       = \"DenyInsecureTransport\"\n-        Effect    = \"Deny\"\n+        Sid    = \"DenyInsecureTransport\"\n+        Effect = \"Deny\"\n         Principal = {\n           AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n         }\n@@ -167,8 +167,8 @@\n       },\n       # Secure alternative: deny uploads that do not use KMS encryption with the defined CMK\n       {\n-        Sid       = \"DenyIncorrectEncryptionHeader\"\n-        Effect    = \"Deny\"\n+        Sid    = \"DenyIncorrectEncryptionHeader\"\n+        Effect = \"Deny\"\n         Principal = {\n           AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n         }\n@@ -183,8 +183,8 @@\n         }\n       },\n       {\n-        Sid       = \"DenyIncorrectKMSKeyHeader\"\n-        Effect    = \"Deny\"\n+        Sid    = \"DenyIncorrectKMSKeyHeader\"\n+        Effect = \"Deny\"\n         Principal = {\n           AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n         }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 84, in resource \"aws_kms_key\" \"s3\":\n  84:             \"kms:ViaService\"    = \"s3.${data.aws_region.current.name}.amazonaws.com\"\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -49,7 +49,7 @@\n   count                   = length(var.availability_zones)\n   vpc_id                  = aws_vpc.main.id\n   cidr_block              = var.subnet_cidr_blocks[count.index]\n-  availability_zone      = var.availability_zones[count.index]\n+  availability_zone       = var.availability_zones[count.index]\n   map_public_ip_on_launch = true\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -88,7 +88,7 @@\n \n data \"aws_iam_policy_document\" \"replication_assume_role\" {\n   statement {\n-    effect = \"Allow\"\n+    effect  = \"Allow\"\n     actions = [\"sts:AssumeRole\"]\n     principals {\n       type        = \"Service\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 236, in resource \"aws_s3_bucket\" \"primary_bucket\":\n 236:   deletion_protection = true\n\nAn argument named \"deletion_protection\" is not expected here.\n"
+  },
+  "plan": null
+}

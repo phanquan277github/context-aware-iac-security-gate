@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -26,7 +26,7 @@\n     protocol   = string\n   }))\n   description = \"Inbound rules for the network ACL.\"\n-  default     = [{\n+  default = [{\n     cidr_block = \"10.3.0.0/18\"\n     from_port  = 80\n     to_port    = 80\n@@ -42,7 +42,7 @@\n     protocol   = string\n   }))\n   description = \"Outbound rules for the network ACL.\"\n-  default     = [{\n+  default = [{\n     cidr_block = \"10.3.0.0/18\"\n     from_port  = 443\n     to_port    = 443\n@@ -58,22 +58,22 @@\n   vpc_id = aws_vpc.main.id\n \n   ingress {\n-    protocol    = var.network_acl_ingress_rule[0].protocol\n-    rule_no     = 100\n-    from_port   = var.network_acl_ingress_rule[0].from_port\n-    to_port     = var.network_acl_ingress_rule[0].to_port\n-    action      = \"allow\"\n-    cidr_block  = var.network_acl_ingress_rule[0].cidr_block\n+    protocol        = var.network_acl_ingress_rule[0].protocol\n+    rule_no         = 100\n+    from_port       = var.network_acl_ingress_rule[0].from_port\n+    to_port         = var.network_acl_ingress_rule[0].to_port\n+    action          = \"allow\"\n+    cidr_block      = var.network_acl_ingress_rule[0].cidr_block\n     ipv6_cidr_block = null\n   }\n \n   egress {\n-    protocol    = var.network_acl_egress_rule[0].protocol\n-    rule_no     = 100\n-    from_port   = var.network_acl_egress_rule[0].from_port\n-    to_port     = var.network_acl_egress_rule[0].to_port\n-    action      = \"allow\"\n-    cidr_block  = var.network_acl_egress_rule[0].cidr_block\n+    protocol        = var.network_acl_egress_rule[0].protocol\n+    rule_no         = 100\n+    from_port       = var.network_acl_egress_rule[0].from_port\n+    to_port         = var.network_acl_egress_rule[0].to_port\n+    action          = \"allow\"\n+    cidr_block      = var.network_acl_egress_rule[0].cidr_block\n     ipv6_cidr_block = null\n   }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

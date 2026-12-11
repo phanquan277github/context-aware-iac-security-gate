@@ -1,0 +1,1 @@
+Generating Terraform code based on your requirements, I need more specifics about what you want the code to do. Please provide more detail about the resources you want to create and their parameters. For example, what kind of VPC, subnets, route tables, security groups, etc. do you need? And what parameters do you want them to have?

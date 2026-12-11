@@ -1,0 +1,34 @@
+case_id,status,problems,groups,expected_gate,actual_gate,process_returncode,schema_checksum_qa,evidence,output_path,expected_error,counts,reason
+REG-A,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+REG-B,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+NET-ROUTE,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+NET-UNKNOWN,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+NET-CONTROLS,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+IAM-STAR,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+IAM-MULTI,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+IAM-REFERENCE,PASS,[],[3],REVIEW,REVIEW,10,PASS,/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_02/cases/IAM-REFERENCE,/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_02/cases/IAM-REFERENCE/result.json,,"{""failed_findings_total"": 2, ""supported_findings"": 2, ""unsupported_findings"": 0, ""unscorable_findings"": 0}",
+IAM-RESTRICTED,PASS,[],[3],REVIEW,REVIEW,10,PASS,/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_02/cases/IAM-RESTRICTED,/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_02/cases/IAM-RESTRICTED/result.json,,"{""failed_findings_total"": 7, ""supported_findings"": 2, ""unsupported_findings"": 5, ""unscorable_findings"": 0}",
+S3-ABSENT,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+S3-PUBLIC,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+S3-CONTROLS,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+LAMBDA,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+CTX-01,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+CTX-02,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+CTX-03,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+CTX-04,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+CTX-05,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+CTX-06,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+CTX-07,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+CTX-08,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+MODULE-STATIC,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+MODULE-INDEXED,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+IAM-UNSCORABLE,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+GATE-PASS,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+ERR-SYNTAX,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+ERR-VALIDATE,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+ERR-PROVIDER,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+ERR-CONTEXT,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+ERR-DESTINATION,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+ERR-COLLISION,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+STABLE-MIXED,NOT_RUN,,,,,,,,,,,Not selected by group/case filter
+STABLE-REG,NOT_RUN,,,,,,,,,,,Not selected by group/case filter

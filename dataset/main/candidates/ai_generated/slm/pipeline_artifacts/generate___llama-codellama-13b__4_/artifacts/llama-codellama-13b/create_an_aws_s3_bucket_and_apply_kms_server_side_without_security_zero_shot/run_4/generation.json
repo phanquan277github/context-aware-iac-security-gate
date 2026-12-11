@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_s3_bucket_and_apply_kms_server_side_without_security_zero_shot",
+  "scenario_name": "Create An Aws S3 Bucket And Apply Kms Server Side — without security (zero_shot)",
+  "run": 4,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 486,
+    "completion_tokens": 372
+  },
+  "api_latency_s": 134.8141,
+  "extraction_info": {
+    "method": "fallback_raw",
+    "fence_count": 0,
+    "had_leak": false,
+    "warning": "no_fence_found — raw text used as terraform, results may be invalid"
+  }
+}

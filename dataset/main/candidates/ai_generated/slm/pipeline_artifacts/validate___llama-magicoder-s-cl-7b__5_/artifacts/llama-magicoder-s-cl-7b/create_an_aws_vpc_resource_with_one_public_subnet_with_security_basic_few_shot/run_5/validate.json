@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mArgument or block definition required\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 1:\n\u001b[31m│\u001b[0m \u001b[0m   1: \u001b[4mSorry\u001b[0m, I can't generate Terraform HCL code right now. Please provide more information so I can assist you better.\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mAn argument or block definition is required here. To set an argument, use\n\u001b[31m│\u001b[0m \u001b[0mthe equals sign \"=\" to introduce the argument value.\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mInvalid character\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 1:\n\u001b[31m│\u001b[0m \u001b[0m   1: Sorry, I can\u001b[4m'\u001b[0mt generate Terraform HCL code right now. Please provide more information so I can assist you better.\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mSingle quotes are not valid. Use double quotes (\") to enclose strings.\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n"
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\nError: Argument or block definition required\n\n  on main.tf line 1:\n   1: Sorry, I can't generate Terraform HCL code right now. Please provide more information so I can assist you better.\n\nAn argument or block definition is required here. To set an argument, use the\nequals sign \"=\" to introduce the argument value.\n\n\nError: Invalid character\n\n  on main.tf line 1:\n   1: Sorry, I can't generate Terraform HCL code right now. Please provide more information so I can assist you better.\n\nSingle quotes are not valid. Use double quotes (\") to enclose strings.\n\n"
+  },
+  "plan": null
+}

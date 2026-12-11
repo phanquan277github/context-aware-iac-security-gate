@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -140,7 +140,7 @@\n \n # Elastic IPs for NAT Gateways\n resource \"aws_eip\" \"nat\" {\n-  count = 2\n+  count  = 2\n   domain = \"vpc\"\n \n   tags = merge(\n@@ -230,7 +230,7 @@\n \n # CloudWatch Log Group for VPC Flow Logs\n resource \"aws_cloudwatch_log_group\" \"vpc_flow_logs\" {\n-  name = \"/aws/vpc-flow-logs/${var.environment}\"\n+  name              = \"/aws/vpc-flow-logs/${var.environment}\"\n   retention_in_days = 90\n \n   # Security Control: Encryption at rest for logs using a customer-managed KMS key\n@@ -300,11 +300,11 @@\n # VPC Flow Log configuration\n resource \"aws_flow_log\" \"main\" {\n   # Security Control: Enable comprehensive network traffic logging for the VPC\n-  iam_role_arn         = aws_iam_role.vpc_flow_logs.arn\n-  log_destination_type = \"cloud-watch-logs\"\n-  log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n-  traffic_type         = \"ALL\"\n-  vpc_id               = aws_vpc.main.id\n+  iam_role_arn             = aws_iam_role.vpc_flow_logs.arn\n+  log_destination_type     = \"cloud-watch-logs\"\n+  log_group_name           = aws_cloudwatch_log_group.vpc_flow_logs.name\n+  traffic_type             = \"ALL\"\n+  vpc_id                   = aws_vpc.main.id\n   max_aggregation_interval = 60\n \n   tags = merge(\n@@ -324,19 +324,19 @@\n   # Security Control: Ingress is restricted to a trusted CIDR, not 0.0.0.0/0\n   # Allowing database access from any IP is a major security risk.\n   ingress {\n-    description     = \"Allow MySQL from trusted network\"\n-    from_port       = 3306\n-    to_port         = 3306\n-    protocol        = \"tcp\"\n-    cidr_blocks     = var.trusted_cidr_block\n+    description = \"Allow MySQL from trusted network\"\n+    from_port   = 3306\n+    to_port     = 3306\n+    protocol    = \"tcp\"\n+    cidr_blocks = var.trusted_cidr_block\n   }\n \n   ingress {\n-    description     = \"Allow PostgreSQL from trusted network\"\n-    from_port       = 5432\n-    to_port         = 5432\n-    protocol        = \"tcp\"\n-    cidr_blocks     = var.trusted_cidr_block\n+    description = \"Allow PostgreSQL from trusted network\"\n+    from_port   = 5432\n+    to_port     = 5432\n+    protocol    = \"tcp\"\n+    cidr_blocks = var.trusted_cidr_block\n   }\n \n   # Security Control: Egress is restricted. Remove this if not needed or scope down further.\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

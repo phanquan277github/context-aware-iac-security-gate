@@ -1,0 +1,47 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "set_up_a_vpc_in_the_aws_region_with_two_subnets_in_with_security_detailed_zero_shot",
+  "scenario_name": "Set Up A Vpc In The Aws Region With Two Subnets In — with security detailed (zero_shot)",
+  "run": 2,
+  "terraform_file": "artifacts/gemini-2.5-pro/set_up_a_vpc_in_the_aws_region_with_two_subnets_in_with_security_detailed_zero_shot/run_2/main.tf",
+  "fmt_passed": false,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": true,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 0,
+    "checkov": {
+      "passed": 31,
+      "failed": 2,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_338",
+          "description": "Ensure CloudWatch log groups retains logs for at least 1 year"
+        },
+        {
+          "id": "CKV2_AWS_5",
+          "description": "Ensure that Security Groups are attached to another resource"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 60.0,
+  "overall_status": "warning",
+  "usage": {
+    "prompt_token_count": 2175,
+    "candidates_token_count": 2291,
+    "total_token_count": 6628
+  },
+  "api_latency_s": 36.2259
+}

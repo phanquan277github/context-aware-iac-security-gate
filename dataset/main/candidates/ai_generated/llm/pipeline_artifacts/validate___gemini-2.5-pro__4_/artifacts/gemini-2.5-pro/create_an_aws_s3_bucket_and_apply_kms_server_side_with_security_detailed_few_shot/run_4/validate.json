@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -146,11 +146,11 @@\n }\n \n resource \"aws_s3_bucket_logging\" \"primary_bucket_logging\" {\n-  provider       = aws.primary\n-  bucket         = aws_s3_bucket.primary_bucket.id\n-  target_bucket  = aws_s3_bucket.log_bucket.id\n-  target_prefix  = \"log/\"\n-  target_grants  = []\n+  provider              = aws.primary\n+  bucket                = aws_s3_bucket.primary_bucket.id\n+  target_bucket         = aws_s3_bucket.log_bucket.id\n+  target_prefix         = \"log/\"\n+  target_grants         = []\n   expected_bucket_owner = data.aws_caller_identity.current.account_id\n }\n \n@@ -229,8 +229,8 @@\n # --- Replication Configuration ---\n \n resource \"aws_iam_role\" \"replication_role\" {\n-  provider           = aws.primary\n-  name               = \"tf-s3-replication-role-${random_pet.bucket_suffix.id}\"\n+  provider = aws.primary\n+  name     = \"tf-s3-replication-role-${random_pet.bucket_suffix.id}\"\n   assume_role_policy = jsonencode({\n     Version = \"2012-10-17\",\n     Statement = [\n@@ -249,7 +249,7 @@\n resource \"aws_iam_policy\" \"replication_policy\" {\n   provider = aws.primary\n   name     = \"tf-s3-replication-policy-${random_pet.bucket_suffix.id}\"\n-  policy   = jsonencode({\n+  policy = jsonencode({\n     Version = \"2012-10-17\",\n     Statement = [\n       {\n@@ -312,8 +312,8 @@\n   bucket = aws_s3_bucket.primary_bucket.id\n \n   rule {\n-    id     = \"ReplicateAll\"\n-    status = \"Enabled\"\n+    id       = \"ReplicateAll\"\n+    status   = \"Enabled\"\n     priority = 1\n     delete_marker_replication {\n       status = \"Enabled\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 153, in resource \"aws_s3_bucket_logging\" \"primary_bucket_logging\":\n 153:   target_grants  = []\n\nAn argument named \"target_grants\" is not expected here.\n"
+  },
+  "plan": null
+}

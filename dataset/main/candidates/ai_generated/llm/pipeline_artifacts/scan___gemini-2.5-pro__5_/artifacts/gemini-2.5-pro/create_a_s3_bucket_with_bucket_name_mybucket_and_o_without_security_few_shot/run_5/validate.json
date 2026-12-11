@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -41,7 +41,7 @@\n \n # S3 bucket with Object Lock enabled at creation time\n resource \"aws_s3_bucket\" \"main\" {\n-  bucket               = \"${var.bucket_name_prefix}-${random_pet.suffix.id}\"\n+  bucket              = \"${var.bucket_name_prefix}-${random_pet.suffix.id}\"\n   object_lock_enabled = true\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Invalid operation\n\n  on main.tf line 77, in output \"object_lock_mode\":\n  77:   value       = aws_s3_bucket_object_lock_configuration.main.rule.default_retention.mode\n\nBlock type \"rule\" is represented by a list of objects, so it must be indexed\nusing a numeric key, like .rule[0].\n\nError: Invalid operation\n\n  on main.tf line 82, in output \"object_lock_retention_days\":\n  82:   value       = aws_s3_bucket_object_lock_configuration.main.rule.default_retention.days\n\nBlock type \"rule\" is represented by a list of objects, so it must be indexed\nusing a numeric key, like .rule[0].\n"
+  },
+  "plan": null
+}

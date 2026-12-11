@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: \"Default\" is not allowed as \"name\"\n\n  with aws_db_subnet_group.default,\n  on main.tf line 96, in resource \"aws_db_subnet_group\" \"default\":\n  96:   name       = \"default\"\n\n"
+  },
+  "plan": null
+}

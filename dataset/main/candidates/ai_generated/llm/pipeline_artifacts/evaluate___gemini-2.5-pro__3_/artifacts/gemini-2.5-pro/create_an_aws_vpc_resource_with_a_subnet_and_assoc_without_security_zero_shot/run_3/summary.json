@@ -1,0 +1,55 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "create_an_aws_vpc_resource_with_a_subnet_and_assoc_without_security_zero_shot",
+  "scenario_name": "Create An Aws Vpc Resource With A Subnet And Assoc — without security (zero_shot)",
+  "run": 3,
+  "terraform_file": "artifacts/gemini-2.5-pro/create_an_aws_vpc_resource_with_a_subnet_and_assoc_without_security_zero_shot/run_3/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 25,
+      "failed": 4,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_232",
+          "description": "Ensure no NACL allow ingress from 0.0.0.0:0 to port 22"
+        },
+        {
+          "id": "CKV_AWS_231",
+          "description": "Ensure no NACL allow ingress from 0.0.0.0:0 to port 3389"
+        },
+        {
+          "id": "CKV2_AWS_11",
+          "description": "Ensure VPC flow logging is enabled in all VPCs"
+        },
+        {
+          "id": "CKV2_AWS_12",
+          "description": "Ensure the default security group of every VPC restricts all traffic"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 1,
+      "high": 0,
+      "medium": 3,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 66.67,
+  "overall_status": "warning",
+  "usage": {
+    "prompt_token_count": 384,
+    "candidates_token_count": 1190,
+    "total_token_count": 3199
+  },
+  "api_latency_s": 18.8695
+}

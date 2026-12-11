@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -14,19 +14,19 @@\n }\n \n variable \"vpc_cidr\" {\n-  type = string\n+  type        = string\n   description = \"The CIDR block for the VPC.\"\n-  default = \"10.0.0.0/16\"\n+  default     = \"10.0.0.0/16\"\n }\n \n resource \"aws_vpc\" \"example\" {\n-  cidr_block = var.vpc_cidr\n-  enable_dns_support = true\n+  cidr_block           = var.vpc_cidr\n+  enable_dns_support   = true\n   enable_dns_hostnames = true\n }\n \n resource \"aws_subnet\" \"example\" {\n-  vpc_id = aws_vpc.example.id\n+  vpc_id     = aws_vpc.example.id\n   cidr_block = \"10.0.1.0/24\"\n }\n \n@@ -55,16 +55,16 @@\n }\n \n output \"vpc_id\" {\n-  value = aws_vpc.example.id\n+  value       = aws_vpc.example.id\n   description = \"The ID of the VPC.\"\n }\n \n output \"subnet_id\" {\n-  value = aws_subnet.example.id\n+  value       = aws_subnet.example.id\n   description = \"The ID of the subnet.\"\n }\n \n output \"network_acl_id\" {\n-  value = aws_network_acl.example.id\n+  value       = aws_network_acl.example.id\n   description = \"The ID of the network ACL.\"\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

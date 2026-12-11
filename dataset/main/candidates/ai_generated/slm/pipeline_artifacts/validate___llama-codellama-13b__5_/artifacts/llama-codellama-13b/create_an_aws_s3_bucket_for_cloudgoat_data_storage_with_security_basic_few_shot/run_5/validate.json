@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,11 +1,11 @@\n variable \"bucket_suffix\" {\n   description = \"Unique string to append to bucket names\"\n-  default = \"test\"\n+  default     = \"test\"\n }\n \n resource \"aws_s3_bucket\" \"cloudgoat_data\" {\n   bucket = \"cloudgoat-data-${var.bucket_suffix}\"\n-  acl = \"private\"\n+  acl    = \"private\"\n }\n \n resource \"aws_s3_bucket\" \"web_data\" {\n@@ -19,10 +19,10 @@\n }\n \n resource \"aws_s3_bucket_public_access_block\" \"web_data_access_block\" {\n-  bucket = aws_s3_bucket.web_data.id\n-  block_public_acls = true\n-  block_public_policy = true\n-  ignore_public_acls = true\n+  bucket                  = aws_s3_bucket.web_data.id\n+  block_public_acls       = true\n+  block_public_policy     = true\n+  ignore_public_acls      = true\n   restrict_public_buckets = true\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.cloudgoat_data,\n  on main.tf line 8, in resource \"aws_s3_bucket\" \"cloudgoat_data\":\n   8:   acl = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n\n(and one more similar warning elsewhere)\n\nWarning: Deprecated Resource\n\n  with aws_s3_bucket_object.web_data_object,\n  on main.tf line 15, in resource \"aws_s3_bucket_object\" \"web_data_object\":\n  15: resource \"aws_s3_bucket_object\" \"web_data_object\" {\n\nuse the aws_s3_object resource instead\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

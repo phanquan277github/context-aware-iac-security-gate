@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -29,10 +29,10 @@\n \n resource \"aws_network_acl_rule\" \"ingress\" {\n   network_acl_id = aws_network_acls.main.id\n-  rule_number     = 100\n+  rule_number    = 100\n   protocol       = \"all\"\n-  rule_action     = \"allow\"\n-  cidr_block      = \"0.0.0.0/0\"\n+  rule_action    = \"allow\"\n+  cidr_block     = \"0.0.0.0/0\"\n   from_port      = 0\n   to_port        = 65535\n \n@@ -41,10 +41,10 @@\n \n resource \"aws_network_acl_rule\" \"egress\" {\n   network_acl_id = aws_network_acls.main.id\n-  rule_number     = 100\n+  rule_number    = 100\n   protocol       = \"all\"\n-  rule_action     = \"allow\"\n-  cidr_block      = \"0.0.0.0/0\"\n+  rule_action    = \"allow\"\n+  cidr_block     = \"0.0.0.0/0\"\n   from_port      = 0\n   to_port        = 65535\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Invalid resource type\n\n  on main.tf line 22, in resource \"aws_network_acls\" \"main\":\n  22: resource \"aws_network_acls\" \"main\" {\n\nThe provider hashicorp/aws does not support resource type \"aws_network_acls\".\n\nDid you intend to use the data source \"aws_network_acls\"? If so, declare this\nusing a \"data\" block instead of a \"resource\" block.\n"
+  },
+  "plan": null
+}

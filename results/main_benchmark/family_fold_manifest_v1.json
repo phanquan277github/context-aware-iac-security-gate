@@ -1,0 +1,181 @@
+{
+  "created_timestamp_utc": "2026-10-05T16:34:32Z",
+  "evaluation_policy": {
+    "contextual_baseline": "evaluate on the same fold test scenarios",
+    "oof_coverage": "every family and every benchmark finding receives exactly one test-fold assignment",
+    "outer_test_fold_tuning": "prohibited",
+    "random_forest": "train only on non-test families for each fold",
+    "same_folds_for_all_methods": true,
+    "severity_baseline": "evaluate on the same fold test scenarios"
+  },
+  "experiment_status": {
+    "baseline_evaluation_run": false,
+    "ml_evaluation_run": false,
+    "ml_training_run": false
+  },
+  "family_fold_manifest": {
+    "path": "results/main_benchmark/family_fold_manifest_v1.csv",
+    "rows": 10,
+    "sha256": "b426135b519add4ec80b339cab77ce191c5506d39e7932b043b9dddaf1b9788a"
+  },
+  "folds": [
+    {
+      "fold_id": 1,
+      "ndcg3_test_scenarios": 4,
+      "ndcg5_test_scenarios": 4,
+      "test_context_profiles": [
+        "CTX02",
+        "CTX06",
+        "CTX07",
+        "CTX08"
+      ],
+      "test_families": [
+        "complex-aws-tf-010"
+      ],
+      "test_family_count": 1,
+      "test_finding_count": 90,
+      "test_scenario_count": 4,
+      "train_family_count": 9,
+      "train_finding_count": 210,
+      "train_scenario_count": 36
+    },
+    {
+      "fold_id": 2,
+      "ndcg3_test_scenarios": 4,
+      "ndcg5_test_scenarios": 4,
+      "test_context_profiles": [
+        "CTX03",
+        "CTX04",
+        "CTX05"
+      ],
+      "test_families": [
+        "complex-aws-tf-006",
+        "complex-aws-tf-008"
+      ],
+      "test_family_count": 2,
+      "test_finding_count": 52,
+      "test_scenario_count": 4,
+      "train_family_count": 8,
+      "train_finding_count": 248,
+      "train_scenario_count": 36
+    },
+    {
+      "fold_id": 3,
+      "ndcg3_test_scenarios": 9,
+      "ndcg5_test_scenarios": 7,
+      "test_context_profiles": [
+        "CTX01",
+        "CTX02",
+        "CTX03",
+        "CTX04",
+        "CTX05",
+        "CTX06",
+        "CTX07"
+      ],
+      "test_families": [
+        "aws-tf-004",
+        "complex-aws-tf-001"
+      ],
+      "test_family_count": 2,
+      "test_finding_count": 55,
+      "test_scenario_count": 9,
+      "train_family_count": 8,
+      "train_finding_count": 245,
+      "train_scenario_count": 31
+    },
+    {
+      "fold_id": 4,
+      "ndcg3_test_scenarios": 14,
+      "ndcg5_test_scenarios": 0,
+      "test_context_profiles": [
+        "CTX01",
+        "CTX02",
+        "CTX03",
+        "CTX04",
+        "CTX05",
+        "CTX06",
+        "CTX07",
+        "CTX08"
+      ],
+      "test_families": [
+        "aws-tf-003",
+        "aws-tf-005"
+      ],
+      "test_family_count": 2,
+      "test_finding_count": 50,
+      "test_scenario_count": 14,
+      "train_family_count": 8,
+      "train_finding_count": 250,
+      "train_scenario_count": 26
+    },
+    {
+      "fold_id": 5,
+      "ndcg3_test_scenarios": 9,
+      "ndcg5_test_scenarios": 5,
+      "test_context_profiles": [
+        "CTX01",
+        "CTX02",
+        "CTX03",
+        "CTX04",
+        "CTX05",
+        "CTX06",
+        "CTX08"
+      ],
+      "test_families": [
+        "aws-tf-010",
+        "complex-aws-tf-002",
+        "complex-aws-tf-007"
+      ],
+      "test_family_count": 3,
+      "test_finding_count": 53,
+      "test_scenario_count": 9,
+      "train_family_count": 7,
+      "train_finding_count": 247,
+      "train_scenario_count": 31
+    }
+  ],
+  "freeze_id": "phase4-family-groupkfold-v1",
+  "leakage_rules": {
+    "context_variants_same_family": "must remain together",
+    "finding_level_random_split": "prohibited",
+    "same_family_across_train_test": "prohibited",
+    "same_scenario_across_train_test": "prohibited"
+  },
+  "post_freeze_policy": {
+    "new_split_requires": "explicit versioned decision and new split manifest/checksum",
+    "silent_fold_change": "prohibited"
+  },
+  "software": {
+    "scikit_learn_version": "1.9.1"
+  },
+  "source_benchmark": {
+    "families": 10,
+    "freeze_id": "phase4-benchmark-freeze-v1",
+    "path": "results/main_benchmark/benchmark_v1.csv",
+    "rows": 300,
+    "scenarios": 40,
+    "sha256": "17dbbc2ac1b909f580b2b1a8a9f5bbf258f1b3ae5cb241227738a110aedcc29a"
+  },
+  "status": "accepted",
+  "strategy": {
+    "assignment_does_not_use": [
+      "human_rank",
+      "relevance_grade",
+      "priority_target_norm",
+      "baseline outputs",
+      "ML predictions",
+      "evaluation metrics"
+    ],
+    "assignment_inputs": [
+      "family_id",
+      "group sample counts implicitly used by GroupKFold"
+    ],
+    "group_key": "family_id",
+    "n_splits": 5,
+    "permanent_holdout": false,
+    "primary_validation": "5-fold GroupKFold",
+    "random_seed": null,
+    "reason": "Only 10 independent families are available. Five-fold grouped cross-validation provides leakage-safe out-of-fold evaluation while avoiding a very small permanent holdout.",
+    "shuffle": false
+  }
+}

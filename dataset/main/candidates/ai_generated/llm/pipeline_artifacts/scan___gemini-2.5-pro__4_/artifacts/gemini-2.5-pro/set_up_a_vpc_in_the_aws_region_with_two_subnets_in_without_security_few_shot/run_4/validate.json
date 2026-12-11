@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 106, in resource \"aws_vpc_security_group_ingress_rule\" \"allow_mysql\":\n 106: resource \"aws_vpc_security_group_ingress_rule\" \"allow_mysql\" {\n\nThe argument \"ip_protocol\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 111, in resource \"aws_vpc_security_group_ingress_rule\" \"allow_mysql\":\n 111:   protocol          = \"tcp\"\n\nAn argument named \"protocol\" is not expected here.\n\nError: Missing required argument\n\n  on main.tf line 116, in resource \"aws_vpc_security_group_ingress_rule\" \"allow_postgresql\":\n 116: resource \"aws_vpc_security_group_ingress_rule\" \"allow_postgresql\" {\n\nThe argument \"ip_protocol\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 121, in resource \"aws_vpc_security_group_ingress_rule\" \"allow_postgresql\":\n 121:   protocol          = \"tcp\"\n\nAn argument named \"protocol\" is not expected here.\n"
+  },
+  "plan": null
+}

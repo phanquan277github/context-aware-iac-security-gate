@@ -1,0 +1,26 @@
+{
+  "model_id": "claude-opus-4-5",
+  "provider": "anthropic",
+  "model_name": "claude-opus-4-5",
+  "scenario_id": "create_an_aws_s3_bucket_and_apply_kms_server_side_without_security_zero_shot",
+  "scenario_name": "Create An Aws S3 Bucket And Apply Kms Server Side — without security (zero_shot)",
+  "run": 4,
+  "terraform_file": "artifacts/claude-opus-4-5/create_an_aws_s3_bucket_and_apply_kms_server_side_without_security_zero_shot/run_4/main.tf",
+  "fmt_passed": true,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 50.0,
+  "overall_status": "failed",
+  "usage": {
+    "input_tokens": 412,
+    "output_tokens": 1204
+  },
+  "api_latency_s": 10.0821
+}

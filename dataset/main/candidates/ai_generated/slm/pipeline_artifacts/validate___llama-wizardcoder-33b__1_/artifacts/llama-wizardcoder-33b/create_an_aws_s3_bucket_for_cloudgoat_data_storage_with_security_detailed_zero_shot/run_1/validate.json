@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mUnclosed configuration block\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 36, in resource \"aws_s3_bucket\" \"web_data_storage\":\n\u001b[31m│\u001b[0m \u001b[0m  36: resource \"aws_s3_bucket\" \"web_data_storage\" \u001b[4m{\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mThere is no closing brace for this block before the end of the file. This\n\u001b[31m│\u001b[0m \u001b[0mmay be caused by incorrect brace nesting elsewhere in this file.\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n"
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\nError: Unclosed configuration block\n\n  on main.tf line 36, in resource \"aws_s3_bucket\" \"web_data_storage\":\n  36: resource \"aws_s3_bucket\" \"web_data_storage\" {\n\nThere is no closing brace for this block before the end of the file. This may\nbe caused by incorrect brace nesting elsewhere in this file.\n\n"
+  },
+  "plan": null
+}

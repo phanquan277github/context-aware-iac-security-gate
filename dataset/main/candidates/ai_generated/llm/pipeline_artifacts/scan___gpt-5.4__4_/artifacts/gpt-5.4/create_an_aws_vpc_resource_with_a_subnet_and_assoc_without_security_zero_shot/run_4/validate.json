@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 68, in resource \"aws_vpc\" \"main\":\n  68:     Name = \"${locals.name_prefix}-vpc\"\n\nA managed resource \"locals\" \"name_prefix\" has not been declared in the root\nmodule.\n"
+  },
+  "plan": null
+}

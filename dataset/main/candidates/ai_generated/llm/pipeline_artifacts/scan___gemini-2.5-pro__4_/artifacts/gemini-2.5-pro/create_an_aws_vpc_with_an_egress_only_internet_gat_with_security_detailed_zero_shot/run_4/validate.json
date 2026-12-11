@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -287,10 +287,10 @@\n #------------------------------------------------------------------------------\n \n resource \"aws_vpc\" \"main\" {\n-  cidr_block                   = \"10.0.0.0/16\"\n+  cidr_block                       = \"10.0.0.0/16\"\n   assign_generated_ipv6_cidr_block = true\n-  enable_dns_support           = true\n-  enable_dns_hostnames         = true\n+  enable_dns_support               = true\n+  enable_dns_hostnames             = true\n }\n \n resource \"aws_egress_only_internet_gateway\" \"main\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 338, in resource \"aws_default_network_acl\" \"main\":\n 338:   ingress = [\n\nAn argument named \"ingress\" is not expected here. Did you mean to define a\nblock of type \"ingress\"?\n\nError: Unsupported argument\n\n  on main.tf line 356, in resource \"aws_default_network_acl\" \"main\":\n 356:   egress = [\n\nAn argument named \"egress\" is not expected here. Did you mean to define a\nblock of type \"egress\"?\n"
+  },
+  "plan": null
+}

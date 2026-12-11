@@ -1,0 +1,50 @@
+{
+  "model_id": "claude-opus-4-5",
+  "provider": "anthropic",
+  "model_name": "claude-opus-4-5",
+  "scenario_id": "configures_aws_as_the_cloud_provider_it_defines_an_with_security_basic_zero_shot",
+  "scenario_name": "Configures Aws As The Cloud Provider It Defines An — with security basic (zero_shot)",
+  "run": 2,
+  "terraform_file": "artifacts/claude-opus-4-5/configures_aws_as_the_cloud_provider_it_defines_an_with_security_basic_zero_shot/run_2/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": true,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 0,
+    "checkov": {
+      "passed": 25,
+      "failed": 3,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_338",
+          "description": "Ensure CloudWatch log groups retains logs for at least 1 year"
+        },
+        {
+          "id": "CKV2_AWS_12",
+          "description": "Ensure the default security group of every VPC restricts all traffic"
+        },
+        {
+          "id": "CKV2_AWS_1",
+          "description": "Ensure that all NACL are attached to subnets"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 80.0,
+  "overall_status": "warning",
+  "usage": {
+    "input_tokens": 491,
+    "output_tokens": 1940
+  },
+  "api_latency_s": 18.0277
+}

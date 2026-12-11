@@ -1,0 +1,27 @@
+{
+  "model_id": "gpt-5.4",
+  "provider": "openai",
+  "model_name": "gpt-5.4",
+  "scenario_id": "establishes_a_vpc_peering_connection_between_two_a_with_security_basic_zero_shot",
+  "scenario_name": "Establishes A Vpc Peering Connection Between Two A — with security basic (zero_shot)",
+  "run": 5,
+  "finish_reason": "completed",
+  "usage": {
+    "input_tokens": 477,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 1258,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1735
+  },
+  "api_latency_s": 14.6243,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

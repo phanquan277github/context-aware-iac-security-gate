@@ -1,0 +1,62 @@
+{
+  "model_id": "llama-qwen2.5-coder-14b",
+  "provider": "local",
+  "model_name": "qwen2.5-coder-14b-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_s3_bucket_and_apply_kms_server_side_without_security_zero_shot",
+  "scenario_name": "Create An Aws S3 Bucket And Apply Kms Server Side — without security (zero_shot)",
+  "run": 2,
+  "terraform_file": "artifacts/llama-qwen2.5-coder-14b/create_an_aws_s3_bucket_and_apply_kms_server_side_without_security_zero_shot/run_2/main.tf",
+  "fmt_passed": false,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 6,
+      "failed": 6,
+      "failed_checks": [
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV2_AWS_6",
+          "description": "Ensure that S3 bucket has a Public Access block"
+        },
+        {
+          "id": "CKV2_AWS_61",
+          "description": "Ensure that an S3 bucket has a lifecycle configuration"
+        },
+        {
+          "id": "CKV_AWS_18",
+          "description": "Ensure the S3 bucket has access logging enabled"
+        },
+        {
+          "id": "CKV_AWS_144",
+          "description": "Ensure that S3 bucket has cross-region replication enabled"
+        },
+        {
+          "id": "CKV_AWS_21",
+          "description": "Ensure all data stored in the S3 bucket have versioning enabled"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 4,
+      "medium": 1,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 46.67,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 391,
+    "completion_tokens": 298
+  },
+  "api_latency_s": 73.9447
+}

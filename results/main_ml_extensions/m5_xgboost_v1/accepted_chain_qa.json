@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "accepted_D038_trust_anchors": 6,
+  "active_policy_upstream_references_verified": 61,
+  "frozen_source_baseline": {
+    "checked": 1160,
+    "mismatch_count": 0
+  },
+  "deployment_model_deserialized": false,
+  "model_predictions_generated": false,
+  "model_sha256": "5ed8eb2bb44af178a748c1d6902917f5459a4361ba8171a5181960a06c6eb4c1",
+  "policy_sha256": "735bff1ed574c93f9fe320ac27dd07aadbd06988c2c281346efab0b6262cdec5"
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -256,7 +256,7 @@\n }\n \n resource \"aws_iam_policy\" \"vpc_flow_logs\" {\n-  name   = \"${var.environment}-vpc-flow-logs-policy\"\n+  name = \"${var.environment}-vpc-flow-logs-policy\"\n   policy = jsonencode({\n     Version = \"2012-10-17\"\n     Statement = [\n@@ -266,7 +266,7 @@\n           \"logs:PutLogEvents\",\n           \"logs:DescribeLogStreams\"\n         ]\n-        Effect   = \"Allow\"\n+        Effect = \"Allow\"\n         # Security: Least privilege, no wildcards on resources\n         Resource = \"${aws_cloudwatch_log_group.vpc_flow_logs.arn}:*\"\n       },\n@@ -331,7 +331,7 @@\n }\n \n resource \"aws_db_subnet_group\" \"default\" {\n-  name       = \"${var.environment}-db-subnet-group\"\n+  name = \"${var.environment}-db-subnet-group\"\n   # Security: Use private subnets for the database subnet group\n   subnet_ids = [aws_subnet.private_a.id, aws_subnet.private_b.id]\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported attribute\n\n  on main.tf line 283, in resource \"aws_flow_log\" \"main\":\n 283:   iam_role_arn         = aws_iam_role.vpc_flow_logs.iam_role_arn\n\nThis object has no argument, nested block, or exported attribute named\n\"iam_role_arn\".\n"
+  },
+  "plan": null
+}

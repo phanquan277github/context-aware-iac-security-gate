@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 12, in resource \"aws_iam_policy\" \"logging\":\n  12:       \"Principal\": {\"AWS\": \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"},\n\nA data resource \"aws_caller_identity\" \"current\" has not been declared in the\nroot module.\n\nError: Reference to undeclared resource\n\n  on main.tf line 22, in resource \"aws_s3_bucket_logging\" \"example\":\n  22:   bucket = aws_s3_bucket.example.id\n\nA managed resource \"aws_s3_bucket\" \"example\" has not been declared in the\nroot module.\n"
+  },
+  "plan": null
+}

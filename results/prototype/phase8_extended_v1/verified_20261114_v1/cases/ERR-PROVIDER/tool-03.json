@@ -1,0 +1,12 @@
+{
+  "returncode": 1,
+  "stdout": "Initializing provider plugins...\n- Finding hashicorp/aws versions matching \"5.100.1\"...\n",
+  "stderr": "\nError: Failed to query available provider packages\n\nCould not retrieve the list of available versions for provider hashicorp/aws:\nno available releases match the given constraints 5.100.1\n\nTo see which modules are currently depending on hashicorp/aws and what\nversions are specified, run the following command:\n    terraform providers\n",
+  "command": [
+    "terraform",
+    "init",
+    "-backend=false",
+    "-input=false",
+    "-no-color"
+  ]
+}

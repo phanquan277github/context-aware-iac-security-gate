@@ -1,0 +1,41 @@
+{
+  "case_id": "IAM-UNSCORABLE",
+  "command": [
+    "/usr/bin/unshare",
+    "-Urn",
+    "--",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/.venv/bin/python",
+    "-B",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/tests/phase8_extended/observe_cli.py",
+    "--evidence-dir",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/IAM-UNSCORABLE",
+    "--",
+    "--terraform",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/tests/phase8_extended/fixtures/unsupported/iam_resource_type",
+    "--environment",
+    "dev",
+    "--asset-criticality",
+    "low",
+    "--data-sensitivity",
+    "low",
+    "--output",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/IAM-UNSCORABLE/result.json"
+  ],
+  "cwd": "/home/phanquan277/projects/context-aware-iac-security-gate",
+  "context": {
+    "environment": "dev",
+    "asset_criticality": "low",
+    "data_sensitivity": "low"
+  },
+  "fixture": "/home/phanquan277/projects/context-aware-iac-security-gate/tests/phase8_extended/fixtures/unsupported/iam_resource_type",
+  "fixture_source_sha256": {
+    "main.tf": "249a6cc66679566bc1d4600a0745781abeedeb5bd40d60ee0f9ebee6f5ddebe0",
+    "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3"
+  },
+  "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/IAM-UNSCORABLE/result.json",
+  "started_at_utc": "2026-11-14T06:37:55.162913+00:00",
+  "returncode": 10,
+  "ended_at_utc": "2026-11-14T06:38:04.107629+00:00",
+  "fixture_source_unchanged": true,
+  "existing_file_preserved": true
+}

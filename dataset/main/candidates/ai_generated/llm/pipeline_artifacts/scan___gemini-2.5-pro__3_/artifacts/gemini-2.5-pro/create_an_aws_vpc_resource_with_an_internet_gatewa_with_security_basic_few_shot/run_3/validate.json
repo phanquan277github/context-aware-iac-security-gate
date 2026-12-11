@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -84,7 +84,7 @@\n \n # IAM role for the VPC flow logs service\n resource \"aws_iam_role\" \"flow_logs_role\" {\n-  name               = \"${var.environment}-flow-logs-role\"\n+  name = \"${var.environment}-flow-logs-role\"\n   assume_role_policy = jsonencode({\n     Version = \"2012-10-17\"\n     Statement = [\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 153, in resource \"aws_flow_log\" \"main\":\n 153:   log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n"
+  },
+  "plan": null
+}

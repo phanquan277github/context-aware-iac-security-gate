@@ -1,0 +1,71 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "set_up_a_vpc_in_the_aws_region_with_two_subnets_in_with_security_basic_zero_shot",
+  "scenario_name": "Set Up A Vpc In The Aws Region With Two Subnets In — with security basic (zero_shot)",
+  "run": 1,
+  "terraform_file": "artifacts/gemini-2.5-pro/set_up_a_vpc_in_the_aws_region_with_two_subnets_in_with_security_basic_zero_shot/run_1/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 31,
+      "failed": 8,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_338",
+          "description": "Ensure CloudWatch log groups retains logs for at least 1 year"
+        },
+        {
+          "id": "CKV_AWS_130",
+          "description": "Ensure VPC subnets do not assign public IP by default"
+        },
+        {
+          "id": "CKV_AWS_23",
+          "description": "Ensure every security group and rule has a description"
+        },
+        {
+          "id": "CKV_AWS_382",
+          "description": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+        },
+        {
+          "id": "CKV_AWS_130",
+          "description": "Ensure VPC subnets do not assign public IP by default"
+        },
+        {
+          "id": "CKV2_AWS_5",
+          "description": "Ensure that Security Groups are attached to another resource"
+        },
+        {
+          "id": "CKV2_AWS_12",
+          "description": "Ensure the default security group of every VPC restricts all traffic"
+        },
+        {
+          "id": "CKV2_AWS_64",
+          "description": "Ensure KMS key Policy is defined"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 1,
+      "high": 2,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 66.67,
+  "overall_status": "warning",
+  "usage": {
+    "prompt_token_count": 413,
+    "candidates_token_count": 2347,
+    "total_token_count": 4318
+  },
+  "api_latency_s": 30.7623
+}

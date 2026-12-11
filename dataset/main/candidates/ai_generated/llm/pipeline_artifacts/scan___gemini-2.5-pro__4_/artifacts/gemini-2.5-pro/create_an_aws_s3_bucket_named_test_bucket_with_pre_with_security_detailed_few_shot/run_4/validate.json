@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -125,7 +125,7 @@\n }\n \n resource \"aws_s3_bucket_termination_protection\" \"main_tp\" {\n-  bucket = aws_s3_bucket.main.id\n+  bucket  = aws_s3_bucket.main.id\n   enabled = true\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Invalid resource type\n\n  on main.tf line 127, in resource \"aws_s3_bucket_termination_protection\" \"main_tp\":\n 127: resource \"aws_s3_bucket_termination_protection\" \"main_tp\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_s3_bucket_termination_protection\".\n"
+  },
+  "plan": null
+}

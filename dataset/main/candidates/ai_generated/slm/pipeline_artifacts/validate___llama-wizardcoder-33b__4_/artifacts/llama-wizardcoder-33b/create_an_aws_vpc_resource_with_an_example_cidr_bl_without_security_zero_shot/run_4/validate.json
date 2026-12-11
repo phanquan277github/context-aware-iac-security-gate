@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -24,7 +24,7 @@\n }\n \n resource \"aws_vpc\" \"example\" {\n-  cidr_block                      = var.vpc_cidr_block\n+  cidr_block                       = var.vpc_cidr_block\n   assign_generated_ipv6_cidr_block = var.enable_ipv6\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

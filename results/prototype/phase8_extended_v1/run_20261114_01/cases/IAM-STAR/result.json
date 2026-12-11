@@ -1,0 +1,267 @@
+{
+  "schema_version": "phase8-security-gate-v1",
+  "run_id": "8a01f0234143bde844986788642c2a697e555a01696815ad59dff0063b97162d",
+  "artifact_id": "b89cd5da2faa89fb167ff8c125afcd4b9c5fc34f2ef7e9b66a6ca034e455f7ba",
+  "context_id": "09a5aa12a82f802b47efa9fb51915635f1cf74c6846fc7d3e15037bc48059e5e",
+  "created_at_utc": "2026-11-14T06:35:08.940513+00:00",
+  "input": {
+    "terraform_root": "/home/phanquan277/projects/context-aware-iac-security-gate/tests/phase8_extended/fixtures/iam/wildcard",
+    "terraform_files": [
+      "main.tf",
+      "versions.tf"
+    ],
+    "artifact_sha256": "b89cd5da2faa89fb167ff8c125afcd4b9c5fc34f2ef7e9b66a6ca034e455f7ba"
+  },
+  "business_context": {
+    "environment": "dev",
+    "asset_criticality": "low",
+    "data_sensitivity": "low",
+    "context_profile_id": "CTX01"
+  },
+  "tool_versions": {
+    "python": "3.12.3",
+    "terraform": "1.16.2",
+    "checkov": "3.3.17"
+  },
+  "model_provenance": {
+    "deployment_model_id": "rf_severity_context_deployment_v1",
+    "deployment_model_sha256": "5ed8eb2bb44af178a748c1d6902917f5459a4361ba8171a5181960a06c6eb4c1",
+    "deployment_model_metadata_sha256": "14b0cc27474ace77426e25aaa73daa83302a31558503a39246689e7f7219b70c",
+    "scientific_model_identity": "rf_severity_context_v1",
+    "scientific_evaluation_source": "D-030 OOF Random Forest result",
+    "deployment_model_scientifically_evaluated": false,
+    "trust_status": "verified"
+  },
+  "execution_status": {
+    "terraform_init": {
+      "status": "success",
+      "returncode": 0,
+      "stdout": "Initializing provider plugins...\n- Finding hashicorp/aws versions matching \"5.100.0\"...\n- Installing hashicorp/aws v5.100.0...\n- Installed hashicorp/aws v5.100.0 (unauthenticated)\n\nTerraform has created a lock file .terraform.lock.hcl to record the provider\nselections it made above. Include this file in your version control repository\nso that Terraform can guarantee to make the same selections by default when\nyou run \"terraform init\" in the future.\n\n\nWarning: Incomplete lock file information for providers\n\nDue to your customized provider installation methods, Terraform was forced to\ncalculate lock file checksums locally for the following providers:\n  - hashicorp/aws\n\nThe current .terraform.lock.hcl file only includes checksums for linux_amd64,\nso Terraform running on another platform will fail to install these\nproviders.\n\nTo calculate additional checksums for another platform, run:\n  terraform providers lock -platform=linux_amd64\n(where linux_amd64 is the platform to generate)\nTerraform has been successfully initialized!\n",
+      "stderr": "",
+      "command": [
+        "terraform",
+        "init",
+        "-backend=false",
+        "-input=false",
+        "-no-color"
+      ]
+    },
+    "terraform_validate": {
+      "status": "success",
+      "returncode": 0,
+      "stdout": "Success! The configuration is valid.\n\n",
+      "stderr": "",
+      "command": [
+        "terraform",
+        "validate",
+        "-no-color"
+      ]
+    },
+    "checkov_scan": {
+      "status": "success",
+      "returncode": 0,
+      "command": [
+        "/home/phanquan277/projects/context-aware-iac-security-gate/.venv/bin/checkov",
+        "-d",
+        "/tmp/phase8-gate-55s16e0l/terraform",
+        "--framework",
+        "terraform",
+        "-o",
+        "json",
+        "--soft-fail",
+        "--download-external-modules",
+        "false"
+      ],
+      "stderr": "2026-11-14 13:35:15,967 [MainThread  ] [WARNI]  Failed to get the checkov mappings and guidelines from https://api0.prismacloud.io/bridgecrew/api/v2/guidelines. Skips using BC_* IDs will not work.\nTraceback (most recent call last):\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connection.py\", line 239, in _new_conn\n    sock = connection.create_connection(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/util/connection.py\", line 60, in create_connection\n    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/socket.py\", line 963, in getaddrinfo\n    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsocket.gaierror: [Errno -3] Temporary failure in name resolution\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 793, in urlopen\n    response = self._make_request(\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 494, in _make_request\n    raise new_e\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 470, in _make_request\n    self._validate_conn(conn)\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 1125, in _validate_conn\n    conn.connect()\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connection.py\", line 827, in connect\n    self.sock = sock = self._new_conn()\n                       ^^^^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connection.py\", line 246, in _new_conn\n    raise NameResolutionError(self.host, self, e) from e\nurllib3.exceptions.NameResolutionError: HTTPSConnection(host='api0.prismacloud.io', port=443): Failed to resolve 'api0.prismacloud.io' ([Errno -3] Temporary failure in name resolution)\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/checkov/common/bridgecrew/platform_integration.py\", line 1276, in get_public_run_config\n    request = self.http.request(\"GET\", self.guidelines_api_url, headers=headers)  # type:ignore[no-untyped-call]\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/_request_methods.py\", line 135, in request\n    return self.request_encode_url(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/_request_methods.py\", line 182, in request_encode_url\n    return self.urlopen(method, url, **extra_kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/poolmanager.py\", line 459, in urlopen\n    response = conn.urlopen(method, u.request_uri, **kw)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 886, in urlopen\n    return self.urlopen(\n           ^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 886, in urlopen\n    return self.urlopen(\n           ^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 886, in urlopen\n    return self.urlopen(\n           ^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 847, in urlopen\n    retries = retries.increment(\n              ^^^^^^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/util/retry.py\", line 555, in increment\n    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nurllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api0.prismacloud.io', port=443): Max retries exceeded with url: /bridgecrew/api/v2/guidelines (Caused by NameResolutionError(\"HTTPSConnection(host='api0.prismacloud.io', port=443): Failed to resolve 'api0.prismacloud.io' ([Errno -3] Temporary failure in name resolution)\"))\n",
+      "stdout_sha256": "285cd81bdd9a22feac38eba56aa3de5b431c1e947deb00f0300c90b808d1fb23"
+    },
+    "feature_extraction": "success",
+    "model_scoring": "success"
+  },
+  "gate_status": "REVIEW",
+  "exit_code": 10,
+  "counts": {
+    "failed_findings_total": 9,
+    "supported_findings": 2,
+    "unsupported_findings": 7,
+    "unscorable_findings": 0
+  },
+  "ranked_supported_findings": [
+    {
+      "finding_id": "5c0c56da209c8431f5f52758ae5ee8599ea8b12119836e6bd65748ad5bc0e39d",
+      "check_id": "CKV_AWS_290",
+      "check_name": "Ensure IAM policies does not allow write access without constraints",
+      "resource": "aws_iam_policy.p",
+      "resource_type": "aws_iam_policy",
+      "source_path": "main.tf",
+      "line_start": 1,
+      "line_end": 11,
+      "severity_numeric": 3,
+      "severity_mapping_version": "phase4-severity-mapping-v1",
+      "context_features": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low",
+        "internet_exposure": "not_applicable",
+        "reachability": "not_applicable",
+        "privilege_impact": "3",
+        "resource_role": "identity",
+        "public_access": "not_applicable",
+        "wildcard_action": "yes",
+        "wildcard_resource": "yes",
+        "encryption_missing": "not_applicable",
+        "logging_missing": "not_applicable"
+      },
+      "unsupported_for_ml": false,
+      "priority_score": 0.8502871519027713,
+      "priority_rank_expected": 1.0,
+      "priority_tie_group_size": 1
+    },
+    {
+      "finding_id": "2bd8d6cdfff80c8472332ed9b051316f4ecd04ffa8141ba7894ec05cccbfa3f7",
+      "check_id": "CKV_AWS_355",
+      "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+      "resource": "aws_iam_policy.p",
+      "resource_type": "aws_iam_policy",
+      "source_path": "main.tf",
+      "line_start": 1,
+      "line_end": 11,
+      "severity_numeric": 3,
+      "severity_mapping_version": "phase4-severity-mapping-v1",
+      "context_features": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low",
+        "internet_exposure": "not_applicable",
+        "reachability": "not_applicable",
+        "privilege_impact": "3",
+        "resource_role": "identity",
+        "public_access": "not_applicable",
+        "wildcard_action": "not_applicable",
+        "wildcard_resource": "yes",
+        "encryption_missing": "not_applicable",
+        "logging_missing": "not_applicable"
+      },
+      "unsupported_for_ml": false,
+      "priority_score": 0.7390452945714746,
+      "priority_rank_expected": 2.0,
+      "priority_tie_group_size": 1
+    }
+  ],
+  "unsupported_findings": [
+    {
+      "finding_id": "0946713d97f6deec8cc7073ef5569e017412382869496d1c0145c6e170ae0e3b",
+      "check_id": "CKV_AWS_288",
+      "check_name": "Ensure IAM policies does not allow data exfiltration",
+      "resource": "aws_iam_policy.p",
+      "resource_type": "aws_iam_policy",
+      "source_path": "main.tf",
+      "line_start": 1,
+      "line_end": 11,
+      "unsupported_for_ml": true,
+      "unsupported_reason": "UNSUPPORTED_RULE",
+      "unsupported_detail": null,
+      "priority_score": null,
+      "priority_rank_expected": null,
+      "priority_tie_group_size": null
+    },
+    {
+      "finding_id": "0e5c84997731992c56ca8ae4fcb228dbbdf8441881d98a598ffa5a4fff8594e5",
+      "check_id": "CKV_AWS_289",
+      "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+      "resource": "aws_iam_policy.p",
+      "resource_type": "aws_iam_policy",
+      "source_path": "main.tf",
+      "line_start": 1,
+      "line_end": 11,
+      "unsupported_for_ml": true,
+      "unsupported_reason": "UNSUPPORTED_RULE",
+      "unsupported_detail": null,
+      "priority_score": null,
+      "priority_rank_expected": null,
+      "priority_tie_group_size": null
+    },
+    {
+      "finding_id": "52e36e1c770fbe1922989272b90e38ad6daf2a5787a5b59e940af56572ecc9b1",
+      "check_id": "CKV_AWS_62",
+      "check_name": "Ensure IAM policies that allow full \"*-*\" administrative privileges are not created",
+      "resource": "aws_iam_policy.p",
+      "resource_type": "aws_iam_policy",
+      "source_path": "main.tf",
+      "line_start": 1,
+      "line_end": 11,
+      "unsupported_for_ml": true,
+      "unsupported_reason": "UNSUPPORTED_RULE",
+      "unsupported_detail": null,
+      "priority_score": null,
+      "priority_rank_expected": null,
+      "priority_tie_group_size": null
+    },
+    {
+      "finding_id": "68b8ec59c95c6c20926da8d415b68e6e9ee498f039e3a43915e263dd173845cf",
+      "check_id": "CKV2_AWS_40",
+      "check_name": "Ensure AWS IAM policy does not allow full IAM privileges",
+      "resource": "aws_iam_policy.p",
+      "resource_type": "aws_iam_policy",
+      "source_path": "main.tf",
+      "line_start": 1,
+      "line_end": 11,
+      "unsupported_for_ml": true,
+      "unsupported_reason": "UNSUPPORTED_RULE",
+      "unsupported_detail": null,
+      "priority_score": null,
+      "priority_rank_expected": null,
+      "priority_tie_group_size": null
+    },
+    {
+      "finding_id": "9288337a824a757784d9407f82a57af6060852bcaf7cb7e1ed4797037a8ca98c",
+      "check_id": "CKV_AWS_287",
+      "check_name": "Ensure IAM policies does not allow credentials exposure",
+      "resource": "aws_iam_policy.p",
+      "resource_type": "aws_iam_policy",
+      "source_path": "main.tf",
+      "line_start": 1,
+      "line_end": 11,
+      "unsupported_for_ml": true,
+      "unsupported_reason": "UNSUPPORTED_RULE",
+      "unsupported_detail": null,
+      "priority_score": null,
+      "priority_rank_expected": null,
+      "priority_tie_group_size": null
+    },
+    {
+      "finding_id": "b37d8ca978f160a7463d06d86bacac002db74a83558f9f91921471a397ac98e3",
+      "check_id": "CKV_AWS_286",
+      "check_name": "Ensure IAM policies does not allow privilege escalation",
+      "resource": "aws_iam_policy.p",
+      "resource_type": "aws_iam_policy",
+      "source_path": "main.tf",
+      "line_start": 1,
+      "line_end": 11,
+      "unsupported_for_ml": true,
+      "unsupported_reason": "UNSUPPORTED_RULE",
+      "unsupported_detail": null,
+      "priority_score": null,
+      "priority_rank_expected": null,
+      "priority_tie_group_size": null
+    },
+    {
+      "finding_id": "f21581ee27966b24f59520904eced09eeefce33ce9a836036f9809faf520f2ca",
+      "check_id": "CKV_AWS_63",
+      "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's actions",
+      "resource": "aws_iam_policy.p",
+      "resource_type": "aws_iam_policy",
+      "source_path": "main.tf",
+      "line_start": 1,
+      "line_end": 11,
+      "unsupported_for_ml": true,
+      "unsupported_reason": "UNSUPPORTED_RULE",
+      "unsupported_detail": null,
+      "priority_score": null,
+      "priority_rank_expected": null,
+      "priority_tie_group_size": null
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

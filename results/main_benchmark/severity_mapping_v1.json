@@ -1,0 +1,69 @@
+{
+  "anti_leakage": {
+    "baseline_results_used": false,
+    "context_features_used": false,
+    "evaluation_metrics_used": false,
+    "fold_assignments_used": false,
+    "human_rank_used": false,
+    "ml_predictions_used": false,
+    "priority_target_norm_used": false,
+    "relevance_grade_used": false
+  },
+  "baseline_name": "study-defined severity-only baseline",
+  "baseline_score_field": "severity_numeric",
+  "benchmark_source": {
+    "path": "results/main_benchmark/benchmark_v1.csv",
+    "rule_count": 10,
+    "sha256": "17dbbc2ac1b909f580b2b1a8a9f5bbf258f1b3ae5cb241227738a110aedcc29a"
+  },
+  "created_timestamp_utc": "2026-10-05T16:48:20Z",
+  "experiment_status": {
+    "contextual_baseline_evaluated": false,
+    "ml_evaluation_run": false,
+    "ml_training_run": false,
+    "severity_baseline_evaluated": false
+  },
+  "freeze_id": "phase4-severity-baseline-v1",
+  "legacy_provenance": {
+    "benchmark_rule_coverage": "3/10",
+    "documentation_path": "docs/severity_mapping.md",
+    "documentation_sha256": "6391c0c60456cf9683a48a61548850a623058f41a134e4679f6a15f746074773",
+    "mapping_path": "results/main_normalization/main_severity_mapping.csv",
+    "mapping_sha256": "8d831f47a85b4f5cf9a50a5cc30b4ba83a5873c0c206bc0b8089fc950d8fa0a4",
+    "role": "pilot-era historical provenance"
+  },
+  "mapping_artifact": {
+    "coverage": "10/10",
+    "path": "results/main_benchmark/severity_mapping_v1.csv",
+    "rules": 10,
+    "sha256": "6d765ab79b58c11ea1d65eef85f3429d74fef5f7a2ebcec3ff3fcaca160e4b9f"
+  },
+  "mapping_method": "study_defined_check_semantics",
+  "native_scanner_severity_available": false,
+  "post_freeze_policy": {
+    "mapping_change_requires": "new decision and new version",
+    "silent_mapping_change": "prohibited"
+  },
+  "severity_distribution": {
+    "HIGH": 4,
+    "MEDIUM": 6
+  },
+  "severity_scale": {
+    "CRITICAL": 4,
+    "HIGH": 3,
+    "LOW": 1,
+    "MEDIUM": 2
+  },
+  "specification": {
+    "path": "docs/phase4_severity_baseline_v1.md",
+    "sha256": "4b3b1b7ab3d60fb3c03d02c5e02f6ebe9f5ad52c61872b5596dd5c8bc1565c88"
+  },
+  "status": "accepted",
+  "tie_policy": {
+    "context_tiebreak": false,
+    "equal_severity_equal_score": true,
+    "human_label_tiebreak": false,
+    "ml_prediction_tiebreak": false,
+    "require_tie_aware_evaluation": true
+  }
+}

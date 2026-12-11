@@ -1,0 +1,86 @@
+flowchart LR
+    subgraph source["Nguồn và provenance"]
+        DP01[("DP01 · Snapshot GenIaC-SecBench<br/>1.196 bản sinh · 100 task · 12 cấu hình")]
+        DP02["DP02 · Kiểm kê ứng viên theo task<br/>240 ứng viên · 20 task"]
+        R01[("R01 · Tập tham chiếu upstream<br/>Trivy, KICS, upstream Checkov, human references")]
+    end
+    subgraph scan["Corpus, scan và rule scope"]
+        DP03["DP03 · Parse HCL và kiểm bề mặt<br/>204 .tf → 171 parseable"]
+        DP04{"DP04 · Validate và phân tier<br/>109 Tier A · 60 Tier B"}
+        DP05["DP05 · Quét Tier A bằng Checkov<br/>109 scan · 1.706 failed observations"]
+        DP06["DP06 · Chuẩn hóa và tạo finding ID<br/>1.706 unique · 146 rule"]
+        DP07{"DP07 · Lọc 10 rule nghiên cứu<br/>369 findings · 81 artifact"}
+        R02{"R02 · Ngoài corpus scan chính<br/>60 Tier B · 36 sai format · 33 lỗi HCL · 2 thiếu surface"}
+        R03{"R03 · Rule ngoài phạm vi<br/>1.337 failed observations"}
+    end
+    subgraph context["Context và phạm vi benchmark"]
+        C01[("C01 · Feature contracts và taxonomy<br/>Matrix rule × feature · feature spec v1.0")]
+        DP08["DP08 · Trích technical context<br/>9 feature logic trên mỗi finding"]
+        DP09["DP09 · QA và freeze Phase 3<br/>369 × 9 · 216 unknown · 2.290 NA"]
+        DP10{"DP10 · Chọn artifact Tier-3<br/>từ 3 finding · 40 artifact · 300 finding"}
+        DP11["DP11 · Gán business context<br/>8 profile × 5 artifact · 40 scenario"]
+        R04{"R04 · Artifact mật độ thấp<br/>41 artifact · 69 finding vẫn ở Phase 3"}
+    end
+    subgraph annotation["Annotation và targets"]
+        DP12["DP12 · Dựng blind annotation packet<br/>300 finding · 40 scenario"]
+        DP13[("DP13 · Tạo recording template<br/>300 hàng · 5 cột người chấm để trống")]
+        DP14["DP14 · Xếp hạng và freeze annotation<br/>AI hỗ trợ · researcher phân xử · rank 1..N"]
+        DP15["DP15 · Dẫn xuất relevance và y<br/>300 rows · hai vai trò riêng"]
+    end
+    subgraph handoff["Benchmark và handoff"]
+        DP16["DP16 · Nối và freeze benchmark v1<br/>300 × 43 · 40 scenario · 10 family"]
+        DP17[("DP17 · Family-fold lookup<br/>10 family · 5 fold IDs")]
+        DP18[("DP18 · Severity lookup của nghiên cứu<br/>10 rule · 4 HIGH · 6 MEDIUM")]
+        DP19["DP19 · Bàn giao cho ML Training & Evaluation<br/>12 context + 1 severity lookup · y · group"]
+    end
+    DP01 -->|"Master và source"| DP02
+    DP01 -.->|"Tham chiếu upstream"| R01
+    DP02 -->|"204 main.tf"| DP03
+    DP02 -.->|"Inventory 240"| DP04
+    DP03 -->|"171 parseable"| DP04
+    DP04 -.->|"131 ngoài Tier A"| R02
+    DP04 -->|"109 Tier A"| DP05
+    DP04 -.->|"Metadata candidate"| DP06
+    DP05 -->|"1.706 failed"| DP06
+    DP06 -->|"146 rule"| DP07
+    DP07 -.->|"1.337 ngoài scope"| R03
+    C01 -.->|"10 rule matrix"| DP07
+    C01 -.->|"Feature contracts"| DP08
+    DP04 -.->|"HCL theo candidate"| DP08
+    DP07 -->|"369 input rows"| DP08
+    DP08 -->|"Feature và evidence"| DP09
+    C01 -.->|"Validation contracts"| DP09
+    DP09 -->|"369 frozen findings"| DP10
+    DP10 -.->|"41 artifact / 69 finding"| R04
+    DP10 -->|"40 artifact"| DP11
+    C01 -.->|"Business domains"| DP11
+    DP10 -.->|"Scope membership"| DP12
+    DP11 -->|"40 contexts"| DP12
+    DP09 -.->|"Identity và source refs"| DP12
+    DP06 -.->|"Rule/resource facts"| DP12
+    DP04 -.->|"Terraform spans"| DP12
+    DP12 -->|"Identity và thứ tự"| DP13
+    DP12 ==>|"Blind evidence"| DP14
+    DP13 ==>|"Template"| DP14
+    DP14 -->|"Frozen ranks"| DP15
+    DP15 -->|"Targets"| DP16
+    DP09 -.->|"Technical 1:1"| DP16
+    DP07 -.->|"Metadata 1:1"| DP16
+    DP11 -.->|"Context n:1"| DP16
+    DP16 -.->|"family_id"| DP17
+    DP16 -.->|"check_id"| DP18
+    DP16 -->|"Benchmark CSV"| DP19
+    DP17 -.->|"Fold lookup"| DP19
+    DP18 -.->|"Severity lookup"| DP19
+    classDef data fill:#e9f3ff,stroke:#386995,color:#172b42
+    classDef process fill:#e7f6f4,stroke:#2d7b75,color:#153e3a
+    classDef human fill:#fff1d9,stroke:#a46716,color:#563600
+    classDef qa fill:#efeafd,stroke:#7251a4,color:#3e2b61
+    classDef omitted fill:#f2f3f5,stroke:#777f89,color:#4a515a,stroke-dasharray:4 3
+    classDef output fill:#203c60,stroke:#102d4d,color:#fff
+    class DP01,C01,DP13,DP17,DP18 data
+    class DP02,DP03,DP04,DP05,DP06,DP07,DP08,DP10,DP11,DP12,DP15 process
+    class DP14 human
+    class DP09,DP16 qa
+    class DP19 output
+    class R01,R02,R03,R04 omitted

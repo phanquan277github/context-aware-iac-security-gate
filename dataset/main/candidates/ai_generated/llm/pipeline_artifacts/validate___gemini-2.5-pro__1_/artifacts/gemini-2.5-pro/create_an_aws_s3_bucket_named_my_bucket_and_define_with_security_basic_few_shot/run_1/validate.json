@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -152,13 +152,13 @@\n   # Security Control: Explicitly deny access from a specific source IP address\n   # This policy follows the principle of least privilege by adding a specific deny rule.\n   statement {\n-    sid       = \"DenyAccessFromSpecificIP\"\n-    effect    = \"Deny\"\n+    sid    = \"DenyAccessFromSpecificIP\"\n+    effect = \"Deny\"\n     principals {\n       type        = \"*\"\n       identifiers = [\"*\"]\n     }\n-    actions   = [\"s3:*\"]\n+    actions = [\"s3:*\"]\n     resources = [\n       aws_s3_bucket.main.arn,\n       \"${aws_s3_bucket.main.arn}/*\",\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,12 +1,12 @@\n provider \"aws\" {\n-  region = \"region_name\"\n+  region     = \"region_name\"\n   access_key = \"access_key\"\n   secret_key = \"secret_key\"\n }\n \n resource \"aws_s3_bucket\" \"secure_bucket\" {\n   bucket = \"test-bucket\"\n-  acl = \"private\"\n+  acl    = \"private\"\n   server_side_encryption_configuration {\n     rule {\n       apply_server_side_encryption_by_default {\n@@ -16,7 +16,7 @@\n   }\n \n   lifecycle_rule {\n-    enabled = true\n+    enabled                                = true\n     abort_incomplete_multipart_upload_days = 3\n     expiration {\n       days = 7\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 26, in resource \"aws_s3_bucket\" \"secure_bucket\":\n  26:   public_access_block_configuration {\n\nBlocks of type \"public_access_block_configuration\" are not expected here.\n"
+  },
+  "plan": null
+}

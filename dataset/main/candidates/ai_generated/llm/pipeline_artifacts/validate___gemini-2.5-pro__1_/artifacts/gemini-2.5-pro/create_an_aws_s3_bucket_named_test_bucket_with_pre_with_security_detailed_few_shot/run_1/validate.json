@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -47,9 +47,9 @@\n }\n \n resource \"aws_kms_key\" \"s3_key\" {\n-  provider              = aws.primary\n-  description           = \"KMS key for encrypting S3 buckets\"\n-  enable_key_rotation   = true\n+  provider                = aws.primary\n+  description             = \"KMS key for encrypting S3 buckets\"\n+  enable_key_rotation     = true\n   deletion_window_in_days = 10\n   policy = jsonencode({\n     Version = \"2012-10-17\",\n@@ -123,11 +123,11 @@\n }\n \n resource \"aws_s3_bucket_logging\" \"primary_bucket_logging\" {\n-  provider       = aws.primary\n-  bucket         = aws_s3_bucket.primary.id\n-  target_bucket  = aws_s3_bucket.log_bucket.id\n-  target_prefix  = \"log/\"\n-  depends_on     = [aws_s3_bucket_ownership_controls.log_bucket_oc]\n+  provider      = aws.primary\n+  bucket        = aws_s3_bucket.primary.id\n+  target_bucket = aws_s3_bucket.log_bucket.id\n+  target_prefix = \"log/\"\n+  depends_on    = [aws_s3_bucket_ownership_controls.log_bucket_oc]\n }\n \n resource \"aws_s3_bucket\" \"primary\" {\n@@ -220,8 +220,8 @@\n }\n \n resource \"aws_iam_role\" \"replication_role\" {\n-  provider           = aws.primary\n-  name               = \"s3-replication-role-${random_pet.unique.id}\"\n+  provider = aws.primary\n+  name     = \"s3-replication-role-${random_pet.unique.id}\"\n   assume_role_policy = jsonencode({\n     Version = \"2012-10-17\",\n     Statement = [\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 136, in resource \"aws_s3_bucket\" \"primary\":\n 136:   deletion_protection = true\n\nAn argument named \"deletion_protection\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 183, in resource \"aws_s3_bucket\" \"secondary_replication\":\n 183:   deletion_protection = true\n\nAn argument named \"deletion_protection\" is not expected here.\n"
+  },
+  "plan": null
+}

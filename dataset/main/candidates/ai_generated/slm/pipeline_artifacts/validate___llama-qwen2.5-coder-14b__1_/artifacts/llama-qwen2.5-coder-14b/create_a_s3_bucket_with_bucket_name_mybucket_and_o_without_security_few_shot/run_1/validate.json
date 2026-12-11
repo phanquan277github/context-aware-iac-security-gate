@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -25,7 +25,7 @@\n }\n \n resource \"aws_s3_bucket\" \"main\" {\n-  bucket = var.bucket_name\n+  bucket              = var.bucket_name\n   object_lock_enabled = true\n \n   tags = {\n@@ -39,7 +39,7 @@\n   object_lock_configuration {\n     rule {\n       default_retention {\n-        mode = \"COMPLIANCE\"\n+        mode  = \"COMPLIANCE\"\n         years = 1\n       }\n     }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 39, in resource \"aws_s3_bucket_object_lock_configuration\" \"main\":\n  39:   object_lock_configuration {\n\nBlocks of type \"object_lock_configuration\" are not expected here.\n"
+  },
+  "plan": null
+}

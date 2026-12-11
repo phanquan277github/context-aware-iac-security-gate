@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -25,9 +25,9 @@\n \n resource \"aws_subnet\" \"app_subnet\" {\n   vpc_id                  = aws_vpc.app_vpc.id\n-  cidr_block             = \"10.0.1.0/24\"\n+  cidr_block              = \"10.0.1.0/24\"\n   map_public_ip_on_launch = true\n-  availability_zone      = \"us-west-2a\"\n+  availability_zone       = \"us-west-2a\"\n \n   tags = {\n     Name = \"app-subnet\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

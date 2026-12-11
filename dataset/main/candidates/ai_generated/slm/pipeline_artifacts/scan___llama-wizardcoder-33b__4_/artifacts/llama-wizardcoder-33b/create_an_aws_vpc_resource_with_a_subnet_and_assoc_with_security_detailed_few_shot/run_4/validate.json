@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,5 +1,5 @@\n provider \"aws\" {\n-  region     = \"us-west-2\"\n+  region = \"us-west-2\"\n }\n \n resource \"aws_vpc\" \"example\" {\n@@ -24,21 +24,21 @@\n   vpc_id = aws_vpc.example.id\n \n   ingress {\n-    protocol    = \"tcp\"\n-    rule_no     = 100\n-    action      = \"allow\"\n-    cidr_block  = \"0.0.0.0/0\"\n-    from_port   = 0\n-    to_port     = 65535\n+    protocol   = \"tcp\"\n+    rule_no    = 100\n+    action     = \"allow\"\n+    cidr_block = \"0.0.0.0/0\"\n+    from_port  = 0\n+    to_port    = 65535\n   }\n \n   egress {\n-    protocol    = \"tcp\"\n-    rule_no     = 100\n-    action      = \"allow\"\n-    cidr_block  = \"0.0.0.0/0\"\n-    from_port   = 0\n-    to_port     = 65535\n+    protocol   = \"tcp\"\n+    rule_no    = 100\n+    action     = \"allow\"\n+    cidr_block = \"0.0.0.0/0\"\n+    from_port  = 0\n+    to_port    = 65535\n   }\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

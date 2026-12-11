@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -62,9 +62,9 @@\n }\n \n resource \"aws_s3_bucket\" \"this\" {\n-  bucket               = \"${var.bucket_prefix}-${random_string.suffix.result}\"\n-  object_lock_enabled  = true\n-  tags                 = var.tags\n+  bucket              = \"${var.bucket_prefix}-${random_string.suffix.result}\"\n+  object_lock_enabled = true\n+  tags                = var.tags\n }\n \n resource \"aws_s3_bucket_versioning\" \"this\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,73 @@
+{
+  "model_id": "gpt-5.4",
+  "provider": "openai",
+  "model_name": "gpt-5.4",
+  "scenario_id": "create_a_s3_bucket_with_bucket_name_mybucket_and_o_without_security_zero_shot",
+  "scenario_name": "Create A S3 Bucket With Bucket Name Mybucket And O — without security (zero_shot)",
+  "run": 4,
+  "terraform_file": "artifacts/gpt-5.4/create_a_s3_bucket_with_bucket_name_mybucket_and_o_without_security_zero_shot/run_4/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 5,
+      "failed": 7,
+      "failed_checks": [
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV2_AWS_6",
+          "description": "Ensure that S3 bucket has a Public Access block"
+        },
+        {
+          "id": "CKV_AWS_18",
+          "description": "Ensure the S3 bucket has access logging enabled"
+        },
+        {
+          "id": "CKV2_AWS_61",
+          "description": "Ensure that an S3 bucket has a lifecycle configuration"
+        },
+        {
+          "id": "CKV_AWS_145",
+          "description": "Ensure that S3 buckets are encrypted with KMS by default"
+        },
+        {
+          "id": "CKV_AWS_144",
+          "description": "Ensure that S3 bucket has cross-region replication enabled"
+        },
+        {
+          "id": "CKV_AWS_21",
+          "description": "Ensure all data stored in the S3 bucket have versioning enabled"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 5,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 66.67,
+  "overall_status": "warning",
+  "usage": {
+    "input_tokens": 389,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 307,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 696
+  },
+  "api_latency_s": 3.9897
+}

@@ -1,0 +1,64 @@
+{
+  "gpg": {
+    "import_exit": 0,
+    "verify_exit": 0,
+    "status": [
+      "[GNUPG:] NEWSIG",
+      "[GNUPG:] KEYEXPIRED 1650413312",
+      "[GNUPG:] KEY_CONSIDERED C874011F0AB405110D02105534365D9472D7468F 0",
+      "[GNUPG:] SIG_ID ti9TktR2cOgW1hc19pVRULPmIiQ 2025-06-12 1749753185",
+      "[GNUPG:] GOODSIG C820C6D5CD27AB87 HashiCorp Security (hashicorp.com/security) <security@hashicorp.com>",
+      "[GNUPG:] VALIDSIG 374EC75B485913604A831CC7C820C6D5CD27AB87 2025-06-12 1749753185 0 4 0 1 8 00 C874011F0AB405110D02105534365D9472D7468F",
+      "[GNUPG:] KEYEXPIRED 1650413312",
+      "[GNUPG:] KEY_CONSIDERED C874011F0AB405110D02105534365D9472D7468F 0",
+      "[GNUPG:] TRUST_UNDEFINED 0 pgp"
+    ]
+  },
+  "environment": {
+    "HOME": "/tmp/d040ce-q09ffbas/home",
+    "PATH": "/usr/bin:/bin",
+    "TF_CLI_CONFIG_FILE": "/home/phanquan277/.local/share/context-aware-iac-security-gate/d040_provider_mirror_v1/terraform-cli.tfrc",
+    "TF_IN_AUTOMATION": "1",
+    "CHECKPOINT_DISABLE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "AWS_EC2_METADATA_DISABLED": "true",
+    "AWS_CONFIG_FILE": "/dev/null",
+    "AWS_SHARED_CREDENTIALS_FILE": "/dev/null"
+  },
+  "real_executables": {
+    "terraform": "/usr/bin/terraform",
+    "checkov": "/home/phanquan277/projects/context-aware-iac-security-gate/.venv/bin/checkov",
+    "python": "/usr/bin/python3.12",
+    "unshare": "/usr/bin/unshare"
+  },
+  "namespace": {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-c",
+      "import os; print(os.readlink(\"/proc/self/ns/net\")); print(open(\"/proc/net/route\").read().strip()); print(sorted(k for k in os.environ if k.startswith(\"AWS_\")))"
+    ],
+    "exit_code": 0,
+    "stdout": "net:[4026532231]\n\n['AWS_CONFIG_FILE', 'AWS_EC2_METADATA_DISABLED', 'AWS_SHARED_CREDENTIALS_FILE']\n",
+    "stderr": ""
+  },
+  "terraform": {
+    "argv": [
+      "/usr/bin/terraform",
+      "version",
+      "-json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"terraform_version\": \"1.16.2\",\n  \"platform\": \"linux_amd64\",\n  \"provider_selections\": {},\n  \"terraform_outdated\": false\n}\n",
+    "stderr": ""
+  },
+  "checkov": {
+    "argv": [
+      "/home/phanquan277/projects/context-aware-iac-security-gate/.venv/bin/checkov",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "3.3.17\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -39,7 +39,7 @@\n         Effect    = \"Deny\",\n         Principal = \"*\",\n         Action    = \"s3:*\",\n-        Resource  = [\n+        Resource = [\n           \"${aws_s3_bucket.my_bucket.arn}\",\n           \"${aws_s3_bucket.my_bucket.arn}/*\"\n         ],\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.my_bucket,\n  on main.tf line 28, in resource \"aws_s3_bucket\" \"my_bucket\":\n  28:   acl    = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

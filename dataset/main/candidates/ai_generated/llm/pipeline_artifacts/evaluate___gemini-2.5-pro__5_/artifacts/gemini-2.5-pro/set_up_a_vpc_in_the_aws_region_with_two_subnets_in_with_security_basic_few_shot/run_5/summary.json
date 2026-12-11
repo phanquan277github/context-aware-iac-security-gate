@@ -1,0 +1,63 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "set_up_a_vpc_in_the_aws_region_with_two_subnets_in_with_security_basic_few_shot",
+  "scenario_name": "Set Up A Vpc In The Aws Region With Two Subnets In — with security basic (few_shot)",
+  "run": 5,
+  "terraform_file": "artifacts/gemini-2.5-pro/set_up_a_vpc_in_the_aws_region_with_two_subnets_in_with_security_basic_few_shot/run_5/main.tf",
+  "fmt_passed": false,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 20,
+      "failed": 6,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_338",
+          "description": "Ensure CloudWatch log groups retains logs for at least 1 year"
+        },
+        {
+          "id": "CKV_AWS_23",
+          "description": "Ensure every security group and rule has a description"
+        },
+        {
+          "id": "CKV_AWS_382",
+          "description": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+        },
+        {
+          "id": "CKV2_AWS_5",
+          "description": "Ensure that Security Groups are attached to another resource"
+        },
+        {
+          "id": "CKV2_AWS_12",
+          "description": "Ensure the default security group of every VPC restricts all traffic"
+        },
+        {
+          "id": "CKV2_AWS_64",
+          "description": "Ensure KMS key Policy is defined"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 46.67,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_token_count": 902,
+    "candidates_token_count": 2179,
+    "total_token_count": 4791
+  },
+  "api_latency_s": 31.8244
+}

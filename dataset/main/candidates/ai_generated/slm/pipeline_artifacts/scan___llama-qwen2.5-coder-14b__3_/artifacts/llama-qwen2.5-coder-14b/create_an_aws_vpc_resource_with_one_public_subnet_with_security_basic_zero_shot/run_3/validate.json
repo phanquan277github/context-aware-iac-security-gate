@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,5 +1,5 @@\n provider \"aws\" {\n-  region = \"us-west-2\"  # Specify your desired region\n+  region = \"us-west-2\" # Specify your desired region\n }\n \n resource \"aws_vpc\" \"main\" {\n@@ -62,8 +62,8 @@\n   vpc_id = aws_vpc.main.id\n \n   route {\n-    cidr_block = \"0.0.0.0/0\"\n-    nat_gateway_id = aws_nat_gateway.nat.id  # Ensure a NAT Gateway is created and referenced here\n+    cidr_block     = \"0.0.0.0/0\"\n+    nat_gateway_id = aws_nat_gateway.nat.id # Ensure a NAT Gateway is created and referenced here\n   }\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 80, in resource \"aws_eip\" \"nat\":\n  80:   vpc = true\n\nAn argument named \"vpc\" is not expected here.\n"
+  },
+  "plan": null
+}

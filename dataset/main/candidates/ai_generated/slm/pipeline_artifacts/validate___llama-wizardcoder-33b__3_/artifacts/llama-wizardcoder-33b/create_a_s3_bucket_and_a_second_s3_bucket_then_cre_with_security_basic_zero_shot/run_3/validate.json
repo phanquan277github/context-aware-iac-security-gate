@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -36,11 +36,11 @@\n }\n \n resource \"aws_kms_key\" \"primary_bucket_key\" {\n-  description = \"KMS key for primary bucket\"\n+  description             = \"KMS key for primary bucket\"\n   deletion_window_in_days = 7\n }\n \n resource \"aws_kms_key\" \"log_bucket_key\" {\n-  description = \"KMS key for log bucket\"\n+  description             = \"KMS key for log bucket\"\n   deletion_window_in_days = 7\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

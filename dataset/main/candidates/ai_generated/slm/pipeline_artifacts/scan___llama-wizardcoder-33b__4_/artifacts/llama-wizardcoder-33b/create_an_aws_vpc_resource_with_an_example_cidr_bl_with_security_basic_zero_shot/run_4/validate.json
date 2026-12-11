@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -5,7 +5,7 @@\n }\n \n resource \"aws_vpc\" \"example\" {\n-  cidr_block = \"10.0.0.0/16\"\n+  cidr_block           = \"10.0.0.0/16\"\n   enable_dns_support   = true\n   enable_dns_hostnames = true\n \n@@ -57,11 +57,11 @@\n }\n \n resource \"aws_instance\" \"example\" {\n-  ami           = \"ami-0c94855ba95c71c89\"  # Ubuntu 22.04 LTS\n-  instance_type = \"t2.micro\"\n-  subnet_id     = aws_subnet.example.id\n+  ami                         = \"ami-0c94855ba95c71c89\" # Ubuntu 22.04 LTS\n+  instance_type               = \"t2.micro\"\n+  subnet_id                   = aws_subnet.example.id\n   associate_public_ip_address = true\n-  vpc_security_group_ids = [aws_security_group.example.id]\n+  vpc_security_group_ids      = [aws_security_group.example.id]\n \n   tags = {\n     Name = \"example-instance\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 18, in resource \"aws_eip\" \"example\":\n  18:   vpc = true\n\nAn argument named \"vpc\" is not expected here.\n"
+  },
+  "plan": null
+}

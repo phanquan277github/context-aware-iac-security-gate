@@ -1,0 +1,20 @@
+{
+  "model_id": "claude-opus-4-5",
+  "provider": "anthropic",
+  "model_name": "claude-opus-4-5",
+  "scenario_id": "create_an_aws_s3_bucket_for_cloudgoat_data_storage_with_security_basic_zero_shot",
+  "scenario_name": "Create An Aws S3 Bucket For Cloudgoat Data Storage — with security basic (zero_shot)",
+  "run": 3,
+  "finish_reason": "end_turn",
+  "usage": {
+    "input_tokens": 548,
+    "output_tokens": 2838
+  },
+  "api_latency_s": 27.1663,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

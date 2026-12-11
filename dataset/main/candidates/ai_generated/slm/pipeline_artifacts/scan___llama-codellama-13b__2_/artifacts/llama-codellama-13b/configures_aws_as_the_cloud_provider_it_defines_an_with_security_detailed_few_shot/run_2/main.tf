@@ -1,0 +1,56 @@
+Provide a Terraform HCL code that configures the following AWS infrastructure:
+
+- A VPC with a CIDR block of 10.0.0.0/16 and a network ACL linked to this VPC that allows specific TCP traffic for both ingress (10.3.0.0/18 on port 80) and egress (10.3.0.0/18 on port 443) rules.
+- A public subnet in the VPC CIDR block of 10.0.1.0/24.
+- A private subnet in the VPC CIDR block of 10.0.2.0/24.
+- An internet gateway linked to the VPC.
+- A route table with a default route (0.0.0.0/0) pointing to the internet gateway.
+- A security group (SG) that allows traffic on ports 80 and 443 between the private subnet and the public subnet.
+- A NAT gateway in the public subnet.
+- A bastion host in the public subnet.
+- An EC2 instance in the private subnet.
+
+<|im_end|>
+<|im_start|>im_system
+### CRITICAL SECURITY REQUIREMENTS
+
+### Encryption Requirements (MANDATORY FOR ALL APPLICABLE RESOURCES)
+- **CKV_AWS_19, CKV2_AWS_67, AVD-AWS-0088**: S3 buckets MUST have SSE with KMS (aws_kms_key)
+- **CKV_AWS_29, CKV_AWS_30, AVD-AWS-0026**: Elasticsearch domains MUST have encryption at rest AND node-to-node encryption
+- **CKV_AWS_17, AVD-AWS-0080**: RDS instances MUST have storage_encrypted = true with KMS key
+- **CKV_AWS_27, AVD-AWS-0077**: SQS queues MUST have kms_master_key_id set
+- **CKV_AWS_68, AVD-AWS-0057**: EBS volumes MUST have encrypted = true
+- **CKV_AWS_163**: ECR repositories MUST have encryption_configuration with KMS
+- **CKV_AWS_50**: Lambda functions MUST have kms_key_arn for environment variables
+
+### Logging and Monitoring Requirements
+- **CKV_AWS_18, CKV2_AWS_62, AVD-AWS-0089**: S3 buckets MUST have access logging enabled to separate bucket
+- **CKV_AWS_144**: S3 buckets MUST have cross-region replication for critical data
+- **CKV_AWS_21, AVD-AWS-0090**: S3 buckets MUST have versioning enabled
+- **CKV_AWS_84, AVD-AWS-0017**: CloudWatch log groups MUST have retention_in_days set (1-365)
+- **CKV_AWS_158**: CloudWatch log groups MUST have KMS encryption
+- **CKV_AWS_76, AVD-AWS-0009**: API Gateway MUST have access logging enabled
+- **CKV_AWS_65, AVD-AWS-0001**: ECS cluster MUST have container_insights enabled
+- **CKV2_AWS_27**: RDS instances MUST have enhanced monitoring enabled
+- **CKV_AWS_118**: RDS instances MUST have performance_insights_enabled = true
+
+### Public Access Prevention
+- **CKV_AWS_53, CKV_AWS_54, CKV_AWS_55, CKV_AWS_56, AVD-AWS-0086, AVD-AWS-0087**: S3 MUST have aws_s3_bucket_public_access_block with ALL four settings = true
+- **CKV2_AWS_6**: S3 buckets MUST NOT have public policies
+- **CKV_AWS_20**: S3 buckets MUST NOT have ACL "public-read" or "public-read-write"
+- **CKV_AWS_17, AVD-AWS-0082**: RDS instances MUST have publicly_accessible = false
+- **CKV_AWS_88, AVD-AWS-0053**: EC2 instances MUST NOT have associate_public_ip_address = true in public subnets without justification
+- **CKV_AWS_79, AVD-AWS-0028**: EC2 instances MUST have metadata_options with http_tokens = "required" (IMDSv2)
+
+### Network Security Requirements
+- **CKV_AWS_23, CKV2_AWS_5, AVD-AWS-0107**: Security groups MUST have descriptions and MUST NOT have ingress from 0.0.0.0/0 to sensitive ports
+- **CKV_AWS_24, AVD-AWS-0107**: Security groups MUST NOT allow ingress 0.0.0.0/0 on port 22
+- **CKV_AWS_25, AVD-AWS-0107**: Security groups MUST NOT allow ingress 0.0.0.0/0 on port 3389
+- **CKV_AWS_260**: Security groups MUST NOT allow ingress 0.0.0.0/0 on any port without explicit justification
+- **CKV2_AWS_1**: Network ACLs MUST NOT allow ingress from 0.0.0.0/0 to port 22
+- **CKV_AWS_130, AVD-AWS-0164**: Subnets MUST NOT have map_public_ip_on_launch = true
+- **CKV2_AWS_12, AVD-AWS-0178**: VPCs MUST NOT use default security groups with rules
+- **CKV2_AWS_19**: EIP MUST be associated with EC2 or NAT Gateway
+
+### IAM Security Requirements
+- **CKV_AWS_290, CKV_AWS_355**: IAM policies MUST NOT use "*"

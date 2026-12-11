@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 33, in resource \"aws_network_acl_rule\" \"example_ingress_allow_ssh\":\n  33: resource \"aws_network_acl_rule\" \"example_ingress_allow_ssh\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 40, in resource \"aws_network_acl_rule\" \"example_ingress_allow_ssh\":\n  40:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n\nError: Missing required argument\n\n  on main.tf line 44, in resource \"aws_network_acl_rule\" \"example_ingress_allow_http\":\n  44: resource \"aws_network_acl_rule\" \"example_ingress_allow_http\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 51, in resource \"aws_network_acl_rule\" \"example_ingress_allow_http\":\n  51:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n\nError: Missing required argument\n\n  on main.tf line 63, in resource \"aws_network_acl_rule\" \"example_egress_allow_ssh\":\n  63: resource \"aws_network_acl_rule\" \"example_egress_allow_ssh\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 70, in resource \"aws_network_acl_rule\" \"example_egress_allow_ssh\":\n  70:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n\nError: Missing required argument\n\n  on main.tf line 74, in resource \"aws_network_acl_rule\" \"example_egress_allow_http\":\n  74: resource \"aws_network_acl_rule\" \"example_egress_allow_http\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 81, in resource \"aws_network_acl_rule\" \"example_egress_allow_http\":\n  81:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n"
+  },
+  "plan": null
+}

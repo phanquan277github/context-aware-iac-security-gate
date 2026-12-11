@@ -1,0 +1,60 @@
+{
+  "counts": {
+    "D039_implementation": {
+      "total": 9,
+      "pass": 9
+    },
+    "D039_acceptance": {
+      "total": 2,
+      "pass": 2
+    },
+    "D040A": {
+      "total": 5,
+      "pass": 5
+    },
+    "D040BP": {
+      "total": 3,
+      "pass": 3
+    },
+    "D038": {
+      "total": 6,
+      "pass": 6
+    },
+    "D037D": {
+      "total": 5,
+      "pass": 5
+    },
+    "upstream": {
+      "total": 61,
+      "pass": 61
+    },
+    "D022": {
+      "total": 1,
+      "pass": 1
+    },
+    "D040BF": {
+      "total": 2,
+      "pass": 2
+    },
+    "checksum_records": {
+      "total": 17,
+      "pass": 17
+    }
+  },
+  "details": {
+    "artifact_id": "3179f875ccff2ef4ae11de12626e02b4966cf16b472a6fc6f45ff688f0358481",
+    "fixture_count": 2,
+    "runtime": {
+      "python": "3.12.3",
+      "numpy": "2.5.3",
+      "pandas": "3.0.5",
+      "scikit_learn": "1.9.1",
+      "joblib": "1.6.0"
+    },
+    "terraform": "1.16.2",
+    "platform": "linux_amd64",
+    "status_sha256": "db5c6e3b479c07e407b269ba9594a2003aadcfa2932e4a21b7ed2d45b34cd1aa",
+    "diff_check_exit": 0
+  },
+  "errors": []
+}

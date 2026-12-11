@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -33,8 +33,8 @@\n resource \"aws_s3_bucket_public_access_block\" \"web_data\" {\n   bucket = aws_s3_bucket.web_data.id\n \n-  ignore_public_acls       = true\n-  block_public_acls        = true\n+  ignore_public_acls      = true\n+  block_public_acls       = true\n   restrict_public_buckets = true\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.cloudgoat_data,\n  on main.tf line 14, in resource \"aws_s3_bucket\" \"cloudgoat_data\":\n  14:   acl    = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n\n(and 2 more similar warnings elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

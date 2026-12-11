@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -144,13 +144,13 @@\n resource \"aws_s3_bucket_versioning\" \"main_logs\" {\n   bucket = aws_s3_bucket.main_logs.id\n   versioning_configuration {\n-    status      = \"Enabled\"\n-    mfa_delete  = \"Disabled\" # Set to \"Enabled\" after initial setup with root user MFA\n+    status     = \"Enabled\"\n+    mfa_delete = \"Disabled\" # Set to \"Enabled\" after initial setup with root user MFA\n   }\n }\n \n resource \"aws_s3_bucket_logging\" \"main_logs\" {\n-  bucket = aws_s3_bucket.main_logs.id\n+  bucket        = aws_s3_bucket.main_logs.id\n   target_bucket = aws_s3_bucket.s3_access_logs.id\n   target_prefix = \"log/\"\n }\n@@ -189,10 +189,10 @@\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Sid    = \"EnforceTls\"\n-        Effect = \"Deny\"\n+        Sid       = \"EnforceTls\"\n+        Effect    = \"Deny\"\n         Principal = \"*\"\n-        Action = \"s3:*\"\n+        Action    = \"s3:*\"\n         Resource = [\n           aws_s3_bucket.main_logs.arn,\n           \"${aws_s3_bucket.main_logs.arn}/*\"\n@@ -227,8 +227,8 @@\n         Resource = \"${aws_s3_bucket.main_logs.arn}/AWSLogs/${data.aws_caller_identity.current.account_id}/*\"\n         Condition = {\n           StringEquals = {\n-            \"s3:x-amz-acl\"    = \"bucket-owner-full-control\",\n-            \"aws:SourceArn\"   = \"arn:aws:cloudtrail:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:trail/organization-trail\"\n+            \"s3:x-amz-acl\"  = \"bucket-owner-full-control\",\n+            \"aws:SourceArn\" = \"arn:aws:cloudtrail:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:trail/organization-trail\"\n           }\n         }\n       },\n@@ -250,12 +250,12 @@\n         }\n       },\n       {\n-        Sid = \"AWSVPCFlowLogsAclCheck\"\n+        Sid    = \"AWSVPCFlowLogsAclCheck\"\n         Effect = \"Allow\"\n         Principal = {\n-            \"Service\": \"delivery.logs.amazonaws.com\"\n+          \"Service\" : \"delivery.logs.amazonaws.com\"\n         }\n-        Action = \"s3:GetBucketAcl\"\n+        Action   = \"s3:GetBucketAcl\"\n         Resource = aws_s3_bucket.main_logs.arn\n         Condition = {\n           ArnLike = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 58, in resource \"aws_kms_key\" \"main\":\n  58:           Service = \"logs.${data.aws_region.current.name}.amazonaws.com\"\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n\n(and 5 more similar warnings elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

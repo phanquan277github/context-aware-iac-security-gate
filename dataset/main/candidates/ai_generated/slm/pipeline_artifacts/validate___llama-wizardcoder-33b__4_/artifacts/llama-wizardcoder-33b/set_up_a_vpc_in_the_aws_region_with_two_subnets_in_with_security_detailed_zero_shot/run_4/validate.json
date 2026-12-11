@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 7, in provider \"aws\":\n   7:   version = \">= 0.15\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n",
+    "stderr": "\nError: only lowercase alphanumeric characters, hyphens, underscores, periods, and spaces allowed in \"name\"\n\n  with aws_db_subnet_group.database,\n  on main.tf line 94, in resource \"aws_db_subnet_group\" \"database\":\n  94:   name       = \"DatabaseSubnetGroup\"\n\n"
+  },
+  "plan": null
+}

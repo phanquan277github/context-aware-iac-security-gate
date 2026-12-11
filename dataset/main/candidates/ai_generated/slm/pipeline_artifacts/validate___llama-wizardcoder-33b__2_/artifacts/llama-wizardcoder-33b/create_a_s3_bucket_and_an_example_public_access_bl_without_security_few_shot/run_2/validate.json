@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -16,7 +16,7 @@\n }\n \n resource \"aws_s3_bucket_public_access_block\" \"main\" {\n-  bucket = aws_s3_bucket.main.id\n+  bucket              = aws_s3_bucket.main.id\n   block_public_acls   = true\n   block_public_policy = true\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -3,7 +3,7 @@\n }\n \n resource \"aws_vpc\" \"example\" {\n-  cidr_block = \"10.0.0.0/16\"\n+  cidr_block           = \"10.0.0.0/16\"\n   enable_dns_support   = true\n   enable_dns_hostnames = true\n   ipv6_cidr_block_association {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 9, in resource \"aws_vpc\" \"example\":\n   9:   ipv6_cidr_block_association {\n\nBlocks of type \"ipv6_cidr_block_association\" are not expected here.\n\nError: Invalid data source\n\n  on main.tf line 14, in data \"aws_vpc_ipv6_cidr_block\" \"example\":\n  14: data \"aws_vpc_ipv6_cidr_block\" \"example\" {\n\nThe provider hashicorp/aws does not support data source\n\"aws_vpc_ipv6_cidr_block\".\n"
+  },
+  "plan": null
+}

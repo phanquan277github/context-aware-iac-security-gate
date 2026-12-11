@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -17,14 +17,14 @@\n }\n \n resource \"aws_subnet\" \"public_subnet\" {\n-  cidr_block = \"10.0.1.0/24\"\n-  vpc_id     = aws_vpc.vpc.id\n+  cidr_block        = \"10.0.1.0/24\"\n+  vpc_id            = aws_vpc.vpc.id\n   availability_zone = \"us-east-1a\"\n }\n \n resource \"aws_subnet\" \"private_subnet\" {\n-  cidr_block = \"10.0.2.0/24\"\n-  vpc_id     = aws_vpc.vpc.id\n+  cidr_block        = \"10.0.2.0/24\"\n+  vpc_id            = aws_vpc.vpc.id\n   availability_zone = \"us-east-1b\"\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported Terraform Core version\n\n  on main.tf line 2, in terraform:\n   2:   required_version = \"~> 1.5.0\"\n\nThis configuration does not support Terraform version 1.7.5. To proceed,\neither choose another supported Terraform version or update this version\nconstraint. Version constraints are normally set for good reason, so updating\nthe constraint may lead to other errors or unexpected behavior.\n\n"
+  },
+  "plan": null
+}

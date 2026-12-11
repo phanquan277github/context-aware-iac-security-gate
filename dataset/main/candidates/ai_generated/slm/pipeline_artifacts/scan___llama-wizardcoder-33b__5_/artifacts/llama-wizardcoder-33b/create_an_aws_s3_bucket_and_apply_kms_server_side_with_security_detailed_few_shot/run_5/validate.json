@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -4,19 +4,19 @@\n \n resource \"aws_kms_key\" \"key\" {\n   description = \"KMS Key for S3 bucket\"\n-  is_enabled = true\n+  is_enabled  = true\n }\n \n resource \"aws_s3_bucket\" \"s3_bucket\" {\n   bucket = \"your-bucket-name\"\n-  acl = \"private\"\n+  acl    = \"private\"\n   versioning {\n     enabled = true\n   }\n   server_side_encryption_configuration {\n     rule {\n       apply_server_side_encryption_by_default {\n-        sse_algorithm = \"aws:kms\"\n+        sse_algorithm     = \"aws:kms\"\n         kms_master_key_id = aws_kms_key.key.arn\n       }\n     }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.s3_bucket,\n  on main.tf line 10, in resource \"aws_s3_bucket\" \"s3_bucket\":\n  10: resource \"aws_s3_bucket\" \"s3_bucket\" {\n\nversioning is deprecated. Use the aws_s3_bucket_versioning resource instead.\n\n(and one more similar warning elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

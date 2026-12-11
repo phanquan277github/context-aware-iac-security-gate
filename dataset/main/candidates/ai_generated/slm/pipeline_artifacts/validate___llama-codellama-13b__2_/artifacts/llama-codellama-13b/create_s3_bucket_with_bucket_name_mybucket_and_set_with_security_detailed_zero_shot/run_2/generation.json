@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "create_s3_bucket_with_bucket_name_mybucket_and_set_with_security_detailed_zero_shot",
+  "scenario_name": "Create S3 Bucket With Bucket Name Mybucket And Set — with security detailed (zero_shot)",
+  "run": 2,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2588,
+    "completion_tokens": 53
+  },
+  "api_latency_s": 130.3713,
+  "extraction_info": {
+    "method": "fallback_raw",
+    "fence_count": 0,
+    "had_leak": false,
+    "warning": "no_fence_found — raw text used as terraform, results may be invalid"
+  }
+}

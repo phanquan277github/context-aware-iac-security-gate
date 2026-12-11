@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Incorrect attribute value type\n\n  on main.tf line 184, in resource \"aws_network_acl\" \"main\":\n 184:   egress = [\n 185:     {\n 186:       protocol   = \"-1\" # all protocols\n 187:       rule_no    = 100\n 188:       action     = \"deny\"\n 189:       cidr_block = \"0.0.0.0/0\"\n 190:       from_port  = 0\n 191:       to_port    = 0\n 192:     }\n 193:   ]\n\nInappropriate value for attribute \"egress\": element 0: attributes\n\"icmp_code\", \"icmp_type\", and \"ipv6_cidr_block\" are required.\n\nError: Incorrect attribute value type\n\n  on main.tf line 196, in resource \"aws_network_acl\" \"main\":\n 196:   ingress = [\n 197:     {\n 198:       protocol   = \"-1\" # all protocols\n 199:       rule_no    = 100\n 200:       action     = \"deny\"\n 201:       cidr_block = \"0.0.0.0/0\"\n 202:       from_port  = 0\n 203:       to_port    = 0\n 204:     }\n 205:   ]\n\nInappropriate value for attribute \"ingress\": element 0: attributes\n\"icmp_code\", \"icmp_type\", and \"ipv6_cidr_block\" are required.\n"
+  },
+  "plan": null
+}

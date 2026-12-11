@@ -1,0 +1,7 @@
+{
+  "protected_unchanged": true,
+  "changed": [],
+  "protected_count": 176,
+  "note": "Read-only aggregation repair; no CLI case rerun in this step. Original harness failure preserved.",
+  "git_diff_check": 0
+}

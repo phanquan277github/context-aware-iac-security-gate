@@ -1,0 +1,133 @@
+{
+  "anti_leakage": {
+    "identifiers_or_folds_used_for_scoring": false,
+    "labels_used_for_scoring": false,
+    "ml_results_used_to_set_protocol": false,
+    "severity_baseline_performance_used_to_set_protocol": false,
+    "targets_used_for_scoring": false
+  },
+  "baseline_name": "deterministic context-aware baseline",
+  "decision": "D-026",
+  "evaluation": {
+    "constant_prediction_spearman": "NA, never zero",
+    "discount": "1/log2(rank+1)",
+    "family_fold_role": "reporting partition only",
+    "fold_means": "diagnostic only, never averaged for overall",
+    "gain": "2^relevance_grade - 1",
+    "metric_implementation": "frozen D-023 functions, imported unchanged",
+    "ndcg_at_3_minimum_scenario_size": 3,
+    "ndcg_at_5_minimum_scenario_size": 5,
+    "overall": "unweighted macro mean of eligible or defined scenario metrics",
+    "predicted_ties": "expected DCG using full equal-score group mean gain, including cutoff crossings",
+    "primary_metric": "NDCG@3",
+    "secondary_metrics": [
+      "NDCG@5",
+      "Spearman priority correlation"
+    ],
+    "spearman_ties": "average ranks",
+    "spearman_truth_direction": "-human_rank"
+  },
+  "frozen_implementation": {
+    "path": "scripts/evaluate_contextual_baseline_v1.py",
+    "real_execution_requires": "--run-real",
+    "sha256": "504440690ee310db6d3ae5fc8cb686671d1ce24a57d928fc0639263076789d93",
+    "specification_path": "docs/phase4_contextual_evaluation_v1.md",
+    "specification_sha256": "05e8e14eab18c8cc1b9fb36aec41491ae15ec308fe9072255418a5177ea64371",
+    "synthetic_tests_path": "scripts/test_evaluate_contextual_baseline_v1.py",
+    "synthetic_tests_sha256": "b02fc723a272c0037539963707f16318fe9b4b0e789f9f83e63d1a358064de6d"
+  },
+  "frozen_inputs": {
+    "annotation": {
+      "path": "results/main_annotation/annotation_v1.csv",
+      "sha256": "ef9fcd3de2d1c639bf3622f0f385887a86351e86680298672c27b30dc3f9fd4d"
+    },
+    "benchmark": {
+      "path": "results/main_benchmark/benchmark_v1.csv",
+      "sha256": "17dbbc2ac1b909f580b2b1a8a9f5bbf258f1b3ae5cb241227738a110aedcc29a"
+    },
+    "d023_metric_implementation": {
+      "path": "scripts/evaluate_severity_baseline_v1.py",
+      "sha256": "27577a413833c679f92c8592bc28b75c9debedd90d939150aac540d0822a5b9f"
+    },
+    "d023_metric_specification": {
+      "path": "docs/phase4_severity_evaluation_v1.md",
+      "sha256": "8c84e6cd0aab705deffb585221627e9a71623a8151f57486d063e73e40e6926a"
+    },
+    "d025_specification": {
+      "path": "docs/phase4_contextual_baseline_v1.md",
+      "sha256": "b78bb2fc8e4f28a3ab51c398c5f2d4b165b41355880b73aa5ce3060c3a0ca050"
+    },
+    "derived_targets": {
+      "path": "results/main_annotation/phase4_derived_targets_v1.csv",
+      "sha256": "74204c64b2cf4fbda2c130d6afa5ae76248cc6740b075c1ba51f658374c9fbde"
+    },
+    "family_folds": {
+      "path": "results/main_benchmark/family_fold_manifest_v1.csv",
+      "sha256": "b426135b519add4ec80b339cab77ce191c5506d39e7932b043b9dddaf1b9788a"
+    },
+    "features": {
+      "path": "results/main_context_features/features_v1.csv",
+      "sha256": "67295a1742a01a77dd35a3a817e591a6206356a963f5fe46edae6481b6ac9164"
+    },
+    "scenario_context": {
+      "path": "dataset/main/context/phase4_scenario_context_v1.csv",
+      "sha256": "e6cbc4b847b82a6eba09b06deab7375bb8a63ae215029c8354465fdadb7ce95a"
+    },
+    "severity_mapping": {
+      "path": "results/main_benchmark/severity_mapping_v1.csv",
+      "sha256": "6d765ab79b58c11ea1d65eef85f3429d74fef5f7a2ebcec3ff3fcaca160e4b9f"
+    }
+  },
+  "frozen_policy": {
+    "path": "results/main_benchmark/contextual_baseline_policy_v1.json",
+    "sha256": "b604f4d7dd2293b99adf4a903aec0f21968b54ded8ac03f074eea8757d137091",
+    "version": "contextual-baseline-v1"
+  },
+  "ml_training_or_evaluation_run": false,
+  "population": {
+    "families": 10,
+    "findings": 300,
+    "scenarios": 40
+  },
+  "protocol_version": "contextual-evaluation-v1",
+  "real_contextual_baseline_run": false,
+  "reserved_real_outputs": [
+    "results/main_baselines/contextual_baseline_v1_scores.csv",
+    "results/main_baselines/contextual_baseline_v1_scenario_metrics.csv",
+    "results/main_baselines/contextual_baseline_v1_summary.json",
+    "results/main_baselines/contextual_baseline_v1.sha256"
+  ],
+  "scoring": {
+    "allowed_input_fields": [
+      "severity_numeric",
+      "internet_exposure",
+      "public_access",
+      "reachability",
+      "privilege_impact",
+      "wildcard_action",
+      "wildcard_resource",
+      "encryption_missing",
+      "logging_missing",
+      "environment",
+      "asset_criticality",
+      "data_sensitivity"
+    ],
+    "invalid_domain": "hard_error",
+    "positive_evidence_only": true,
+    "preserve_raw_score_ties": true,
+    "primary_variant": "primary",
+    "score_fields": {
+      "primary": "contextual_score_primary",
+      "sensitivity_a": "contextual_score_sens_a",
+      "sensitivity_b": "contextual_score_sens_b"
+    },
+    "secondary_robustness_variants": [
+      "sensitivity_a",
+      "sensitivity_b"
+    ],
+    "select_best_variant_by_result": false,
+    "unknown_not_applicable_distinct": true
+  },
+  "severity_terminology": "study-defined severity",
+  "status": "frozen"
+}

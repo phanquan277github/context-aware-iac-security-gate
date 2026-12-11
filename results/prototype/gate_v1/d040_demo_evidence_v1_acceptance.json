@@ -1,0 +1,302 @@
+{
+  "acceptance_id": "d040-demo-evidence-v1-acceptance",
+  "accepted_inputs": {
+    "d022_severity": {
+      "path": "results/main_benchmark/severity_mapping_v1.csv",
+      "sha256": "6d765ab79b58c11ea1d65eef85f3429d74fef5f7a2ebcec3ff3fcaca160e4b9f"
+    },
+    "d037d_policy": {
+      "path": "results/main_benchmark/phase8_prototype_policy_v1.json",
+      "sha256": "735bff1ed574c93f9fe320ac27dd07aadbd06988c2c281346efab0b6262cdec5"
+    },
+    "d038_model": {
+      "deployment_model_id": "rf_severity_context_deployment_v1",
+      "metadata_path": "results/prototype/model_v1/deployment_model_v1_metadata.json",
+      "metadata_sha256": "14b0cc27474ace77426e25aaa73daa83302a31558503a39246689e7f7219b70c",
+      "path": "results/prototype/model_v1/deployment_model_v1.joblib",
+      "scientifically_evaluated": false,
+      "sha256": "5ed8eb2bb44af178a748c1d6902917f5459a4361ba8171a5181960a06c6eb4c1"
+    },
+    "d039_implementation_acceptance": {
+      "path": "results/prototype/gate_v1/security_gate_v1_acceptance.json",
+      "sha256": "25aab30b7b13b929ee8d2dfbc4507f9b7d8f684537e5b267f02a3c04d5237e4c"
+    },
+    "d040bf_fixture_acceptance": {
+      "path": "results/prototype/gate_v1/d040_demo_fixture_v1_acceptance.json",
+      "sha256": "88d5683e7b037146f07ba34f476367b193686ce6a3193dcd77563544e5ebbc1d"
+    }
+  },
+  "accepted_timestamp_utc": "2026-10-09T08:26:16.098387+00:00",
+  "authorization": {
+    "no_reexecution_authorized": true,
+    "researcher_authorized": true,
+    "researcher_signature_claimed": false,
+    "scope": "D-040 operational demo evidence preservation, integrity freeze, interpretation and governance acceptance only",
+    "source_kind": "researcher-provided D-040D-F task in this conversation"
+  },
+  "change_control": "Existing official outputs, accepted implementation/model/fixture/policy/scientific sources and this acceptance record remain frozen; changes require a separately authorized versioned or corrective checkpoint with new hashes and review.",
+  "checkpoint": "D-040D-F",
+  "contexts": {
+    "A": {
+      "actual_distinct_supported_scored_findings": 4,
+      "artifact_id": "3179f875ccff2ef4ae11de12626e02b4966cf16b472a6fc6f45ff688f0358481",
+      "business_context": {
+        "asset_criticality": "low",
+        "context_profile_id": "CTX01",
+        "data_sensitivity": "low",
+        "environment": "dev"
+      },
+      "context_id": "09a5aa12a82f802b47efa9fb51915635f1cf74c6846fc7d3e15037bc48059e5e",
+      "counts": {
+        "failed_findings_total": 7,
+        "supported_findings": 4,
+        "unscorable_findings": 0,
+        "unsupported_findings": 3
+      },
+      "gate_status": "REVIEW",
+      "minimum_distinct_supported_scored_findings": 2,
+      "operational_correctness": "PASS",
+      "process_exit_code": 10,
+      "ranking_adequacy": "PASS",
+      "run_id": "2b53ee883c80bdf4002d5354c8d6f82ea9255535229f829813b45a018810863e",
+      "scores_and_expected_ranks": [
+        {
+          "check_id": "CKV_AWS_260",
+          "finding_id": "0e3dc4d25a474bfce96b75a3d5ecb29c10704c210d119e6a14b0b7137fb4202a",
+          "priority_rank_expected": 1.0,
+          "priority_score": 0.7988136766948564
+        },
+        {
+          "check_id": "CKV_AWS_355",
+          "finding_id": "25b31d9f7bf9ae7010bd84141223d00475bb0645bd1026851a69d5af33dce840",
+          "priority_rank_expected": 2.0,
+          "priority_score": 0.7390452945714746
+        },
+        {
+          "check_id": "CKV_AWS_382",
+          "finding_id": "7b91751d670d84e8fdc72c0ea62717e263d7a2a6a9ced84951f62d068f2e69b8",
+          "priority_rank_expected": 3.0,
+          "priority_score": 0.5423370476073534
+        },
+        {
+          "check_id": "CKV2_AWS_11",
+          "finding_id": "2be1a92a47c98d71dc22d7dc7c3aee95c98326077112fb0443018b283ea5530d",
+          "priority_rank_expected": 4.0,
+          "priority_score": 0.009356597052396097
+        }
+      ],
+      "unsupported_rule_ids": [
+        "CKV2_AWS_12",
+        "CKV2_AWS_5",
+        "CKV_AWS_289"
+      ]
+    },
+    "B": {
+      "actual_distinct_supported_scored_findings": 4,
+      "artifact_id": "3179f875ccff2ef4ae11de12626e02b4966cf16b472a6fc6f45ff688f0358481",
+      "business_context": {
+        "asset_criticality": "high",
+        "context_profile_id": "CTX08",
+        "data_sensitivity": "high",
+        "environment": "prod"
+      },
+      "context_id": "32156d6945519d5da42a6d9828bb3bdb7ecdeef293cd511de7976e9402a0a637",
+      "counts": {
+        "failed_findings_total": 7,
+        "supported_findings": 4,
+        "unscorable_findings": 0,
+        "unsupported_findings": 3
+      },
+      "gate_status": "REVIEW",
+      "minimum_distinct_supported_scored_findings": 2,
+      "operational_correctness": "PASS",
+      "process_exit_code": 10,
+      "ranking_adequacy": "PASS",
+      "run_id": "aea6ae7af327df1fd9fbf1d48818f026b3a8b367164d72c835e126456d4b10a4",
+      "scores_and_expected_ranks": [
+        {
+          "check_id": "CKV_AWS_260",
+          "finding_id": "0e3dc4d25a474bfce96b75a3d5ecb29c10704c210d119e6a14b0b7137fb4202a",
+          "priority_rank_expected": 1.0,
+          "priority_score": 0.6885630902469767
+        },
+        {
+          "check_id": "CKV_AWS_355",
+          "finding_id": "25b31d9f7bf9ae7010bd84141223d00475bb0645bd1026851a69d5af33dce840",
+          "priority_rank_expected": 2.0,
+          "priority_score": 0.6731092279596415
+        },
+        {
+          "check_id": "CKV_AWS_382",
+          "finding_id": "7b91751d670d84e8fdc72c0ea62717e263d7a2a6a9ced84951f62d068f2e69b8",
+          "priority_rank_expected": 3.0,
+          "priority_score": 0.523611943525243
+        },
+        {
+          "check_id": "CKV2_AWS_11",
+          "finding_id": "2be1a92a47c98d71dc22d7dc7c3aee95c98326077112fb0443018b283ea5530d",
+          "priority_rank_expected": 4.0,
+          "priority_score": 0.10570904798988472
+        }
+      ],
+      "unsupported_rule_ids": [
+        "CKV2_AWS_12",
+        "CKV2_AWS_5",
+        "CKV_AWS_289"
+      ]
+    }
+  },
+  "cross_context": {
+    "different_context_ids": true,
+    "different_run_ids": true,
+    "expected_ranks_unchanged": true,
+    "same_fixture_artifact": true,
+    "same_four_scored_finding_ids": true,
+    "same_gate_review_10": true,
+    "same_seven_finding_ids": true,
+    "same_three_unsupported_finding_ids": true,
+    "scores_differ": true
+  },
+  "evidence_preservation": {
+    "all_selected_copies_byte_identical": true,
+    "archive_directory": "results/prototype/gate_v1/d040_demo_evidence_v1",
+    "archived_log_count": 15,
+    "excluded_items": [
+      {
+        "name": "home",
+        "reason": "Temporary private HOME; may contain runtime caches; not execution log"
+      },
+      {
+        "name": "qa_output.py",
+        "reason": "Temporary QA helper code, not original execution evidence"
+      },
+      {
+        "name": "status-before.txt",
+        "reason": "Unrelated full repository working-tree listing; postflight log already records integrity"
+      }
+    ],
+    "inventory_path": "results/prototype/gate_v1/d040_demo_evidence_v1/evidence_inventory.json",
+    "inventory_sha256": "868a18b6a50e7caaf3a7ffbefee7b0e5f76dfd1a4f090595a52c8a6dfb620c0c",
+    "logs_archived": true,
+    "manifest_checksum_path": "results/prototype/gate_v1/d040_demo_evidence_v1_manifest.json.sha256",
+    "manifest_checksum_sha256": "6eec2b92e6e36f073f416906f9cba09bc253f7e154be3a7ba65865320b858b1c",
+    "manifest_path": "results/prototype/gate_v1/d040_demo_evidence_v1_manifest.json",
+    "manifest_sha256": "8e4e0b5bc2bf4f971c0d353c1fa4fff3fad99e07ccac3bc748f10d4933f353f3"
+  },
+  "execution": {
+    "chronology": {
+      "A_end_utc": "2026-10-09T08:01:12.912798+00:00",
+      "A_qa_before_B": true,
+      "A_start_utc": "2026-10-09T08:01:02.121823+00:00",
+      "B_end_utc": "2026-10-09T08:03:39.748738+00:00",
+      "B_start_utc": "2026-10-09T08:03:26.747002+00:00",
+      "actual_invocations": {
+        "A": 1,
+        "B": 1
+      },
+      "continuation_policy": "B only after A REVIEW/10, valid QA and >=2 distinct supported scored findings"
+    },
+    "context_A_invocations": 1,
+    "context_B_continuation_eligible": true,
+    "context_B_invocations": 1,
+    "model_retrained": false,
+    "new_model_predictions_generated_during_acceptance": false,
+    "reexecution_performed_during_acceptance": false
+  },
+  "fixture": {
+    "artifact_id": "3179f875ccff2ef4ae11de12626e02b4966cf16b472a6fc6f45ff688f0358481",
+    "fixture_id": "d040-demo-terraform-v1",
+    "source_files": [
+      {
+        "relative_path": "main.tf",
+        "repository_path": "demo/terraform_v1/main.tf",
+        "sha256": "fe4a61a44e09844d8bee39f550495106adf6faa98fa4d82419ed40821751debd",
+        "size_bytes": 1876
+      },
+      {
+        "relative_path": "versions.tf",
+        "repository_path": "demo/terraform_v1/versions.tf",
+        "sha256": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3",
+        "size_bytes": 452
+      }
+    ],
+    "terraform_root": "demo/terraform_v1/"
+  },
+  "frozen_integrity": {
+    "d022_mapping": "PASS",
+    "d037d_artifacts": "5/5 PASS",
+    "d038_trust_anchors": "6/6 PASS",
+    "d039_acceptance": "2/2 PASS",
+    "d039_implementation": "9/9 PASS",
+    "d040a_candidate": "5/5 PASS",
+    "d040bf_fixture_acceptance": "2/2 PASS",
+    "d040bp_readiness": "3/3 PASS",
+    "official_outputs": "4/4 PASS",
+    "upstream_sources": "61/61 PASS"
+  },
+  "independent_review": {
+    "checkpoint": "D-040D-R1",
+    "ready_for_acceptance": true,
+    "repository_artifact": null,
+    "scanner_evidence_sufficiency": "LIMITED",
+    "source_kind": "researcher-supplied audit report in conversation",
+    "verdict": "PASS WITH WARNINGS"
+  },
+  "interpretation_boundaries": {
+    "accepted_operational_observation": "The accepted deployment model produced different operational scores for the same findings under two frozen business contexts, while relative ranking remained unchanged.",
+    "causal_context_claim": false,
+    "context_improves_accuracy_claim": false,
+    "deployment_model_scientifically_evaluated": false,
+    "new_ground_truth": false,
+    "new_scientific_performance_result": false,
+    "production_universally_more_risky_claim": false,
+    "scientific_authorities": [
+      "D-030 OOF",
+      "D-033 formal inference",
+      "D-036 Phase-7 interpretation"
+    ],
+    "unseen_scenario_generalization_claim": false
+  },
+  "known_warnings": [
+    "Checkov optional Prisma Cloud guidance DNS lookup was blocked inside network namespace; both scans completed successfully.",
+    "Terraform custom mirror reported unauthenticated; signed origin manifest and fixed provider ZIP/config hashes were verified.",
+    "Raw Checkov stdout JSON was not retained; scanner evidence sufficiency remains LIMITED.",
+    "Execution logs are preserved byte-for-byte from available /tmp files; they are not independent OS traces."
+  ],
+  "next_checkpoint": "PHASE 8 THESIS EVIDENCE INTEGRATION & DEFENSE PREPARATION",
+  "official_outputs": [
+    {
+      "path": "results/prototype/gate_v1/demo_v1/context_dev.json",
+      "sha256": "a4a3e98f21bde2592f5baeae31527f06903d7275825311a9697a9caf0e290b65",
+      "size_bytes": 15690
+    },
+    {
+      "path": "results/prototype/gate_v1/demo_v1/context_dev.json.sha256",
+      "sha256": "3956e67e9d03965ef048865d6260ca0d2c8cff4bce4ad3edfef2a2a7b5647c86",
+      "size_bytes": 83
+    },
+    {
+      "path": "results/prototype/gate_v1/demo_v1/context_prod.json",
+      "sha256": "8b1a3a23cf0e964b360e3863e889270a0b6f97002b74bbfedec0e1b2574430df",
+      "size_bytes": 15703
+    },
+    {
+      "path": "results/prototype/gate_v1/demo_v1/context_prod.json.sha256",
+      "sha256": "ad08684142d11f285a634fa5f3f60f69cbd8531eb700de4fe8758121a6f2d052",
+      "size_bytes": 84
+    }
+  ],
+  "project_execution_phase": "PHASE 8 — PROTOTYPE + THESIS + DEFENSE",
+  "scanner_evidence_limitation": {
+    "A_raw_stdout_sha256": "f5e42c18dea107bfc0158def9237fb3b69eeec21e8c82afcd8e628c25bc342f5",
+    "B_raw_stdout_sha256": "7d39f9e596231231abee9fcda0ce4108a91d83747a09234910570a1f80a39a50",
+    "additional_scanner_execution_performed": false,
+    "independent_raw_byte_comparison_possible": false,
+    "normalized_findings_and_counts_available": true,
+    "original_raw_checkov_json_available": false,
+    "scanner_completeness_independently_reconstructed": false,
+    "sufficiency": "LIMITED"
+  },
+  "schema_version": "d040-demo-evidence-acceptance-v1",
+  "status": "accepted_frozen"
+}

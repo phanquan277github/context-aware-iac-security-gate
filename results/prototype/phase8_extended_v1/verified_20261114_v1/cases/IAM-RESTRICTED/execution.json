@@ -1,0 +1,41 @@
+{
+  "case_id": "IAM-RESTRICTED",
+  "command": [
+    "/usr/bin/unshare",
+    "-Urn",
+    "--",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/.venv/bin/python",
+    "-B",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/tests/phase8_extended/observe_cli.py",
+    "--evidence-dir",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_02/cases/IAM-RESTRICTED",
+    "--",
+    "--terraform",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/tests/phase8_extended/fixtures/iam/restricted",
+    "--environment",
+    "dev",
+    "--asset-criticality",
+    "low",
+    "--data-sensitivity",
+    "low",
+    "--output",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_02/cases/IAM-RESTRICTED/result.json"
+  ],
+  "cwd": "/home/phanquan277/projects/context-aware-iac-security-gate",
+  "context": {
+    "environment": "dev",
+    "asset_criticality": "low",
+    "data_sensitivity": "low"
+  },
+  "fixture": "/home/phanquan277/projects/context-aware-iac-security-gate/tests/phase8_extended/fixtures/iam/restricted",
+  "fixture_source_sha256": {
+    "main.tf": "b62c1747d13fd05b3fc638e34c744d07b57813ae5daa7f904753fdd4430b0df3",
+    "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3"
+  },
+  "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_02/cases/IAM-RESTRICTED/result.json",
+  "started_at_utc": "2026-11-14T06:40:48.309567+00:00",
+  "returncode": 10,
+  "ended_at_utc": "2026-11-14T06:40:58.002613+00:00",
+  "fixture_source_unchanged": true,
+  "existing_file_preserved": true
+}

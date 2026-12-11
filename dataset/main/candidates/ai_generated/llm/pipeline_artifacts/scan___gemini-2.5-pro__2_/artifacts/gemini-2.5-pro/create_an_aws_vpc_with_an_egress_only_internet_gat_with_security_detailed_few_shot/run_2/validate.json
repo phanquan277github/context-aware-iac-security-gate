@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 56, in resource \"aws_flow_log\" \"main\":\n  56:   log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 90, in resource \"aws_route_table\" \"private_ipv6\":\n  90:     description            = \"Allow all IPv6 outbound traffic via Egress-Only IGW\"\n\nAn argument named \"description\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 110, in resource \"aws_default_network_acl\" \"main\":\n 110:   egress = [\n\nAn argument named \"egress\" is not expected here. Did you mean to define a\nblock of type \"egress\"?\n\nError: Unsupported argument\n\n  on main.tf line 130, in resource \"aws_default_network_acl\" \"main\":\n 130:   ingress = []\n\nAn argument named \"ingress\" is not expected here. Did you mean to define a\nblock of type \"ingress\"?\n"
+  },
+  "plan": null
+}

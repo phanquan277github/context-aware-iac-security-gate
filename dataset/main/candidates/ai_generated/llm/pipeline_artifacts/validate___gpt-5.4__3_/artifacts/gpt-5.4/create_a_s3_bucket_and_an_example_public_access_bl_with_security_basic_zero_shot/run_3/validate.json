@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -85,8 +85,8 @@\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Sid       = \"DenyInsecureTransport\"\n-        Effect    = \"Deny\"\n+        Sid    = \"DenyInsecureTransport\"\n+        Effect = \"Deny\"\n         Principal = {\n           AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n         }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "\nInitializing provider plugins...\n- Finding hashicorp/aws versions matching \">= 5.0.0\"...\n- Installing hashicorp/aws v6.44.0...\n",
+    "stderr": "\nError: Failed to install provider\n\nError while installing hashicorp/aws v6.44.0: write\n/tmp/terraform-provider2012176782: no space left on device\n\n"
+  },
+  "plan": null
+}

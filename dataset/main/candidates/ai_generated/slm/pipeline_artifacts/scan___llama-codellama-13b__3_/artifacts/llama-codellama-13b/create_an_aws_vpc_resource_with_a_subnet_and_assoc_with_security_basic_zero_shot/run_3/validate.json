@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -7,29 +7,29 @@\n \n resource \"aws_subnet\" \"example\" {\n   cidr_block = \"10.10.1.0/24\"\n-  vpc_id = aws_vpc.example.id\n+  vpc_id     = aws_vpc.example.id\n   tags = {\n     Name = \"example\"\n   }\n }\n \n resource \"aws_network_acl\" \"example\" {\n-  vpc_id = aws_vpc.example.id\n+  vpc_id     = aws_vpc.example.id\n   subnet_ids = [aws_subnet.example.id]\n   ingress {\n-    from_port = 80\n-    to_port = 80\n-    rule_no = 100\n-    action = \"allow\"\n-    protocol = \"tcp\"\n+    from_port  = 80\n+    to_port    = 80\n+    rule_no    = 100\n+    action     = \"allow\"\n+    protocol   = \"tcp\"\n     cidr_block = \"0.0.0.0/0\"\n   }\n   egress {\n-    from_port = 80\n-    to_port = 80\n-    rule_no = 100\n-    action = \"allow\"\n-    protocol = \"tcp\"\n+    from_port  = 80\n+    to_port    = 80\n+    rule_no    = 100\n+    action     = \"allow\"\n+    protocol   = \"tcp\"\n     cidr_block = \"0.0.0.0/0\"\n   }\n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,62 @@
+{
+  "model_id": "claude-opus-4-5",
+  "provider": "anthropic",
+  "model_name": "claude-opus-4-5",
+  "scenario_id": "create_s3_bucket_with_bucket_name_mybucket_and_set_with_security_detailed_few_shot",
+  "scenario_name": "Create S3 Bucket With Bucket Name Mybucket And Set — with security detailed (few_shot)",
+  "run": 1,
+  "terraform_file": "artifacts/claude-opus-4-5/create_s3_bucket_with_bucket_name_mybucket_and_set_with_security_detailed_few_shot/run_1/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": true,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 0,
+    "checkov": {
+      "passed": 39,
+      "failed": 6,
+      "failed_checks": [
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV2_AWS_65",
+          "description": "Ensure access control lists for S3 buckets are disabled"
+        },
+        {
+          "id": "CKV2_AWS_65",
+          "description": "Ensure access control lists for S3 buckets are disabled"
+        },
+        {
+          "id": "CKV_AWS_144",
+          "description": "Ensure that S3 bucket has cross-region replication enabled"
+        },
+        {
+          "id": "CKV_AWS_144",
+          "description": "Ensure that S3 bucket has cross-region replication enabled"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 80.0,
+  "overall_status": "warning",
+  "usage": {
+    "input_tokens": 2097,
+    "output_tokens": 1368
+  },
+  "api_latency_s": 11.8657
+}

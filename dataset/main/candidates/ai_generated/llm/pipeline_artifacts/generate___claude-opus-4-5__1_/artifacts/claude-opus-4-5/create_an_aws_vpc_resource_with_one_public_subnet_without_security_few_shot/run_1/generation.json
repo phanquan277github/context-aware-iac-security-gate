@@ -1,0 +1,20 @@
+{
+  "model_id": "claude-opus-4-5",
+  "provider": "anthropic",
+  "model_name": "claude-opus-4-5",
+  "scenario_id": "create_an_aws_vpc_resource_with_one_public_subnet_without_security_few_shot",
+  "scenario_name": "Create An Aws Vpc Resource With One Public Subnet — without security (few_shot)",
+  "run": 1,
+  "finish_reason": "end_turn",
+  "usage": {
+    "input_tokens": 957,
+    "output_tokens": 1181
+  },
+  "api_latency_s": 9.8388,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

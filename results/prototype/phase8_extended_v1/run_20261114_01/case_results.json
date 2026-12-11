@@ -1,0 +1,698 @@
+[
+  {
+    "case_id": "REG-A",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      1
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/REG-A",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/REG-A/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 7,
+      "supported_findings": 4,
+      "unsupported_findings": 3,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "REG-B",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      1
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/REG-B",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/REG-B/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 7,
+      "supported_findings": 4,
+      "unsupported_findings": 3,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "NET-ROUTE",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      2
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/NET-ROUTE",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/NET-ROUTE/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 7,
+      "supported_findings": 3,
+      "unsupported_findings": 4,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "NET-UNKNOWN",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      2
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/NET-UNKNOWN",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/NET-UNKNOWN/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 7,
+      "supported_findings": 3,
+      "unsupported_findings": 4,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "NET-CONTROLS",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      2
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/NET-CONTROLS",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/NET-CONTROLS/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 3,
+      "supported_findings": 0,
+      "unsupported_findings": 3,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "IAM-STAR",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      3
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/IAM-STAR",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/IAM-STAR/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 9,
+      "supported_findings": 2,
+      "unsupported_findings": 7,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "IAM-MULTI",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      3
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/IAM-MULTI",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/IAM-MULTI/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 2,
+      "supported_findings": 2,
+      "unsupported_findings": 0,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "IAM-REFERENCE",
+    "status": "FAIL",
+    "problems": [
+      "Expected finding missing/nonunique: CKV_AWS_355/aws_iam_policy.p"
+    ],
+    "groups": [
+      3
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/IAM-REFERENCE",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/IAM-REFERENCE/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 4,
+      "supported_findings": 0,
+      "unsupported_findings": 4,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "IAM-RESTRICTED",
+    "status": "FAIL",
+    "problems": [
+      "Unexpected process return code",
+      "Unexpected gate state"
+    ],
+    "groups": [
+      3
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "PASS",
+    "process_returncode": 0,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/IAM-RESTRICTED",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/IAM-RESTRICTED/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 0,
+      "supported_findings": 0,
+      "unsupported_findings": 0,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "S3-ABSENT",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      4
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/S3-ABSENT",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/S3-ABSENT/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 7,
+      "supported_findings": 2,
+      "unsupported_findings": 5,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "S3-PUBLIC",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      4
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/S3-PUBLIC",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/S3-PUBLIC/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 12,
+      "supported_findings": 2,
+      "unsupported_findings": 10,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "S3-CONTROLS",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      4
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/S3-CONTROLS",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/S3-CONTROLS/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 5,
+      "supported_findings": 0,
+      "unsupported_findings": 5,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "LAMBDA",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      5
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/LAMBDA",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/LAMBDA/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 5,
+      "supported_findings": 1,
+      "unsupported_findings": 4,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "CTX-01",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      5,
+      6
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/CTX-01",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/CTX-01/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 36,
+      "supported_findings": 10,
+      "unsupported_findings": 26,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "CTX-02",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      5,
+      6
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/CTX-02",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/CTX-02/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 36,
+      "supported_findings": 10,
+      "unsupported_findings": 26,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "CTX-03",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      5,
+      6
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/CTX-03",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/CTX-03/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 36,
+      "supported_findings": 10,
+      "unsupported_findings": 26,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "CTX-04",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      5,
+      6
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/CTX-04",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/CTX-04/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 36,
+      "supported_findings": 10,
+      "unsupported_findings": 26,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "CTX-05",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      5,
+      6
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/CTX-05",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/CTX-05/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 36,
+      "supported_findings": 10,
+      "unsupported_findings": 26,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "CTX-06",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      5,
+      6
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/CTX-06",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/CTX-06/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 36,
+      "supported_findings": 10,
+      "unsupported_findings": 26,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "CTX-07",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      5,
+      6
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/CTX-07",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/CTX-07/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 36,
+      "supported_findings": 10,
+      "unsupported_findings": 26,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "CTX-08",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      5,
+      6
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/CTX-08",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/CTX-08/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 36,
+      "supported_findings": 10,
+      "unsupported_findings": 26,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "MODULE-STATIC",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      7
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/MODULE-STATIC",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/MODULE-STATIC/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 7,
+      "supported_findings": 2,
+      "unsupported_findings": 5,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "MODULE-INDEXED",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      7
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/MODULE-INDEXED",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/MODULE-INDEXED/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 14,
+      "supported_findings": 0,
+      "unsupported_findings": 10,
+      "unscorable_findings": 4
+    }
+  },
+  {
+    "case_id": "IAM-UNSCORABLE",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      7
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/IAM-UNSCORABLE",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/IAM-UNSCORABLE/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 10,
+      "supported_findings": 0,
+      "unsupported_findings": 8,
+      "unscorable_findings": 2
+    }
+  },
+  {
+    "case_id": "GATE-PASS",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      8
+    ],
+    "expected_gate": "PASS",
+    "actual_gate": "PASS",
+    "process_returncode": 0,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/GATE-PASS",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/GATE-PASS/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 0,
+      "supported_findings": 0,
+      "unsupported_findings": 0,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "ERR-SYNTAX",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      8
+    ],
+    "expected_gate": "ERROR",
+    "actual_gate": "ERROR",
+    "process_returncode": 20,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-SYNTAX",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-SYNTAX/result.json",
+    "expected_error": "TERRAFORM_INIT_ERROR",
+    "counts": {
+      "failed_findings_total": 0,
+      "supported_findings": 0,
+      "unsupported_findings": 0,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "ERR-VALIDATE",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      8
+    ],
+    "expected_gate": "ERROR",
+    "actual_gate": "ERROR",
+    "process_returncode": 20,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-VALIDATE",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-VALIDATE/result.json",
+    "expected_error": "TERRAFORM_VALIDATE_ERROR",
+    "counts": {
+      "failed_findings_total": 0,
+      "supported_findings": 0,
+      "unsupported_findings": 0,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "ERR-PROVIDER",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      8
+    ],
+    "expected_gate": "ERROR",
+    "actual_gate": "ERROR",
+    "process_returncode": 20,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-PROVIDER",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-PROVIDER/result.json",
+    "expected_error": "TERRAFORM_INIT_ERROR",
+    "counts": {
+      "failed_findings_total": 0,
+      "supported_findings": 0,
+      "unsupported_findings": 0,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "ERR-CONTEXT",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      8
+    ],
+    "expected_gate": "ERROR",
+    "actual_gate": "ERROR",
+    "process_returncode": 20,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-CONTEXT",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-CONTEXT/result.json",
+    "expected_error": "INVALID_CONTEXT",
+    "counts": {
+      "failed_findings_total": 0,
+      "supported_findings": 0,
+      "unsupported_findings": 0,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "ERR-DESTINATION",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      8
+    ],
+    "expected_gate": "ERROR",
+    "actual_gate": null,
+    "process_returncode": 20,
+    "schema_checksum_qa": "NOT_APPLICABLE",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-DESTINATION",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-DESTINATION/absent-parent/result.json",
+    "expected_error": null,
+    "counts": null
+  },
+  {
+    "case_id": "ERR-COLLISION",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      8
+    ],
+    "expected_gate": "ERROR",
+    "actual_gate": null,
+    "process_returncode": 20,
+    "schema_checksum_qa": "NOT_APPLICABLE",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-COLLISION",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-COLLISION/result.json",
+    "expected_error": null,
+    "counts": null
+  },
+  {
+    "case_id": "STABLE-MIXED",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      9
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/STABLE-MIXED",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/STABLE-MIXED/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 36,
+      "supported_findings": 10,
+      "unsupported_findings": 26,
+      "unscorable_findings": 0
+    }
+  },
+  {
+    "case_id": "STABLE-REG",
+    "status": "PASS",
+    "problems": [],
+    "groups": [
+      9
+    ],
+    "expected_gate": "REVIEW",
+    "actual_gate": "REVIEW",
+    "process_returncode": 10,
+    "schema_checksum_qa": "PASS",
+    "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/STABLE-REG",
+    "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/STABLE-REG/result.json",
+    "expected_error": null,
+    "counts": {
+      "failed_findings_total": 7,
+      "supported_findings": 4,
+      "unsupported_findings": 3,
+      "unscorable_findings": 0
+    }
+  }
+]

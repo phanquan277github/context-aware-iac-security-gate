@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -62,7 +62,7 @@\n \n   vpc_id                  = aws_vpc.main.id\n   cidr_block              = each.value\n-  availability_zone       = \"${data.aws_availability_zones.available.names[index(keys(var.subnet_cidr_blocks), each.key)]}\"\n+  availability_zone       = data.aws_availability_zones.available.names[index(keys(var.subnet_cidr_blocks), each.key)]\n   map_public_ip_on_launch = true\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Invalid resource type\n\n  on main.tf line 79, in resource \"aws_vpc_internet_gateway_attachment\" \"main\":\n  79: resource \"aws_vpc_internet_gateway_attachment\" \"main\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_vpc_internet_gateway_attachment\".\n"
+  },
+  "plan": null
+}

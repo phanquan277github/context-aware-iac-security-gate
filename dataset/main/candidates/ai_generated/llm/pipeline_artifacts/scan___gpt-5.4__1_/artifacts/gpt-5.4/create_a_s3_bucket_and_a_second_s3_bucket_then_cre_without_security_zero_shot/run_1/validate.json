@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -53,7 +53,7 @@\n         Principal = {\n           Service = \"logging.s3.amazonaws.com\"\n         }\n-        Action = \"s3:PutObject\"\n+        Action   = \"s3:PutObject\"\n         Resource = \"${aws_s3_bucket.log_bucket.arn}/${local.log_prefix}*\"\n         Condition = {\n           ArnLike = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

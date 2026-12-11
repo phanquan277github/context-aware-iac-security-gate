@@ -1,0 +1,63 @@
+{
+  "counts": {
+    "D039_implementation": {
+      "total": 9,
+      "pass": 9
+    },
+    "D039_acceptance": {
+      "total": 2,
+      "pass": 2
+    },
+    "D040A": {
+      "total": 5,
+      "pass": 5
+    },
+    "D040BP": {
+      "total": 3,
+      "pass": 3
+    },
+    "D040BF": {
+      "total": 2,
+      "pass": 2
+    },
+    "D038": {
+      "total": 6,
+      "pass": 6
+    },
+    "D037D": {
+      "total": 5,
+      "pass": 5
+    },
+    "upstream": {
+      "total": 61,
+      "pass": 61
+    },
+    "D022": {
+      "total": 1,
+      "pass": 1
+    },
+    "accepted_checksum_records": {
+      "total": 17,
+      "pass": 17
+    }
+  },
+  "provider": {
+    "zip_sha256": "1589a2266af699cbd5d80737a0fe02e54ec9cf2ca54e7e00ac51c7359056f274",
+    "config_sha256": "60835d60c43aa88eae2bf83db18aaddb3acd51194986557d23a2829859f10fc3"
+  },
+  "artifact_id": "3179f875ccff2ef4ae11de12626e02b4966cf16b472a6fc6f45ff688f0358481",
+  "repo_inventory_before": 65838,
+  "repo_inventory_after": 65842,
+  "added": [
+    "results/prototype/gate_v1/demo_v1/context_dev.json",
+    "results/prototype/gate_v1/demo_v1/context_dev.json.sha256",
+    "results/prototype/gate_v1/demo_v1/context_prod.json",
+    "results/prototype/gate_v1/demo_v1/context_prod.json.sha256"
+  ],
+  "removed": [],
+  "changed": [],
+  "git_status_sha256": "db5c6e3b479c07e407b269ba9594a2003aadcfa2932e4a21b7ed2d45b34cd1aa",
+  "git_status_same": true,
+  "diff_check_exit": 0,
+  "errors": []
+}

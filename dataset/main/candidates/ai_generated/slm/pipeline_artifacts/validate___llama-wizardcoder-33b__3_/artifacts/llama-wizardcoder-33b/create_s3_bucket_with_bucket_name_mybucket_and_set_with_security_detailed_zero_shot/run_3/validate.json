@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,5 +1,5 @@\n provider \"aws\" {\n-  region = \"us-west-2\"\n+  region  = \"us-west-2\"\n   version = \"~> 2.45\"\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 3, in provider \"aws\":\n   3:   version = \"~> 2.45\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n",
+    "stderr": "\nError: Invalid resource type\n\n  on main.tf line 11, in resource \"aws_s3_bucket_acl\" \"private_acl\":\n  11: resource \"aws_s3_bucket_acl\" \"private_acl\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_s3_bucket_acl\".\n"
+  },
+  "plan": null
+}

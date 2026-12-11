@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -3,23 +3,23 @@\n }\n \n resource \"aws_subnet\" \"my_public_subnet\" {\n-  vpc_id = aws_vpc.my_vpc.id\n-  cidr_block = \"10.0.0.0/24\"\n-  availability_zone = \"us-west-2a\"\n+  vpc_id                  = aws_vpc.my_vpc.id\n+  cidr_block              = \"10.0.0.0/24\"\n+  availability_zone       = \"us-west-2a\"\n   map_public_ip_on_launch = \"true\"\n }\n \n resource \"aws_subnet\" \"my_private_subnet\" {\n-  vpc_id = aws_vpc.my_vpc.id\n-  cidr_block = \"10.0.1.0/24\"\n-  availability_zone = \"us-west-2b\"\n+  vpc_id                  = aws_vpc.my_vpc.id\n+  cidr_block              = \"10.0.1.0/24\"\n+  availability_zone       = \"us-west-2b\"\n   map_public_ip_on_launch = \"false\"\n }\n \n resource \"aws_subnet\" \"my_db_subnet\" {\n-  vpc_id = aws_vpc.my_vpc.id\n-  cidr_block = \"10.0.2.0/24\"\n-  availability_zone = \"us-west-2c\"\n+  vpc_id                  = aws_vpc.my_vpc.id\n+  cidr_block              = \"10.0.2.0/24\"\n+  availability_zone       = \"us-west-2c\"\n   map_public_ip_on_launch = \"false\"\n }\n \n@@ -37,16 +37,16 @@\n }\n \n resource \"aws_route_table_association\" \"my_public_route_table_association\" {\n-  subnet_id = aws_subnet.my_public_subnet.id\n+  subnet_id      = aws_subnet.my_public_subnet.id\n   route_table_id = aws_route_table.my_route_table.id\n }\n \n resource \"aws_route_table_association\" \"my_private_route_table_association\" {\n-  subnet_id = aws_subnet.my_private_subnet.id\n+  subnet_id      = aws_subnet.my_private_subnet.id\n   route_table_id = aws_route_table.my_route_table.id\n }\n \n resource \"aws_route_table_association\" \"my_db_route_table_association\" {\n-  subnet_id = aws_subnet.my_db_subnet.id\n+  subnet_id      = aws_subnet.my_db_subnet.id\n   route_table_id = aws_route_table.my_route_table.id\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

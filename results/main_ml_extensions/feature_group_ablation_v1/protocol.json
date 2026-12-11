@@ -1,0 +1,130 @@
+{
+  "id": "feature-group-ablation-v1",
+  "role": "supplementary_exploratory_within_frozen_benchmark",
+  "upstream_authority": [
+    "D-030",
+    "D-033",
+    "D-036"
+  ],
+  "frozen_population": {
+    "findings": 300,
+    "scenarios": 40,
+    "families": 10,
+    "folds": 5
+  },
+  "training": {
+    "target": "priority_target_norm",
+    "fold_source": "results/main_benchmark/family_fold_manifest_v1.csv",
+    "pipeline_source": "scripts/evaluate_random_forest_v1.py",
+    "configuration_changes": "project frozen D-030 feature groups only"
+  },
+  "predictor_groups": {
+    "severity": [
+      "severity_numeric"
+    ],
+    "business": [
+      "environment",
+      "asset_criticality",
+      "data_sensitivity"
+    ],
+    "technical": [
+      "internet_exposure",
+      "reachability",
+      "privilege_impact",
+      "resource_role",
+      "public_access",
+      "wildcard_action",
+      "wildcard_resource",
+      "encryption_missing",
+      "logging_missing"
+    ]
+  },
+  "models": {
+    "M3": {
+      "reuse": "rf_severity_context_v1",
+      "groups": [
+        "severity",
+        "technical",
+        "business"
+      ]
+    },
+    "M4": {
+      "reuse": "rf_context_only_v1",
+      "groups": [
+        "technical",
+        "business"
+      ]
+    },
+    "A1": {
+      "groups": [
+        "severity",
+        "technical"
+      ]
+    },
+    "A2": {
+      "groups": [
+        "severity",
+        "business"
+      ]
+    },
+    "A3": {
+      "groups": [
+        "severity"
+      ]
+    }
+  },
+  "statistics": {
+    "metric_roles": {
+      "primary": "ndcg_at_3",
+      "secondary": [
+        "ndcg_at_5",
+        "spearman_priority"
+      ]
+    },
+    "macro": "scenario-unweighted",
+    "contrast": "A minus B",
+    "eligibility": "pairwise-defined; no imputation",
+    "test": "exact two-sided sign-swap, one sign per family",
+    "tolerance": 1e-12,
+    "ci": {
+      "kind": "descriptive whole-family percentile bootstrap",
+      "level": 0.95,
+      "replicates": 10000,
+      "seed": 20261007
+    },
+    "alpha": 0.05,
+    "holm_families": {
+      "primary": [
+        [
+          "M3",
+          "A1"
+        ],
+        [
+          "M3",
+          "A2"
+        ],
+        [
+          "M3",
+          "M4"
+        ]
+      ],
+      "secondary_named": [
+        [
+          "A1",
+          "A3"
+        ],
+        [
+          "A2",
+          "A3"
+        ],
+        [
+          "M3",
+          "A3"
+        ]
+      ]
+    },
+    "multiplicity": "Primary family contains 3 NDCG@3 tests. Secondary family contains NDCG@5 and Spearman for the three primary contrasts and all three metrics for the three named secondary contrasts (15 tests).",
+    "prior_visibility": "M3/M4 results were frozen and visible before this extension. All new A1-A3 predictions are generated only after this protocol is hashed.",
+    "scope": "conditional family-level inference on the original benchmark; no new confirmatory claim or replacement of D-033; no feature selection or model retuning"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -149,7 +149,7 @@\n }\n \n resource \"aws_db_subnet_group\" \"default\" {\n-  name       = \"${var.environment}-db-subnet-group\"\n+  name = \"${var.environment}-db-subnet-group\"\n   # Security: Use private subnets to prevent direct public access to databases\n   subnet_ids = [for s in aws_subnet.private : s.id]\n \n@@ -251,7 +251,7 @@\n }\n \n resource \"aws_iam_policy\" \"flow_logs_policy\" {\n-  name   = \"${var.environment}-flow-logs-policy\"\n+  name = \"${var.environment}-flow-logs-policy\"\n   policy = jsonencode({\n     Version = \"2012-10-17\"\n     Statement = [\n@@ -263,7 +263,7 @@\n           \"logs:DescribeLogGroups\",\n           \"logs:DescribeLogStreams\"\n         ]\n-        Effect   = \"Allow\"\n+        Effect = \"Allow\"\n         # Security: Least-privilege IAM policy without wildcards in resources\n         Resource = aws_cloudwatch_log_group.flow_logs.arn\n       }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 290, in resource \"aws_flow_log\" \"main\":\n 290:     transit_encryption_enabled = true\n\nAn argument named \"transit_encryption_enabled\" is not expected here.\n"
+  },
+  "plan": null
+}

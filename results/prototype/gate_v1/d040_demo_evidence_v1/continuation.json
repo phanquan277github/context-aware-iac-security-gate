@@ -1,0 +1,47 @@
+{
+  "counts": {
+    "D039_implementation": {
+      "total": 9,
+      "pass": 9
+    },
+    "D039_acceptance": {
+      "total": 2,
+      "pass": 2
+    },
+    "D040A": {
+      "total": 5,
+      "pass": 5
+    },
+    "D040BP": {
+      "total": 3,
+      "pass": 3
+    },
+    "D040BF": {
+      "total": 2,
+      "pass": 2
+    },
+    "D038": {
+      "total": 6,
+      "pass": 6
+    },
+    "D037D": {
+      "total": 5,
+      "pass": 5
+    },
+    "upstream": {
+      "total": 61,
+      "pass": 61
+    },
+    "D022": {
+      "total": 1,
+      "pass": 1
+    }
+  },
+  "provider_zip_sha256": "1589a2266af699cbd5d80737a0fe02e54ec9cf2ca54e7e00ac51c7359056f274",
+  "provider_config_sha256": "60835d60c43aa88eae2bf83db18aaddb3acd51194986557d23a2829859f10fc3",
+  "parent_inode": 41427,
+  "A_scored": 4,
+  "B_outputs_absent": 2,
+  "errors": [],
+  "continuation_eligible": true
+}

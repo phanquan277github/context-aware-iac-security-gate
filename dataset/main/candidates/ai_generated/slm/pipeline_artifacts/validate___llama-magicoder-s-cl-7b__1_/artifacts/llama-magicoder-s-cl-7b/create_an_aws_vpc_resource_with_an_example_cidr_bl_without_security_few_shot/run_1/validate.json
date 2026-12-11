@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 20, in resource \"aws_vpc\" \"main\":\n  20:   enable_ipv6_cidr_block = true\n\nAn argument named \"enable_ipv6_cidr_block\" is not expected here.\n"
+  },
+  "plan": null
+}

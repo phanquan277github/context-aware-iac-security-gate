@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 43, in resource \"aws_network_acl_rule\" \"example_ingress\":\n  43:   tags = {\n\nAn argument named \"tags\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 58, in resource \"aws_network_acl_rule\" \"example_egress\":\n  58:   tags = {\n\nAn argument named \"tags\" is not expected here.\n"
+  },
+  "plan": null
+}

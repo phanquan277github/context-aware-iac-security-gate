@@ -1,0 +1,51 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "configures_aws_as_the_cloud_provider_it_defines_an_without_security_zero_shot",
+  "scenario_name": "Configures Aws As The Cloud Provider It Defines An — without security (zero_shot)",
+  "run": 3,
+  "terraform_file": "artifacts/gemini-2.5-pro/configures_aws_as_the_cloud_provider_it_defines_an_without_security_zero_shot/run_3/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 10,
+      "failed": 3,
+      "failed_checks": [
+        {
+          "id": "CKV2_AWS_11",
+          "description": "Ensure VPC flow logging is enabled in all VPCs"
+        },
+        {
+          "id": "CKV2_AWS_1",
+          "description": "Ensure that all NACL are attached to subnets"
+        },
+        {
+          "id": "CKV2_AWS_12",
+          "description": "Ensure the default security group of every VPC restricts all traffic"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 66.67,
+  "overall_status": "warning",
+  "usage": {
+    "prompt_token_count": 453,
+    "candidates_token_count": 932,
+    "total_token_count": 2451
+  },
+  "api_latency_s": 15.2856
+}

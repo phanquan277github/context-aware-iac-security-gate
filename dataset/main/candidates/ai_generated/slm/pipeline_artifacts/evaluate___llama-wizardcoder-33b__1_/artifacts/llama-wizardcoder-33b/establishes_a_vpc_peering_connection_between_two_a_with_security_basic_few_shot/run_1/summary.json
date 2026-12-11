@@ -1,0 +1,26 @@
+{
+  "model_id": "llama-wizardcoder-33b",
+  "provider": "local",
+  "model_name": "wizardcoder-33b-v1.1-q4_k_m.gguf",
+  "scenario_id": "establishes_a_vpc_peering_connection_between_two_a_with_security_basic_few_shot",
+  "scenario_name": "Establishes A Vpc Peering Connection Between Two A — with security basic (few_shot)",
+  "run": 1,
+  "terraform_file": "artifacts/llama-wizardcoder-33b/establishes_a_vpc_peering_connection_between_two_a_with_security_basic_few_shot/run_1/main.tf",
+  "fmt_passed": false,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 20.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 1193,
+    "completion_tokens": 340
+  },
+  "api_latency_s": 254.8695
+}

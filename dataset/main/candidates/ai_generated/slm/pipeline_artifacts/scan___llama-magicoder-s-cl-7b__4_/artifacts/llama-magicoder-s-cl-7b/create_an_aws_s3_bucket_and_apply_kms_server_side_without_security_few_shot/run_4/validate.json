@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -23,7 +23,7 @@\n   server_side_encryption_configuration {\n     rule {\n       apply_server_side_encryption_by_default {\n-        kms_master_key_id = \"my-key\"\n+        kms_master_key_id        = \"my-key\"\n         s3_managed_keys_required = true\n       }\n     }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 25, in resource \"aws_s3_bucket\" \"main\":\n  25:       apply_server_side_encryption_by_default {\n\nThe argument \"sse_algorithm\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 27, in resource \"aws_s3_bucket\" \"main\":\n  27:         s3_managed_keys_required = true\n\nAn argument named \"s3_managed_keys_required\" is not expected here.\n"
+  },
+  "plan": null
+}

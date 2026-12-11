@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -262,7 +262,7 @@\n }\n \n resource \"aws_s3_bucket_logging\" \"main\" {\n-  bucket = aws_s3_bucket.main.id\n+  bucket        = aws_s3_bucket.main.id\n   target_bucket = aws_s3_bucket.log_bucket.id\n   target_prefix = \"log/\"\n }\n@@ -281,7 +281,7 @@\n     }\n \n     destination {\n-      bucket = aws_s3_bucket.replication_destination.arn\n+      bucket        = aws_s3_bucket.replication_destination.arn\n       storage_class = \"STANDARD\"\n       encryption_configuration {\n         replica_kms_key_id = aws_kms_key.secondary.arn\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

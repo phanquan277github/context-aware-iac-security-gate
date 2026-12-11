@@ -1,0 +1,21 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "configures_aws_as_the_cloud_provider_it_defines_an_without_security_few_shot",
+  "scenario_name": "Configures Aws As The Cloud Provider It Defines An — without security (few_shot)",
+  "run": 2,
+  "finish_reason": null,
+  "usage": {
+    "prompt_token_count": 998,
+    "candidates_token_count": 703,
+    "total_token_count": 2736
+  },
+  "api_latency_s": 12.4537,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

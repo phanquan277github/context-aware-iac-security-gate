@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -96,7 +96,7 @@\n     protocol   = \"tcp\"\n     from_port  = 22\n     to_port    = 22\n-    cidr_block = \"0.0.0.0/0\"  # For SSH access, should be restricted in a production environment\n+    cidr_block = \"0.0.0.0/0\" # For SSH access, should be restricted in a production environment\n   }\n \n   egress {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

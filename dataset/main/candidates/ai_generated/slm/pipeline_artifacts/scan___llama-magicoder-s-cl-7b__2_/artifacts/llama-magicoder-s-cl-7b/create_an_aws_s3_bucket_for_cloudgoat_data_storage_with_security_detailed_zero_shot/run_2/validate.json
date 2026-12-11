@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -21,22 +21,22 @@\n }\n \n resource \"aws_s3_bucket_object\" \"object\" {\n-  key        = \"order_data2.csv\"\n-  bucket     = aws_s3_bucket.web_bucket.bucket\n-  source     = \"/path/to/your/file/order_data2.csv\"\n+  key          = \"order_data2.csv\"\n+  bucket       = aws_s3_bucket.web_bucket.bucket\n+  source       = \"/path/to/your/file/order_data2.csv\"\n   content_type = \"application/csv\"\n-  acl        = \"bucket-owner-full-control\"\n+  acl          = \"bucket-owner-full-control\"\n }\n \n resource \"aws_s3_bucket_policy\" \"bucket_policy\" {\n   bucket = aws_s3_bucket.web_bucket.bucket\n   policy = jsonencode({\n-    \"Version\": \"2012-10-17\",\n-    \"Statement\": [{\n-      \"Effect\": \"Allow\",\n-      \"Principal\": \"*\",\n-      \"Action\": \"s3:PutObject\",\n-      \"Resource\": aws_s3_bucket.web_bucket.arn + \"/*\",\n+    \"Version\" : \"2012-10-17\",\n+    \"Statement\" : [{\n+      \"Effect\" : \"Allow\",\n+      \"Principal\" : \"*\",\n+      \"Action\" : \"s3:PutObject\",\n+      \"Resource\" : aws_s3_bucket.web_bucket.arn + \"/*\",\n     }]\n   })\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 6, in resource \"aws_s3_bucket\" \"web_bucket\":\n   6:   bucket = \"my-bucket-${var.bucket_suffix}\"\n\nAn input variable with the name \"bucket_suffix\" has not been declared. This\nvariable can be declared with a variable \"bucket_suffix\" {} block.\n"
+  },
+  "plan": null
+}

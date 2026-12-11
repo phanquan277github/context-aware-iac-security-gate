@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.data,\n  on main.tf line 29, in resource \"aws_s3_bucket\" \"data\":\n  29:   acl    = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n\n(and 2 more similar warnings elsewhere)\n\nWarning: Deprecated Resource\n\n  with aws_s3_bucket_object.order_data,\n  on main.tf line 45, in resource \"aws_s3_bucket_object\" \"order_data\":\n  45: resource \"aws_s3_bucket_object\" \"order_data\" {\n\nuse the aws_s3_object resource instead\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

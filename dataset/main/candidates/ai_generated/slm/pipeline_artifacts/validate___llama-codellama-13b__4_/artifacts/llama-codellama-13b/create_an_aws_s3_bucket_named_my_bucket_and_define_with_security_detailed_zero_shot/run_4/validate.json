@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -5,11 +5,11 @@\n     Id      = \"Policy1554937571131\"\n     Statement = [\n       {\n-        Sid    = \"DenyAll\"\n-        Effect = \"Deny\"\n+        Sid       = \"DenyAll\"\n+        Effect    = \"Deny\"\n         Principal = \"*\"\n-        Action = \"s3:*\"\n-        Resource = \"arn:aws:s3:::my_bucket/*\"\n+        Action    = \"s3:*\"\n+        Resource  = \"arn:aws:s3:::my_bucket/*\"\n         Condition = {\n           NotIpAddress = {\n             \"aws:SourceIp\" = \"192.0.2.0/24\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 2, in resource \"aws_s3_bucket_policy\" \"my_bucket_policy\":\n   2:   bucket = aws_s3_bucket.my_bucket.id\n\nA managed resource \"aws_s3_bucket\" \"my_bucket\" has not been declared in the\nroot module.\n"
+  },
+  "plan": null
+}

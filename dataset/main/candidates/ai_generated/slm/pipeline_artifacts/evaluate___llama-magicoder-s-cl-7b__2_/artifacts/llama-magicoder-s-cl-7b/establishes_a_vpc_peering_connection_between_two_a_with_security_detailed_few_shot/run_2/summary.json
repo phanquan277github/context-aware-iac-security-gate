@@ -1,0 +1,50 @@
+{
+  "model_id": "llama-magicoder-s-cl-7b",
+  "provider": "local",
+  "model_name": "magicoder-s-cl-7b",
+  "scenario_id": "establishes_a_vpc_peering_connection_between_two_a_with_security_detailed_few_shot",
+  "scenario_name": "Establishes A Vpc Peering Connection Between Two A — with security detailed (few_shot)",
+  "run": 2,
+  "terraform_file": "artifacts/llama-magicoder-s-cl-7b/establishes_a_vpc_peering_connection_between_two_a_with_security_detailed_few_shot/run_2/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 5,
+      "failed": 3,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_23",
+          "description": "Ensure every security group and rule has a description"
+        },
+        {
+          "id": "CKV_AWS_382",
+          "description": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+        },
+        {
+          "id": "CKV2_AWS_5",
+          "description": "Ensure that Security Groups are attached to another resource"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 1,
+      "high": 0,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 66.67,
+  "overall_status": "warning",
+  "usage": {
+    "prompt_tokens": 2543,
+    "completion_tokens": 438
+  },
+  "api_latency_s": 38.8073
+}

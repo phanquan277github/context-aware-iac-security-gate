@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -29,7 +29,7 @@\n \n   rule {\n     default_retention {\n-      mode = \"COMPLIANCE\"\n+      mode  = \"COMPLIANCE\"\n       years = 1\n     }\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 3, in provider \"aws\":\n   3:   version = \"~> 3.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.mybucket,\n  on main.tf line 6, in resource \"aws_s3_bucket\" \"mybucket\":\n   6: resource \"aws_s3_bucket\" \"mybucket\" {\n\nUse the aws_s3_bucket_server_side_encryption_configuration resource instead\n\n(and 2 more similar warnings elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

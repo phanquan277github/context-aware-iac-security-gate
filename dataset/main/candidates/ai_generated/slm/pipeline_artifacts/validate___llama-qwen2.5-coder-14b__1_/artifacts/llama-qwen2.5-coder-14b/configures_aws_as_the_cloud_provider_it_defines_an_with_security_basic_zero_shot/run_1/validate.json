@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -9,7 +9,7 @@\n }\n \n resource \"aws_vpc\" \"main\" {\n-  cidr_block = \"10.0.0.0/16\"\n+  cidr_block           = \"10.0.0.0/16\"\n   enable_dns_support   = true\n   enable_dns_hostnames = true\n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 2, in provider \"aws\":\n   2:   required_providers {\n\nBlocks of type \"required_providers\" are not expected here.\n"
+  },
+  "plan": null
+}

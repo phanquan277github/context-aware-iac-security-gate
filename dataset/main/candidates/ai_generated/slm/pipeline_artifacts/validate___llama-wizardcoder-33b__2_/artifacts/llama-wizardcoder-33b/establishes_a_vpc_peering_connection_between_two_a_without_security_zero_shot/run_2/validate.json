@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -26,9 +26,9 @@\n }\n \n resource \"aws_vpc\" \"peer\" {\n-  cidr_block = var.peer_vpc_cidr\n+  cidr_block           = var.peer_vpc_cidr\n   enable_dns_hostnames = true\n-  enable_dns_support = true\n+  enable_dns_support   = true\n \n   tags = {\n     Name = \"peer\"\n@@ -36,9 +36,9 @@\n }\n \n resource \"aws_vpc\" \"base\" {\n-  cidr_block = var.base_vpc_cidr\n+  cidr_block           = var.base_vpc_cidr\n   enable_dns_hostnames = true\n-  enable_dns_support = true\n+  enable_dns_support   = true\n \n   tags = {\n     Name = \"base\"\n@@ -56,6 +56,6 @@\n }\n \n output \"pike_id\" {\n-  value = aws_vpc_peering_connection.pike.id\n+  value       = aws_vpc_peering_connection.pike.id\n   description = \"The ID of the VPC peering connection\"\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

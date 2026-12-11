@@ -1,0 +1,27 @@
+{
+  "model_id": "gpt-5.4",
+  "provider": "openai",
+  "model_name": "gpt-5.4",
+  "scenario_id": "create_a_s3_bucket_and_a_second_s3_bucket_then_cre_with_security_detailed_zero_shot",
+  "scenario_name": "Create A S3 Bucket And A Second S3 Bucket Then Cre — with security detailed (zero_shot)",
+  "run": 2,
+  "finish_reason": "completed",
+  "usage": {
+    "input_tokens": 1893,
+    "input_tokens_details": {
+      "cached_tokens": 1664
+    },
+    "output_tokens": 1352,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3245
+  },
+  "api_latency_s": 16.2078,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

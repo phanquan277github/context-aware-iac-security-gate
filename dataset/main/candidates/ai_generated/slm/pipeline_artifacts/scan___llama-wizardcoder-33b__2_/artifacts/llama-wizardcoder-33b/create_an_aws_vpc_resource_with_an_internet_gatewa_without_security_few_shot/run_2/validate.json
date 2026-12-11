@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -9,11 +9,11 @@\n }\n \n provider \"aws\" {\n-  region = \"us-west-2\"  // Replace with your desired AWS region\n+  region = \"us-west-2\" // Replace with your desired AWS region\n }\n \n resource \"aws_vpc\" \"main\" {\n-  cidr_block = \"10.0.0.0/16\"  // Replace with your desired CIDR block\n+  cidr_block = \"10.0.0.0/16\" // Replace with your desired CIDR block\n \n   tags = {\n     Name = \"main\"\n@@ -32,7 +32,7 @@\n   vpc_id = aws_vpc.main.id\n \n   route {\n-    cidr_block = \"192.168.0.0/16\"  // Replace with your desired CIDR block\n+    cidr_block = \"192.168.0.0/16\" // Replace with your desired CIDR block\n     gateway_id = aws_internet_gateway.main.id\n   }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

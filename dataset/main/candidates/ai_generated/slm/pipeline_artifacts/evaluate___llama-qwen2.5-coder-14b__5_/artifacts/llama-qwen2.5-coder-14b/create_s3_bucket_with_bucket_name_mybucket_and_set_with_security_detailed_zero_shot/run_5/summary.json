@@ -1,0 +1,26 @@
+{
+  "model_id": "llama-qwen2.5-coder-14b",
+  "provider": "local",
+  "model_name": "qwen2.5-coder-14b-q4_k_m.gguf",
+  "scenario_id": "create_s3_bucket_with_bucket_name_mybucket_and_set_with_security_detailed_zero_shot",
+  "scenario_name": "Create S3 Bucket With Bucket Name Mybucket And Set — with security detailed (zero_shot)",
+  "run": 5,
+  "terraform_file": "artifacts/llama-qwen2.5-coder-14b/create_s3_bucket_with_bucket_name_mybucket_and_set_with_security_detailed_zero_shot/run_5/main.tf",
+  "fmt_passed": true,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 50.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 2183,
+    "completion_tokens": 203
+  },
+  "api_latency_s": 84.1937
+}

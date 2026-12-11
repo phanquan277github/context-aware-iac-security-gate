@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -10,11 +10,11 @@\n \n provider \"aws\" {\n   version = \"~> 5.0\"\n-  region  = \"us-west-2\"  # change this to your desired region\n+  region  = \"us-west-2\" # change this to your desired region\n }\n \n resource \"aws_vpc\" \"main\" {\n-  cidr_block = \"10.0.0.0/16\"  # change this to your desired CIDR block\n+  cidr_block = \"10.0.0.0/16\" # change this to your desired CIDR block\n }\n \n resource \"aws_egress_only_internet_gateway\" \"main\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 12, in provider \"aws\":\n  12:   version = \"~> 5.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

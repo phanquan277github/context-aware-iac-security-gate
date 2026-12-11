@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 141, in resource \"aws_flow_log\" \"main\":\n 141:     transit_encryption_enabled = true\n\nAn argument named \"transit_encryption_enabled\" is not expected here.\n"
+  },
+  "plan": null
+}

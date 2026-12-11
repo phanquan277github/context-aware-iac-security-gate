@@ -1,0 +1,27 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "establishes_a_vpc_peering_connection_between_two_a_with_security_detailed_few_shot",
+  "scenario_name": "Establishes A Vpc Peering Connection Between Two A — with security detailed (few_shot)",
+  "run": 4,
+  "terraform_file": "artifacts/gemini-2.5-pro/establishes_a_vpc_peering_connection_between_two_a_with_security_detailed_few_shot/run_4/main.tf",
+  "fmt_passed": true,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 50.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_token_count": 2085,
+    "candidates_token_count": 1958,
+    "total_token_count": 5389
+  },
+  "api_latency_s": 25.2356
+}

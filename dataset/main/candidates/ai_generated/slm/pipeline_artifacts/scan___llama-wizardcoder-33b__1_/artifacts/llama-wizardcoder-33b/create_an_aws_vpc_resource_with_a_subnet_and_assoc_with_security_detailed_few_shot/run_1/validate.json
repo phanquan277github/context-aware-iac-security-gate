@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -27,21 +27,21 @@\n   vpc_id = aws_vpc.example.id\n \n   ingress {\n-    protocol    = \"tcp\"\n-    rule_no     = 100\n-    action      = \"allow\"\n-    cidr_block  = \"0.0.0.0/0\"\n-    from_port   = 0\n-    to_port     = 65535\n+    protocol   = \"tcp\"\n+    rule_no    = 100\n+    action     = \"allow\"\n+    cidr_block = \"0.0.0.0/0\"\n+    from_port  = 0\n+    to_port    = 65535\n   }\n \n   egress {\n-    protocol    = \"tcp\"\n-    rule_no     = 100\n-    action      = \"allow\"\n-    cidr_block  = \"0.0.0.0/0\"\n-    from_port   = 0\n-    to_port     = 65535\n+    protocol   = \"tcp\"\n+    rule_no    = 100\n+    action     = \"allow\"\n+    cidr_block = \"0.0.0.0/0\"\n+    from_port  = 0\n+    to_port    = 65535\n   }\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 2, in provider \"aws\":\n   2:   version = \"~> 2.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n",
+    "stderr": "\nError: Invalid resource type\n\n  on main.tf line 52, in resource \"aws_network_acl_association\" \"example\":\n  52: resource \"aws_network_acl_association\" \"example\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_network_acl_association\".\n"
+  },
+  "plan": null
+}

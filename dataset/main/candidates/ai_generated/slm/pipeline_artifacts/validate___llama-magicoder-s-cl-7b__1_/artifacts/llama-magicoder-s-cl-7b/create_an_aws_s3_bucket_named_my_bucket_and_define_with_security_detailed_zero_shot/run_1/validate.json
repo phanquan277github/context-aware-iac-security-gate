@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -7,7 +7,7 @@\n \n   policy = jsonencode({\n     Version = \"2012-10-17\"\n-    Id = \"S3PolicyId\"\n+    Id      = \"S3PolicyId\"\n     Statement = [\n       {\n         Action = \"s3:*\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

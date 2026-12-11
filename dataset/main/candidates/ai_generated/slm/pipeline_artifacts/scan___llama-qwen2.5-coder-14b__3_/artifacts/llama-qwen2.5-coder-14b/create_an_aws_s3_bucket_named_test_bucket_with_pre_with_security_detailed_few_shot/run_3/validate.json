@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -31,7 +31,7 @@\n   }\n \n   replication_configuration {\n-    role   = aws_iam_role.s3_replication_role.arn\n+    role = aws_iam_role.s3_replication_role.arn\n \n     rule {\n       id     = \"replication_rule\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.test_bucket_replica,\n  on main.tf line 50, in resource \"aws_s3_bucket\" \"test_bucket_replica\":\n  50:   acl    = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 17, in resource \"aws_s3_bucket\" \"test_bucket\":\n  17:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n\nError: Insufficient rules blocks\n\n  on main.tf line 33, in resource \"aws_s3_bucket\" \"test_bucket\":\n  33:   replication_configuration {\n\nAt least 1 \"rules\" blocks are required.\n\nError: Unsupported block type\n\n  on main.tf line 36, in resource \"aws_s3_bucket\" \"test_bucket\":\n  36:     rule {\n\nBlocks of type \"rule\" are not expected here. Did you mean \"rules\"?\n"
+  },
+  "plan": null
+}

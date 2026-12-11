@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -53,12 +53,12 @@\n \n # Create a public subnet to route outbound IPv6 traffic\n resource \"aws_subnet\" \"main\" {\n-  vpc_id                              = aws_vpc.main.id\n-  cidr_block                          = var.subnet_cidr_block\n-  assign_ipv6_address_on_creation     = true\n-  ipv6_cidr_block                     = cidrsubnet(aws_vpc.main.ipv6_cidr_block, 8, 1)\n-  map_public_ip_on_launch             = true\n-  availability_zone                   = data.aws_availability_zones.available.names[0]\n+  vpc_id                          = aws_vpc.main.id\n+  cidr_block                      = var.subnet_cidr_block\n+  assign_ipv6_address_on_creation = true\n+  ipv6_cidr_block                 = cidrsubnet(aws_vpc.main.ipv6_cidr_block, 8, 1)\n+  map_public_ip_on_launch         = true\n+  availability_zone               = data.aws_availability_zones.available.names[0]\n \n   tags = {\n     Name = \"main-subnet\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -14,9 +14,9 @@\n }\n \n locals {\n-  vpc_name             = \"${var.name_prefix}-vpc\"\n+  vpc_name              = \"${var.name_prefix}-vpc\"\n   internet_gateway_name = \"${var.name_prefix}-igw\"\n-  route_table_name     = \"${var.name_prefix}-rt\"\n+  route_table_name      = \"${var.name_prefix}-rt\"\n }\n \n variable \"aws_region\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

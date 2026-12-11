@@ -1,0 +1,215 @@
+{
+  "protocol_id": "phase4-cross-method-comparison-v1",
+  "status": "accepted_frozen_protocol_real_analysis_not_run",
+  "statistical_plan_provenance": "pre-specified experimental components with post-result family-aware formal paired analysis",
+  "evaluator_path": "scripts/compare_phase4_methods_v1.py",
+  "evaluator_sha256": "965f31c82bb5c48f7d1c03a7703804b10ba58db010ad2d6e502e1e8dc7e292fa",
+  "specification_path": "docs/phase4_cross_method_comparison_v1.md",
+  "specification_sha256": "b84d62a287e69f88ad77a7a0af172de129b2f0bf02d2ad7ea9e6986de04630e1",
+  "frozen_sources": [
+    {
+      "path": "results/main_baselines/severity_baseline_v1_scenario_metrics.csv",
+      "sha256": "939f9bf79741ea4b65ff954e2ea925c7ad2a76a62df52f84591c6208b33d5db7"
+    },
+    {
+      "path": "results/main_baselines/contextual_baseline_v1_scenario_metrics.csv",
+      "sha256": "9b36dee0b36173b85323a2088bc4ae7ec3d238351c5abc1e8629a84668006d5e"
+    },
+    {
+      "path": "results/main_ml/random_forest_v1_scenario_metrics.csv",
+      "sha256": "38c1b9a6596c5f58cae7444356190a88f2a085a1d4fd0abc7b4be2f3d0b8ff24"
+    },
+    {
+      "path": "results/main_benchmark/benchmark_v1.csv",
+      "sha256": "17dbbc2ac1b909f580b2b1a8a9f5bbf258f1b3ae5cb241227738a110aedcc29a"
+    },
+    {
+      "path": "results/main_benchmark/family_fold_manifest_v1.csv",
+      "sha256": "b426135b519add4ec80b339cab77ce191c5506d39e7932b043b9dddaf1b9788a"
+    },
+    {
+      "path": "results/main_baselines/severity_baseline_v1_acceptance.json",
+      "sha256": "1c1571c4f107ed08f01b3417620c2b95f2235d56fedce14ef955fd8a7af0eb00"
+    },
+    {
+      "path": "results/main_baselines/contextual_baseline_v1_acceptance.json",
+      "sha256": "c37c6ad6edec02ebaa6ef0d21cb608b119b4d56fdc288cdc05a1ea3a2817ab51"
+    },
+    {
+      "path": "results/main_ml/random_forest_v1_acceptance.json",
+      "sha256": "00b8fafba330d67105302fd6c19fe0585e980bd7a32289b6cb571d6dfa8b73da"
+    }
+  ],
+  "method_sources": {
+    "severity_only": "results/main_baselines/severity_baseline_v1_scenario_metrics.csv",
+    "contextual_rule": "results/main_baselines/contextual_baseline_v1_scenario_metrics.csv",
+    "rf_primary": "results/main_ml/random_forest_v1_scenario_metrics.csv",
+    "rf_context_only": "results/main_ml/random_forest_v1_scenario_metrics.csv"
+  },
+  "method_identities": {
+    "severity_only": {
+      "acceptance": "D-024",
+      "selector": null
+    },
+    "contextual_rule": {
+      "acceptance": "D-027",
+      "selector": {
+        "variant": "primary"
+      }
+    },
+    "rf_primary": {
+      "acceptance": "D-030",
+      "selector": {
+        "configuration_id": "rf_severity_context_v1"
+      }
+    },
+    "rf_context_only": {
+      "acceptance": "D-030",
+      "role": "secondary_controlled_ablation",
+      "selector": {
+        "configuration_id": "rf_context_only_v1"
+      }
+    }
+  },
+  "benchmark_path": "results/main_benchmark/benchmark_v1.csv",
+  "family_fold_manifest_path": "results/main_benchmark/family_fold_manifest_v1.csv",
+  "core_comparisons": [
+    [
+      "CORE-01",
+      "contextual_rule",
+      "severity_only",
+      "ndcg_at_3"
+    ],
+    [
+      "CORE-02",
+      "rf_primary",
+      "contextual_rule",
+      "ndcg_at_3"
+    ],
+    [
+      "CORE-03",
+      "rf_primary",
+      "severity_only",
+      "ndcg_at_3"
+    ]
+  ],
+  "secondary_comparisons": [
+    [
+      "CORE-01-ndcg_at_5",
+      "contextual_rule",
+      "severity_only",
+      "ndcg_at_5"
+    ],
+    [
+      "CORE-01-spearman_priority",
+      "contextual_rule",
+      "severity_only",
+      "spearman_priority"
+    ],
+    [
+      "CORE-02-ndcg_at_5",
+      "rf_primary",
+      "contextual_rule",
+      "ndcg_at_5"
+    ],
+    [
+      "CORE-02-spearman_priority",
+      "rf_primary",
+      "contextual_rule",
+      "spearman_priority"
+    ],
+    [
+      "CORE-03-ndcg_at_5",
+      "rf_primary",
+      "severity_only",
+      "ndcg_at_5"
+    ],
+    [
+      "CORE-03-spearman_priority",
+      "rf_primary",
+      "severity_only",
+      "spearman_priority"
+    ],
+    [
+      "ABLATION-01-ndcg_at_3",
+      "rf_context_only",
+      "severity_only",
+      "ndcg_at_3"
+    ],
+    [
+      "ABLATION-01-ndcg_at_5",
+      "rf_context_only",
+      "severity_only",
+      "ndcg_at_5"
+    ],
+    [
+      "ABLATION-01-spearman_priority",
+      "rf_context_only",
+      "severity_only",
+      "spearman_priority"
+    ],
+    [
+      "ABLATION-02-ndcg_at_3",
+      "rf_primary",
+      "rf_context_only",
+      "ndcg_at_3"
+    ],
+    [
+      "ABLATION-02-ndcg_at_5",
+      "rf_primary",
+      "rf_context_only",
+      "ndcg_at_5"
+    ],
+    [
+      "ABLATION-02-spearman_priority",
+      "rf_primary",
+      "rf_context_only",
+      "spearman_priority"
+    ]
+  ],
+  "parameters": {
+    "alpha": 0.05,
+    "win_tie_loss_tolerance": 1e-12,
+    "permutation_tolerance": 1e-12,
+    "bootstrap_seed": 20261007,
+    "bootstrap_replicates": 10000,
+    "bootstrap_ci": "percentile_95_numpy_linear",
+    "permutation": "complete_family_label_swap_two_sided"
+  },
+  "expected_pairwise_coverage": {
+    "ndcg_at_3": [
+      40,
+      10
+    ],
+    "ndcg_at_5": [
+      20,
+      7
+    ],
+    "spearman_with_severity": [
+      24,
+      7
+    ],
+    "spearman_without_severity": [
+      40,
+      10
+    ]
+  },
+  "output_paths": [
+    "results/main_analysis/cross_method_comparison_v1_paired.csv",
+    "results/main_analysis/cross_method_comparison_v1_family.csv",
+    "results/main_analysis/cross_method_comparison_v1_summary.json",
+    "results/main_analysis/cross_method_comparison_v1.sha256"
+  ],
+  "interpretation_limitations": [
+    "family-level exchangeability/sign symmetry is assumed, not design-based randomization",
+    "only 10 source families; 7 for NDCG@5 and severity-paired Spearman",
+    "bootstrap confidence interval is descriptive uncertainty only",
+    "controlled context is not verified deployed business state",
+    "AI-assisted researcher-adjudicated ground truth",
+    "D-018 rank-3/rank-4 relevance cutoff",
+    "formal statistical mechanics frozen after aggregate D-024/D-027/D-029 results were visible",
+    "no universal superiority, unseen-rule generalization, or causal risk claim"
+  ],
+  "synthetic_test_path": "scripts/test_compare_phase4_methods_v1.py",
+  "synthetic_test_sha256": "aaf2b4a877e9e0eeb22ad881173ba9de79a4751beb592b6c4d2bb26727a77e3d"
+}

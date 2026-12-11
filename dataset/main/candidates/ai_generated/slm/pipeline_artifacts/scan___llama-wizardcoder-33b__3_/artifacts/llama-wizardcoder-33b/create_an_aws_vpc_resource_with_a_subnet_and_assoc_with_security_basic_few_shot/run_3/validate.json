@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -4,7 +4,7 @@\n \n resource \"aws_vpc\" \"main\" {\n   cidr_block = var.vpc_cidr_block\n-  tags      = var.tags\n+  tags       = var.tags\n }\n \n resource \"aws_subnet\" \"main\" {\n@@ -15,9 +15,9 @@\n }\n \n resource \"aws_network_acl\" \"main\" {\n-  vpc_id = aws_vpc.main.id\n+  vpc_id     = aws_vpc.main.id\n   subnet_ids = [aws_subnet.main.id]\n-  tags      = var.tags\n+  tags       = var.tags\n \n   ingress {\n     protocol   = \"tcp\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 2, in provider \"aws\":\n   2:   region = var.region\n\nAn input variable with the name \"region\" has not been declared. This variable\ncan be declared with a variable \"region\" {} block.\n"
+  },
+  "plan": null
+}

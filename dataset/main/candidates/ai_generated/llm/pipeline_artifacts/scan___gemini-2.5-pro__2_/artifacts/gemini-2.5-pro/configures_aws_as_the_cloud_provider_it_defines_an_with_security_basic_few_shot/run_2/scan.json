@@ -1,0 +1,17 @@
+{
+  "skipped": false,
+  "checkov": {
+    "passed": false,
+    "command": "checkov -d /builds/security-iac/security-first-evaluation-of-text-to-terraform/artifacts/gemini-2.5-pro/configures_aws_as_the_cloud_provider_it_defines_an_with_security_basic_few_shot/run_2 --config-file /builds/security-iac/security-first-evaluation-of-text-to-terraform/policies/.checkov.yml --quiet",
+    "exit_code": 1,
+    "stdout": "terraform scan results:\n\nPassed checks: 54, Failed checks: 4, Skipped checks: 0\n\nCheck: CKV_AWS_338: \"Ensure CloudWatch log groups retains logs for at least 1 year\"\n\tFAILED for resource: aws_cloudwatch_log_group.vpc_flow_logs\n\tFile: /main.tf:70-76\n\tGuide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-338\nCheck: CKV2_AWS_12: \"Ensure the default security group of every VPC restricts all traffic\"\n\tFAILED for resource: aws_vpc.main\n\tFile: /main.tf:56-64\n\tGuide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-4\nCheck: CKV2_AWS_64: \"Ensure KMS key Policy is defined\"\n\tFAILED for resource: aws_kms_key.log_encryption_key\n\tFile: /main.tf:39-45\n\tGuide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-2-64\nCheck: CKV2_AWS_1: \"Ensure that all NACL are attached to subnets\"\n\tFAILED for resource: aws_network_acl.main\n\tFile: /main.tf:140-146\n\tGuide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-all-nacl-are-attached-to-subnets\n\n",
+    "stderr": ""
+  },
+  "trivy": {
+    "passed": true,
+    "command": "trivy config . --exit-code 1 --severity CRITICAL,HIGH,MEDIUM --format table",
+    "exit_code": 0,
+    "stdout": "\nReport Summary\n\n┌────────┬───────────┬───────────────────┐\n│ Target │   Type    │ Misconfigurations │\n├────────┼───────────┼───────────────────┤\n│ .      │ terraform │         0         │\n└────────┴───────────┴───────────────────┘\nLegend:\n- '-': Not scanned\n- '0': Clean (no security findings detected)\n\n",
+    "stderr": "2026-05-08T22:02:52Z\tINFO\t[misconfig] Misconfiguration scanning is enabled\n2026-05-08T22:02:52Z\tINFO\t[checks-client] Using existing checks from cache\tpath=\"/root/.cache/trivy/policy/content\"\n2026-05-08T22:02:53Z\tINFO\t[terraform scanner] Scanning root module\tfile_path=\".\"\n2026-05-08T22:02:53Z\tINFO\tDetected config files\tnum=1\n\n📣 \u001b[34mNotices:\u001b[0m\n  - Version 0.70.0 of Trivy is now available, current version is 0.69.3\n\nTo suppress version checks, run Trivy scans with the --skip-version-check flag\n\n"
+  }
+}

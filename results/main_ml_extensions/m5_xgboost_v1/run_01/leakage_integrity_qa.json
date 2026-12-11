@@ -1,0 +1,37 @@
+{
+  "frozen_sources": {
+    "checked": 1160,
+    "mismatch_count": 0
+  },
+  "protocol": {
+    "checked": 9,
+    "mismatch_count": 0,
+    "manifest_sha256": "cc0ed722b89a471808dac59416600693b261618c80ba2393a2560151c01b6395"
+  },
+  "population": {
+    "findings": 300,
+    "scenarios": 40,
+    "families": 10
+  },
+  "runtime_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0"
+  },
+  "oof_coverage": 300,
+  "missing_predictions": 0,
+  "duplicate_predictions": 0,
+  "nonfinite_predictions": 0,
+  "family_leakage": 0,
+  "source_overlap": 0,
+  "logical_predictors": 13,
+  "encoded_predictors": 47,
+  "identical_m3_population": true,
+  "frozen_sources_after": {
+    "checked": 1160,
+    "mismatch_count": 0
+  }
+}

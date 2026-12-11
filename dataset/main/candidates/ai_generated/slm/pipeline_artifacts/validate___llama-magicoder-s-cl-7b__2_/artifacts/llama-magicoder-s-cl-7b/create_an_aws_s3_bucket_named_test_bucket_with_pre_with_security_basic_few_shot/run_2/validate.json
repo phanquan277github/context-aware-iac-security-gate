@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.secure_bucket,\n  on main.tf line 7, in resource \"aws_s3_bucket\" \"secure_bucket\":\n   7: resource \"aws_s3_bucket\" \"secure_bucket\" {\n\nlifecycle_rule is deprecated. Use the aws_s3_bucket_lifecycle_configuration\nresource instead.\n\n(and 2 more similar warnings elsewhere)\n",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 43, in resource \"aws_s3_bucket_logging\" \"secure_bucket\":\n  43:   target_bucket = var.logging_bucket_id\n\nAn input variable with the name \"logging_bucket_id\" has not been declared.\nThis variable can be declared with a variable \"logging_bucket_id\" {} block.\n"
+  },
+  "plan": null
+}

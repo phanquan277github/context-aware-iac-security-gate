@@ -1,0 +1,53 @@
+{
+  "status_counts": {
+    "PASS": 33,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_RUN": 0
+  },
+  "covered_rules": [
+    "CKV2_AWS_11",
+    "CKV2_AWS_6",
+    "CKV_AWS_117",
+    "CKV_AWS_130",
+    "CKV_AWS_145",
+    "CKV_AWS_260",
+    "CKV_AWS_290",
+    "CKV_AWS_355",
+    "CKV_AWS_38",
+    "CKV_AWS_382"
+  ],
+  "detected_rules": [
+    "CKV2_AWS_11",
+    "CKV2_AWS_6",
+    "CKV_AWS_117",
+    "CKV_AWS_130",
+    "CKV_AWS_145",
+    "CKV_AWS_260",
+    "CKV_AWS_290",
+    "CKV_AWS_355",
+    "CKV_AWS_38",
+    "CKV_AWS_382"
+  ],
+  "context_profiles_verified": 8,
+  "context_invariance_pass": true,
+  "stability": [
+    {
+      "case_id": "STABLE-MIXED",
+      "status": "PASS"
+    },
+    {
+      "case_id": "STABLE-REG",
+      "status": "PASS"
+    }
+  ],
+  "gate_states": [
+    "ERROR",
+    "PASS",
+    "REVIEW"
+  ],
+  "unscorable_observed": true,
+  "regression_pass": true,
+  "problems": [],
+  "all_required_criteria_pass": true
+}

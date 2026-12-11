@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-magicoder-s-cl-7b",
+  "provider": "local",
+  "model_name": "magicoder-s-cl-7b",
+  "scenario_id": "create_a_terraform_configuration_for_an_aws_enviro_without_security_few_shot",
+  "scenario_name": "Create A Terraform Configuration For An Aws Enviro — without security (few_shot)",
+  "run": 1,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1126,
+    "completion_tokens": 544
+  },
+  "api_latency_s": 158.909,
+  "extraction_info": {
+    "method": "fallback_raw",
+    "fence_count": 0,
+    "had_leak": false,
+    "warning": "no_fence_found — raw text used as terraform, results may be invalid"
+  }
+}

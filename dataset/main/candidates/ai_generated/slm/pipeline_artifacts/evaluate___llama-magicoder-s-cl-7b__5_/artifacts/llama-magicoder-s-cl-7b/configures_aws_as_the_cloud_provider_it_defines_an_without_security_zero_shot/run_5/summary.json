@@ -1,0 +1,26 @@
+{
+  "model_id": "llama-magicoder-s-cl-7b",
+  "provider": "local",
+  "model_name": "magicoder-s-cl-7b",
+  "scenario_id": "configures_aws_as_the_cloud_provider_it_defines_an_without_security_zero_shot",
+  "scenario_name": "Configures Aws As The Cloud Provider It Defines An — without security (zero_shot)",
+  "run": 5,
+  "terraform_file": "artifacts/llama-magicoder-s-cl-7b/configures_aws_as_the_cloud_provider_it_defines_an_without_security_zero_shot/run_5/main.tf",
+  "fmt_passed": false,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 20.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 559,
+    "completion_tokens": 597
+  },
+  "api_latency_s": 127.1771
+}

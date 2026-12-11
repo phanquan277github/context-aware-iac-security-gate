@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "create_a_s3_bucket_and_a_second_s3_bucket_then_cre_without_security_few_shot",
+  "scenario_name": "Create A S3 Bucket And A Second S3 Bucket Then Cre — without security (few_shot)",
+  "run": 5,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1068,
+    "completion_tokens": 513
+  },
+  "api_latency_s": 249.0087,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 2,
+    "had_leak": false,
+    "warning": "multiple_fences:2 — largest block selected"
+  }
+}

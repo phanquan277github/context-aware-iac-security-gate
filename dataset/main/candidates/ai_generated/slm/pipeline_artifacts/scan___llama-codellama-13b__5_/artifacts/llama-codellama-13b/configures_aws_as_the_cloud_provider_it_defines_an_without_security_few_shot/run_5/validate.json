@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -20,21 +20,21 @@\n }\n \n resource \"aws_subnet\" \"public-a\" {\n-  cidr_block = \"10.0.1.0/24\"\n-  vpc_id     = aws_vpc.main.id\n+  cidr_block        = \"10.0.1.0/24\"\n+  vpc_id            = aws_vpc.main.id\n   availability_zone = \"us-east-1a\"\n   tags = {\n-    Name = \"subnet-public-a\"\n+    Name    = \"subnet-public-a\"\n     Project = \"main-project\"\n   }\n }\n \n resource \"aws_subnet\" \"public-b\" {\n-  cidr_block = \"10.0.2.0/24\"\n-  vpc_id     = aws_vpc.main.id\n+  cidr_block        = \"10.0.2.0/24\"\n+  vpc_id            = aws_vpc.main.id\n   availability_zone = \"us-east-1b\"\n   tags = {\n-    Name = \"subnet-public-b\"\n+    Name    = \"subnet-public-b\"\n     Project = \"main-project\"\n   }\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

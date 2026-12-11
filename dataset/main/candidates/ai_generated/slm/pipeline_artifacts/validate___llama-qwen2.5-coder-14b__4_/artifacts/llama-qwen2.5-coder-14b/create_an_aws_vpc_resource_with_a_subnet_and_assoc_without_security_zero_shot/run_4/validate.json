@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 65, in resource \"aws_network_acl_rule\" \"allow_all_inbound\":\n  65: resource \"aws_network_acl_rule\" \"allow_all_inbound\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 73, in resource \"aws_network_acl_rule\" \"allow_all_inbound\":\n  73:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n\nError: Missing required argument\n\n  on main.tf line 76, in resource \"aws_network_acl_rule\" \"allow_all_outbound\":\n  76: resource \"aws_network_acl_rule\" \"allow_all_outbound\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 84, in resource \"aws_network_acl_rule\" \"allow_all_outbound\":\n  84:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n"
+  },
+  "plan": null
+}

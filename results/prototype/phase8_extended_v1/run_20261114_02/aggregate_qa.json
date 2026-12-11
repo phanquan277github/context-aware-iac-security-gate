@@ -1,0 +1,30 @@
+{
+  "status_counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_RUN": 31
+  },
+  "covered_rules": [
+    "CKV2_AWS_6",
+    "CKV_AWS_145",
+    "CKV_AWS_290",
+    "CKV_AWS_355"
+  ],
+  "detected_rules": [
+    "CKV2_AWS_6",
+    "CKV_AWS_145",
+    "CKV_AWS_290",
+    "CKV_AWS_355"
+  ],
+  "context_profiles_verified": 0,
+  "context_invariance_pass": false,
+  "stability": [],
+  "gate_states": [
+    "REVIEW"
+  ],
+  "unscorable_observed": false,
+  "regression_pass": false,
+  "problems": [],
+  "all_required_criteria_pass": false
+}

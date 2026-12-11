@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.test-bucket,\n  on main.tf line 2, in resource \"aws_s3_bucket\" \"test-bucket\":\n   2: resource \"aws_s3_bucket\" \"test-bucket\" {\n\nserver_side_encryption_configuration is deprecated. Use the\naws_s3_bucket_server_side_encryption_configuration resource instead.\n\n(and 2 more similar warnings elsewhere)\n\nWarning: Deprecated Resource\n\n  with aws_s3_bucket_object.preventive-destruction,\n  on main.tf line 16, in resource \"aws_s3_bucket_object\" \"preventive-destruction\":\n  16: resource \"aws_s3_bucket_object\" \"preventive-destruction\" {\n\nuse the aws_s3_object resource instead\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

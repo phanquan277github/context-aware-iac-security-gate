@@ -1,0 +1,95 @@
+{
+  "experiment_id": "m5-xgboost-full-context-v1",
+  "comparison": "M5 - accepted M3",
+  "source": "new extension; frozen D-033 unchanged",
+  "holm_family": [
+    "ndcg_at_3",
+    "ndcg_at_5",
+    "spearman_priority"
+  ],
+  "holm_family_size": 3,
+  "permutation_unit": "source family",
+  "statistic": "scenario macro A-B",
+  "bootstrap": {
+    "seed": 20261007,
+    "replicates": 10000,
+    "unit": "family with full duplication",
+    "method": "linear",
+    "role": "descriptive only"
+  },
+  "assumptions": [
+    "family sign symmetry/exchangeability",
+    "families treated as independent clusters"
+  ],
+  "analyses": {
+    "ndcg_at_3": {
+      "role": "primary",
+      "scenarios": 40,
+      "families": 10,
+      "excluded_scenarios": 0,
+      "m5_paired_mean": 0.750206229410254,
+      "m3_paired_mean": 0.726061026196233,
+      "delta_macro": 0.024145203214020944,
+      "median_delta": 0.0,
+      "wins": 7,
+      "ties": 29,
+      "losses": 4,
+      "win_rate_all": 0.175,
+      "win_rate_decisive": 0.6363636363636364,
+      "raw_p": 0.3515625,
+      "permutation_assignments": 1024,
+      "bootstrap_95_ci": [
+        -0.019981475826611955,
+        0.08023975234027217
+      ],
+      "holm_p": 0.703125,
+      "reject_at_alpha_0_05": false
+    },
+    "ndcg_at_5": {
+      "role": "secondary_exploratory",
+      "scenarios": 20,
+      "families": 7,
+      "excluded_scenarios": 20,
+      "m5_paired_mean": 0.7140123641244194,
+      "m3_paired_mean": 0.6737746053377667,
+      "delta_macro": 0.04023775878665277,
+      "median_delta": 0.0,
+      "wins": 6,
+      "ties": 11,
+      "losses": 3,
+      "win_rate_all": 0.3,
+      "win_rate_decisive": 0.6666666666666666,
+      "raw_p": 0.5,
+      "permutation_assignments": 128,
+      "bootstrap_95_ci": [
+        -0.024302924453545777,
+        0.16841714413536973
+      ],
+      "holm_p": 0.703125,
+      "reject_at_alpha_0_05": false
+    },
+    "spearman_priority": {
+      "role": "secondary_exploratory",
+      "scenarios": 40,
+      "families": 10,
+      "excluded_scenarios": 0,
+      "m5_paired_mean": 0.6129464012055973,
+      "m3_paired_mean": 0.547934783535613,
+      "delta_macro": 0.06501161766998434,
+      "median_delta": 0.0,
+      "wins": 10,
+      "ties": 25,
+      "losses": 5,
+      "win_rate_all": 0.25,
+      "win_rate_decisive": 0.6666666666666666,
+      "raw_p": 0.177734375,
+      "permutation_assignments": 1024,
+      "bootstrap_95_ci": [
+        -0.016308681453595472,
+        0.1641254724885807
+      ],
+      "holm_p": 0.533203125,
+      "reject_at_alpha_0_05": false
+    }
+  }
+}

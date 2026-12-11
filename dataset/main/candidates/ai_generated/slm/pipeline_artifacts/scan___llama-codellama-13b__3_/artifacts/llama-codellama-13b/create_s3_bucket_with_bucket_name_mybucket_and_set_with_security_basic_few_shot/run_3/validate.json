@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 2, in resource \"aws_s3_bucket_public_access_block\" \"example\":\n   2:   bucket = aws_s3_bucket.example.id\n\nA managed resource \"aws_s3_bucket\" \"example\" has not been declared in the\nroot module.\n"
+  },
+  "plan": null
+}

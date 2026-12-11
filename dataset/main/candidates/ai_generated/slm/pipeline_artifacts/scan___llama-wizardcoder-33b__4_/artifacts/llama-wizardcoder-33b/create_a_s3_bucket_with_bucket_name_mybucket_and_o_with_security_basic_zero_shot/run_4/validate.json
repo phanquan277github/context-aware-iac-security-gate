@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -37,7 +37,7 @@\n \n   rule {\n     default_retention {\n-      mode = \"COMPLIANCE\"\n+      mode  = \"COMPLIANCE\"\n       years = 3\n     }\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 2, in provider \"aws\":\n   2:   version = \"~> 2.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n",
+    "stderr": "\nError: Invalid resource type\n\n  on main.tf line 24, in resource \"aws_s3_bucket_server_side_encryption_configuration\" \"mybucket\":\n  24: resource \"aws_s3_bucket_server_side_encryption_configuration\" \"mybucket\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_s3_bucket_server_side_encryption_configuration\".\n\nError: Invalid resource type\n\n  on main.tf line 35, in resource \"aws_s3_bucket_object_lock_configuration\" \"mybucket\":\n  35: resource \"aws_s3_bucket_object_lock_configuration\" \"mybucket\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_s3_bucket_object_lock_configuration\".\n"
+  },
+  "plan": null
+}

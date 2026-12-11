@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Cycle: data.aws_iam_policy_document.vpc_flow_logs_key_policy, aws_kms_key.vpc_flow_logs_key, aws_cloudwatch_log_group.vpc_flow_logs\n\n"
+  },
+  "plan": null
+}

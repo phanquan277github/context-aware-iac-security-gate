@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -24,7 +24,7 @@\n       days = 30\n     }\n     noncurrent_version_transition {\n-      days    = 30\n+      days          = 30\n       storage_class = \"STANDARD_IA\"\n     }\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 21, in resource \"aws_s3_bucket\" \"test_bucket\":\n  21:   lifecycle_rule {\n\nThe argument \"enabled\" is required, but no definition was found.\n"
+  },
+  "plan": null
+}

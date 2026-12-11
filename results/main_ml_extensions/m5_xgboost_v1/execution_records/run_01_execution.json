@@ -1,0 +1,14 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/evaluate_xgboost_v1.py",
+    "--run-real",
+    "--output",
+    "results/main_ml_extensions/m5_xgboost_v1/run_01"
+  ],
+  "started_at_utc": "2026-11-17T14:58:26.286475+00:00",
+  "ended_at_utc": "2026-11-17T14:58:28.322907+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 2.036394356000528
+}

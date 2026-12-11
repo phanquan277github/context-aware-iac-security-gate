@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -3,9 +3,9 @@\n }\n \n resource \"aws_kms_key\" \"example_key\" {\n-  description = \"Example KMS Key for S3 Encryption\"\n+  description             = \"Example KMS Key for S3 Encryption\"\n   deletion_window_in_days = 30\n-  enable_key_rotation = true\n+  enable_key_rotation     = true\n }\n \n resource \"aws_s3_bucket\" \"example_bucket\" {\n@@ -15,7 +15,7 @@\n   server_side_encryption_configuration {\n     rule {\n       apply_server_side_encryption_by_default {\n-        sse_algorithm = \"aws:kms\"\n+        sse_algorithm     = \"aws:kms\"\n         kms_master_key_id = aws_kms_key.example_key.arn\n       }\n     }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "\nInitializing provider plugins...\n- Finding latest version of hashicorp/aws...\n- Installing hashicorp/aws v6.44.0...\n",
+    "stderr": "\nError: Failed to install provider\n\nError while installing hashicorp/aws v6.44.0: write\n/tmp/terraform-provider3793901051: no space left on device\n\n"
+  },
+  "plan": null
+}

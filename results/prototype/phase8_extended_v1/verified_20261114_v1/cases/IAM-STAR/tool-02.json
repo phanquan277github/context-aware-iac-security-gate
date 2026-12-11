@@ -1,0 +1,9 @@
+{
+  "returncode": 0,
+  "stdout": "3.3.17\n",
+  "stderr": "",
+  "command": [
+    "/home/phanquan277/projects/context-aware-iac-security-gate/.venv/bin/checkov",
+    "--version"
+  ]
+}

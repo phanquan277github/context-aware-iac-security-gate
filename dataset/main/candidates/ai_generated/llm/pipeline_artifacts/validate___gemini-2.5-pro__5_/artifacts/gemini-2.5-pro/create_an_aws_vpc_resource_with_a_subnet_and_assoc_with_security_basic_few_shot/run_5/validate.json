@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -55,8 +55,8 @@\n # CloudWatch Log Group to store VPC Flow Logs\n resource \"aws_cloudwatch_log_group\" \"vpc_flow_logs\" {\n   name              = \"/aws/vpc/${var.environment}-flow-logs\"\n-  retention_in_days = 90                             # Security Best Practice: Retain logs for a defined period\n-  kms_key_id        = aws_kms_key.flow_logs_key.arn  # Security Best Practice: Encrypt logs at rest\n+  retention_in_days = 90                            # Security Best Practice: Retain logs for a defined period\n+  kms_key_id        = aws_kms_key.flow_logs_key.arn # Security Best Practice: Encrypt logs at rest\n   tags              = var.common_tags\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 145, in resource \"aws_network_acl\" \"main\":\n 145:     rule_number = 100\n\nAn argument named \"rule_number\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 155, in resource \"aws_network_acl\" \"main\":\n 155:     rule_number = 65535 # Last rule evaluated\n\nAn argument named \"rule_number\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 165, in resource \"aws_network_acl\" \"main\":\n 165:     rule_number = 100\n\nAn argument named \"rule_number\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 175, in resource \"aws_network_acl\" \"main\":\n 175:     rule_number = 65535 # Last rule evaluated\n\nAn argument named \"rule_number\" is not expected here.\n"
+  },
+  "plan": null
+}

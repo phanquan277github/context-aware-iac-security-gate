@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -94,10 +94,10 @@\n }\n \n resource \"aws_flow_log\" \"vpc_flow_logs\" {\n-  vpc_id      = aws_vpc.main.id\n+  vpc_id               = aws_vpc.main.id\n   log_destination_type = \"s3\"\n-  log_destination = \"arn:aws:s3:::my-vpc-flow-logs-bucket\"\n-  traffic_type  = \"ALL\"\n+  log_destination      = \"arn:aws:s3:::my-vpc-flow-logs-bucket\"\n+  traffic_type         = \"ALL\"\n \n   tags = {\n     Name = \"VPCFlowLogs\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 80, in resource \"aws_eip\" \"nat\":\n  80:   vpc = true\n\nAn argument named \"vpc\" is not expected here.\n"
+  },
+  "plan": null
+}

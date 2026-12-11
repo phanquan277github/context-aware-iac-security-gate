@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "establishes_a_vpc_peering_connection_between_two_a_with_security_basic_zero_shot",
+  "scenario_name": "Establishes A Vpc Peering Connection Between Two A — with security basic (zero_shot)",
+  "run": 4,
+  "finish_reason": "length",
+  "usage": {
+    "prompt_tokens": 607,
+    "completion_tokens": 3489
+  },
+  "api_latency_s": 1045.9757,
+  "extraction_info": {
+    "method": "fallback_raw",
+    "fence_count": 0,
+    "had_leak": false,
+    "warning": "no_fence_found — raw text used as terraform, results may be invalid"
+  }
+}

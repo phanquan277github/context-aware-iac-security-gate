@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 6, in resource \"aws_s3_bucket\" \"cloudgoat\":\n   6:   bucket = \"cloudgoat${var.bucket_suffix}\"\n\nAn input variable with the name \"bucket_suffix\" has not been declared. This\nvariable can be declared with a variable \"bucket_suffix\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 28, in resource \"aws_s3_bucket\" \"web\":\n  28:   bucket = \"web${var.bucket_suffix}\"\n\nAn input variable with the name \"bucket_suffix\" has not been declared. This\nvariable can be declared with a variable \"bucket_suffix\" {} block.\n"
+  },
+  "plan": null
+}

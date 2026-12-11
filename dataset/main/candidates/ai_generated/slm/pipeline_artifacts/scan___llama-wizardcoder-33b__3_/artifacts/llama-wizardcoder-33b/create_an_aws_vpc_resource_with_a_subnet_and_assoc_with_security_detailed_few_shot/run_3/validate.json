@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Invalid resource type\n\n  on main.tf line 25, in resource \"aws_network_acls\" \"example\":\n  25: resource \"aws_network_acls\" \"example\" {\n\nThe provider hashicorp/aws does not support resource type \"aws_network_acls\".\n\nDid you intend to use the data source \"aws_network_acls\"? If so, declare this\nusing a \"data\" block instead of a \"resource\" block.\n"
+  },
+  "plan": null
+}

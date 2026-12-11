@@ -1,0 +1,20 @@
+{
+  "model_id": "claude-opus-4-5",
+  "provider": "anthropic",
+  "model_name": "claude-opus-4-5",
+  "scenario_id": "create_a_s3_bucket_and_a_second_s3_bucket_then_cre_without_security_few_shot",
+  "scenario_name": "Create A S3 Bucket And A Second S3 Bucket Then Cre — without security (few_shot)",
+  "run": 1,
+  "finish_reason": "end_turn",
+  "usage": {
+    "input_tokens": 992,
+    "output_tokens": 699
+  },
+  "api_latency_s": 7.3781,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

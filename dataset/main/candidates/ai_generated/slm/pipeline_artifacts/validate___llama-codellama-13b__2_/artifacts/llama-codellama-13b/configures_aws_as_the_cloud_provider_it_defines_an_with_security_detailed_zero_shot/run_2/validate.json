@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -4,22 +4,22 @@\n \n resource \"aws_network_acl_rule\" \"ingress\" {\n   network_acl_id = aws_network_acl.this.id\n-  rule_number = 100\n-  egress = false\n-  protocol = \"tcp\"\n-  rule_action = \"allow\"\n-  cidr_block = \"10.3.0.0/18\"\n-  from_port = 80\n-  to_port = 80\n+  rule_number    = 100\n+  egress         = false\n+  protocol       = \"tcp\"\n+  rule_action    = \"allow\"\n+  cidr_block     = \"10.3.0.0/18\"\n+  from_port      = 80\n+  to_port        = 80\n }\n \n resource \"aws_network_acl_rule\" \"egress\" {\n   network_acl_id = aws_network_acl.this.id\n-  rule_number = 101\n-  egress = true\n-  protocol = \"tcp\"\n-  rule_action = \"allow\"\n-  cidr_block = \"10.3.0.0/18\"\n-  from_port = 443\n-  to_port = 443\n+  rule_number    = 101\n+  egress         = true\n+  protocol       = \"tcp\"\n+  rule_action    = \"allow\"\n+  cidr_block     = \"10.3.0.0/18\"\n+  from_port      = 443\n+  to_port        = 443\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 2, in resource \"aws_network_acl\" \"this\":\n   2:   vpc_id = aws_vpc.this.id\n\nA managed resource \"aws_vpc\" \"this\" has not been declared in the root module.\n"
+  },
+  "plan": null
+}

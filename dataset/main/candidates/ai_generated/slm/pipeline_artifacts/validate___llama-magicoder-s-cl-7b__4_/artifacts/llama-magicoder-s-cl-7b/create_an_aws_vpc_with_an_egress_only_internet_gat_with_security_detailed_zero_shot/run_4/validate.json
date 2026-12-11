@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -14,7 +14,7 @@\n }\n \n resource \"aws_internet_gateway\" \"main\" {\n-  vpc_id = \"${aws_vpc.main.id}\"\n+  vpc_id = aws_vpc.main.id\n \n   tags {\n     Name = \"main\"\n@@ -22,9 +22,9 @@\n }\n \n resource \"aws_egress_only_internet_gateway\" \"example\" {\n-  vpc_id = \"${aws_vpc.main.id}\"\n+  vpc_id = aws_vpc.main.id\n }\n \n output \"internet_gateway_id\" {\n-  value = \"${aws_egress_only_internet_gateway.example.id}\"\n+  value = aws_egress_only_internet_gateway.example.id\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 11, in resource \"aws_vpc\" \"main\":\n  11:   tags {\n\nBlocks of type \"tags\" are not expected here. Did you mean to define argument\n\"tags\"? If so, use the equals sign to assign it a value.\n"
+  },
+  "plan": null
+}

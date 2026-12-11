@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.example_logs,\n  on main.tf line 29, in resource \"aws_s3_bucket\" \"example_logs\":\n  29:   acl    = \"log-delivery-write\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 7, in resource \"aws_s3_bucket\" \"example\":\n   7:         kms_master_key_id = aws_kms_key.example.arn\n\nA managed resource \"aws_kms_key\" \"example\" has not been declared in the root\nmodule.\n"
+  },
+  "plan": null
+}

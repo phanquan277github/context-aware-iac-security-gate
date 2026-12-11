@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.mybucket,\n  on main.tf line 5, in resource \"aws_s3_bucket\" \"mybucket\":\n   5: resource \"aws_s3_bucket\" \"mybucket\" {\n\nversioning is deprecated. Use the aws_s3_bucket_versioning resource instead.\n\n(and 2 more similar warnings elsewhere)\n",
+    "stderr": "\nError: Invalid resource type\n\n  on main.tf line 49, in resource \"aws_s3_object_lock_configuration\" \"mybucket\":\n  49: resource \"aws_s3_object_lock_configuration\" \"mybucket\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_s3_object_lock_configuration\".\n"
+  },
+  "plan": null
+}

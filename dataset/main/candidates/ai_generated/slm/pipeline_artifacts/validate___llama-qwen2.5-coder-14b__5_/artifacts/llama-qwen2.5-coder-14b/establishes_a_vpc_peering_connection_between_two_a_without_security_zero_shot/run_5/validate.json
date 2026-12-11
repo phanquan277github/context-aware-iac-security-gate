@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -9,7 +9,7 @@\n }\n \n provider \"aws\" {\n-  region = \"us-west-2\"  # Configure your desired AWS region\n+  region = \"us-west-2\" # Configure your desired AWS region\n }\n \n variable \"vpc_peer_name\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

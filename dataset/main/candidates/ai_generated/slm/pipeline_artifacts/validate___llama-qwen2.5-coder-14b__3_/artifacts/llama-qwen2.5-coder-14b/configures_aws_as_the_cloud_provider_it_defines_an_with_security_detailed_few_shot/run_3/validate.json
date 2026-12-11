@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -9,9 +9,9 @@\n }\n \n resource \"aws_network_acl\" \"example_network_acl\" {\n-  vpc_id      = aws_vpc.example_vpc.id\n-  is_default  = false\n-  subnet_ids  = [aws_subnet.example_subnet.id]  # Ensure to define and link the subnet\n+  vpc_id     = aws_vpc.example_vpc.id\n+  is_default = false\n+  subnet_ids = [aws_subnet.example_subnet.id] # Ensure to define and link the subnet\n }\n \n resource \"aws_network_acl_rule\" \"ingress_http\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 14, in resource \"aws_network_acl\" \"example_network_acl\":\n  14:   subnet_ids  = [aws_subnet.example_subnet.id]  # Ensure to define and link the subnet\n\nA managed resource \"aws_subnet\" \"example_subnet\" has not been declared in the\nroot module.\n"
+  },
+  "plan": null
+}

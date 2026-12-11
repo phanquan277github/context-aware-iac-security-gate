@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mArgument or block definition required\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 24:\n\u001b[31m│\u001b[0m \u001b[0m  24: \u001b[4m<\u001b[0m|im_end|>\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mAn argument or block definition is required here.\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mUnsupported operator\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 24:\n\u001b[31m│\u001b[0m \u001b[0m  24: <\u001b[4m|\u001b[0mim_end|>\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mBitwise operators are not supported. Did you mean boolean OR (\"||\")?\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mUnsupported operator\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 24:\n\u001b[31m│\u001b[0m \u001b[0m  24: <|im_end\u001b[4m|\u001b[0m>\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mBitwise operators are not supported. Did you mean boolean OR (\"||\")?\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n"
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\nError: Argument or block definition required\n\n  on main.tf line 24:\n  24: <|im_end|>\n\nAn argument or block definition is required here.\n\n\nError: Unsupported operator\n\n  on main.tf line 24:\n  24: <|im_end|>\n\nBitwise operators are not supported. Did you mean boolean OR (\"||\")?\n\n\nError: Unsupported operator\n\n  on main.tf line 24:\n  24: <|im_end|>\n\nBitwise operators are not supported. Did you mean boolean OR (\"||\")?\n\n"
+  },
+  "plan": null
+}

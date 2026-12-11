@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-qwen2.5-coder-14b",
+  "provider": "local",
+  "model_name": "qwen2.5-coder-14b-q4_k_m.gguf",
+  "scenario_id": "create_s3_bucket_with_bucket_name_mybucket_and_set_with_security_basic_few_shot",
+  "scenario_name": "Create S3 Bucket With Bucket Name Mybucket And Set — with security basic (few_shot)",
+  "run": 4,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 782,
+    "completion_tokens": 139
+  },
+  "api_latency_s": 51.9029,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

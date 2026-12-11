@@ -1,0 +1,46 @@
+{
+  "model_id": "llama-magicoder-s-cl-7b",
+  "provider": "local",
+  "model_name": "magicoder-s-cl-7b",
+  "scenario_id": "create_an_aws_vpc_with_an_egress_only_internet_gat_with_security_basic_few_shot",
+  "scenario_name": "Create An Aws Vpc With An Egress Only Internet Gat — with security basic (few_shot)",
+  "run": 4,
+  "terraform_file": "artifacts/llama-magicoder-s-cl-7b/create_an_aws_vpc_with_an_egress_only_internet_gat_with_security_basic_few_shot/run_4/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 0,
+      "failed": 2,
+      "failed_checks": [
+        {
+          "id": "CKV2_AWS_11",
+          "description": "Ensure VPC flow logging is enabled in all VPCs"
+        },
+        {
+          "id": "CKV2_AWS_12",
+          "description": "Ensure the default security group of every VPC restricts all traffic"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 66.67,
+  "overall_status": "warning",
+  "usage": {
+    "prompt_tokens": 984,
+    "completion_tokens": 281
+  },
+  "api_latency_s": 102.9549
+}

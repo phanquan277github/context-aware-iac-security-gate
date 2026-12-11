@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported attribute\n\n  on main.tf line 44, in resource \"aws_kms_key\" \"log_encryption_key\":\n  44:           Service = \"logs.${data.aws_caller_identity.current.partition}.amazonaws.com\"\n\nThis object has no argument, nested block, or exported attribute named\n\"partition\".\n\nError: Unsupported attribute\n\n  on main.tf line 56, in resource \"aws_kms_key\" \"log_encryption_key\":\n  56:             \"kms:EncryptionContext:aws:logs:arn\" = \"arn:${data.aws_caller_identity.current.partition}:logs:${provider.aws.region}:${data.aws_caller_identity.current.account_id}:log-group:*\"\n\nThis object has no argument, nested block, or exported attribute named\n\"partition\".\n\nError: Reference to undeclared resource\n\n  on main.tf line 56, in resource \"aws_kms_key\" \"log_encryption_key\":\n  56:             \"kms:EncryptionContext:aws:logs:arn\" = \"arn:${data.aws_caller_identity.current.partition}:logs:${provider.aws.region}:${data.aws_caller_identity.current.account_id}:log-group:*\"\n\nA managed resource \"provider\" \"aws\" has not been declared in the root module.\n"
+  },
+  "plan": null
+}

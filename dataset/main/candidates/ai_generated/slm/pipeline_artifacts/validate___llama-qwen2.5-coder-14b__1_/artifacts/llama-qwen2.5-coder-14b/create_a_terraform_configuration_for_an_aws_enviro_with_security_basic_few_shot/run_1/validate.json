@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -11,7 +11,7 @@\n \n data \"aws_iam_policy_document\" \"kms_policy\" {\n   statement {\n-    sid = \"Enable IAM User Permissions\"\n+    sid    = \"Enable IAM User Permissions\"\n     effect = \"Allow\"\n     principals {\n       type        = \"AWS\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 2, in provider \"aws\":\n   2:   region = var.aws_region\n\nAn input variable with the name \"aws_region\" has not been declared. This\nvariable can be declared with a variable \"aws_region\" {} block.\n"
+  },
+  "plan": null
+}

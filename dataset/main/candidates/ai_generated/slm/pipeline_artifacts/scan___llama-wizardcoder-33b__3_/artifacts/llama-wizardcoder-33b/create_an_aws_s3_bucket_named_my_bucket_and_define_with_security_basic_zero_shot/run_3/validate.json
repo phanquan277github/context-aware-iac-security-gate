@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -40,15 +40,15 @@\n   bucket = aws_s3_bucket.my_bucket.id\n \n   policy = jsonencode({\n-    Id = \"DenyAccessFromIP\"\n+    Id      = \"DenyAccessFromIP\"\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Sid = \"IPDeny\"\n-        Effect = \"Deny\"\n+        Sid       = \"IPDeny\"\n+        Effect    = \"Deny\"\n         Principal = \"*\"\n-        Action = \"s3:*\"\n-        Resource = [\"${aws_s3_bucket.my_bucket.arn}/*\"]\n+        Action    = \"s3:*\"\n+        Resource  = [\"${aws_s3_bucket.my_bucket.arn}/*\"]\n         Condition = {\n           IpAddress = {\n             \"aws:SourceIp\" = [\"1.2.3.4\"] // replace with your IP\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.my_bucket,\n  on main.tf line 14, in resource \"aws_s3_bucket\" \"my_bucket\":\n  14: resource \"aws_s3_bucket\" \"my_bucket\" {\n\nUse the aws_s3_bucket_logging resource instead\n\n(and 2 more similar warnings elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,6 +1,6 @@\n # Configure the AWS Provider\n provider \"aws\" {\n-  region = \"us-west-2\"\n+  region  = \"us-west-2\"\n   version = \">= 5.0\"\n }\n \n@@ -31,7 +31,7 @@\n \n     public_access_block_configuration {\n       block_public_acls       = true\n-      block_public_policies  = true\n+      block_public_policies   = true\n       ignore_public_acls      = true\n       restrict_public_buckets = true\n     }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 4, in provider \"aws\":\n   4:   version = \">= 5.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.cloudgoat_data_bucket,\n  on main.tf line 14, in resource \"aws_s3_bucket\" \"cloudgoat_data_bucket\":\n  14: resource \"aws_s3_bucket\" \"cloudgoat_data_bucket\" {\n\nversioning is deprecated. Use the aws_s3_bucket_versioning resource instead.\n\n(and one more similar warning elsewhere)\n",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 32, in resource \"aws_s3_bucket\" \"web_bucket\":\n  32:     public_access_block_configuration {\n\nBlocks of type \"public_access_block_configuration\" are not expected here.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -12,7 +12,7 @@\n \n   rule {\n     apply_server_side_encryption_by_default {\n-      sse_algorithm     = \"aws:kms\"\n+      sse_algorithm = \"aws:kms\"\n     }\n   }\n }\n@@ -32,10 +32,10 @@\n }\n \n resource \"aws_s3_bucket_public_access_block\" \"example\" {\n-  bucket = aws_s3_bucket.mybucket.id\n+  bucket                  = aws_s3_bucket.mybucket.id\n   block_public_acls       = true\n-  block_public_policy    = true\n-  ignore_public_acls     = true\n+  block_public_policy     = true\n+  ignore_public_acls      = true\n   restrict_public_buckets = true\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.mybucket,\n  on main.tf line 7, in resource \"aws_s3_bucket\" \"mybucket\":\n   7:   acl    = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n",
+    "stderr": "\nError: Invalid resource type\n\n  on main.tf line 42, in resource \"aws_s3_object_lock_configuration\" \"example\":\n  42: resource \"aws_s3_object_lock_configuration\" \"example\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_s3_object_lock_configuration\".\n"
+  },
+  "plan": null
+}

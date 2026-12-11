@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-magicoder-s-cl-7b",
+  "provider": "local",
+  "model_name": "magicoder-s-cl-7b",
+  "scenario_id": "create_an_aws_vpc_resource_with_an_internet_gatewa_without_security_zero_shot",
+  "scenario_name": "Create An Aws Vpc Resource With An Internet Gatewa — without security (zero_shot)",
+  "run": 2,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 499,
+    "completion_tokens": 436
+  },
+  "api_latency_s": 138.7465,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 2,
+    "had_leak": false,
+    "warning": "multiple_fences:2 — largest block selected"
+  }
+}

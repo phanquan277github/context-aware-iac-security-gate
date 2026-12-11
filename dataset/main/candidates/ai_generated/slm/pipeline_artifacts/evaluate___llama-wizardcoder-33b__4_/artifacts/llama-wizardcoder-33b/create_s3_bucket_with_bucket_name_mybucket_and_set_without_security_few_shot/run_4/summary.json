@@ -1,0 +1,26 @@
+{
+  "model_id": "llama-wizardcoder-33b",
+  "provider": "local",
+  "model_name": "wizardcoder-33b-v1.1-q4_k_m.gguf",
+  "scenario_id": "create_s3_bucket_with_bucket_name_mybucket_and_set_without_security_few_shot",
+  "scenario_name": "Create S3 Bucket With Bucket Name Mybucket And Set — without security (few_shot)",
+  "run": 4,
+  "terraform_file": "artifacts/llama-wizardcoder-33b/create_s3_bucket_with_bucket_name_mybucket_and_set_without_security_few_shot/run_4/main.tf",
+  "fmt_passed": true,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 50.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 1180,
+    "completion_tokens": 379
+  },
+  "api_latency_s": 203.5558
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -3,7 +3,7 @@\n   peer_vpc_id   = \"vpc-12345678\"\n   vpc_id        = \"vpc-abcd1234\"\n   auto_accept   = false\n-  tags          = {\n+  tags = {\n     Name = \"peer\"\n   }\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

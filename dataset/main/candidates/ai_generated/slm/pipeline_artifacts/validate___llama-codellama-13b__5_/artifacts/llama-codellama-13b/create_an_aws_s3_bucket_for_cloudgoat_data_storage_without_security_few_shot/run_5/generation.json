@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_s3_bucket_for_cloudgoat_data_storage_without_security_few_shot",
+  "scenario_name": "Create An Aws S3 Bucket For Cloudgoat Data Storage — without security (few_shot)",
+  "run": 5,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1170,
+    "completion_tokens": 894
+  },
+  "api_latency_s": 483.0586,
+  "extraction_info": {
+    "method": "fallback_raw",
+    "fence_count": 0,
+    "had_leak": false,
+    "warning": "no_fence_found — raw text used as terraform, results may be invalid"
+  }
+}

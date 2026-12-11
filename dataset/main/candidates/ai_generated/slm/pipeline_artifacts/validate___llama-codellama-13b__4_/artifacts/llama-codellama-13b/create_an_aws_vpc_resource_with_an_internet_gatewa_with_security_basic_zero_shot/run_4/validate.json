@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -8,7 +8,7 @@\n   server_side_encryption_configuration {\n     rule {\n       apply_server_side_encryption_by_default {\n-        kms_master_key_id = \"${aws_kms_key.example.arn}\"\n+        kms_master_key_id = aws_kms_key.example.arn\n         sse_algorithm     = \"aws:kms\"\n       }\n     }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 11, in resource \"aws_s3_bucket\" \"example\":\n  11:         kms_master_key_id = \"${aws_kms_key.example.arn}\"\n\nA managed resource \"aws_kms_key\" \"example\" has not been declared in the root\nmodule.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,907 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_93",
+                "bc_check_id": null,
+                "check_name": "Ensure S3 bucket policy does not lockout all but root user. (Prevent lockouts needing root account fixes)",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        1,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        2,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        3,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/child/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "repo_file_path": "/child/main.tf",
+                "file_line_range": [
+                    1,
+                    3
+                ],
+                "resource": "module.child.aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3ProtectAgainstPolicyLockout",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": "/main.tf",
+                "caller_file_line_range": [
+                    1,
+                    3
+                ],
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "breadcrumbs": {
+                    "source_module_": [
+                        {
+                            "type": "module",
+                            "name": "child",
+                            "path": "/tmp/phase8-gate-f2zja0gy/terraform/main.tf",
+                            "idx": 1,
+                            "source_module_object": null
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": null,
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        14,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        15,
+                        "  region                      = \"us-east-1\"\n"
+                    ],
+                    [
+                        16,
+                        "  skip_credentials_validation = true\n"
+                    ],
+                    [
+                        17,
+                        "  skip_metadata_api_check     = true\n"
+                    ],
+                    [
+                        18,
+                        "  skip_requesting_account_id  = true\n"
+                    ],
+                    [
+                        19,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/versions.tf",
+                "file_abs_path": "/tmp/phase8-gate-f2zja0gy/terraform/versions.tf",
+                "repo_file_path": "/versions.tf",
+                "file_line_range": [
+                    14,
+                    19
+                ],
+                "resource": "aws.default",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-f2zja0gy/terraform/versions.tf"
+            },
+            {
+                "check_id": "CKV_AWS_19",
+                "bc_check_id": null,
+                "check_name": "Ensure all data stored in the S3 bucket is securely encrypted at rest",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 3,
+                                "__start_line__": 1,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "module.child.aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        1,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        2,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        3,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/child/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "repo_file_path": "/child/main.tf",
+                "file_line_range": [
+                    1,
+                    3
+                ],
+                "resource": "module.child.aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "breadcrumbs": {
+                    "source_module_": [
+                        {
+                            "type": "module",
+                            "name": "child",
+                            "path": "/tmp/phase8-gate-f2zja0gy/terraform/main.tf",
+                            "idx": 1,
+                            "source_module_object": null
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_AWS_57",
+                "bc_check_id": null,
+                "check_name": "S3 Bucket has an ACL defined which allows public WRITE access.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 3,
+                                "__start_line__": 1,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "module.child.aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "access_control_policy/grant/*/permission",
+                        "access_control_policy/grant/*/grantee/uri",
+                        "access_control_policy",
+                        "access_control_policy/grant",
+                        "acl",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        1,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        2,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        3,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/child/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "repo_file_path": "/child/main.tf",
+                "file_line_range": [
+                    1,
+                    3
+                ],
+                "resource": "module.child.aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "breadcrumbs": {
+                    "source_module_": [
+                        {
+                            "type": "module",
+                            "name": "child",
+                            "path": "/tmp/phase8-gate-f2zja0gy/terraform/main.tf",
+                            "idx": 1,
+                            "source_module_object": null
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_AWS_20",
+                "bc_check_id": null,
+                "check_name": "S3 Bucket has an ACL defined which allows public READ access.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 3,
+                                "__start_line__": 1,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "module.child.aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "access_control_policy/grant/*/grantee/uri",
+                        "access_control_policy",
+                        "acl",
+                        "access_control_policy/grant",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        1,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        2,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        3,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/child/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "repo_file_path": "/child/main.tf",
+                "file_line_range": [
+                    1,
+                    3
+                ],
+                "resource": "module.child.aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "breadcrumbs": {
+                    "source_module_": [
+                        {
+                            "type": "module",
+                            "name": "child",
+                            "path": "/tmp/phase8-gate-f2zja0gy/terraform/main.tf",
+                            "idx": 1,
+                            "source_module_object": null
+                        }
+                    ]
+                }
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AWS_18",
+                "bc_check_id": null,
+                "check_name": "Ensure the S3 bucket has access logging enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 3,
+                                "__start_line__": 1,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "module.child.aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "logging",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        1,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        2,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        3,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/child/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "repo_file_path": "/child/main.tf",
+                "file_line_range": [
+                    1,
+                    3
+                ],
+                "resource": "module.child.aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "breadcrumbs": {
+                    "source_module_": [
+                        {
+                            "type": "module",
+                            "name": "child",
+                            "path": "/tmp/phase8-gate-f2zja0gy/terraform/main.tf",
+                            "idx": 1,
+                            "source_module_object": null
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV2_AWS_61",
+                "bc_check_id": null,
+                "check_name": "Ensure that an S3 bucket has a lifecycle configuration",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 3,
+                                "__start_line__": 1,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "module.child.aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "lifecycle_rule",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        1,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        2,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        3,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/child/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "repo_file_path": "/child/main.tf",
+                "file_line_range": [
+                    1,
+                    3
+                ],
+                "resource": "module.child.aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "breadcrumbs": {
+                    "source_module_": [
+                        {
+                            "type": "module",
+                            "name": "child",
+                            "path": "/tmp/phase8-gate-f2zja0gy/terraform/main.tf",
+                            "idx": 1,
+                            "source_module_object": null
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV2_AWS_6",
+                "bc_check_id": null,
+                "check_name": "Ensure that S3 bucket has a Public Access block",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 3,
+                                "__start_line__": 1,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "module.child.aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "block_public_policy",
+                        "resource_type",
+                        "block_public_acls"
+                    ]
+                },
+                "code_block": [
+                    [
+                        1,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        2,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        3,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/child/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "repo_file_path": "/child/main.tf",
+                "file_line_range": [
+                    1,
+                    3
+                ],
+                "resource": "module.child.aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "breadcrumbs": {
+                    "source_module_": [
+                        {
+                            "type": "module",
+                            "name": "child",
+                            "path": "/tmp/phase8-gate-f2zja0gy/terraform/main.tf",
+                            "idx": 1,
+                            "source_module_object": null
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV2_AWS_62",
+                "bc_check_id": null,
+                "check_name": "Ensure S3 buckets should have event notifications enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 3,
+                                "__start_line__": 1,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "module.child.aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        1,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        2,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        3,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/child/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "repo_file_path": "/child/main.tf",
+                "file_line_range": [
+                    1,
+                    3
+                ],
+                "resource": "module.child.aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "breadcrumbs": {
+                    "source_module_": [
+                        {
+                            "type": "module",
+                            "name": "child",
+                            "path": "/tmp/phase8-gate-f2zja0gy/terraform/main.tf",
+                            "idx": 1,
+                            "source_module_object": null
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_AWS_21",
+                "bc_check_id": null,
+                "check_name": "Ensure all data stored in the S3 bucket have versioning enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 3,
+                                "__start_line__": 1,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "module.child.aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "versioning_configuration/status",
+                        "versioning/enabled",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        1,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        2,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        3,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/child/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "repo_file_path": "/child/main.tf",
+                "file_line_range": [
+                    1,
+                    3
+                ],
+                "resource": "module.child.aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "breadcrumbs": {
+                    "source_module_": [
+                        {
+                            "type": "module",
+                            "name": "child",
+                            "path": "/tmp/phase8-gate-f2zja0gy/terraform/main.tf",
+                            "idx": 1,
+                            "source_module_object": null
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_AWS_145",
+                "bc_check_id": null,
+                "check_name": "Ensure that S3 buckets are encrypted with KMS by default",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 3,
+                                "__start_line__": 1,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "module.child.aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        1,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        2,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        3,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/child/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "repo_file_path": "/child/main.tf",
+                "file_line_range": [
+                    1,
+                    3
+                ],
+                "resource": "module.child.aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "breadcrumbs": {
+                    "source_module_": [
+                        {
+                            "type": "module",
+                            "name": "child",
+                            "path": "/tmp/phase8-gate-f2zja0gy/terraform/main.tf",
+                            "idx": 1,
+                            "source_module_object": null
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_AWS_144",
+                "bc_check_id": null,
+                "check_name": "Ensure that S3 bucket has cross-region replication enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 3,
+                                "__start_line__": 1,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "module.child.aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "replication_configuration/rules/*/status",
+                        "resource_type",
+                        "rule/*/status"
+                    ]
+                },
+                "code_block": [
+                    [
+                        1,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        2,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        3,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/child/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "repo_file_path": "/child/main.tf",
+                "file_line_range": [
+                    1,
+                    3
+                ],
+                "resource": "module.child.aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-f2zja0gy/terraform/child/main.tf",
+                "breadcrumbs": {
+                    "source_module_": [
+                        {
+                            "type": "module",
+                            "name": "child",
+                            "path": "/tmp/phase8-gate-f2zja0gy/terraform/main.tf",
+                            "idx": 1,
+                            "source_module_object": null
+                        }
+                    ]
+                }
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 5,
+        "failed": 7,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.3.17"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

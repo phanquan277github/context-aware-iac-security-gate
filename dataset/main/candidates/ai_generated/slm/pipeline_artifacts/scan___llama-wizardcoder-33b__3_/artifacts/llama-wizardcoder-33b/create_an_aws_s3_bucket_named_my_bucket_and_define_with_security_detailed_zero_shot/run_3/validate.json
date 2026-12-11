@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,5 +1,5 @@\n provider \"aws\" {\n-  region = \"us-west-2\"  # replace with your desired region\n+  region = \"us-west-2\" # replace with your desired region\n }\n \n resource \"aws_s3_bucket\" \"my_bucket\" {\n@@ -22,7 +22,7 @@\n         ],\n         \"Condition\" : {\n           \"IpAddress\" : {\n-            \"aws:SourceIp\" : \"123.123.123.123\"  # replace with your specific IP address\n+            \"aws:SourceIp\" : \"123.123.123.123\" # replace with your specific IP address\n           }\n         }\n       }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

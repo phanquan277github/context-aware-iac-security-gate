@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 7, in resource \"aws_s3_bucket\" \"cloudgoat_data\":\n   7:   block_public_access {\n\nBlocks of type \"block_public_access\" are not expected here.\n\nError: Unsupported block type\n\n  on main.tf line 23, in resource \"aws_s3_bucket\" \"web_data\":\n  23:   block_public_access {\n\nBlocks of type \"block_public_access\" are not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 33, in resource \"aws_s3_bucket\" \"web_data\":\n  33:   bucket_policy = <<POLICY\n\nAn argument named \"bucket_policy\" is not expected here.\n"
+  },
+  "plan": null
+}

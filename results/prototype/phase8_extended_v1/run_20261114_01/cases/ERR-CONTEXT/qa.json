@@ -1,0 +1,21 @@
+{
+  "case_id": "ERR-CONTEXT",
+  "status": "PASS",
+  "problems": [],
+  "groups": [
+    8
+  ],
+  "expected_gate": "ERROR",
+  "actual_gate": "ERROR",
+  "process_returncode": 20,
+  "schema_checksum_qa": "PASS",
+  "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-CONTEXT",
+  "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-CONTEXT/result.json",
+  "expected_error": "INVALID_CONTEXT",
+  "counts": {
+    "failed_findings_total": 0,
+    "supported_findings": 0,
+    "unsupported_findings": 0,
+    "unscorable_findings": 0
+  }
+}

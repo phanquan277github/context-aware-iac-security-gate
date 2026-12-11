@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -32,8 +32,8 @@\n \n   # Enable encryption at rest and in transit\n   lifecycle_rule {\n-    id                             = \"DeleteOldVersions\"\n-    enabled                        = true\n+    id                                      = \"DeleteOldVersions\"\n+    enabled                                 = true\n     abort_incomplete_multipart_uploads_days = 7\n     expiration {\n       days = 30\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 26, in resource \"aws_s3_bucket\" \"secure_bucket\":\n  26:   public_access_block_configuration {\n\nBlocks of type \"public_access_block_configuration\" are not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 37, in resource \"aws_s3_bucket\" \"secure_bucket\":\n  37:     abort_incomplete_multipart_uploads_days = 7\n\nAn argument named \"abort_incomplete_multipart_uploads_days\" is not expected\nhere. Did you mean \"abort_incomplete_multipart_upload_days\"?\n"
+  },
+  "plan": null
+}

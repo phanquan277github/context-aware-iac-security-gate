@@ -1,0 +1,53 @@
+{
+  "model_id": "gpt-5.4",
+  "provider": "openai",
+  "model_name": "gpt-5.4",
+  "scenario_id": "establishes_a_vpc_peering_connection_between_two_a_with_security_detailed_few_shot",
+  "scenario_name": "Establishes A Vpc Peering Connection Between Two A — with security detailed (few_shot)",
+  "run": 2,
+  "terraform_file": "artifacts/gpt-5.4/establishes_a_vpc_peering_connection_between_two_a_with_security_detailed_few_shot/run_2/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 3,
+      "failed": 2,
+      "failed_checks": [
+        {
+          "id": "CKV2_AWS_11",
+          "description": "Ensure VPC flow logging is enabled in all VPCs"
+        },
+        {
+          "id": "CKV2_AWS_11",
+          "description": "Ensure VPC flow logging is enabled in all VPCs"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 2,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 66.67,
+  "overall_status": "warning",
+  "usage": {
+    "input_tokens": 1951,
+    "input_tokens_details": {
+      "cached_tokens": 1664
+    },
+    "output_tokens": 325,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2276
+  },
+  "api_latency_s": 4.7746
+}

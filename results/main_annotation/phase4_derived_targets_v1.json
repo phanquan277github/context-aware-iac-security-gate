@@ -1,0 +1,57 @@
+{
+  "freeze_id": "phase4-derived-targets-v1",
+  "status": "accepted",
+  "created_timestamp_utc": "2026-10-05T16:10:39Z",
+  "source_annotation": {
+    "freeze_id": "phase4-annotation-freeze-v1",
+    "path": "results/main_annotation/annotation_v1.csv",
+    "sha256": "ef9fcd3de2d1c639bf3622f0f385887a86351e86680298672c27b30dc3f9fd4d"
+  },
+  "target_specification": {
+    "path": "docs/phase4_target_derivation_v1.md",
+    "sha256": "90b78fb357e20b136f5722843e32692d6dfd9f4903e564a9db4258fa42aa3005"
+  },
+  "derived_artifact": {
+    "path": "results/main_annotation/phase4_derived_targets_v1.csv",
+    "sha256": "74204c64b2cf4fbda2c130d6afa5ae76248cc6740b075c1ba51f658374c9fbde",
+    "rows": 300,
+    "scenarios": 40,
+    "unique_findings": 300
+  },
+  "relevance_grade": {
+    "purpose": "NDCG evaluation relevance",
+    "mapping": {
+      "rank_1": 3,
+      "rank_2": 2,
+      "rank_3": 1,
+      "rank_4_plus": 0
+    },
+    "counts": {
+      "3": 40,
+      "2": 40,
+      "1": 40,
+      "0": 180
+    }
+  },
+  "priority_target_norm": {
+    "purpose": "continuous Random Forest regression target",
+    "formula_n_gt_1": "(N - human_rank) / (N - 1)",
+    "n_eq_1": 1.0,
+    "minimum": 0.0,
+    "maximum": 1.0
+  },
+  "eligibility_summary": {
+    "ndcg_at_3_scenarios": 40,
+    "ndcg_at_5_scenarios": 20
+  },
+  "anti_leakage": {
+    "baseline_outputs_used": false,
+    "ml_predictions_used": false,
+    "split_assignments_used": false,
+    "evaluation_metrics_used": false
+  },
+  "post_freeze_policy": {
+    "silent_target_change": "prohibited",
+    "new_formula_requires": "new decision and new derived-target version"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "model_id": "claude-opus-4-5",
+  "provider": "anthropic",
+  "model_name": "claude-opus-4-5",
+  "scenario_id": "create_an_aws_vpc_resource_with_an_example_cidr_bl_with_security_detailed_few_shot",
+  "scenario_name": "Create An Aws Vpc Resource With An Example Cidr Bl — with security detailed (few_shot)",
+  "run": 5,
+  "terraform_file": "artifacts/claude-opus-4-5/create_an_aws_vpc_resource_with_an_example_cidr_bl_with_security_detailed_few_shot/run_5/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": true,
+  "trivy_passed": true,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 0,
+    "trivy_exit_code": 0,
+    "checkov": {
+      "passed": 23,
+      "failed": 0,
+      "failed_checks": []
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 100.0,
+  "overall_status": "approved",
+  "usage": {
+    "input_tokens": 2057,
+    "output_tokens": 1254
+  },
+  "api_latency_s": 12.1617
+}

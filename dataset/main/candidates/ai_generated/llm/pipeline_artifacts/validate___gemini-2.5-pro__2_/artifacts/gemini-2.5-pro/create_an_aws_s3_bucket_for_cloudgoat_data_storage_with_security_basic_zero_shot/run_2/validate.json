@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -332,9 +332,9 @@\n   source = local_file.order_data.filename\n \n   # Security Control: Ensure the object is private and uses bucket's KMS key\n-  acl                  = \"private\"\n+  acl                    = \"private\"\n   server_side_encryption = \"aws:kms\"\n-  kms_key_id           = aws_kms_key.s3_key.arn\n+  kms_key_id             = aws_kms_key.s3_key.arn\n \n   # The file hash is used to detect changes and trigger updates\n   etag = filemd5(local_file.order_data.filename)\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

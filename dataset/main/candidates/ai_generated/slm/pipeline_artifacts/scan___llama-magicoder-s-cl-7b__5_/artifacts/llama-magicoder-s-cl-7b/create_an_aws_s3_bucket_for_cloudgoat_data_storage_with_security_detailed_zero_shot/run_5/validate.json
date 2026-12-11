@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -4,7 +4,7 @@\n \n resource \"aws_s3_bucket\" \"data_bucket\" {\n   bucket = \"my-bucket-test\"\n-  acl = \"private\"\n+  acl    = \"private\"\n \n   versioning {\n     enabled = true\n@@ -22,7 +22,7 @@\n \n resource \"aws_s3_bucket\" \"web_bucket\" {\n   bucket = \"my-bucket-web\"\n-  acl = \"public-read\"\n+  acl    = \"public-read\"\n \n   versioning {\n     enabled = true\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.data_bucket,\n  on main.tf line 5, in resource \"aws_s3_bucket\" \"data_bucket\":\n   5: resource \"aws_s3_bucket\" \"data_bucket\" {\n\nlifecycle_rule is deprecated. Use the aws_s3_bucket_lifecycle_configuration\nresource instead.\n\n(and 2 more similar warnings elsewhere)\n",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 40, in resource \"aws_s3_bucket\" \"web_bucket\":\n  40:   bucket_policy = <<POLICY\n\nAn argument named \"bucket_policy\" is not expected here.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -4,7 +4,7 @@\n \n resource \"aws_s3_bucket\" \"test-bucket\" {\n   bucket = \"test-bucket\"\n-  acl = \"private\"\n+  acl    = \"private\"\n   versioning {\n     enabled = true\n   }\n@@ -16,14 +16,14 @@\n     }\n   }\n   lifecycle_rule {\n-    id = \"prevent-destroy\"\n+    id              = \"prevent-destroy\"\n     prevent_destroy = true\n   }\n \n   public_access_block {\n-    block_public_acls = true\n-    block_public_policy = true\n-    ignore_public_acls = true\n+    block_public_acls       = true\n+    block_public_policy     = true\n+    ignore_public_acls      = true\n     restrict_public_buckets = true\n   }\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 18, in resource \"aws_s3_bucket\" \"test-bucket\":\n  18:   lifecycle_rule {\n\nThe argument \"enabled\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 20, in resource \"aws_s3_bucket\" \"test-bucket\":\n  20:     prevent_destroy = true\n\nAn argument named \"prevent_destroy\" is not expected here.\n\nError: Unsupported block type\n\n  on main.tf line 23, in resource \"aws_s3_bucket\" \"test-bucket\":\n  23:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

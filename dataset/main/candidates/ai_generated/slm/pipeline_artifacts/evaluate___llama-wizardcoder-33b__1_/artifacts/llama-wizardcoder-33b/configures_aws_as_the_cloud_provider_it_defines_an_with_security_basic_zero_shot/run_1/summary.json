@@ -1,0 +1,50 @@
+{
+  "model_id": "llama-wizardcoder-33b",
+  "provider": "local",
+  "model_name": "wizardcoder-33b-v1.1-q4_k_m.gguf",
+  "scenario_id": "configures_aws_as_the_cloud_provider_it_defines_an_with_security_basic_zero_shot",
+  "scenario_name": "Configures Aws As The Cloud Provider It Defines An — with security basic (zero_shot)",
+  "run": 1,
+  "terraform_file": "artifacts/llama-wizardcoder-33b/configures_aws_as_the_cloud_provider_it_defines_an_with_security_basic_zero_shot/run_1/main.tf",
+  "fmt_passed": false,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 5,
+      "failed": 3,
+      "failed_checks": [
+        {
+          "id": "CKV2_AWS_11",
+          "description": "Ensure VPC flow logging is enabled in all VPCs"
+        },
+        {
+          "id": "CKV2_AWS_12",
+          "description": "Ensure the default security group of every VPC restricts all traffic"
+        },
+        {
+          "id": "CKV2_AWS_1",
+          "description": "Ensure that all NACL are attached to subnets"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 46.67,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 565,
+    "completion_tokens": 413
+  },
+  "api_latency_s": 287.4544
+}

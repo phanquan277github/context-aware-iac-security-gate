@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -27,5 +27,5 @@\n \n output \"bucket_name\" {\n   description = \"The name of the bucket.\"\n-  value        = aws_s3_bucket.mybucket.bucket\n+  value       = aws_s3_bucket.mybucket.bucket\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.mybucket,\n  on main.tf line 21, in resource \"aws_s3_bucket\" \"mybucket\":\n  21: resource \"aws_s3_bucket\" \"mybucket\" {\n\nobject_lock_configuration is deprecated. Use the top-level parameter\nobject_lock_enabled and the aws_s3_bucket_object_lock_configuration resource\ninstead.\n\n(and one more similar warning elsewhere)\n",
+    "stderr": "\nError: expected object_lock_enabled to be one of [\"Enabled\"], got true\n\n  with aws_s3_bucket.mybucket,\n  on main.tf line 24, in resource \"aws_s3_bucket\" \"mybucket\":\n  24:     object_lock_enabled = true\n\n"
+  },
+  "plan": null
+}

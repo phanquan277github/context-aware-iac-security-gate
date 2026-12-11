@@ -1,0 +1,210 @@
+{
+  "aggregation": "unweighted macro over eligible/defined scenarios",
+  "baseline_name": "deterministic context-aware baseline",
+  "folds_diagnostic_only": true,
+  "policy_version": "contextual-baseline-v1",
+  "population": {
+    "families": 10,
+    "findings": 300,
+    "scenarios": 40
+  },
+  "primary_metric": "NDCG@3",
+  "primary_variant": "primary",
+  "protocol_version": "contextual-evaluation-v1",
+  "secondary_robustness_variants": [
+    "sensitivity_a",
+    "sensitivity_b"
+  ],
+  "tie_policy": "raw equal scores; expected DCG for full tie groups",
+  "variants": {
+    "primary": {
+      "fold_diagnostics_only": [
+        {
+          "evaluation_fold": 1,
+          "ndcg_at_3_macro": 0.06144360234640704,
+          "ndcg_at_5_eligible": 4,
+          "ndcg_at_5_macro": 0.18158663720459758,
+          "scenario_count": 4,
+          "spearman_defined": 4,
+          "spearman_macro_defined": 0.41216676907995226
+        },
+        {
+          "evaluation_fold": 2,
+          "ndcg_at_3_macro": 0.5668013424213401,
+          "ndcg_at_5_eligible": 4,
+          "ndcg_at_5_macro": 0.6057552719143433,
+          "scenario_count": 4,
+          "spearman_defined": 4,
+          "spearman_macro_defined": -0.1436446580188962
+        },
+        {
+          "evaluation_fold": 3,
+          "ndcg_at_3_macro": 0.701386459960792,
+          "ndcg_at_5_eligible": 7,
+          "ndcg_at_5_macro": 0.7315156480334133,
+          "scenario_count": 9,
+          "spearman_defined": 9,
+          "spearman_macro_defined": 0.10784208732530091
+        },
+        {
+          "evaluation_fold": 4,
+          "ndcg_at_3_macro": 0.5559114855948248,
+          "ndcg_at_5_eligible": 0,
+          "ndcg_at_5_macro": null,
+          "scenario_count": 14,
+          "spearman_defined": 14,
+          "spearman_macro_defined": -0.8137804126170357
+        },
+        {
+          "evaluation_fold": 5,
+          "ndcg_at_3_macro": 0.6768323988831418,
+          "ndcg_at_5_eligible": 5,
+          "ndcg_at_5_macro": 0.8566957670179617,
+          "scenario_count": 9,
+          "spearman_defined": 9,
+          "spearman_macro_defined": 0.07965190492638885
+        }
+      ],
+      "ndcg_at_3": {
+        "eligible_scenarios": 40,
+        "macro_mean": 0.5674927576748485
+      },
+      "ndcg_at_5": {
+        "eligible_scenarios": 20,
+        "macro_mean": 0.6276728003899732
+      },
+      "scenario_count": 40,
+      "spearman_priority": {
+        "defined_scenarios": 40,
+        "macro_mean_defined_only": -0.21578478505322668,
+        "undefined_scenarios": 0
+      }
+    },
+    "sensitivity_a": {
+      "fold_diagnostics_only": [
+        {
+          "evaluation_fold": 1,
+          "ndcg_at_3_macro": 0.06144360234640704,
+          "ndcg_at_5_eligible": 4,
+          "ndcg_at_5_macro": 0.18158663720459758,
+          "scenario_count": 4,
+          "spearman_defined": 4,
+          "spearman_macro_defined": 0.41216676907995226
+        },
+        {
+          "evaluation_fold": 2,
+          "ndcg_at_3_macro": 0.5668013424213401,
+          "ndcg_at_5_eligible": 4,
+          "ndcg_at_5_macro": 0.6057552719143433,
+          "scenario_count": 4,
+          "spearman_defined": 4,
+          "spearman_macro_defined": -0.14017263632185226
+        },
+        {
+          "evaluation_fold": 3,
+          "ndcg_at_3_macro": 0.701386459960792,
+          "ndcg_at_5_eligible": 7,
+          "ndcg_at_5_macro": 0.7315156480334133,
+          "scenario_count": 9,
+          "spearman_defined": 9,
+          "spearman_macro_defined": 0.10784208732530091
+        },
+        {
+          "evaluation_fold": 4,
+          "ndcg_at_3_macro": 0.5559114855948248,
+          "ndcg_at_5_eligible": 0,
+          "ndcg_at_5_macro": null,
+          "scenario_count": 14,
+          "spearman_defined": 14,
+          "spearman_macro_defined": -0.8137804126170357
+        },
+        {
+          "evaluation_fold": 5,
+          "ndcg_at_3_macro": 0.6768323988831418,
+          "ndcg_at_5_eligible": 5,
+          "ndcg_at_5_macro": 0.8566957670179617,
+          "scenario_count": 9,
+          "spearman_defined": 9,
+          "spearman_macro_defined": 0.07965190492638885
+        }
+      ],
+      "ndcg_at_3": {
+        "eligible_scenarios": 40,
+        "macro_mean": 0.5674927576748485
+      },
+      "ndcg_at_5": {
+        "eligible_scenarios": 20,
+        "macro_mean": 0.6276728003899732
+      },
+      "scenario_count": 40,
+      "spearman_priority": {
+        "defined_scenarios": 40,
+        "macro_mean_defined_only": -0.2154375828835223,
+        "undefined_scenarios": 0
+      }
+    },
+    "sensitivity_b": {
+      "fold_diagnostics_only": [
+        {
+          "evaluation_fold": 1,
+          "ndcg_at_3_macro": 0.06144360234640704,
+          "ndcg_at_5_eligible": 4,
+          "ndcg_at_5_macro": 0.1730061897354291,
+          "scenario_count": 4,
+          "spearman_defined": 4,
+          "spearman_macro_defined": 0.3945764008625197
+        },
+        {
+          "evaluation_fold": 2,
+          "ndcg_at_3_macro": 0.4628198615274204,
+          "ndcg_at_5_eligible": 4,
+          "ndcg_at_5_macro": 0.5416661966412618,
+          "scenario_count": 4,
+          "spearman_defined": 4,
+          "spearman_macro_defined": -0.17349010951441057
+        },
+        {
+          "evaluation_fold": 3,
+          "ndcg_at_3_macro": 0.6861058746019943,
+          "ndcg_at_5_eligible": 7,
+          "ndcg_at_5_macro": 0.7118691811435305,
+          "scenario_count": 9,
+          "spearman_defined": 9,
+          "spearman_macro_defined": 0.0890608816646672
+        },
+        {
+          "evaluation_fold": 4,
+          "ndcg_at_3_macro": 0.5559114855948248,
+          "ndcg_at_5_eligible": 0,
+          "ndcg_at_5_macro": null,
+          "scenario_count": 14,
+          "spearman_defined": 14,
+          "spearman_macro_defined": -0.8137804126170357
+        },
+        {
+          "evaluation_fold": 5,
+          "ndcg_at_3_macro": 0.6768323988831418,
+          "ndcg_at_5_eligible": 5,
+          "ndcg_at_5_macro": 0.8566957670179617,
+          "scenario_count": 9,
+          "spearman_defined": 9,
+          "spearman_macro_defined": 0.07965190492638885
+        }
+      ],
+      "ndcg_at_3": {
+        "eligible_scenarios": 40,
+        "macro_mean": 0.553656477879727
+      },
+      "ndcg_at_5": {
+        "eligible_scenarios": 20,
+        "macro_mean": 0.6062626324300642
+      },
+      "scenario_count": 40,
+      "spearman_priority": {
+        "defined_scenarios": 40,
+        "macro_mean_defined_only": -0.22475413829816399,
+        "undefined_scenarios": 0
+      }
+    }
+  }
+}

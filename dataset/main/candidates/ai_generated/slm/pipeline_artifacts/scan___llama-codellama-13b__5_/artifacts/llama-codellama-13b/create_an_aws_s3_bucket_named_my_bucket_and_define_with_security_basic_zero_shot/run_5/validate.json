@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -5,11 +5,11 @@\n   policy = jsonencode({\n     Version = \"2012-10-17\"\n     Statement = [{\n-      Sid = \"DenyAccess\"\n-      Effect = \"Deny\"\n+      Sid       = \"DenyAccess\"\n+      Effect    = \"Deny\"\n       Principal = \"*\"\n-      Action = \"s3:*\"\n-      Resource = \"arn:aws:s3:::my_bucket/*\"\n+      Action    = \"s3:*\"\n+      Resource  = \"arn:aws:s3:::my_bucket/*\"\n       Condition = {\n         NotIpAddress = {\n           \"aws:SourceIp\" = \"1.2.3.4/32\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.my_bucket,\n  on main.tf line 5, in resource \"aws_s3_bucket\" \"my_bucket\":\n   5:   policy = jsonencode({\n   6:     Version = \"2012-10-17\"\n   7:     Statement = [{\n   8:       Sid = \"DenyAccess\"\n   9:       Effect = \"Deny\"\n  10:       Principal = \"*\"\n  11:       Action = \"s3:*\"\n  12:       Resource = \"arn:aws:s3:::my_bucket/*\"\n  13:       Condition = {\n  14:         NotIpAddress = {\n  15:           \"aws:SourceIp\" = \"1.2.3.4/32\"\n  16:         }\n  17:       }\n  18:     }]\n  19:   })\n\npolicy is deprecated. Use the aws_s3_bucket_policy resource instead.\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,5 +1,5 @@\n provider \"aws\" {\n-  region = \"us-west-2\"  # Adjust this to your AWS region\n+  region = \"us-west-2\" # Adjust this to your AWS region\n }\n \n variable \"bucket_name\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 12, in resource \"aws_s3_bucket\" \"secure_bucket\":\n  12:   lifecycle_rule {\n\nThe argument \"enabled\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 13, in resource \"aws_s3_bucket\" \"secure_bucket\":\n  13:     prevent_destroy = true\n\nAn argument named \"prevent_destroy\" is not expected here.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,49 @@
+{
+  "model_id": "gpt-5.4",
+  "provider": "openai",
+  "model_name": "gpt-5.4",
+  "scenario_id": "create_an_aws_vpc_with_an_egress_only_internet_gat_with_security_detailed_few_shot",
+  "scenario_name": "Create An Aws Vpc With An Egress Only Internet Gat — with security detailed (few_shot)",
+  "run": 5,
+  "terraform_file": "artifacts/gpt-5.4/create_an_aws_vpc_with_an_egress_only_internet_gat_with_security_detailed_few_shot/run_5/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 2,
+      "failed": 1,
+      "failed_checks": [
+        {
+          "id": "CKV2_AWS_11",
+          "description": "Ensure VPC flow logging is enabled in all VPCs"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 66.67,
+  "overall_status": "warning",
+  "usage": {
+    "input_tokens": 1842,
+    "input_tokens_details": {
+      "cached_tokens": 1664
+    },
+    "output_tokens": 262,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2104
+  },
+  "api_latency_s": 5.0397
+}

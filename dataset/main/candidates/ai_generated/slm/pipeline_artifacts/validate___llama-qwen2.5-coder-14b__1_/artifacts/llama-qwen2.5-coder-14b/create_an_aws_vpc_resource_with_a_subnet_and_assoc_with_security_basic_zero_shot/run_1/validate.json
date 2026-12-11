@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,5 +1,5 @@\n provider \"aws\" {\n-  region = \"us-west-2\"\n+  region  = \"us-west-2\"\n   version = \">= 4.0.0\"\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 3, in provider \"aws\":\n   3:   version = \">= 4.0.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 34, in resource \"aws_network_acl_rule\" \"private_nacl_inbound\":\n  34: resource \"aws_network_acl_rule\" \"private_nacl_inbound\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 41, in resource \"aws_network_acl_rule\" \"private_nacl_inbound\":\n  41:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 44, in resource \"aws_network_acl_rule\" \"private_nacl_inbound\":\n  44:   tags = {\n\nAn argument named \"tags\" is not expected here.\n\nError: Missing required argument\n\n  on main.tf line 49, in resource \"aws_network_acl_rule\" \"private_nacl_outbound\":\n  49: resource \"aws_network_acl_rule\" \"private_nacl_outbound\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 56, in resource \"aws_network_acl_rule\" \"private_nacl_outbound\":\n  56:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 59, in resource \"aws_network_acl_rule\" \"private_nacl_outbound\":\n  59:   tags = {\n\nAn argument named \"tags\" is not expected here.\n"
+  },
+  "plan": null
+}

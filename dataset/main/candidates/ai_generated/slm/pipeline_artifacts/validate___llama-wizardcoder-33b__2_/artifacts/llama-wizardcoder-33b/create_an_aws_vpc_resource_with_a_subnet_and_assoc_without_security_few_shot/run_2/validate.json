@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -39,8 +39,8 @@\n     rule_no    = 100\n     action     = \"allow\"\n     cidr_block = \"0.0.0.0/0\"\n-    from_port   = 0\n-    to_port     = 65535\n+    from_port  = 0\n+    to_port    = 65535\n   }\n \n   egress {\n@@ -48,8 +48,8 @@\n     rule_no    = 100\n     action     = \"allow\"\n     cidr_block = \"0.0.0.0/0\"\n-    from_port   = 0\n-    to_port     = 65535\n+    from_port  = 0\n+    to_port    = 65535\n   }\n \n   tags = {\n@@ -65,8 +65,8 @@\n     rule_no    = 100\n     action     = \"allow\"\n     cidr_block = \"10.0.0.0/16\"\n-    from_port   = 0\n-    to_port     = 65535\n+    from_port  = 0\n+    to_port    = 65535\n   }\n \n   egress {\n@@ -74,8 +74,8 @@\n     rule_no    = 100\n     action     = \"allow\"\n     cidr_block = \"10.0.0.0/16\"\n-    from_port   = 0\n-    to_port     = 65535\n+    from_port  = 0\n+    to_port    = 65535\n   }\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

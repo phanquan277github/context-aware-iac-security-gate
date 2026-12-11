@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mMissing key/value separator\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 20, in resource \"aws_s3_bucket\" \"secure_bucket\":\n\u001b[31m│\u001b[0m \u001b[0m  12:       {\n\u001b[31m│\u001b[0m \u001b[0m  13:         Action = \"s3:*\",\n\u001b[31m│\u001b[0m \u001b[0m  14:         Effect = \"Deny\",\n\u001b[31m│\u001b[0m \u001b[0m  15:         Principal = \"*\",\n\u001b[31m│\u001b[0m \u001b[0m  16:         Resource = [\n\u001b[31m│\u001b[0m \u001b[0m  17:           \"arn:aws:s3:::my_bucket\",\n\u001b[31m│\u001b[0m \u001b[0m  18:           \"arn:aws:s3:::my_bucket/*\",\n\u001b[31m│\u001b[0m \u001b[0m  19:         ],\n\u001b[31m│\u001b[0m \u001b[0m  20:         Condition \u001b[4m{\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mExpected an equals sign (\"=\") to mark the beginning of the attribute value.\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mUnsupported operator\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 29:\n\u001b[31m│\u001b[0m \u001b[0m  29: <\u001b[4m|\u001b[0mim_end|>\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mBitwise operators are not supported. Did you mean boolean OR (\"||\")?\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mUnsupported operator\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 29:\n\u001b[31m│\u001b[0m \u001b[0m  29: <|im_end\u001b[4m|\u001b[0m>\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mBitwise operators are not supported. Did you mean boolean OR (\"||\")?\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n"
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\nError: Missing key/value separator\n\n  on main.tf line 20, in resource \"aws_s3_bucket\" \"secure_bucket\":\n  12:       {\n  13:         Action = \"s3:*\",\n  14:         Effect = \"Deny\",\n  15:         Principal = \"*\",\n  16:         Resource = [\n  17:           \"arn:aws:s3:::my_bucket\",\n  18:           \"arn:aws:s3:::my_bucket/*\",\n  19:         ],\n  20:         Condition {\n\nExpected an equals sign (\"=\") to mark the beginning of the attribute value.\n\n\nError: Unsupported operator\n\n  on main.tf line 29:\n  29: <|im_end|>\n\nBitwise operators are not supported. Did you mean boolean OR (\"||\")?\n\n\nError: Unsupported operator\n\n  on main.tf line 29:\n  29: <|im_end|>\n\nBitwise operators are not supported. Did you mean boolean OR (\"||\")?\n\n"
+  },
+  "plan": null
+}

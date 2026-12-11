@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-11-17T14:58:02.891439+00:00",
+  "synthetic_tests": 23,
+  "tests_passed": 23,
+  "real_m5_fits_so_far": 0,
+  "real_m5_metrics_so_far": 0,
+  "protocol_sha256": "cc0ed722b89a471808dac59416600693b261618c80ba2393a2560151c01b6395",
+  "frozen_sources": {
+    "checked": 1160,
+    "mismatch_count": 0
+  },
+  "design_changes_from_observed_M5_results": false
+}

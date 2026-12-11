@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -40,7 +40,7 @@\n         Resource = \"*\"\n       },\n       {\n-        Sid = \"AllowCloudwatchServicePrincipal\"\n+        Sid    = \"AllowCloudwatchServicePrincipal\"\n         Effect = \"Allow\"\n         Principal = {\n           Service = \"logs.${local.aws_region}.amazonaws.com\"\n@@ -76,14 +76,14 @@\n }\n \n resource \"aws_iam_role\" \"vpc_flow_logs_role\" {\n-  name               = \"vpc-flow-logs-role\"\n-  description        = \"IAM Role to allow VPC Flow Logs to publish to CloudWatch Logs.\"\n+  name        = \"vpc-flow-logs-role\"\n+  description = \"IAM Role to allow VPC Flow Logs to publish to CloudWatch Logs.\"\n   assume_role_policy = jsonencode({\n-    Version   = \"2012-10-17\"\n+    Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Action    = \"sts:AssumeRole\"\n-        Effect    = \"Allow\"\n+        Action = \"sts:AssumeRole\"\n+        Effect = \"Allow\"\n         Principal = {\n           Service = \"vpc-flow-logs.amazonaws.com\"\n         }\n@@ -103,7 +103,7 @@\n   role = aws_iam_role.vpc_flow_logs_role.id\n \n   policy = jsonencode({\n-    Version   = \"2012-10-17\"\n+    Version = \"2012-10-17\"\n     Statement = [\n       {\n         Action = [\n@@ -178,12 +178,12 @@\n       to_port    = 0\n     },\n     {\n-      protocol       = \"-1\"\n-      rule_no        = 101\n-      action         = \"deny\"\n+      protocol        = \"-1\"\n+      rule_no         = 101\n+      action          = \"deny\"\n       ipv6_cidr_block = \"::/0\"\n-      from_port      = 0\n-      to_port        = 0\n+      from_port       = 0\n+      to_port         = 0\n     }\n   ]\n \n@@ -197,12 +197,12 @@\n       to_port    = 0\n     },\n     {\n-      protocol       = \"-1\"\n-      rule_no        = 101\n-      action         = \"deny\"\n+      protocol        = \"-1\"\n+      rule_no         = 101\n+      action          = \"deny\"\n       ipv6_cidr_block = \"::/0\"\n-      from_port      = 0\n-      to_port        = 0\n+      from_port       = 0\n+      to_port         = 0\n     }\n   ]\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 171, in resource \"aws_default_network_acl\" \"default\":\n 171:   ingress = [\n\nAn argument named \"ingress\" is not expected here. Did you mean to define a\nblock of type \"ingress\"?\n\nError: Unsupported argument\n\n  on main.tf line 190, in resource \"aws_default_network_acl\" \"default\":\n 190:   egress = [\n\nAn argument named \"egress\" is not expected here. Did you mean to define a\nblock of type \"egress\"?\n"
+  },
+  "plan": null
+}

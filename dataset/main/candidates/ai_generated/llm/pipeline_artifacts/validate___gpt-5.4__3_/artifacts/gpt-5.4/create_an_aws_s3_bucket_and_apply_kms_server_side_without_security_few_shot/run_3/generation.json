@@ -1,0 +1,27 @@
+{
+  "model_id": "gpt-5.4",
+  "provider": "openai",
+  "model_name": "gpt-5.4",
+  "scenario_id": "create_an_aws_s3_bucket_and_apply_kms_server_side_without_security_few_shot",
+  "scenario_name": "Create An Aws S3 Bucket And Apply Kms Server Side — without security (few_shot)",
+  "run": 3,
+  "finish_reason": "completed",
+  "usage": {
+    "input_tokens": 799,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 755,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1554
+  },
+  "api_latency_s": 12.6339,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

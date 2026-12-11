@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -38,10 +38,10 @@\n \n # Egress-Only Internet Gateways require an IPv6 CIDR block associated with the VPC.\n resource \"aws_vpc\" \"main\" {\n-  cidr_block                   = var.vpc_cidr_block\n+  cidr_block                       = var.vpc_cidr_block\n   assign_generated_ipv6_cidr_block = true\n-  enable_dns_support           = true\n-  enable_dns_hostnames         = true\n+  enable_dns_support               = true\n+  enable_dns_hostnames             = true\n \n   tags = {\n     Name = \"${var.project_name}-vpc\"\n@@ -50,11 +50,11 @@\n \n # Create a subnet within the VPC. Instances in this subnet will get IPv6 addresses.\n resource \"aws_subnet\" \"main\" {\n-  vpc_id                  = aws_vpc.main.id\n-  cidr_block              = var.subnet_cidr_block\n-  ipv6_cidr_block         = cidrsubnet(aws_vpc.main.ipv6_cidr_block, 8, 1)\n+  vpc_id                          = aws_vpc.main.id\n+  cidr_block                      = var.subnet_cidr_block\n+  ipv6_cidr_block                 = cidrsubnet(aws_vpc.main.ipv6_cidr_block, 8, 1)\n   assign_ipv6_address_on_creation = true\n-  availability_zone       = data.aws_availability_zones.available.names[0]\n+  availability_zone               = data.aws_availability_zones.available.names[0]\n \n   tags = {\n     Name = \"${var.project_name}-subnet\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "\nInitializing provider plugins...\n- Finding hashicorp/aws versions matching \"~> 3.0\"...\n- Installing hashicorp/aws v3.76.1...\n",
+    "stderr": "\nError: Failed to install provider\n\nError while installing hashicorp/aws v3.76.1: write\n/tmp/terraform-provider1795107460: no space left on device\n\n"
+  },
+  "plan": null
+}

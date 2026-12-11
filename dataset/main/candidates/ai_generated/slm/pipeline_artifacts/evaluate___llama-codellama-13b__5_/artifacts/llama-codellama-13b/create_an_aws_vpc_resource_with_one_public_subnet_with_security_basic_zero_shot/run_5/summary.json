@@ -1,0 +1,74 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_vpc_resource_with_one_public_subnet_with_security_basic_zero_shot",
+  "scenario_name": "Create An Aws Vpc Resource With One Public Subnet — with security basic (zero_shot)",
+  "run": 5,
+  "terraform_file": "artifacts/llama-codellama-13b/create_an_aws_vpc_resource_with_one_public_subnet_with_security_basic_zero_shot/run_5/main.tf",
+  "fmt_passed": false,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 17,
+      "failed": 9,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_129",
+          "description": "Ensure that respective logs of Amazon Relational Database Service (Amazon RDS) are enabled"
+        },
+        {
+          "id": "CKV_AWS_226",
+          "description": "Ensure DB instance gets all minor upgrades automatically"
+        },
+        {
+          "id": "CKV_AWS_118",
+          "description": "Ensure that enhanced monitoring is enabled for Amazon RDS instances"
+        },
+        {
+          "id": "CKV_AWS_161",
+          "description": "Ensure RDS database has IAM authentication enabled"
+        },
+        {
+          "id": "CKV_AWS_293",
+          "description": "Ensure that AWS database instances have deletion protection enabled"
+        },
+        {
+          "id": "CKV_AWS_23",
+          "description": "Ensure every security group and rule has a description"
+        },
+        {
+          "id": "CKV_AWS_23",
+          "description": "Ensure every security group and rule has a description"
+        },
+        {
+          "id": "CKV2_AWS_60",
+          "description": "Ensure RDS instance with copy tags to snapshots is enabled"
+        },
+        {
+          "id": "CKV2_AWS_5",
+          "description": "Ensure that Security Groups are attached to another resource"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 3,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 46.67,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 485,
+    "completion_tokens": 3611
+  },
+  "api_latency_s": 1688.4355
+}

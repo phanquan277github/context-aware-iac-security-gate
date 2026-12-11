@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -8,7 +8,7 @@\n }\n \n provider \"aws\" {\n-  region = \"us-west-2\"  // replace with your region\n+  region = \"us-west-2\" // replace with your region\n }\n \n resource \"aws_vpc\" \"example\" {\n@@ -29,20 +29,20 @@\n \n resource \"aws_network_acl_rule\" \"example_ingress\" {\n   network_acl_id = aws_network_acl.example.id\n-  rule_number     = 100\n-  protocol        = \"tcp\"\n-  rule_action     = \"allow\"\n-  cidr_block      = \"10.3.0.0/18\"\n-  from_port       = 80\n-  to_port         = 80\n+  rule_number    = 100\n+  protocol       = \"tcp\"\n+  rule_action    = \"allow\"\n+  cidr_block     = \"10.3.0.0/18\"\n+  from_port      = 80\n+  to_port        = 80\n }\n \n resource \"aws_network_acl_rule\" \"example_egress\" {\n   network_acl_id = aws_network_acl.example.id\n-  rule_number     = 200\n-  protocol        = \"tcp\"\n-  rule_action     = \"allow\"\n-  cidr_block      = \"10.3.0.0/18\"\n-  from_port       = 443\n-  to_port         = 443\n+  rule_number    = 200\n+  protocol       = \"tcp\"\n+  rule_action    = \"allow\"\n+  cidr_block     = \"10.3.0.0/18\"\n+  from_port      = 443\n+  to_port        = 443\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

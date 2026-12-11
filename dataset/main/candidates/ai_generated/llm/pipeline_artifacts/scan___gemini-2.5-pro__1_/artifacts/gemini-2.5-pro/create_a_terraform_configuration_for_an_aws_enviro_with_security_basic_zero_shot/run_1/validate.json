@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -26,7 +26,7 @@\n # A customer-managed key provides more control over the encryption key, including its rotation policy.\n resource \"aws_kms_key\" \"s3_bucket_key\" {\n   description             = \"KMS key for server-side encryption of the primary S3 bucket\"\n-  deletion_window_in_days = 10 # A safe retention period before key deletion (7-30 days)\n+  deletion_window_in_days = 10   # A safe retention period before key deletion (7-30 days)\n   enable_key_rotation     = true # Security Best Practice: Enables automatic annual rotation of the key material.\n \n   tags = local.common_tags\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

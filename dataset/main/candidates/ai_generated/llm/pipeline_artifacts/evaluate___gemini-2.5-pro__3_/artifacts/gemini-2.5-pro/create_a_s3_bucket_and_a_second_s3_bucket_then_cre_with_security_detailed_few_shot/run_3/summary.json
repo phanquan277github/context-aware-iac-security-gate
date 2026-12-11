@@ -1,0 +1,75 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "create_a_s3_bucket_and_a_second_s3_bucket_then_cre_with_security_detailed_few_shot",
+  "scenario_name": "Create A S3 Bucket And A Second S3 Bucket Then Cre — with security detailed (few_shot)",
+  "run": 3,
+  "terraform_file": "artifacts/gemini-2.5-pro/create_a_s3_bucket_and_a_second_s3_bucket_then_cre_with_security_detailed_few_shot/run_3/main.tf",
+  "fmt_passed": false,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": true,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 0,
+    "checkov": {
+      "passed": 82,
+      "failed": 9,
+      "failed_checks": [
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV_AWS_18",
+          "description": "Ensure the S3 bucket has access logging enabled"
+        },
+        {
+          "id": "CKV_AWS_18",
+          "description": "Ensure the S3 bucket has access logging enabled"
+        },
+        {
+          "id": "CKV2_AWS_61",
+          "description": "Ensure that an S3 bucket has a lifecycle configuration"
+        },
+        {
+          "id": "CKV2_AWS_61",
+          "description": "Ensure that an S3 bucket has a lifecycle configuration"
+        },
+        {
+          "id": "CKV2_AWS_61",
+          "description": "Ensure that an S3 bucket has a lifecycle configuration"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 60.0,
+  "overall_status": "warning",
+  "usage": {
+    "prompt_token_count": 2010,
+    "candidates_token_count": 3651,
+    "total_token_count": 8766
+  },
+  "api_latency_s": 49.8441
+}

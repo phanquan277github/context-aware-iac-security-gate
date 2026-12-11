@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,4 +1,4 @@\n resource \"aws_s3_bucket\" \"secure_bucket\" {\n   bucket = var.bucket_name\n-  acl = \"private\"\n+  acl    = \"private\"\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 2, in resource \"aws_s3_bucket\" \"secure_bucket\":\n   2:   bucket = var.bucket_name\n\nAn input variable with the name \"bucket_name\" has not been declared. This\nvariable can be declared with a variable \"bucket_name\" {} block.\n"
+  },
+  "plan": null
+}

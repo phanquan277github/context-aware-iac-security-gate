@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 49, in resource \"aws_network_acl\" \"main\":\n  49:   subnet_ids = aws_subnet.main.*.id\n\nA managed resource \"aws_subnet\" \"main\" has not been declared in the root\nmodule.\n"
+  },
+  "plan": null
+}

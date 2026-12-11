@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -55,9 +55,9 @@\n resource \"aws_s3_bucket_public_access_block\" \"web_block\" {\n   bucket = aws_s3_bucket.web_bucket.id\n \n-  block_public_acls   = true\n-  block_public_policy = true\n-  ignore_public_acls  = true\n+  block_public_acls       = true\n+  block_public_policy     = true\n+  ignore_public_acls      = true\n   restrict_public_buckets = true\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.main,\n  on main.tf line 30, in resource \"aws_s3_bucket\" \"main\":\n  30:   acl    = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n\n(and 2 more similar warnings elsewhere)\n\nWarning: Deprecated Resource\n\n  with aws_s3_bucket_object.order_data2,\n  on main.tf line 49, in resource \"aws_s3_bucket_object\" \"order_data2\":\n  49: resource \"aws_s3_bucket_object\" \"order_data2\" {\n\nuse the aws_s3_object resource instead\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

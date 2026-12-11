@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 199, in resource \"aws_vpc_peering_connection\" \"pike\":\n 199:   peer_region   = data.aws_region.current.name\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 139, in resource \"aws_default_network_acl\" \"peer_default_nacl\":\n 139:   ingress = [\n\nAn argument named \"ingress\" is not expected here. Did you mean to define a\nblock of type \"ingress\"?\n\nError: Unsupported argument\n\n  on main.tf line 150, in resource \"aws_default_network_acl\" \"peer_default_nacl\":\n 150:   egress = [\n\nAn argument named \"egress\" is not expected here. Did you mean to define a\nblock of type \"egress\"?\n\nError: Unsupported argument\n\n  on main.tf line 169, in resource \"aws_default_network_acl\" \"base_default_nacl\":\n 169:   ingress = [\n\nAn argument named \"ingress\" is not expected here. Did you mean to define a\nblock of type \"ingress\"?\n\nError: Unsupported argument\n\n  on main.tf line 180, in resource \"aws_default_network_acl\" \"base_default_nacl\":\n 180:   egress = [\n\nAn argument named \"egress\" is not expected here. Did you mean to define a\nblock of type \"egress\"?\n"
+  },
+  "plan": null
+}

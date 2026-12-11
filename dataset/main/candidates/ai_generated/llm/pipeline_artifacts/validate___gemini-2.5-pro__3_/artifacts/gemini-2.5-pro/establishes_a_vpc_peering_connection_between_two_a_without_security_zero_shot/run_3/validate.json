@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported attribute\n\n  on main.tf line 130, in output \"peering_connection_status\":\n 130:   value       = aws_vpc_peering_connection.pike.status\n\nThis object has no argument, nested block, or exported attribute named\n\"status\".\n"
+  },
+  "plan": null
+}

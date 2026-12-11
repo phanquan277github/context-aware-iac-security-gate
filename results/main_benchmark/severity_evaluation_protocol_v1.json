@@ -1,0 +1,60 @@
+{
+  "aggregation": {
+    "fold_means": "diagnostic only",
+    "overall": "unweighted macro mean over eligible scenarios",
+    "overall_is_not_unweighted_fold_mean": true,
+    "unit": "scenario"
+  },
+  "benchmark": {
+    "path": "results/main_benchmark/benchmark_v1.csv",
+    "sha256": "17dbbc2ac1b909f580b2b1a8a9f5bbf258f1b3ae5cb241227738a110aedcc29a"
+  },
+  "created_timestamp_utc": "2026-10-05T16:54:23Z",
+  "experiment_status": {
+    "contextual_baseline_run": false,
+    "ml_evaluation_run": false,
+    "ml_training_run": false,
+    "real_severity_baseline_run": false
+  },
+  "family_fold_manifest": {
+    "path": "results/main_benchmark/family_fold_manifest_v1.csv",
+    "sha256": "b426135b519add4ec80b339cab77ce191c5506d39e7932b043b9dddaf1b9788a"
+  },
+  "freeze_id": "phase4-severity-evaluation-v1",
+  "implementation": {
+    "path": "scripts/evaluate_severity_baseline_v1.py",
+    "sha256": "27577a413833c679f92c8592bc28b75c9debedd90d939150aac540d0822a5b9f"
+  },
+  "metrics": {
+    "ndcg_at_3_eligibility": "scenario_size >= 3",
+    "ndcg_at_5_eligibility": "scenario_size >= 5",
+    "ndcg_ground_truth": "relevance_grade",
+    "primary": "NDCG@3",
+    "secondary": [
+      "NDCG@5",
+      "Spearman priority correlation"
+    ],
+    "spearman_ground_truth": "human_rank"
+  },
+  "severity_mapping": {
+    "freeze_id": "phase4-severity-baseline-v1",
+    "path": "results/main_benchmark/severity_mapping_v1.csv",
+    "sha256": "6d765ab79b58c11ea1d65eef85f3429d74fef5f7a2ebcec3ff3fcaca160e4b9f"
+  },
+  "specification": {
+    "path": "docs/phase4_severity_evaluation_v1.md",
+    "sha256": "8c84e6cd0aab705deffb585221627e9a71623a8151f57486d063e73e40e6926a"
+  },
+  "status": "accepted",
+  "synthetic_tests": {
+    "path": "scripts/test_evaluate_severity_baseline_v1.py",
+    "sha256": "a67df18b0c523985de2097bec6034d1ad847d9bc6273681aba8eb8f17c4aa65b"
+  },
+  "tie_policy": {
+    "constant_prediction_spearman": "undefined/NA",
+    "ndcg_tie_handling": "expected DCG over all permutations within equal-score groups",
+    "severity_ties_preserved": true,
+    "spearman_tie_rank": "average",
+    "tie_breaker": null
+  }
+}

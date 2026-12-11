@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -254,10 +254,10 @@\n }\n \n resource \"aws_s3_bucket\" \"main\" {\n-  provider             = aws.primary_region\n-  bucket               = \"${local.bucket_prefix}-${random_string.suffix.result}\"\n-  object_lock_enabled  = true\n-  force_destroy        = true\n+  provider            = aws.primary_region\n+  bucket              = \"${local.bucket_prefix}-${random_string.suffix.result}\"\n+  object_lock_enabled = true\n+  force_destroy       = true\n }\n \n resource \"aws_s3_bucket_ownership_controls\" \"main\" {\n@@ -318,8 +318,8 @@\n   bucket = aws_s3_bucket.main.id\n \n   rule {\n-    id = \"ReplicateAll\"\n-    status = \"Enabled\"\n+    id       = \"ReplicateAll\"\n+    status   = \"Enabled\"\n     priority = 1\n \n     delete_marker_replication {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

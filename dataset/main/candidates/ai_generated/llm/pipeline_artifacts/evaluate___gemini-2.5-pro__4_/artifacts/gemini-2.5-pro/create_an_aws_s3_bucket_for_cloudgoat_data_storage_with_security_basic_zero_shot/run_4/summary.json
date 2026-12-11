@@ -1,0 +1,27 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "create_an_aws_s3_bucket_for_cloudgoat_data_storage_with_security_basic_zero_shot",
+  "scenario_name": "Create An Aws S3 Bucket For Cloudgoat Data Storage — with security basic (zero_shot)",
+  "run": 4,
+  "terraform_file": "artifacts/gemini-2.5-pro/create_an_aws_s3_bucket_for_cloudgoat_data_storage_with_security_basic_zero_shot/run_4/main.tf",
+  "fmt_passed": true,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 50.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_token_count": 487,
+    "candidates_token_count": 2308,
+    "total_token_count": 4775
+  },
+  "api_latency_s": 34.1376
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -5,9 +5,9 @@\n }\n \n resource \"aws_kms_key\" \"mykey\" {\n-  description = \"KMS key\"\n+  description             = \"KMS key\"\n   deletion_window_in_days = 10\n-  enable_key_rotation = true\n+  enable_key_rotation     = true\n }\n \n resource \"aws_s3_bucket\" \"mybucket\" {\n@@ -22,7 +22,7 @@\n     rule {\n       apply_server_side_encryption_by_default {\n         kms_master_key_id = aws_kms_key.mykey.arn\n-        s3_bucket_name = aws_s3_bucket.mybucket.id\n+        s3_bucket_name    = aws_s3_bucket.mybucket.id\n       }\n     }\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 23, in resource \"aws_s3_bucket\" \"mybucket\":\n  23:       apply_server_side_encryption_by_default {\n\nThe argument \"sse_algorithm\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 25, in resource \"aws_s3_bucket\" \"mybucket\":\n  25:         s3_bucket_name = aws_s3_bucket.mybucket.id\n\nAn argument named \"s3_bucket_name\" is not expected here.\n"
+  },
+  "plan": null
+}

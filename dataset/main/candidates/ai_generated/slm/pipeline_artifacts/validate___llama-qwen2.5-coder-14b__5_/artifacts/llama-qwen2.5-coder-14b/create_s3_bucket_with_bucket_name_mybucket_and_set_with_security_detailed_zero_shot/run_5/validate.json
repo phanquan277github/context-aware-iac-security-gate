@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 9, in resource \"aws_s3_bucket\" \"mybucket\":\n   9:   bucket_ownership_controls {\n\nBlocks of type \"bucket_ownership_controls\" are not expected here.\n"
+  },
+  "plan": null
+}

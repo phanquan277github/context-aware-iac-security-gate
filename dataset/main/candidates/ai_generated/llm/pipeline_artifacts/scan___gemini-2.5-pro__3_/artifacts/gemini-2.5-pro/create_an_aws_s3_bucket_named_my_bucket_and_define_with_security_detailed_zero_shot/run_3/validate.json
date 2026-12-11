@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -18,9 +18,9 @@\n \n locals {\n   # S3 bucket names must be globally unique. A random suffix is added to avoid collisions.\n-  bucket_name      = \"my-bucket\"\n-  random_suffix    = random_string.suffix.result\n-  s3_bucket_name   = \"${local.bucket_name}-${local.random_suffix}\"\n+  bucket_name            = \"my-bucket\"\n+  random_suffix          = random_string.suffix.result\n+  s3_bucket_name         = \"${local.bucket_name}-${local.random_suffix}\"\n   s3_logging_bucket_name = \"${local.bucket_name}-logs-${local.random_suffix}\"\n   tags = {\n     Terraform   = \"true\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

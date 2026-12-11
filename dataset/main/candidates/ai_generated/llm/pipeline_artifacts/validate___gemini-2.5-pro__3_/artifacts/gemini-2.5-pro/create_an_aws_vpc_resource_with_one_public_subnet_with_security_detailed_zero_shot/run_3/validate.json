@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -144,15 +144,15 @@\n # AVD-AWS-0102: VPC flow logs should be enabled.\n #------------------------------------------------------------------------------\n resource \"aws_flow_log\" \"main\" {\n-  iam_role_arn         = aws_iam_role.vpc_flow_logs.arn\n-  log_destination      = aws_cloudwatch_log_group.vpc_flow_logs.arn\n-  log_destination_type = \"cloud-watch-logs\"\n-  traffic_type         = \"ALL\"\n-  vpc_id               = aws_vpc.main.id\n+  iam_role_arn             = aws_iam_role.vpc_flow_logs.arn\n+  log_destination          = aws_cloudwatch_log_group.vpc_flow_logs.arn\n+  log_destination_type     = \"cloud-watch-logs\"\n+  traffic_type             = \"ALL\"\n+  vpc_id                   = aws_vpc.main.id\n   max_aggregation_interval = 60 # Recommended for timely security analysis\n \n   destination_options {\n-    file_format = \"plain-text\"\n+    file_format        = \"plain-text\"\n     per_hour_partition = true\n   }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

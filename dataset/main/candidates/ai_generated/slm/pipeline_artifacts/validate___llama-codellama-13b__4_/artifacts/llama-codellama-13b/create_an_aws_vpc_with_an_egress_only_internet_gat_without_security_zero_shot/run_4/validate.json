@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -7,9 +7,9 @@\n }\n \n resource \"aws_vpc\" \"this\" {\n-  cidr_block = \"10.0.0.0/16\"\n-  instance_tenancy = \"default\"\n-  enable_dns_support = true\n+  cidr_block           = \"10.0.0.0/16\"\n+  instance_tenancy     = \"default\"\n+  enable_dns_support   = true\n   enable_dns_hostnames = true\n }\n \n@@ -18,8 +18,8 @@\n }\n \n resource \"aws_subnet\" \"this\" {\n-  cidr_block = \"10.0.0.0/24\"\n-  vpc_id = aws_vpc.this.id\n+  cidr_block              = \"10.0.0.0/24\"\n+  vpc_id                  = aws_vpc.this.id\n   map_public_ip_on_launch = true\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

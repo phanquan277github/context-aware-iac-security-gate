@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -6,7 +6,7 @@\n   bucket = \"mybucket\"\n \n   # Ownership Controls\n-  acl    = \"private\"\n+  acl = \"private\"\n }\n \n resource \"aws_s3_bucket_acl\" \"terraform_state\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.terraform_state,\n  on main.tf line 9, in resource \"aws_s3_bucket\" \"terraform_state\":\n   9:   acl    = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

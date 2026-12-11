@@ -1,0 +1,41 @@
+{
+  "case_id": "ERR-SYNTAX",
+  "command": [
+    "/usr/bin/unshare",
+    "-Urn",
+    "--",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/.venv/bin/python",
+    "-B",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/tests/phase8_extended/observe_cli.py",
+    "--evidence-dir",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-SYNTAX",
+    "--",
+    "--terraform",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/tests/phase8_extended/fixtures/invalid/syntax",
+    "--environment",
+    "dev",
+    "--asset-criticality",
+    "low",
+    "--data-sensitivity",
+    "low",
+    "--output",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-SYNTAX/result.json"
+  ],
+  "cwd": "/home/phanquan277/projects/context-aware-iac-security-gate",
+  "context": {
+    "environment": "dev",
+    "asset_criticality": "low",
+    "data_sensitivity": "low"
+  },
+  "fixture": "/home/phanquan277/projects/context-aware-iac-security-gate/tests/phase8_extended/fixtures/invalid/syntax",
+  "fixture_source_sha256": {
+    "main.tf": "c60f010481c00093c8c7ca0137b403055ddd2056d5fde004dfe6414d3bb9b851",
+    "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3"
+  },
+  "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-SYNTAX/result.json",
+  "started_at_utc": "2026-11-14T06:38:08.763317+00:00",
+  "returncode": 20,
+  "ended_at_utc": "2026-11-14T06:38:10.833693+00:00",
+  "fixture_source_unchanged": true,
+  "existing_file_preserved": true
+}

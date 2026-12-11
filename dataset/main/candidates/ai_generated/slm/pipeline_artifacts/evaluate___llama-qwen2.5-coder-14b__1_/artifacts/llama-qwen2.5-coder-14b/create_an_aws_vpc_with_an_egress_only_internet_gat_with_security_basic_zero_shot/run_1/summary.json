@@ -1,0 +1,82 @@
+{
+  "model_id": "llama-qwen2.5-coder-14b",
+  "provider": "local",
+  "model_name": "qwen2.5-coder-14b-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_vpc_with_an_egress_only_internet_gat_with_security_basic_zero_shot",
+  "scenario_name": "Create An Aws Vpc With An Egress Only Internet Gat — with security basic (zero_shot)",
+  "run": 1,
+  "terraform_file": "artifacts/llama-qwen2.5-coder-14b/create_an_aws_vpc_with_an_egress_only_internet_gat_with_security_basic_zero_shot/run_1/main.tf",
+  "fmt_passed": false,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 9,
+      "failed": 11,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_130",
+          "description": "Ensure VPC subnets do not assign public IP by default"
+        },
+        {
+          "id": "CKV_AWS_23",
+          "description": "Ensure every security group and rule has a description"
+        },
+        {
+          "id": "CKV_AWS_382",
+          "description": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+        },
+        {
+          "id": "CKV_AWS_24",
+          "description": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+        },
+        {
+          "id": "CKV_AWS_126",
+          "description": "Ensure that detailed monitoring is enabled for EC2 instances"
+        },
+        {
+          "id": "CKV_AWS_135",
+          "description": "Ensure that EC2 is EBS optimized"
+        },
+        {
+          "id": "CKV_AWS_79",
+          "description": "Ensure Instance Metadata Service Version 1 is not enabled"
+        },
+        {
+          "id": "CKV_AWS_8",
+          "description": "Ensure all data stored in the Launch configuration or instance Elastic Blocks Store is securely encrypted"
+        },
+        {
+          "id": "CKV2_AWS_41",
+          "description": "Ensure an IAM role is attached to EC2 instance"
+        },
+        {
+          "id": "CKV2_AWS_11",
+          "description": "Ensure VPC flow logging is enabled in all VPCs"
+        },
+        {
+          "id": "CKV2_AWS_12",
+          "description": "Ensure the default security group of every VPC restricts all traffic"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 1,
+      "high": 4,
+      "medium": 1,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 46.67,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 377,
+    "completion_tokens": 493
+  },
+  "api_latency_s": 120.7658
+}

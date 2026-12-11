@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mArgument or block definition required\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 2:\n\u001b[31m│\u001b[0m \u001b[0m   2: \u001b[4m-\u001b[0m **CKV_AWS_19, CKV2_AWS_67, AVD-AWS-0088**: S3 buckets MUST have SSE with KMS (aws_kms_key)\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mAn argument or block definition is required here.\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n"
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\nError: Argument or block definition required\n\n  on main.tf line 2:\n   2: - **CKV_AWS_19, CKV2_AWS_67, AVD-AWS-0088**: S3 buckets MUST have SSE with KMS (aws_kms_key)\n\nAn argument or block definition is required here.\n\n"
+  },
+  "plan": null
+}

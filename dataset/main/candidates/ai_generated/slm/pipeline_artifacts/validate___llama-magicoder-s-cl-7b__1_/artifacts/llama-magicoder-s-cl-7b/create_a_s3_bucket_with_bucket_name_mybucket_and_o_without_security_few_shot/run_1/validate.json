@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.main,\n  on main.tf line 21, in resource \"aws_s3_bucket\" \"main\":\n  21: resource \"aws_s3_bucket\" \"main\" {\n\nobject_lock_configuration is deprecated. Use the top-level parameter\nobject_lock_enabled and the aws_s3_bucket_object_lock_configuration resource\ninstead.\n\n(and one more similar warning elsewhere)\n",
+    "stderr": "\nError: expected object_lock_enabled to be one of [\"Enabled\"], got true\n\n  with aws_s3_bucket.main,\n  on main.tf line 24, in resource \"aws_s3_bucket\" \"main\":\n  24:     object_lock_enabled = true\n\n"
+  },
+  "plan": null
+}

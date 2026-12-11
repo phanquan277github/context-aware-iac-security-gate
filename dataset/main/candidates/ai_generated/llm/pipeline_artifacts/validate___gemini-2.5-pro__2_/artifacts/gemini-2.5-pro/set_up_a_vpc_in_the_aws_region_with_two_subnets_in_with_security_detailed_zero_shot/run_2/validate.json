@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -183,11 +183,11 @@\n }\n \n resource \"aws_flow_log\" \"this\" {\n-  iam_role_arn         = aws_iam_role.vpc_flow_logs.arn\n-  log_destination      = aws_cloudwatch_log_group.vpc_flow_logs.arn\n-  log_destination_type = \"cloud-watch-logs\"\n-  traffic_type         = \"ALL\" # CKV2_AWS_11\n-  vpc_id               = aws_vpc.this.id\n+  iam_role_arn             = aws_iam_role.vpc_flow_logs.arn\n+  log_destination          = aws_cloudwatch_log_group.vpc_flow_logs.arn\n+  log_destination_type     = \"cloud-watch-logs\"\n+  traffic_type             = \"ALL\" # CKV2_AWS_11\n+  vpc_id                   = aws_vpc.this.id\n   max_aggregation_interval = 60\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 148, in resource \"aws_iam_role\" \"vpc_flow_logs\":\n 148:   name = \"vpc-flow-logs-role-${data.aws_region.current.name}\"\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n\n(and one more similar warning elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

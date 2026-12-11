@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,5 +1,5 @@\n provider \"aws\" {\n-  region = \"us-west-2\"  # Ensure this is set to your desired AWS region\n+  region = \"us-west-2\" # Ensure this is set to your desired AWS region\n }\n \n variable \"bucket_suffix\" {\n@@ -70,10 +70,10 @@\n   acl    = \"public-read\"\n \n   public_access_block {\n-    ignore_public_acls       = true\n-    block_public_acls        = true\n-    block_public_buckets     = true\n-    restrict_public_buckets  = true\n+    ignore_public_acls      = true\n+    block_public_acls       = true\n+    block_public_buckets    = true\n+    restrict_public_buckets = true\n   }\n \n   versioning {\n@@ -107,8 +107,8 @@\n     Version = \"2012-10-17\",\n     Statement = [\n       {\n-        Action = \"s3:PutObject\",\n-        Effect = \"Allow\",\n+        Action    = \"s3:PutObject\",\n+        Effect    = \"Allow\",\n         Principal = \"*\",\n         Resource = [\n           \"${aws_s3_bucket.web_bucket.arn}/*\"\n@@ -122,7 +122,7 @@\n resource \"aws_s3_object\" \"order_data2_csv\" {\n   bucket = aws_s3_bucket.web_bucket.bucket\n   key    = \"order_data2.csv\"\n-  source = \"path/to/order_data2.csv\"  # Update with the actual file path\n+  source = \"path/to/order_data2.csv\" # Update with the actual file path\n \n   acl = \"public-read\"\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.logging_bucket,\n  on main.tf line 45, in resource \"aws_s3_bucket\" \"logging_bucket\":\n  45: resource \"aws_s3_bucket\" \"logging_bucket\" {\n\nversioning is deprecated. Use the aws_s3_bucket_versioning resource instead.\n\n(and 2 more similar warnings elsewhere)\n",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 32, in resource \"aws_s3_bucket\" \"cloudgoat_bucket\":\n  32:   ownership_controls {\n\nBlocks of type \"ownership_controls\" are not expected here.\n\nError: Unsupported block type\n\n  on main.tf line 72, in resource \"aws_s3_bucket\" \"web_bucket\":\n  72:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

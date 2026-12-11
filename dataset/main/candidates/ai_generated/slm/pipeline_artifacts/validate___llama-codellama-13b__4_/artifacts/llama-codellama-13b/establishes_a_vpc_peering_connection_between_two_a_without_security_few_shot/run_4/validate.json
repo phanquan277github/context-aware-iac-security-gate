@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,7 +1,7 @@\n module \"vpc\" {\n   source = \"./vpc\"\n \n-  vpc_cidr = \"10.0.0.0/16\"\n+  vpc_cidr    = \"10.0.0.0/16\"\n   subnet_cidr = \"10.0.1.0/24\"\n   vpc_tags = {\n     Name = \"example-vpc\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "Initializing modules...\n- vpc in \n",
+    "stderr": "\nError: Unreadable module directory\n\nUnable to evaluate directory symlink: lstat vpc: no such file or directory\n\n\nError: Unreadable module directory\n\nThe directory  could not be read for module \"vpc\" at main.tf:1.\n\n"
+  },
+  "plan": null
+}

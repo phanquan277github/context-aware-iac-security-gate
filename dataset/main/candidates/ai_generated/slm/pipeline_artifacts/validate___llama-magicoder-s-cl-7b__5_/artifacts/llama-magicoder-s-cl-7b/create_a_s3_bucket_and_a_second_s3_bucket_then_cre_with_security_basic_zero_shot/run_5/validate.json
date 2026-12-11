@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.example_bucket1,\n  on main.tf line 4, in resource \"aws_s3_bucket\" \"example_bucket1\":\n   4:   acl    = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n\n(and one more similar warning elsewhere)\n",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 21, in resource \"aws_lambda_function\" \"example_lambda\":\n  21:   role          = aws_iam_role.iam_for_lambda.arn\n\nA managed resource \"aws_iam_role\" \"iam_for_lambda\" has not been declared in\nthe root module.\n"
+  },
+  "plan": null
+}

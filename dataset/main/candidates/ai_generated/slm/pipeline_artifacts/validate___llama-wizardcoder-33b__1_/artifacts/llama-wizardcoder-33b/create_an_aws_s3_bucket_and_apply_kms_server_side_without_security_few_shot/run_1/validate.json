@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,7 +1,7 @@\n terraform {\n   required_providers {\n     aws = {\n-      source = \"hashicorp/aws\"\n+      source  = \"hashicorp/aws\"\n       version = \">=4.50\"\n     }\n   }\n@@ -14,7 +14,7 @@\n }\n \n resource \"aws_kms_key\" \"example\" {\n-  description = \"KMS key for S3 server-side encryption\"\n+  description             = \"KMS key for S3 server-side encryption\"\n   deletion_window_in_days = 7\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.example,\n  on main.tf line 21, in resource \"aws_s3_bucket\" \"example\":\n  21: resource \"aws_s3_bucket\" \"example\" {\n\nversioning is deprecated. Use the aws_s3_bucket_versioning resource instead.\n\n(and one more similar warning elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

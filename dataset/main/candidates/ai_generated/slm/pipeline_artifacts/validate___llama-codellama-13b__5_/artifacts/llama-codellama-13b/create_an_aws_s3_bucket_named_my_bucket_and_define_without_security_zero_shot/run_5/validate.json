@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.my_bucket,\n  on main.tf line 7, in resource \"aws_s3_bucket\" \"my_bucket\":\n   7:   policy = jsonencode(\n   8:     {\n   9:       Version = \"2012-10-17\"\n  10:       Id      = \"AllowAllDenyIP\"\n  11:       Statement = [\n  12:         {\n  13:           Action    = \"s3:*\"\n  14:           Effect    = \"Deny\"\n  15:           Resource  = \"*\"\n  16:           Principal = \"*\"\n  17:           Condition = {\n  18:             IpAddress = {\n  19:               \"aws:SourceIp\" = \"203.0.113.0/24\"\n  20:             }\n  21:           }\n  22:         }\n  23:       ]\n  24:     }\n  25:   )\n\npolicy is deprecated. Use the aws_s3_bucket_policy resource instead.\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

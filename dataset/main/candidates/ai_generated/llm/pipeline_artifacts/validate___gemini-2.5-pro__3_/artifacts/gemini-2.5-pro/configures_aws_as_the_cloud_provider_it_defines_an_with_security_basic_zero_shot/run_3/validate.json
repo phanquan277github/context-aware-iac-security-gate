@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -102,11 +102,11 @@\n   name = \"vpc-flow-logs-role-secure\"\n \n   assume_role_policy = jsonencode({\n-    Version   = \"2012-10-17\"\n+    Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Action    = \"sts:AssumeRole\"\n-        Effect    = \"Allow\"\n+        Action = \"sts:AssumeRole\"\n+        Effect = \"Allow\"\n         Principal = {\n           Service = \"vpc-flow-logs.amazonaws.com\"\n         }\n@@ -127,7 +127,7 @@\n   role = aws_iam_role.vpc_flow_logs.id\n \n   policy = jsonencode({\n-    Version   = \"2012-10-17\"\n+    Version = \"2012-10-17\"\n     Statement = [\n       {\n         Action = [\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: expected log_destination_type to be one of [\"cloud-watch-logs\" \"s3\" \"kinesis-data-firehose\"], got cloudwatch-logs\n\n  with aws_flow_log.main,\n  on main.tf line 151, in resource \"aws_flow_log\" \"main\":\n 151:   log_destination_type = \"cloudwatch-logs\"\n\n"
+  },
+  "plan": null
+}

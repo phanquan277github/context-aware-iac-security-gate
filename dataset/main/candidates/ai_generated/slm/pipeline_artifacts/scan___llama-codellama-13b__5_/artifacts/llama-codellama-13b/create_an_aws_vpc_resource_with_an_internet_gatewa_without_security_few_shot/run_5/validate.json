@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -45,9 +45,9 @@\n }\n \n resource \"aws_vpc_attachment\" \"main\" {\n-  vpc_id              = aws_vpc.main.id\n-  subnet_ids          = [aws_subnet.main.id]\n-  transit_gateway_id  = aws_ec2_transit_gateway.main.id\n+  vpc_id                                          = aws_vpc.main.id\n+  subnet_ids                                      = [aws_subnet.main.id]\n+  transit_gateway_id                              = aws_ec2_transit_gateway.main.id\n   transit_gateway_default_route_table_association = false\n   transit_gateway_default_route_table_propagation = false\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Invalid resource type\n\n  on main.tf line 47, in resource \"aws_vpc_attachment\" \"main\":\n  47: resource \"aws_vpc_attachment\" \"main\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_vpc_attachment\".\n"
+  },
+  "plan": null
+}

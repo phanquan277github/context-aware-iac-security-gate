@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: expected cidr_block to contain a valid Value, got: 10.0.0/24 with err: invalid CIDR address: 10.0.0/24\n\n  with aws_vpc.peer,\n  on main.tf line 24, in resource \"aws_vpc\" \"peer\":\n  24:   cidr_block = \"10.0.0/24\"\n\n"
+  },
+  "plan": null
+}

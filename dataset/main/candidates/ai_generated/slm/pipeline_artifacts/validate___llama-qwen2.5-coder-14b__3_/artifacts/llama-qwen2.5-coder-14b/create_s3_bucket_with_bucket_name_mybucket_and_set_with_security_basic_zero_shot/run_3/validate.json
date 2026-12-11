@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 2, in provider \"aws\":\n   2:   version = \"~> 3.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 27, in resource \"aws_s3_bucket\" \"mybucket\":\n  27:   object_lock_enabled_for_bucket = true\n\nAn argument named \"object_lock_enabled_for_bucket\" is not expected here.\n"
+  },
+  "plan": null
+}

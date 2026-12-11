@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "mismatch_count": 0,
+  "scenario_groups_checked": 14,
+  "matrix_cells_checked": 15,
+  "saved_M5_boosters": [
+    {
+      "fold": 1,
+      "boosting_rounds": 300,
+      "encoded_features": 47
+    },
+    {
+      "fold": 2,
+      "boosting_rounds": 300,
+      "encoded_features": 47
+    },
+    {
+      "fold": 3,
+      "boosting_rounds": 300,
+      "encoded_features": 47
+    },
+    {
+      "fold": 4,
+      "boosting_rounds": 300,
+      "encoded_features": 47
+    },
+    {
+      "fold": 5,
+      "boosting_rounds": 300,
+      "encoded_features": 47
+    }
+  ],
+  "actual_D038_model_loads": 0,
+  "actual_D038_predictions": 0,
+  "real_fit_call_sites": 1,
+  "real_fits_per_run": 5,
+  "rf_helper_calls": [
+    "predictor_frame",
+    "scenario_metrics",
+    "summarize_scenarios",
+    "unique_mapping",
+    "validate_family_partition"
+  ],
+  "guard_exit_code": 2,
+  "frozen_sources_unchanged": 1160,
+  "case_selection": {
+    "top5_boundary": 0.16053871712017864,
+    "bottom5_boundary": 0.0,
+    "top_members": 5,
+    "bottom_members": 33,
+    "union": 38
+  },
+  "notes": [
+    "Saved outer-fold XGB models inspected without predict/fit.",
+    "Frozen source helpers imported without evaluator entrypoint execution."
+  ]
+}

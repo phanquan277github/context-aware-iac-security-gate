@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -17,8 +17,8 @@\n \n   rule {\n     apply_server_side_encryption_by_default {\n-      kms_master_key_id = aws_kms_key.example.arn\n-      s3_bucket_name    = aws_s3_bucket.example.bucket\n+      kms_master_key_id        = aws_kms_key.example.arn\n+      s3_bucket_name           = aws_s3_bucket.example.bucket\n       kms_encryption_algorithm = \"aws:kms\"\n     }\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 2, in provider \"aws\":\n   2:   version = \"~> 5.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 19, in resource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\":\n  19:     apply_server_side_encryption_by_default {\n\nThe argument \"sse_algorithm\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 21, in resource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\":\n  21:       s3_bucket_name    = aws_s3_bucket.example.bucket\n\nAn argument named \"s3_bucket_name\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 22, in resource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\":\n  22:       kms_encryption_algorithm = \"aws:kms\"\n\nAn argument named \"kms_encryption_algorithm\" is not expected here.\n"
+  },
+  "plan": null
+}

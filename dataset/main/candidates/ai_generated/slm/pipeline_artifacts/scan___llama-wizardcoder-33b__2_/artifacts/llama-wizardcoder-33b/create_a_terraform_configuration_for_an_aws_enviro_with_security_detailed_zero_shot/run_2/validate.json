@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -16,7 +16,7 @@\n \n   rule {\n     apply_server_side_encryption_by_default {\n-      kms_master_key_id = aws_kms_key.my_key.arn\n+      kms_master_key_id     = aws_kms_key.my_key.arn\n       s3_bucket_key_enabled = true\n     }\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 18, in resource \"aws_s3_bucket_server_side_encryption_configuration\" \"my_bucket_encryption\":\n  18:     apply_server_side_encryption_by_default {\n\nThe argument \"sse_algorithm\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 20, in resource \"aws_s3_bucket_server_side_encryption_configuration\" \"my_bucket_encryption\":\n  20:       s3_bucket_key_enabled = true\n\nAn argument named \"s3_bucket_key_enabled\" is not expected here.\n"
+  },
+  "plan": null
+}

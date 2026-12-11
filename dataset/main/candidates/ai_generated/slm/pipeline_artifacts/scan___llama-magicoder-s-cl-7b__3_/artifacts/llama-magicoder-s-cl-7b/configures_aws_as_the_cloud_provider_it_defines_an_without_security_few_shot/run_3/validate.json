@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -16,19 +16,19 @@\n \n   egress {\n     rule_no    = 100\n-    action      = \"allow\"\n-    cidr_block  = \"10.3.0.0/18\"\n-    from_port   = 80\n-    to_port     = 80\n-    protocol    = \"tcp\"\n+    action     = \"allow\"\n+    cidr_block = \"10.3.0.0/18\"\n+    from_port  = 80\n+    to_port    = 80\n+    protocol   = \"tcp\"\n   }\n \n   egress {\n     rule_no    = 101\n-    action      = \"allow\"\n-    cidr_block  = \"10.3.0.0/18\"\n-    from_port   = 443\n-    to_port     = 443\n-    protocol    = \"tcp\"\n+    action     = \"allow\"\n+    cidr_block = \"10.3.0.0/18\"\n+    from_port  = 443\n+    to_port    = 443\n+    protocol   = \"tcp\"\n   }\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 15, in resource \"aws_network_acl\" \"main\":\n  15:   subnet_ids = aws_subnet.main.id\n\nA managed resource \"aws_subnet\" \"main\" has not been declared in the root\nmodule.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -21,27 +21,27 @@\n   acl    = \"public\"\n \n   policy = jsonencode({\n-    \"Version\": \"2012-10-17\",\n-    \"Statement\": [\n+    \"Version\" : \"2012-10-17\",\n+    \"Statement\" : [\n       {\n-        \"Sid\": \"AllowPutObject\",\n-        \"Effect\": \"Allow\",\n-        \"Principal\": \"*\",\n-        \"Action\": [\"s3:PutObject\"],\n-        \"Resource\": [\"arn:aws:s3:::${var.bucket_suffix}-web-data/*\"]\n+        \"Sid\" : \"AllowPutObject\",\n+        \"Effect\" : \"Allow\",\n+        \"Principal\" : \"*\",\n+        \"Action\" : [\"s3:PutObject\"],\n+        \"Resource\" : [\"arn:aws:s3:::${var.bucket_suffix}-web-data/*\"]\n       }\n     ]\n   })\n \n   public_access_block {\n-    ignore_public_acls       = true\n-    block_public_acls        = true\n-    block_public_policy      = true\n+    ignore_public_acls  = true\n+    block_public_acls   = true\n+    block_public_policy = true\n   }\n }\n \n resource \"aws_s3_bucket_object\" \"data_order\" {\n-  bucket  = aws_s3_bucket.cloudgoat_data.id\n-  key     = \"order_data2.csv\"\n-  source  = \"data/order_data2.csv\"\n+  bucket = aws_s3_bucket.cloudgoat_data.id\n+  key    = \"order_data2.csv\"\n+  source = \"data/order_data2.csv\"\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 6, in resource \"aws_s3_bucket\" \"cloudgoat_data\":\n   6:   bucket = \"cloudgoat-data-${var.bucket_suffix}\"\n\nAn input variable with the name \"bucket_suffix\" has not been declared. This\nvariable can be declared with a variable \"bucket_suffix\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 20, in resource \"aws_s3_bucket\" \"web_data\":\n  20:   bucket = \"cloudgoat-web-data-${var.bucket_suffix}\"\n\nAn input variable with the name \"bucket_suffix\" has not been declared. This\nvariable can be declared with a variable \"bucket_suffix\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 31, in resource \"aws_s3_bucket\" \"web_data\":\n  31:         \"Resource\": [\"arn:aws:s3:::${var.bucket_suffix}-web-data/*\"]\n\nAn input variable with the name \"bucket_suffix\" has not been declared. This\nvariable can be declared with a variable \"bucket_suffix\" {} block.\n"
+  },
+  "plan": null
+}

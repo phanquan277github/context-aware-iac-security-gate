@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mInvalid block definition\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 1:\n\u001b[31m│\u001b[0m \u001b[0m   1: The assistant is an expert Terraform Infrastructure as Code engineer specializing in AWS security compliance\u001b[4m.\u001b[0m Your task is to generate Terraform HCL code that achieves ZERO failures across all Checkov (CKV_AWS_*, CKV2_AWS_*) and Trivy (AVD-AWS-*) security checks.\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mEither a quoted string block label or an opening brace (\"{\") is expected\n\u001b[31m│\u001b[0m \u001b[0mhere.\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n"
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\nError: Unsupported block type\n\n  on main.tf line 1:\n   1: The assistant is an expert Terraform Infrastructure as Code engineer specializing in AWS security compliance. Your task is to generate Terraform HCL code that achieves ZERO failures across all Checkov (CKV_AWS_*, CKV2_AWS_*) and Trivy (AVD-AWS-*) security checks.\n\nBlocks of type \"The\" are not expected here.\n\n\nError: Invalid block definition\n\n  on main.tf line 1:\n   1: The assistant is an expert Terraform Infrastructure as Code engineer specializing in AWS security compliance. Your task is to generate Terraform HCL code that achieves ZERO failures across all Checkov (CKV_AWS_*, CKV2_AWS_*) and Trivy (AVD-AWS-*) security checks.\n\nEither a quoted string block label or an opening brace (\"{\") is expected\nhere.\n\n\nError: Unsupported block type\n\n  on main.tf line 5:\n   5: Generate production-ready Terraform HCL that:\n\nBlocks of type \"Generate\" are not expected here.\n\n"
+  },
+  "plan": null
+}

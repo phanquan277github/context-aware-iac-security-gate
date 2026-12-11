@@ -1,0 +1,3877 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_25",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_ipv4",
+                        "cidr_ipv6"
+                    ]
+                },
+                "code_block": [
+                    [
+                        4,
+                        "resource \"aws_security_group\" \"g\" {\n"
+                    ],
+                    [
+                        5,
+                        " name = \"p8-mixed\"\n"
+                    ],
+                    [
+                        6,
+                        " vpc_id = aws_vpc.v.id\n"
+                    ],
+                    [
+                        7,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    4,
+                    7
+                ],
+                "resource": "aws_security_group.g",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress3389",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_24",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_ipv4",
+                        "cidr_ipv6"
+                    ]
+                },
+                "code_block": [
+                    [
+                        4,
+                        "resource \"aws_security_group\" \"g\" {\n"
+                    ],
+                    [
+                        5,
+                        " name = \"p8-mixed\"\n"
+                    ],
+                    [
+                        6,
+                        " vpc_id = aws_vpc.v.id\n"
+                    ],
+                    [
+                        7,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    4,
+                    7
+                ],
+                "resource": "aws_security_group.g",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress22",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_260",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_ipv4",
+                        "cidr_ipv6"
+                    ]
+                },
+                "code_block": [
+                    [
+                        4,
+                        "resource \"aws_security_group\" \"g\" {\n"
+                    ],
+                    [
+                        5,
+                        " name = \"p8-mixed\"\n"
+                    ],
+                    [
+                        6,
+                        " vpc_id = aws_vpc.v.id\n"
+                    ],
+                    [
+                        7,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    4,
+                    7
+                ],
+                "resource": "aws_security_group.g",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress80",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_382",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_ipv4",
+                        "cidr_ipv6"
+                    ]
+                },
+                "code_block": [
+                    [
+                        4,
+                        "resource \"aws_security_group\" \"g\" {\n"
+                    ],
+                    [
+                        5,
+                        " name = \"p8-mixed\"\n"
+                    ],
+                    [
+                        6,
+                        " vpc_id = aws_vpc.v.id\n"
+                    ],
+                    [
+                        7,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    4,
+                    7
+                ],
+                "resource": "aws_security_group.g",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedEgressAny",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_277",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_ipv4",
+                        "cidr_ipv6"
+                    ]
+                },
+                "code_block": [
+                    [
+                        4,
+                        "resource \"aws_security_group\" \"g\" {\n"
+                    ],
+                    [
+                        5,
+                        " name = \"p8-mixed\"\n"
+                    ],
+                    [
+                        6,
+                        " vpc_id = aws_vpc.v.id\n"
+                    ],
+                    [
+                        7,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    4,
+                    7
+                ],
+                "resource": "aws_security_group.g",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngressAny",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_25",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_blocks",
+                        "ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": [
+                    [
+                        8,
+                        "resource \"aws_security_group_rule\" \"http\" {\n"
+                    ],
+                    [
+                        9,
+                        " type = \"ingress\"\n"
+                    ],
+                    [
+                        10,
+                        " from_port = 80\n"
+                    ],
+                    [
+                        11,
+                        " to_port = 80\n"
+                    ],
+                    [
+                        12,
+                        " protocol = \"tcp\"\n"
+                    ],
+                    [
+                        13,
+                        " cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        14,
+                        " security_group_id = aws_security_group.g.id\n"
+                    ],
+                    [
+                        15,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    8,
+                    15
+                ],
+                "resource": "aws_security_group_rule.http",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress3389",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_24",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_blocks",
+                        "ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": [
+                    [
+                        8,
+                        "resource \"aws_security_group_rule\" \"http\" {\n"
+                    ],
+                    [
+                        9,
+                        " type = \"ingress\"\n"
+                    ],
+                    [
+                        10,
+                        " from_port = 80\n"
+                    ],
+                    [
+                        11,
+                        " to_port = 80\n"
+                    ],
+                    [
+                        12,
+                        " protocol = \"tcp\"\n"
+                    ],
+                    [
+                        13,
+                        " cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        14,
+                        " security_group_id = aws_security_group.g.id\n"
+                    ],
+                    [
+                        15,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    8,
+                    15
+                ],
+                "resource": "aws_security_group_rule.http",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress22",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_277",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_blocks",
+                        "ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": [
+                    [
+                        8,
+                        "resource \"aws_security_group_rule\" \"http\" {\n"
+                    ],
+                    [
+                        9,
+                        " type = \"ingress\"\n"
+                    ],
+                    [
+                        10,
+                        " from_port = 80\n"
+                    ],
+                    [
+                        11,
+                        " to_port = 80\n"
+                    ],
+                    [
+                        12,
+                        " protocol = \"tcp\"\n"
+                    ],
+                    [
+                        13,
+                        " cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        14,
+                        " security_group_id = aws_security_group.g.id\n"
+                    ],
+                    [
+                        15,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    8,
+                    15
+                ],
+                "resource": "aws_security_group_rule.http",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngressAny",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_93",
+                "bc_check_id": null,
+                "check_name": "Ensure S3 bucket policy does not lockout all but root user. (Prevent lockouts needing root account fixes)",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        35,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        36,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        37,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    35,
+                    37
+                ],
+                "resource": "aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3ProtectAgainstPolicyLockout",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_363",
+                "bc_check_id": null,
+                "check_name": "Ensure Lambda Runtime is not deprecated",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "runtime"
+                    ]
+                },
+                "code_block": [
+                    [
+                        38,
+                        "resource \"aws_lambda_function\" \"f\" {\n"
+                    ],
+                    [
+                        39,
+                        " function_name = \"p8-fixture-function\"\n"
+                    ],
+                    [
+                        40,
+                        " role = \"arn:aws:iam::123456789012:role/p8-lambda\"\n"
+                    ],
+                    [
+                        41,
+                        " filename = \"not-deployed.zip\"\n"
+                    ],
+                    [
+                        42,
+                        " handler = \"index.handler\"\n"
+                    ],
+                    [
+                        43,
+                        " runtime = \"python3.12\"\n"
+                    ],
+                    [
+                        44,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    38,
+                    44
+                ],
+                "resource": "aws_lambda_function.f",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.DeprecatedLambdaRuntime",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_45",
+                "bc_check_id": null,
+                "check_name": "Ensure no hard-coded secrets exist in lambda environment",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        38,
+                        "resource \"aws_lambda_function\" \"f\" {\n"
+                    ],
+                    [
+                        39,
+                        " function_name = \"p8-fixture-function\"\n"
+                    ],
+                    [
+                        40,
+                        " role = \"arn:aws:iam::123456789012:role/p8-lambda\"\n"
+                    ],
+                    [
+                        41,
+                        " filename = \"not-deployed.zip\"\n"
+                    ],
+                    [
+                        42,
+                        " handler = \"index.handler\"\n"
+                    ],
+                    [
+                        43,
+                        " runtime = \"python3.12\"\n"
+                    ],
+                    [
+                        44,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    38,
+                    44
+                ],
+                "resource": "aws_lambda_function.f",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.LambdaEnvironmentCredentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_93",
+                "bc_check_id": null,
+                "check_name": "Ensure S3 bucket policy does not lockout all but root user. (Prevent lockouts needing root account fixes)",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        45,
+                        "resource \"aws_s3_bucket\" \"twin\" {\n"
+                    ],
+                    [
+                        46,
+                        " bucket = \"p8-independent-fixture-twin\"\n"
+                    ],
+                    [
+                        47,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    45,
+                    47
+                ],
+                "resource": "aws_s3_bucket.twin",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3ProtectAgainstPolicyLockout",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": null,
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        14,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        15,
+                        "  region                      = \"us-east-1\"\n"
+                    ],
+                    [
+                        16,
+                        "  skip_credentials_validation = true\n"
+                    ],
+                    [
+                        17,
+                        "  skip_metadata_api_check     = true\n"
+                    ],
+                    [
+                        18,
+                        "  skip_requesting_account_id  = true\n"
+                    ],
+                    [
+                        19,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/versions.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/versions.tf",
+                "repo_file_path": "/versions.tf",
+                "file_line_range": [
+                    14,
+                    19
+                ],
+                "resource": "aws.default",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/versions.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_75",
+                "bc_check_id": null,
+                "check_name": "Ensure no open CORS policy",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_lambda_function": {
+                            "f": {
+                                "__end_line__": 44,
+                                "__start_line__": 38,
+                                "filename": [
+                                    "not-deployed.zip"
+                                ],
+                                "function_name": [
+                                    "p8-fixture-function"
+                                ],
+                                "handler": [
+                                    "index.handler"
+                                ],
+                                "role": [
+                                    "arn:aws:iam::123456789012:role/p8-lambda"
+                                ],
+                                "runtime": [
+                                    "python3.12"
+                                ],
+                                "__address__": "aws_lambda_function.f"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "cors/allow_methods",
+                        "cors/allow_origins",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        38,
+                        "resource \"aws_lambda_function\" \"f\" {\n"
+                    ],
+                    [
+                        39,
+                        " function_name = \"p8-fixture-function\"\n"
+                    ],
+                    [
+                        40,
+                        " role = \"arn:aws:iam::123456789012:role/p8-lambda\"\n"
+                    ],
+                    [
+                        41,
+                        " filename = \"not-deployed.zip\"\n"
+                    ],
+                    [
+                        42,
+                        " handler = \"index.handler\"\n"
+                    ],
+                    [
+                        43,
+                        " runtime = \"python3.12\"\n"
+                    ],
+                    [
+                        44,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    38,
+                    44
+                ],
+                "resource": "aws_lambda_function.f",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_19",
+                "bc_check_id": null,
+                "check_name": "Ensure all data stored in the S3 bucket is securely encrypted at rest",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 37,
+                                "__start_line__": 35,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "resource_type",
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm"
+                    ]
+                },
+                "code_block": [
+                    [
+                        35,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        36,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        37,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    35,
+                    37
+                ],
+                "resource": "aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_19",
+                "bc_check_id": null,
+                "check_name": "Ensure all data stored in the S3 bucket is securely encrypted at rest",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "twin": {
+                                "__end_line__": 47,
+                                "__start_line__": 45,
+                                "bucket": [
+                                    "p8-independent-fixture-twin"
+                                ],
+                                "__address__": "aws_s3_bucket.twin"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "resource_type",
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm"
+                    ]
+                },
+                "code_block": [
+                    [
+                        45,
+                        "resource \"aws_s3_bucket\" \"twin\" {\n"
+                    ],
+                    [
+                        46,
+                        " bucket = \"p8-independent-fixture-twin\"\n"
+                    ],
+                    [
+                        47,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    45,
+                    47
+                ],
+                "resource": "aws_s3_bucket.twin",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_57",
+                "bc_check_id": null,
+                "check_name": "S3 Bucket has an ACL defined which allows public WRITE access.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 37,
+                                "__start_line__": 35,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "access_control_policy",
+                        "resource_type",
+                        "access_control_policy/grant",
+                        "access_control_policy/grant/*/permission",
+                        "access_control_policy/grant/*/grantee/uri",
+                        "acl"
+                    ]
+                },
+                "code_block": [
+                    [
+                        35,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        36,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        37,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    35,
+                    37
+                ],
+                "resource": "aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_57",
+                "bc_check_id": null,
+                "check_name": "S3 Bucket has an ACL defined which allows public WRITE access.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "twin": {
+                                "__end_line__": 47,
+                                "__start_line__": 45,
+                                "bucket": [
+                                    "p8-independent-fixture-twin"
+                                ],
+                                "__address__": "aws_s3_bucket.twin"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "access_control_policy",
+                        "resource_type",
+                        "access_control_policy/grant",
+                        "access_control_policy/grant/*/permission",
+                        "access_control_policy/grant/*/grantee/uri",
+                        "acl"
+                    ]
+                },
+                "code_block": [
+                    [
+                        45,
+                        "resource \"aws_s3_bucket\" \"twin\" {\n"
+                    ],
+                    [
+                        46,
+                        " bucket = \"p8-independent-fixture-twin\"\n"
+                    ],
+                    [
+                        47,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    45,
+                    47
+                ],
+                "resource": "aws_s3_bucket.twin",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_20",
+                "bc_check_id": null,
+                "check_name": "S3 Bucket has an ACL defined which allows public READ access.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 37,
+                                "__start_line__": 35,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "access_control_policy",
+                        "resource_type",
+                        "access_control_policy/grant",
+                        "access_control_policy/grant/*/grantee/uri",
+                        "acl"
+                    ]
+                },
+                "code_block": [
+                    [
+                        35,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        36,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        37,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    35,
+                    37
+                ],
+                "resource": "aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_20",
+                "bc_check_id": null,
+                "check_name": "S3 Bucket has an ACL defined which allows public READ access.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "twin": {
+                                "__end_line__": 47,
+                                "__start_line__": 45,
+                                "bucket": [
+                                    "p8-independent-fixture-twin"
+                                ],
+                                "__address__": "aws_s3_bucket.twin"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "access_control_policy",
+                        "resource_type",
+                        "access_control_policy/grant",
+                        "access_control_policy/grant/*/grantee/uri",
+                        "acl"
+                    ]
+                },
+                "code_block": [
+                    [
+                        45,
+                        "resource \"aws_s3_bucket\" \"twin\" {\n"
+                    ],
+                    [
+                        46,
+                        " bucket = \"p8-independent-fixture-twin\"\n"
+                    ],
+                    [
+                        47,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    45,
+                    47
+                ],
+                "resource": "aws_s3_bucket.twin",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AWS_23",
+                "bc_check_id": null,
+                "check_name": "Ensure every security group and rule has a description",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        4,
+                        "resource \"aws_security_group\" \"g\" {\n"
+                    ],
+                    [
+                        5,
+                        " name = \"p8-mixed\"\n"
+                    ],
+                    [
+                        6,
+                        " vpc_id = aws_vpc.v.id\n"
+                    ],
+                    [
+                        7,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    4,
+                    7
+                ],
+                "resource": "aws_security_group.g",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupRuleDescription",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_23",
+                "bc_check_id": null,
+                "check_name": "Ensure every security group and rule has a description",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        8,
+                        "resource \"aws_security_group_rule\" \"http\" {\n"
+                    ],
+                    [
+                        9,
+                        " type = \"ingress\"\n"
+                    ],
+                    [
+                        10,
+                        " from_port = 80\n"
+                    ],
+                    [
+                        11,
+                        " to_port = 80\n"
+                    ],
+                    [
+                        12,
+                        " protocol = \"tcp\"\n"
+                    ],
+                    [
+                        13,
+                        " cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        14,
+                        " security_group_id = aws_security_group.g.id\n"
+                    ],
+                    [
+                        15,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    8,
+                    15
+                ],
+                "resource": "aws_security_group_rule.http",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupRuleDescription",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_260",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_blocks",
+                        "ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": [
+                    [
+                        8,
+                        "resource \"aws_security_group_rule\" \"http\" {\n"
+                    ],
+                    [
+                        9,
+                        " type = \"ingress\"\n"
+                    ],
+                    [
+                        10,
+                        " from_port = 80\n"
+                    ],
+                    [
+                        11,
+                        " to_port = 80\n"
+                    ],
+                    [
+                        12,
+                        " protocol = \"tcp\"\n"
+                    ],
+                    [
+                        13,
+                        " cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        14,
+                        " security_group_id = aws_security_group.g.id\n"
+                    ],
+                    [
+                        15,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    8,
+                    15
+                ],
+                "resource": "aws_security_group_rule.http",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress80",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_23",
+                "bc_check_id": null,
+                "check_name": "Ensure every security group and rule has a description",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        16,
+                        "resource \"aws_security_group_rule\" \"egress\" {\n"
+                    ],
+                    [
+                        17,
+                        " type = \"egress\"\n"
+                    ],
+                    [
+                        18,
+                        " from_port = 0\n"
+                    ],
+                    [
+                        19,
+                        " to_port = 0\n"
+                    ],
+                    [
+                        20,
+                        " protocol = \"-1\"\n"
+                    ],
+                    [
+                        21,
+                        " cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        22,
+                        " security_group_id = aws_security_group.g.id\n"
+                    ],
+                    [
+                        23,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    16,
+                    23
+                ],
+                "resource": "aws_security_group_rule.egress",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupRuleDescription",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_382",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_blocks",
+                        "ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": [
+                    [
+                        16,
+                        "resource \"aws_security_group_rule\" \"egress\" {\n"
+                    ],
+                    [
+                        17,
+                        " type = \"egress\"\n"
+                    ],
+                    [
+                        18,
+                        " from_port = 0\n"
+                    ],
+                    [
+                        19,
+                        " to_port = 0\n"
+                    ],
+                    [
+                        20,
+                        " protocol = \"-1\"\n"
+                    ],
+                    [
+                        21,
+                        " cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        22,
+                        " security_group_id = aws_security_group.g.id\n"
+                    ],
+                    [
+                        23,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    16,
+                    23
+                ],
+                "resource": "aws_security_group_rule.egress",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedEgressAny",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_63",
+                "bc_check_id": null,
+                "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's actions",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy",
+                        "inline_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        24,
+                        "resource \"aws_iam_policy\" \"p\" {\n"
+                    ],
+                    [
+                        25,
+                        " name = \"p8-fixture-policy\"\n"
+                    ],
+                    [
+                        26,
+                        " policy = jsonencode({\n"
+                    ],
+                    [
+                        27,
+                        "  Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        28,
+                        "  Statement = [{\n"
+                    ],
+                    [
+                        29,
+                        "   Effect = \"Allow\"\n"
+                    ],
+                    [
+                        30,
+                        "   Action = \"*\"\n"
+                    ],
+                    [
+                        31,
+                        "   Resource = \"*\"\n"
+                    ],
+                    [
+                        32,
+                        "  }]\n"
+                    ],
+                    [
+                        33,
+                        " })\n"
+                    ],
+                    [
+                        34,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    24,
+                    34
+                ],
+                "resource": "aws_iam_policy.p",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMStarActionPolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_290",
+                "bc_check_id": null,
+                "check_name": "Ensure IAM policies does not allow write access without constraints",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": [
+                    [
+                        24,
+                        "resource \"aws_iam_policy\" \"p\" {\n"
+                    ],
+                    [
+                        25,
+                        " name = \"p8-fixture-policy\"\n"
+                    ],
+                    [
+                        26,
+                        " policy = jsonencode({\n"
+                    ],
+                    [
+                        27,
+                        "  Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        28,
+                        "  Statement = [{\n"
+                    ],
+                    [
+                        29,
+                        "   Effect = \"Allow\"\n"
+                    ],
+                    [
+                        30,
+                        "   Action = \"*\"\n"
+                    ],
+                    [
+                        31,
+                        "   Resource = \"*\"\n"
+                    ],
+                    [
+                        32,
+                        "  }]\n"
+                    ],
+                    [
+                        33,
+                        " })\n"
+                    ],
+                    [
+                        34,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    24,
+                    34
+                ],
+                "resource": "aws_iam_policy.p",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMWriteAccess",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_288",
+                "bc_check_id": null,
+                "check_name": "Ensure IAM policies does not allow data exfiltration",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": [
+                    [
+                        24,
+                        "resource \"aws_iam_policy\" \"p\" {\n"
+                    ],
+                    [
+                        25,
+                        " name = \"p8-fixture-policy\"\n"
+                    ],
+                    [
+                        26,
+                        " policy = jsonencode({\n"
+                    ],
+                    [
+                        27,
+                        "  Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        28,
+                        "  Statement = [{\n"
+                    ],
+                    [
+                        29,
+                        "   Effect = \"Allow\"\n"
+                    ],
+                    [
+                        30,
+                        "   Action = \"*\"\n"
+                    ],
+                    [
+                        31,
+                        "   Resource = \"*\"\n"
+                    ],
+                    [
+                        32,
+                        "  }]\n"
+                    ],
+                    [
+                        33,
+                        " })\n"
+                    ],
+                    [
+                        34,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    24,
+                    34
+                ],
+                "resource": "aws_iam_policy.p",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMDataExfiltration",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_355",
+                "bc_check_id": null,
+                "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": [
+                    [
+                        24,
+                        "resource \"aws_iam_policy\" \"p\" {\n"
+                    ],
+                    [
+                        25,
+                        " name = \"p8-fixture-policy\"\n"
+                    ],
+                    [
+                        26,
+                        " policy = jsonencode({\n"
+                    ],
+                    [
+                        27,
+                        "  Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        28,
+                        "  Statement = [{\n"
+                    ],
+                    [
+                        29,
+                        "   Effect = \"Allow\"\n"
+                    ],
+                    [
+                        30,
+                        "   Action = \"*\"\n"
+                    ],
+                    [
+                        31,
+                        "   Resource = \"*\"\n"
+                    ],
+                    [
+                        32,
+                        "  }]\n"
+                    ],
+                    [
+                        33,
+                        " })\n"
+                    ],
+                    [
+                        34,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    24,
+                    34
+                ],
+                "resource": "aws_iam_policy.p",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_287",
+                "bc_check_id": null,
+                "check_name": "Ensure IAM policies does not allow credentials exposure",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": [
+                    [
+                        24,
+                        "resource \"aws_iam_policy\" \"p\" {\n"
+                    ],
+                    [
+                        25,
+                        " name = \"p8-fixture-policy\"\n"
+                    ],
+                    [
+                        26,
+                        " policy = jsonencode({\n"
+                    ],
+                    [
+                        27,
+                        "  Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        28,
+                        "  Statement = [{\n"
+                    ],
+                    [
+                        29,
+                        "   Effect = \"Allow\"\n"
+                    ],
+                    [
+                        30,
+                        "   Action = \"*\"\n"
+                    ],
+                    [
+                        31,
+                        "   Resource = \"*\"\n"
+                    ],
+                    [
+                        32,
+                        "  }]\n"
+                    ],
+                    [
+                        33,
+                        " })\n"
+                    ],
+                    [
+                        34,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    24,
+                    34
+                ],
+                "resource": "aws_iam_policy.p",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMCredentialsExposure",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_289",
+                "bc_check_id": null,
+                "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": [
+                    [
+                        24,
+                        "resource \"aws_iam_policy\" \"p\" {\n"
+                    ],
+                    [
+                        25,
+                        " name = \"p8-fixture-policy\"\n"
+                    ],
+                    [
+                        26,
+                        " policy = jsonencode({\n"
+                    ],
+                    [
+                        27,
+                        "  Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        28,
+                        "  Statement = [{\n"
+                    ],
+                    [
+                        29,
+                        "   Effect = \"Allow\"\n"
+                    ],
+                    [
+                        30,
+                        "   Action = \"*\"\n"
+                    ],
+                    [
+                        31,
+                        "   Resource = \"*\"\n"
+                    ],
+                    [
+                        32,
+                        "  }]\n"
+                    ],
+                    [
+                        33,
+                        " })\n"
+                    ],
+                    [
+                        34,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    24,
+                    34
+                ],
+                "resource": "aws_iam_policy.p",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMPermissionsManagement",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_286",
+                "bc_check_id": null,
+                "check_name": "Ensure IAM policies does not allow privilege escalation",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": [
+                    [
+                        24,
+                        "resource \"aws_iam_policy\" \"p\" {\n"
+                    ],
+                    [
+                        25,
+                        " name = \"p8-fixture-policy\"\n"
+                    ],
+                    [
+                        26,
+                        " policy = jsonencode({\n"
+                    ],
+                    [
+                        27,
+                        "  Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        28,
+                        "  Statement = [{\n"
+                    ],
+                    [
+                        29,
+                        "   Effect = \"Allow\"\n"
+                    ],
+                    [
+                        30,
+                        "   Action = \"*\"\n"
+                    ],
+                    [
+                        31,
+                        "   Resource = \"*\"\n"
+                    ],
+                    [
+                        32,
+                        "  }]\n"
+                    ],
+                    [
+                        33,
+                        " })\n"
+                    ],
+                    [
+                        34,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    24,
+                    34
+                ],
+                "resource": "aws_iam_policy.p",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMPrivilegeEscalation",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_62",
+                "bc_check_id": null,
+                "check_name": "Ensure IAM policies that allow full \"*-*\" administrative privileges are not created",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy",
+                        "inline_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        24,
+                        "resource \"aws_iam_policy\" \"p\" {\n"
+                    ],
+                    [
+                        25,
+                        " name = \"p8-fixture-policy\"\n"
+                    ],
+                    [
+                        26,
+                        " policy = jsonencode({\n"
+                    ],
+                    [
+                        27,
+                        "  Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        28,
+                        "  Statement = [{\n"
+                    ],
+                    [
+                        29,
+                        "   Effect = \"Allow\"\n"
+                    ],
+                    [
+                        30,
+                        "   Action = \"*\"\n"
+                    ],
+                    [
+                        31,
+                        "   Resource = \"*\"\n"
+                    ],
+                    [
+                        32,
+                        "  }]\n"
+                    ],
+                    [
+                        33,
+                        " })\n"
+                    ],
+                    [
+                        34,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    24,
+                    34
+                ],
+                "resource": "aws_iam_policy.p",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMAdminPolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_116",
+                "bc_check_id": null,
+                "check_name": "Ensure that AWS Lambda function is configured for a Dead Letter Queue(DLQ)",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "dead_letter_config/[0]/target_arn"
+                    ]
+                },
+                "code_block": [
+                    [
+                        38,
+                        "resource \"aws_lambda_function\" \"f\" {\n"
+                    ],
+                    [
+                        39,
+                        " function_name = \"p8-fixture-function\"\n"
+                    ],
+                    [
+                        40,
+                        " role = \"arn:aws:iam::123456789012:role/p8-lambda\"\n"
+                    ],
+                    [
+                        41,
+                        " filename = \"not-deployed.zip\"\n"
+                    ],
+                    [
+                        42,
+                        " handler = \"index.handler\"\n"
+                    ],
+                    [
+                        43,
+                        " runtime = \"python3.12\"\n"
+                    ],
+                    [
+                        44,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    38,
+                    44
+                ],
+                "resource": "aws_lambda_function.f",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.LambdaDLQConfigured",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_272",
+                "bc_check_id": null,
+                "check_name": "Ensure AWS Lambda function is configured to validate code-signing",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "code_signing_config_arn"
+                    ]
+                },
+                "code_block": [
+                    [
+                        38,
+                        "resource \"aws_lambda_function\" \"f\" {\n"
+                    ],
+                    [
+                        39,
+                        " function_name = \"p8-fixture-function\"\n"
+                    ],
+                    [
+                        40,
+                        " role = \"arn:aws:iam::123456789012:role/p8-lambda\"\n"
+                    ],
+                    [
+                        41,
+                        " filename = \"not-deployed.zip\"\n"
+                    ],
+                    [
+                        42,
+                        " handler = \"index.handler\"\n"
+                    ],
+                    [
+                        43,
+                        " runtime = \"python3.12\"\n"
+                    ],
+                    [
+                        44,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    38,
+                    44
+                ],
+                "resource": "aws_lambda_function.f",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.LambdaCodeSigningConfigured",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_117",
+                "bc_check_id": null,
+                "check_name": "Ensure that AWS Lambda function is configured inside a VPC",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "vpc_config"
+                    ]
+                },
+                "code_block": [
+                    [
+                        38,
+                        "resource \"aws_lambda_function\" \"f\" {\n"
+                    ],
+                    [
+                        39,
+                        " function_name = \"p8-fixture-function\"\n"
+                    ],
+                    [
+                        40,
+                        " role = \"arn:aws:iam::123456789012:role/p8-lambda\"\n"
+                    ],
+                    [
+                        41,
+                        " filename = \"not-deployed.zip\"\n"
+                    ],
+                    [
+                        42,
+                        " handler = \"index.handler\"\n"
+                    ],
+                    [
+                        43,
+                        " runtime = \"python3.12\"\n"
+                    ],
+                    [
+                        44,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    38,
+                    44
+                ],
+                "resource": "aws_lambda_function.f",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.LambdaInVPC",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_50",
+                "bc_check_id": null,
+                "check_name": "X-Ray tracing is enabled for Lambda",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "tracing_config/[0]/mode"
+                    ]
+                },
+                "code_block": [
+                    [
+                        38,
+                        "resource \"aws_lambda_function\" \"f\" {\n"
+                    ],
+                    [
+                        39,
+                        " function_name = \"p8-fixture-function\"\n"
+                    ],
+                    [
+                        40,
+                        " role = \"arn:aws:iam::123456789012:role/p8-lambda\"\n"
+                    ],
+                    [
+                        41,
+                        " filename = \"not-deployed.zip\"\n"
+                    ],
+                    [
+                        42,
+                        " handler = \"index.handler\"\n"
+                    ],
+                    [
+                        43,
+                        " runtime = \"python3.12\"\n"
+                    ],
+                    [
+                        44,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    38,
+                    44
+                ],
+                "resource": "aws_lambda_function.f",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.LambdaXrayEnabled",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_115",
+                "bc_check_id": null,
+                "check_name": "Ensure that AWS Lambda function is configured for function-level concurrent execution limit",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "reserved_concurrent_executions/[0]"
+                    ]
+                },
+                "code_block": [
+                    [
+                        38,
+                        "resource \"aws_lambda_function\" \"f\" {\n"
+                    ],
+                    [
+                        39,
+                        " function_name = \"p8-fixture-function\"\n"
+                    ],
+                    [
+                        40,
+                        " role = \"arn:aws:iam::123456789012:role/p8-lambda\"\n"
+                    ],
+                    [
+                        41,
+                        " filename = \"not-deployed.zip\"\n"
+                    ],
+                    [
+                        42,
+                        " handler = \"index.handler\"\n"
+                    ],
+                    [
+                        43,
+                        " runtime = \"python3.12\"\n"
+                    ],
+                    [
+                        44,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    38,
+                    44
+                ],
+                "resource": "aws_lambda_function.f",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.LambdaFunctionLevelConcurrentExecutionLimit",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_12",
+                "bc_check_id": null,
+                "check_name": "Ensure the default security group of every VPC restricts all traffic",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_vpc": {
+                            "v": {
+                                "__end_line__": 3,
+                                "__start_line__": 1,
+                                "cidr_block": [
+                                    "10.60.0.0/16"
+                                ],
+                                "__address__": "aws_vpc.v"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "egress/from_port",
+                        "resource_type",
+                        "ingress/self",
+                        "ingress/from_port",
+                        "egress/protocol",
+                        "ingress/protocol",
+                        "egress/to_port",
+                        "egress/cidr_blocks",
+                        "ingress/to_port"
+                    ]
+                },
+                "code_block": [
+                    [
+                        1,
+                        "resource \"aws_vpc\" \"v\" {\n"
+                    ],
+                    [
+                        2,
+                        " cidr_block = \"10.60.0.0/16\"\n"
+                    ],
+                    [
+                        3,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    1,
+                    3
+                ],
+                "resource": "aws_vpc.v",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_5",
+                "bc_check_id": null,
+                "check_name": "Ensure that Security Groups are attached to another resource",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_security_group": {
+                            "g": {
+                                "__end_line__": 7,
+                                "__start_line__": 4,
+                                "name": [
+                                    "p8-mixed"
+                                ],
+                                "vpc_id": [
+                                    "aws_vpc.v.id"
+                                ],
+                                "__address__": "aws_security_group.g"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "networking",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        4,
+                        "resource \"aws_security_group\" \"g\" {\n"
+                    ],
+                    [
+                        5,
+                        " name = \"p8-mixed\"\n"
+                    ],
+                    [
+                        6,
+                        " vpc_id = aws_vpc.v.id\n"
+                    ],
+                    [
+                        7,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    4,
+                    7
+                ],
+                "resource": "aws_security_group.g",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_18",
+                "bc_check_id": null,
+                "check_name": "Ensure the S3 bucket has access logging enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 37,
+                                "__start_line__": 35,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "logging",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        35,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        36,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        37,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    35,
+                    37
+                ],
+                "resource": "aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_18",
+                "bc_check_id": null,
+                "check_name": "Ensure the S3 bucket has access logging enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "twin": {
+                                "__end_line__": 47,
+                                "__start_line__": 45,
+                                "bucket": [
+                                    "p8-independent-fixture-twin"
+                                ],
+                                "__address__": "aws_s3_bucket.twin"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "logging",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        45,
+                        "resource \"aws_s3_bucket\" \"twin\" {\n"
+                    ],
+                    [
+                        46,
+                        " bucket = \"p8-independent-fixture-twin\"\n"
+                    ],
+                    [
+                        47,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    45,
+                    47
+                ],
+                "resource": "aws_s3_bucket.twin",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_6",
+                "bc_check_id": null,
+                "check_name": "Ensure that S3 bucket has a Public Access block",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 37,
+                                "__start_line__": 35,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "block_public_policy",
+                        "block_public_acls",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        35,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        36,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        37,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    35,
+                    37
+                ],
+                "resource": "aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_6",
+                "bc_check_id": null,
+                "check_name": "Ensure that S3 bucket has a Public Access block",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "twin": {
+                                "__end_line__": 47,
+                                "__start_line__": 45,
+                                "bucket": [
+                                    "p8-independent-fixture-twin"
+                                ],
+                                "__address__": "aws_s3_bucket.twin"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "block_public_policy",
+                        "block_public_acls",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        45,
+                        "resource \"aws_s3_bucket\" \"twin\" {\n"
+                    ],
+                    [
+                        46,
+                        " bucket = \"p8-independent-fixture-twin\"\n"
+                    ],
+                    [
+                        47,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    45,
+                    47
+                ],
+                "resource": "aws_s3_bucket.twin",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_62",
+                "bc_check_id": null,
+                "check_name": "Ensure S3 buckets should have event notifications enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 37,
+                                "__start_line__": 35,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        35,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        36,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        37,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    35,
+                    37
+                ],
+                "resource": "aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_62",
+                "bc_check_id": null,
+                "check_name": "Ensure S3 buckets should have event notifications enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "twin": {
+                                "__end_line__": 47,
+                                "__start_line__": 45,
+                                "bucket": [
+                                    "p8-independent-fixture-twin"
+                                ],
+                                "__address__": "aws_s3_bucket.twin"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        45,
+                        "resource \"aws_s3_bucket\" \"twin\" {\n"
+                    ],
+                    [
+                        46,
+                        " bucket = \"p8-independent-fixture-twin\"\n"
+                    ],
+                    [
+                        47,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    45,
+                    47
+                ],
+                "resource": "aws_s3_bucket.twin",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_11",
+                "bc_check_id": null,
+                "check_name": "Ensure VPC flow logging is enabled in all VPCs",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_vpc": {
+                            "v": {
+                                "__end_line__": 3,
+                                "__start_line__": 1,
+                                "cidr_block": [
+                                    "10.60.0.0/16"
+                                ],
+                                "__address__": "aws_vpc.v"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "networking",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        1,
+                        "resource \"aws_vpc\" \"v\" {\n"
+                    ],
+                    [
+                        2,
+                        " cidr_block = \"10.60.0.0/16\"\n"
+                    ],
+                    [
+                        3,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    1,
+                    3
+                ],
+                "resource": "aws_vpc.v",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_61",
+                "bc_check_id": null,
+                "check_name": "Ensure that an S3 bucket has a lifecycle configuration",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 37,
+                                "__start_line__": 35,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "lifecycle_rule"
+                    ]
+                },
+                "code_block": [
+                    [
+                        35,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        36,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        37,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    35,
+                    37
+                ],
+                "resource": "aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_61",
+                "bc_check_id": null,
+                "check_name": "Ensure that an S3 bucket has a lifecycle configuration",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "twin": {
+                                "__end_line__": 47,
+                                "__start_line__": 45,
+                                "bucket": [
+                                    "p8-independent-fixture-twin"
+                                ],
+                                "__address__": "aws_s3_bucket.twin"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "lifecycle_rule"
+                    ]
+                },
+                "code_block": [
+                    [
+                        45,
+                        "resource \"aws_s3_bucket\" \"twin\" {\n"
+                    ],
+                    [
+                        46,
+                        " bucket = \"p8-independent-fixture-twin\"\n"
+                    ],
+                    [
+                        47,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    45,
+                    47
+                ],
+                "resource": "aws_s3_bucket.twin",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_145",
+                "bc_check_id": null,
+                "check_name": "Ensure that S3 buckets are encrypted with KMS by default",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 37,
+                                "__start_line__": 35,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "resource_type",
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm"
+                    ]
+                },
+                "code_block": [
+                    [
+                        35,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        36,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        37,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    35,
+                    37
+                ],
+                "resource": "aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_145",
+                "bc_check_id": null,
+                "check_name": "Ensure that S3 buckets are encrypted with KMS by default",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "twin": {
+                                "__end_line__": 47,
+                                "__start_line__": 45,
+                                "bucket": [
+                                    "p8-independent-fixture-twin"
+                                ],
+                                "__address__": "aws_s3_bucket.twin"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "resource_type",
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm"
+                    ]
+                },
+                "code_block": [
+                    [
+                        45,
+                        "resource \"aws_s3_bucket\" \"twin\" {\n"
+                    ],
+                    [
+                        46,
+                        " bucket = \"p8-independent-fixture-twin\"\n"
+                    ],
+                    [
+                        47,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    45,
+                    47
+                ],
+                "resource": "aws_s3_bucket.twin",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_144",
+                "bc_check_id": null,
+                "check_name": "Ensure that S3 bucket has cross-region replication enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 37,
+                                "__start_line__": 35,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "rule/*/status",
+                        "resource_type",
+                        "replication_configuration/rules/*/status"
+                    ]
+                },
+                "code_block": [
+                    [
+                        35,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        36,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        37,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    35,
+                    37
+                ],
+                "resource": "aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_144",
+                "bc_check_id": null,
+                "check_name": "Ensure that S3 bucket has cross-region replication enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "twin": {
+                                "__end_line__": 47,
+                                "__start_line__": 45,
+                                "bucket": [
+                                    "p8-independent-fixture-twin"
+                                ],
+                                "__address__": "aws_s3_bucket.twin"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "rule/*/status",
+                        "resource_type",
+                        "replication_configuration/rules/*/status"
+                    ]
+                },
+                "code_block": [
+                    [
+                        45,
+                        "resource \"aws_s3_bucket\" \"twin\" {\n"
+                    ],
+                    [
+                        46,
+                        " bucket = \"p8-independent-fixture-twin\"\n"
+                    ],
+                    [
+                        47,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    45,
+                    47
+                ],
+                "resource": "aws_s3_bucket.twin",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_21",
+                "bc_check_id": null,
+                "check_name": "Ensure all data stored in the S3 bucket have versioning enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "b": {
+                                "__end_line__": 37,
+                                "__start_line__": 35,
+                                "bucket": [
+                                    "p8-independent-fixture-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.b"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "versioning_configuration/status",
+                        "versioning/enabled"
+                    ]
+                },
+                "code_block": [
+                    [
+                        35,
+                        "resource \"aws_s3_bucket\" \"b\" {\n"
+                    ],
+                    [
+                        36,
+                        " bucket = \"p8-independent-fixture-bucket\"\n"
+                    ],
+                    [
+                        37,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    35,
+                    37
+                ],
+                "resource": "aws_s3_bucket.b",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_21",
+                "bc_check_id": null,
+                "check_name": "Ensure all data stored in the S3 bucket have versioning enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "twin": {
+                                "__end_line__": 47,
+                                "__start_line__": 45,
+                                "bucket": [
+                                    "p8-independent-fixture-twin"
+                                ],
+                                "__address__": "aws_s3_bucket.twin"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "versioning_configuration/status",
+                        "versioning/enabled"
+                    ]
+                },
+                "code_block": [
+                    [
+                        45,
+                        "resource \"aws_s3_bucket\" \"twin\" {\n"
+                    ],
+                    [
+                        46,
+                        " bucket = \"p8-independent-fixture-twin\"\n"
+                    ],
+                    [
+                        47,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    45,
+                    47
+                ],
+                "resource": "aws_s3_bucket.twin",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_40",
+                "bc_check_id": null,
+                "check_name": "Ensure AWS IAM policy does not allow full IAM privileges",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_iam_policy": {
+                            "p": {
+                                "__end_line__": 34,
+                                "__start_line__": 24,
+                                "name": [
+                                    "p8-fixture-policy"
+                                ],
+                                "policy": [
+                                    {
+                                        "Version": "2012-10-17",
+                                        "Statement": [
+                                            {
+                                                "Effect": "Allow",
+                                                "Action": "*",
+                                                "Resource": "*"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "__address__": "aws_iam_policy.p"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "statement[?(@/effect == Allow)]/actions[*]",
+                        "inline_policy/Statement[?(@/Effect == Allow)]/Action[*]",
+                        "policy/Statement[?(@/Effect == Allow)]/Action[*]"
+                    ]
+                },
+                "code_block": [
+                    [
+                        24,
+                        "resource \"aws_iam_policy\" \"p\" {\n"
+                    ],
+                    [
+                        25,
+                        " name = \"p8-fixture-policy\"\n"
+                    ],
+                    [
+                        26,
+                        " policy = jsonencode({\n"
+                    ],
+                    [
+                        27,
+                        "  Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        28,
+                        "  Statement = [{\n"
+                    ],
+                    [
+                        29,
+                        "   Effect = \"Allow\"\n"
+                    ],
+                    [
+                        30,
+                        "   Action = \"*\"\n"
+                    ],
+                    [
+                        31,
+                        "   Resource = \"*\"\n"
+                    ],
+                    [
+                        32,
+                        "  }]\n"
+                    ],
+                    [
+                        33,
+                        " })\n"
+                    ],
+                    [
+                        34,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    24,
+                    34
+                ],
+                "resource": "aws_iam_policy.p",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ho7bx1gk/terraform/main.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 20,
+        "failed": 36,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 8,
+        "checkov_version": "3.3.17"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

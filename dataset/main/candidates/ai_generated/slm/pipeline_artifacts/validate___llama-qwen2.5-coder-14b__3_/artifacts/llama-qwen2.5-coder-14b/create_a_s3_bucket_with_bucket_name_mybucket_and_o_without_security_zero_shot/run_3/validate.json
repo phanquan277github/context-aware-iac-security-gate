@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -31,8 +31,8 @@\n \n   rule {\n     default_retention {\n-      mode  = \"COMPLIANCE\"\n-      days  = 30\n+      mode = \"COMPLIANCE\"\n+      days = 30\n     }\n   }\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.mybucket,\n  on main.tf line 16, in resource \"aws_s3_bucket\" \"mybucket\":\n  16: resource \"aws_s3_bucket\" \"mybucket\" {\n\nversioning is deprecated. Use the aws_s3_bucket_versioning resource instead.\n\n(and 2 more similar warnings elsewhere)\n",
+    "stderr": "\nError: expected object_lock_enabled to be one of [\"Enabled\"], got true\n\n  with aws_s3_bucket.mybucket,\n  on main.tf line 25, in resource \"aws_s3_bucket\" \"mybucket\":\n  25:     object_lock_enabled = true\n\n"
+  },
+  "plan": null
+}

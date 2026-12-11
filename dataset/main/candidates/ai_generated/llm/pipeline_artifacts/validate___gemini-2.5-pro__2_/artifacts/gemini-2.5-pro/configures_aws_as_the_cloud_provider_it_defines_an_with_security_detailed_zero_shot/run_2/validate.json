@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -14,7 +14,7 @@\n }\n \n locals {\n-  prefix      = \"secure-example\"\n+  prefix = \"secure-example\"\n   common_tags = {\n     Terraform   = \"true\"\n     Environment = \"production\"\n@@ -123,13 +123,13 @@\n \n data \"aws_iam_policy_document\" \"log_storage_policy\" {\n   statement {\n-    sid       = \"Require-TLS\"\n-    effect    = \"Deny\"\n+    sid    = \"Require-TLS\"\n+    effect = \"Deny\"\n     principals {\n       type        = \"*\"\n       identifiers = [\"*\"]\n     }\n-    actions   = [\"s3:*\"]\n+    actions = [\"s3:*\"]\n     resources = [\n       aws_s3_bucket.log_storage.arn,\n       \"${aws_s3_bucket.log_storage.arn}/*\",\n@@ -159,8 +159,8 @@\n   name              = \"${local.prefix}-cloudtrail-logs\"\n   retention_in_days = 365\n   # CKV_AWS_158, AVD-AWS-0017: CloudWatch Log Group is encrypted with a KMS CMK.\n-  kms_key_id        = aws_kms_key.this.arn\n-  tags              = local.common_tags\n+  kms_key_id = aws_kms_key.this.arn\n+  tags       = local.common_tags\n }\n \n resource \"aws_cloudtrail\" \"this\" {\n@@ -238,8 +238,8 @@\n   tags                 = local.common_tags\n \n   destination_options {\n-    file_format                = \"parquet\"\n-    per_hour_partition         = true\n+    file_format                  = \"parquet\"\n+    per_hour_partition           = true\n     append_to_existing_file_path = false\n   }\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 243, in resource \"aws_flow_log\" \"this\":\n 243:     append_to_existing_file_path = false\n\nAn argument named \"append_to_existing_file_path\" is not expected here.\n"
+  },
+  "plan": null
+}

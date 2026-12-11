@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 2, in provider \"aws\":\n   2:   version = \"~> 4.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 10, in resource \"aws_vpc\" \"example_vpc\":\n  10:   ipv6_cidr_block      = cidrsubnet(var.ipv6_prefix, 8, 0)\n\nAn input variable with the name \"ipv6_prefix\" has not been declared. This\nvariable can be declared with a variable \"ipv6_prefix\" {} block.\n"
+  },
+  "plan": null
+}

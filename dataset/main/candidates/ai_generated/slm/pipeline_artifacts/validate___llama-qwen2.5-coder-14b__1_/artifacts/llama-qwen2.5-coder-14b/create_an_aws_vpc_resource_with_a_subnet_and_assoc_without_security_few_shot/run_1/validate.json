@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: expected \"ingress.0.from_port\" to be a valid port number or 0, got: -1\n\n  with aws_network_acl.ingress,\n  on main.tf line 67, in resource \"aws_network_acl\" \"ingress\":\n  67: resource \"aws_network_acl\" \"ingress\" {\n\n\nError: expected \"ingress.0.to_port\" to be a valid port number or 0, got: -1\n\n  with aws_network_acl.ingress,\n  on main.tf line 67, in resource \"aws_network_acl\" \"ingress\":\n  67: resource \"aws_network_acl\" \"ingress\" {\n\n"
+  },
+  "plan": null
+}

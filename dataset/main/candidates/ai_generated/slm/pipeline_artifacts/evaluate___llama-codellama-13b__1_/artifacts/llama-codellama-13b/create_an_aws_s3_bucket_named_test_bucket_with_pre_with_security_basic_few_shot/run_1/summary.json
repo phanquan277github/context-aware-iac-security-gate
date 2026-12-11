@@ -1,0 +1,70 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_s3_bucket_named_test_bucket_with_pre_with_security_basic_few_shot",
+  "scenario_name": "Create An Aws S3 Bucket Named Test Bucket With Pre — with security basic (few_shot)",
+  "run": 1,
+  "terraform_file": "artifacts/llama-codellama-13b/create_an_aws_s3_bucket_named_test_bucket_with_pre_with_security_basic_few_shot/run_1/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 7,
+      "failed": 8,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_126",
+          "description": "Ensure that detailed monitoring is enabled for EC2 instances"
+        },
+        {
+          "id": "CKV_AWS_135",
+          "description": "Ensure that EC2 is EBS optimized"
+        },
+        {
+          "id": "CKV_AWS_79",
+          "description": "Ensure Instance Metadata Service Version 1 is not enabled"
+        },
+        {
+          "id": "CKV_AWS_8",
+          "description": "Ensure all data stored in the Launch configuration or instance Elastic Blocks Store is securely encrypted"
+        },
+        {
+          "id": "CKV_AWS_23",
+          "description": "Ensure every security group and rule has a description"
+        },
+        {
+          "id": "CKV_AWS_382",
+          "description": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+        },
+        {
+          "id": "CKV2_AWS_5",
+          "description": "Ensure that Security Groups are attached to another resource"
+        },
+        {
+          "id": "CKV2_AWS_41",
+          "description": "Ensure an IAM role is attached to EC2 instance"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 1,
+      "high": 2,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 66.67,
+  "overall_status": "warning",
+  "usage": {
+    "prompt_tokens": 1010,
+    "completion_tokens": 1554
+  },
+  "api_latency_s": 540.4601
+}

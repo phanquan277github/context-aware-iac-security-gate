@@ -1,0 +1,141 @@
+{
+  "schema_version": "phase8-extended-fixtures-v1",
+  "fixtures": {
+    "network/public_routed": {
+      "files": {
+        "main.tf": "a9fca0dff88c4bfab3e7c1b9383d80491386dd53d44a29c69de80c34544ad6b2",
+        "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3",
+        "routes.tf": "68e1120a308c2637d7fa14340e2b148049ee5997239e9e755399072be80bb4f8"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    },
+    "network/indeterminate": {
+      "files": {
+        "main.tf": "c58101c054ae864110ee8db5f4322883c38db54d8e84052ec5d262bfb800b4d6",
+        "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    },
+    "network/controls": {
+      "files": {
+        "main.tf": "64a96aadfcc2d09c9103868db3e864152d1a2747faf126c4c34fc26f4b2da32a",
+        "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    },
+    "iam/wildcard": {
+      "files": {
+        "main.tf": "664161c560d350aab326fe57f2b3606c35e7ae5a9bc1dc3e80d6b603a6eea2f0",
+        "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    },
+    "iam/multistatement": {
+      "files": {
+        "main.tf": "089b155ad47d7fb4086a745984e5c1c27d6790a45b2440a54ad5bcfcee8dc3bb",
+        "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    },
+    "iam/reference": {
+      "files": {
+        "main.tf": "a97d69d817243b412be2dacbd8f80ac2181936ee5e400734b6b32947f67a3ba8",
+        "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    },
+    "iam/restricted": {
+      "files": {
+        "main.tf": "ec2a0999f269a6dac32d93363963a938d6c06159ea7a8d97dc47bb0271f7f0c3",
+        "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    },
+    "s3/absent": {
+      "files": {
+        "main.tf": "c93f624a912688a3eb710863325b43569bf1eff7d57c96acd4bc84d1225e1a8e",
+        "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    },
+    "s3/public_aes": {
+      "files": {
+        "main.tf": "70df31b345a0c765d2dfc7d83e6233f26a7141c697d01906599ce5e3e0183f5b",
+        "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    },
+    "s3/controls": {
+      "files": {
+        "main.tf": "9271de0dd4e379a5a71017a7325198e664c11f25a39c9d656359f5743fb201d3",
+        "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    },
+    "compute/lambda": {
+      "files": {
+        "main.tf": "9b4354d0f1bbf63da9d863d382b867d3bbd34eafa43afb3873ce2e4c7ea584a0",
+        "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    },
+    "mixed/security": {
+      "files": {
+        "main.tf": "9010b8c6c23709110fcc6d93d7e6cd5654e92784679516d16de320a628136fa1",
+        "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    },
+    "unsupported/local_static": {
+      "files": {
+        "main.tf": "32d61c3c792d4263b424b938f066087d65ccd643d8daa2bb505a83344a156895",
+        "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3",
+        "child/main.tf": "c93f624a912688a3eb710863325b43569bf1eff7d57c96acd4bc84d1225e1a8e"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    },
+    "unsupported/local_indexed": {
+      "files": {
+        "main.tf": "6cd156c7c16d5c020af78cb488f8bb64923251689dc4146cbd5ec4245400aca0",
+        "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3",
+        "child/main.tf": "c93f624a912688a3eb710863325b43569bf1eff7d57c96acd4bc84d1225e1a8e"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    },
+    "unsupported/iam_resource_type": {
+      "files": {
+        "main.tf": "249a6cc66679566bc1d4600a0745781abeedeb5bd40d60ee0f9ebee6f5ddebe0",
+        "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    },
+    "pass/empty": {
+      "files": {
+        "main.tf": "d41029be2bcd96ad3a9704ecc2cdddd64f517ba18cd6c10b9977c371a42709ab",
+        "versions.tf": "f05895ae4c46875079fb7782116d8d52e46b1fbafa7156a4e99d53b4b1b1c365"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    },
+    "invalid/syntax": {
+      "files": {
+        "main.tf": "c60f010481c00093c8c7ca0137b403055ddd2056d5fde004dfe6414d3bb9b851",
+        "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    },
+    "invalid/validation": {
+      "files": {
+        "main.tf": "5e65d33d59f1da6cb0635ec6d9746e6bf8cf1af41b54320d92e2bdec31033061",
+        "versions.tf": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    },
+    "invalid/provider": {
+      "files": {
+        "main.tf": "2b5a15d8c266a8ac5f636780bc92164493bbbd2911f271ebc0117aa9c611d50c",
+        "versions.tf": "4b5fd79bff1d5b4a8bf1281dd745da3fdee50182a9cbbecf150135bc22778efe"
+      },
+      "authorship": "synthetic security-control semantics; not selected by predictions"
+    }
+  }
+}

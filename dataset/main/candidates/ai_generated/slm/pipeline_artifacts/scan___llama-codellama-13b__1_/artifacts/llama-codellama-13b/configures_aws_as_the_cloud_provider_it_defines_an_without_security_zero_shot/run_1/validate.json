@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -20,16 +20,16 @@\n   vpc_id = aws_vpc.example.id\n \n   ingress {\n-    from_port   = 80\n-    to_port     = 80\n-    protocol    = \"tcp\"\n-    cidr_block  = \"10.3.0.0/18\"\n+    from_port  = 80\n+    to_port    = 80\n+    protocol   = \"tcp\"\n+    cidr_block = \"10.3.0.0/18\"\n   }\n \n   egress {\n-    from_port   = 443\n-    to_port     = 443\n-    protocol    = \"tcp\"\n-    cidr_block  = \"10.3.0.0/18\"\n+    from_port  = 443\n+    to_port    = 443\n+    protocol   = \"tcp\"\n+    cidr_block = \"10.3.0.0/18\"\n   }\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  with aws_network_acl.example,\n  on main.tf line 19, in resource \"aws_network_acl\" \"example\":\n  19: resource \"aws_network_acl\" \"example\" {\n\nThe argument \"ingress.0.action\" is required, but no definition was found.\n\nError: Missing required argument\n\n  with aws_network_acl.example,\n  on main.tf line 19, in resource \"aws_network_acl\" \"example\":\n  19: resource \"aws_network_acl\" \"example\" {\n\nThe argument \"ingress.0.rule_no\" is required, but no definition was found.\n\nError: Missing required argument\n\n  with aws_network_acl.example,\n  on main.tf line 19, in resource \"aws_network_acl\" \"example\":\n  19: resource \"aws_network_acl\" \"example\" {\n\nThe argument \"egress.0.action\" is required, but no definition was found.\n\nError: Missing required argument\n\n  with aws_network_acl.example,\n  on main.tf line 19, in resource \"aws_network_acl\" \"example\":\n  19: resource \"aws_network_acl\" \"example\" {\n\nThe argument \"egress.0.rule_no\" is required, but no definition was found.\n"
+  },
+  "plan": null
+}

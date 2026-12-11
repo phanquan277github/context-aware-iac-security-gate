@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -8,7 +8,7 @@\n }\n \n provider \"aws\" {\n-  region = \"us-east-1\"  // You may need to change this to your desired AWS region.\n+  region = \"us-east-1\" // You may need to change this to your desired AWS region.\n }\n \n resource \"aws_vpc\" \"example\" {\n@@ -22,23 +22,23 @@\n   vpc_id = aws_vpc.example.id\n \n   rule {\n-    egress         = true\n-    protocol      = \"tcp\"\n-    rule_no       = 2\n-    from_port     = 443\n-    to_port      = 443\n-    cidr_block    = \"10.3.0.0/18\"\n-    action        = \"allow\"\n+    egress     = true\n+    protocol   = \"tcp\"\n+    rule_no    = 2\n+    from_port  = 443\n+    to_port    = 443\n+    cidr_block = \"10.3.0.0/18\"\n+    action     = \"allow\"\n   }\n \n   rule {\n-    egress         = false\n-    protocol      = \"tcp\"\n-    rule_no       = 2\n-    from_port     = 80\n-    to_port      = 80\n-    cidr_block    = \"10.3.0.0/18\"\n-    action        = \"allow\"\n+    egress     = false\n+    protocol   = \"tcp\"\n+    rule_no    = 2\n+    from_port  = 80\n+    to_port    = 80\n+    cidr_block = \"10.3.0.0/18\"\n+    action     = \"allow\"\n   }\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 24, in resource \"aws_network_acl\" \"example\":\n  24:   rule {\n\nBlocks of type \"rule\" are not expected here.\n\nError: Unsupported block type\n\n  on main.tf line 34, in resource \"aws_network_acl\" \"example\":\n  34:   rule {\n\nBlocks of type \"rule\" are not expected here.\n"
+  },
+  "plan": null
+}

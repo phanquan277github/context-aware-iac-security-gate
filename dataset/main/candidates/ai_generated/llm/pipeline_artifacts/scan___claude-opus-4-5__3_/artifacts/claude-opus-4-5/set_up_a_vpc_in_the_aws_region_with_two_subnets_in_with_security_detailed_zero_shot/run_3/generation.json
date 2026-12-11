@@ -1,0 +1,20 @@
+{
+  "model_id": "claude-opus-4-5",
+  "provider": "anthropic",
+  "model_name": "claude-opus-4-5",
+  "scenario_id": "set_up_a_vpc_in_the_aws_region_with_two_subnets_in_with_security_detailed_zero_shot",
+  "scenario_name": "Set Up A Vpc In The Aws Region With Two Subnets In — with security detailed (zero_shot)",
+  "run": 3,
+  "finish_reason": "end_turn",
+  "usage": {
+    "input_tokens": 2105,
+    "output_tokens": 2754
+  },
+  "api_latency_s": 23.0652,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

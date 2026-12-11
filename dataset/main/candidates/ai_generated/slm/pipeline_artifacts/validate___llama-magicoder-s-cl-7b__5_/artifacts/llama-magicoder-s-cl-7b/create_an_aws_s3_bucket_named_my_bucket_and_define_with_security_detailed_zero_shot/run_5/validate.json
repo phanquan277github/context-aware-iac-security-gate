@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -8,7 +8,7 @@\n         Effect   = \"Deny\",\n         Resource = [aws_s3_bucket.my_bucket.arn, \"${aws_s3_bucket.my_bucket.arn}/*\"],\n         Principal = {\n-          AWS = \"1.2.3.4/16\"  # replace with the IP range to deny\n+          AWS = \"1.2.3.4/16\" # replace with the IP range to deny\n         }\n       }\n     ]\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 2, in resource \"aws_s3_bucket_policy\" \"deny_ip\":\n   2:   bucket = aws_s3_bucket.my_bucket.id\n\nA managed resource \"aws_s3_bucket\" \"my_bucket\" has not been declared in the\nroot module.\n\nError: Reference to undeclared resource\n\n  on main.tf line 9, in resource \"aws_s3_bucket_policy\" \"deny_ip\":\n   9:         Resource = [aws_s3_bucket.my_bucket.arn, \"${aws_s3_bucket.my_bucket.arn}/*\"],\n\nA managed resource \"aws_s3_bucket\" \"my_bucket\" has not been declared in the\nroot module.\n\nError: Reference to undeclared resource\n\n  on main.tf line 9, in resource \"aws_s3_bucket_policy\" \"deny_ip\":\n   9:         Resource = [aws_s3_bucket.my_bucket.arn, \"${aws_s3_bucket.my_bucket.arn}/*\"],\n\nA managed resource \"aws_s3_bucket\" \"my_bucket\" has not been declared in the\nroot module.\n"
+  },
+  "plan": null
+}

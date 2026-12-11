@@ -1,0 +1,210 @@
+{
+  "acceptance_id": "phase4-contextual-baseline-v1-acceptance",
+  "accepted_at_utc": "2026-10-06T15:10:47+00:00",
+  "anti_leakage": "Predictions depend only on frozen D-022 study-defined severity_numeric, approved D-025 objective contextual features, and explicit D-015 business context; no human rank, relevance, target, fold, identifier, D-024 result, or ML output enters scoring.",
+  "checkpoint": "D-027",
+  "evaluation_contract": {
+    "aggregation": "unweighted scenario-level macro mean over eligible/defined scenarios",
+    "folds": "diagnostic only; not used as the unit of overall aggregation",
+    "ndcg_ties": "tie-aware expected DCG over complete equal-score groups, including cutoff-crossing groups",
+    "post_result_formula_or_weight_tuning": "prohibited",
+    "primary_metric": "NDCG@3",
+    "rank_3_rank_4_limitation": "D-018 relevance-cutoff limitation remains applicable",
+    "score_ties": "raw equal contextual scores remain equal; no identifier or label tie-break"
+  },
+  "execution": {
+    "command": ".venv/bin/python -B scripts/evaluate_contextual_baseline_v1.py --run-real",
+    "evaluator_rerun_during_acceptance": false,
+    "exit_code": 0,
+    "post_run_qa": "PASS",
+    "run_count": 1
+  },
+  "experiment_status": {
+    "contextual_baseline_rerun_during_acceptance": false,
+    "ml_evaluation_run": false,
+    "ml_training_run": false,
+    "severity_baseline_rerun_during_acceptance": false
+  },
+  "frozen_sources": {
+    "annotation_v1.csv": {
+      "path": "results/main_annotation/annotation_v1.csv",
+      "sha256": "ef9fcd3de2d1c639bf3622f0f385887a86351e86680298672c27b30dc3f9fd4d"
+    },
+    "benchmark_v1.csv": {
+      "path": "results/main_benchmark/benchmark_v1.csv",
+      "sha256": "17dbbc2ac1b909f580b2b1a8a9f5bbf258f1b3ae5cb241227738a110aedcc29a"
+    },
+    "contextual_baseline_policy_v1.json": {
+      "path": "results/main_benchmark/contextual_baseline_policy_v1.json",
+      "sha256": "b604f4d7dd2293b99adf4a903aec0f21968b54ded8ac03f074eea8757d137091"
+    },
+    "contextual_evaluation_protocol_v1.json": {
+      "path": "results/main_benchmark/contextual_evaluation_protocol_v1.json",
+      "sha256": "c95f85896af7123865394dd85ad6c4a9b7d409dd1d4aff3faa5bfd745b162f95"
+    },
+    "evaluate_contextual_baseline_v1.py": {
+      "path": "scripts/evaluate_contextual_baseline_v1.py",
+      "sha256": "504440690ee310db6d3ae5fc8cb686671d1ce24a57d928fc0639263076789d93"
+    },
+    "family_fold_manifest_v1.csv": {
+      "path": "results/main_benchmark/family_fold_manifest_v1.csv",
+      "sha256": "b426135b519add4ec80b339cab77ce191c5506d39e7932b043b9dddaf1b9788a"
+    },
+    "features_v1.csv": {
+      "path": "results/main_context_features/features_v1.csv",
+      "sha256": "67295a1742a01a77dd35a3a817e591a6206356a963f5fe46edae6481b6ac9164"
+    },
+    "phase4_contextual_baseline_v1.md": {
+      "path": "docs/phase4_contextual_baseline_v1.md",
+      "sha256": "b78bb2fc8e4f28a3ab51c398c5f2d4b165b41355880b73aa5ce3060c3a0ca050"
+    },
+    "phase4_contextual_evaluation_v1.md": {
+      "path": "docs/phase4_contextual_evaluation_v1.md",
+      "sha256": "05e8e14eab18c8cc1b9fb36aec41491ae15ec308fe9072255418a5177ea64371"
+    },
+    "phase4_derived_targets_v1.csv": {
+      "path": "results/main_annotation/phase4_derived_targets_v1.csv",
+      "sha256": "74204c64b2cf4fbda2c130d6afa5ae76248cc6740b075c1ba51f658374c9fbde"
+    },
+    "phase4_scenario_context_v1.csv": {
+      "path": "dataset/main/context/phase4_scenario_context_v1.csv",
+      "sha256": "e6cbc4b847b82a6eba09b06deab7375bb8a63ae215029c8354465fdadb7ce95a"
+    },
+    "severity_mapping_v1.csv": {
+      "path": "results/main_benchmark/severity_mapping_v1.csv",
+      "sha256": "6d765ab79b58c11ea1d65eef85f3429d74fef5f7a2ebcec3ff3fcaca160e4b9f"
+    },
+    "test_evaluate_contextual_baseline_v1.py": {
+      "path": "scripts/test_evaluate_contextual_baseline_v1.py",
+      "sha256": "b02fc723a272c0037539963707f16318fe9b4b0e789f9f83e63d1a358064de6d"
+    }
+  },
+  "integrity": {
+    "d024_severity_result_artifacts_unchanged": true,
+    "d027_result_artifacts_unchanged": true,
+    "frozen_sources_unchanged": true
+  },
+  "population": {
+    "families": 10,
+    "findings": 300,
+    "scenarios": 40
+  },
+  "primary_fold_diagnostics_only": [
+    {
+      "evaluation_fold": 1,
+      "ndcg_at_3_macro": 0.06144360234640704,
+      "ndcg_at_5_eligible": 4,
+      "ndcg_at_5_macro": 0.18158663720459758,
+      "scenario_count": 4,
+      "spearman_defined": 4,
+      "spearman_macro_defined": 0.41216676907995226
+    },
+    {
+      "evaluation_fold": 2,
+      "ndcg_at_3_macro": 0.5668013424213401,
+      "ndcg_at_5_eligible": 4,
+      "ndcg_at_5_macro": 0.6057552719143433,
+      "scenario_count": 4,
+      "spearman_defined": 4,
+      "spearman_macro_defined": -0.1436446580188962
+    },
+    {
+      "evaluation_fold": 3,
+      "ndcg_at_3_macro": 0.701386459960792,
+      "ndcg_at_5_eligible": 7,
+      "ndcg_at_5_macro": 0.7315156480334133,
+      "scenario_count": 9,
+      "spearman_defined": 9,
+      "spearman_macro_defined": 0.10784208732530091
+    },
+    {
+      "evaluation_fold": 4,
+      "ndcg_at_3_macro": 0.5559114855948248,
+      "ndcg_at_5_eligible": 0,
+      "ndcg_at_5_macro": null,
+      "scenario_count": 14,
+      "spearman_defined": 14,
+      "spearman_macro_defined": -0.8137804126170357
+    },
+    {
+      "evaluation_fold": 5,
+      "ndcg_at_3_macro": 0.6768323988831418,
+      "ndcg_at_5_eligible": 5,
+      "ndcg_at_5_macro": 0.8566957670179617,
+      "scenario_count": 9,
+      "spearman_defined": 9,
+      "spearman_macro_defined": 0.07965190492638885
+    }
+  ],
+  "primary_formula": "0.45*S + 0.30*T + 0.25*M",
+  "primary_metrics": {
+    "ndcg_at_3": {
+      "eligible_scenarios": 40,
+      "macro_mean": 0.5674927576748485
+    },
+    "ndcg_at_5": {
+      "eligible_scenarios": 20,
+      "macro_mean": 0.6276728003899732
+    },
+    "spearman_priority": {
+      "defined_scenarios": 40,
+      "macro_mean_defined_only": -0.21578478505322668,
+      "undefined_scenarios": 0
+    }
+  },
+  "primary_variant": "primary",
+  "researcher_review": "Researcher reviewed D-027 execution report and approved acceptance after post-run QA PASS.",
+  "result_artifacts": {
+    "contextual_baseline_v1.sha256": {
+      "path": "results/main_baselines/contextual_baseline_v1.sha256",
+      "sha256": "a4bc408843237e209a88608a8112d4e6e3502a2b3728f58df3ab343f01835992"
+    },
+    "contextual_baseline_v1_scenario_metrics.csv": {
+      "path": "results/main_baselines/contextual_baseline_v1_scenario_metrics.csv",
+      "sha256": "9b36dee0b36173b85323a2088bc4ae7ec3d238351c5abc1e8629a84668006d5e"
+    },
+    "contextual_baseline_v1_scores.csv": {
+      "path": "results/main_baselines/contextual_baseline_v1_scores.csv",
+      "sha256": "e56bbee3d0c62a18948a515289f1b881f1e95d57731a3e916782f8f501dcd37d"
+    },
+    "contextual_baseline_v1_summary.json": {
+      "path": "results/main_baselines/contextual_baseline_v1_summary.json",
+      "sha256": "d2ea2f56179889959d19ad90b242c4013faa728664c4f3c6e2801982ceda98e0"
+    }
+  },
+  "robustness_diagnostics": {
+    "sensitivity_a": {
+      "ndcg_at_3": {
+        "eligible_scenarios": 40,
+        "macro_mean": 0.5674927576748485
+      },
+      "ndcg_at_5": {
+        "eligible_scenarios": 20,
+        "macro_mean": 0.6276728003899732
+      },
+      "role": "secondary_robustness_only",
+      "spearman_priority": {
+        "defined_scenarios": 40,
+        "macro_mean_defined_only": -0.2154375828835223,
+        "undefined_scenarios": 0
+      }
+    },
+    "sensitivity_b": {
+      "ndcg_at_3": {
+        "eligible_scenarios": 40,
+        "macro_mean": 0.553656477879727
+      },
+      "ndcg_at_5": {
+        "eligible_scenarios": 20,
+        "macro_mean": 0.6062626324300642
+      },
+      "role": "secondary_robustness_only",
+      "spearman_priority": {
+        "defined_scenarios": 40,
+        "macro_mean_defined_only": -0.22475413829816399,
+        "undefined_scenarios": 0
+      }
+    }
+  },
+  "status": "accepted"
+}

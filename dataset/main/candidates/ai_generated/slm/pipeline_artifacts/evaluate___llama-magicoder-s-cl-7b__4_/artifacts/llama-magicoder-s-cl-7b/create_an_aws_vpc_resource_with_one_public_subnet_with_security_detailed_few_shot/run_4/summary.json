@@ -1,0 +1,26 @@
+{
+  "model_id": "llama-magicoder-s-cl-7b",
+  "provider": "local",
+  "model_name": "magicoder-s-cl-7b",
+  "scenario_id": "create_an_aws_vpc_resource_with_one_public_subnet_with_security_detailed_few_shot",
+  "scenario_name": "Create An Aws Vpc Resource With One Public Subnet — with security detailed (few_shot)",
+  "run": 4,
+  "terraform_file": "artifacts/llama-magicoder-s-cl-7b/create_an_aws_vpc_resource_with_one_public_subnet_with_security_detailed_few_shot/run_4/main.tf",
+  "fmt_passed": false,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 20.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 2421,
+    "completion_tokens": 828
+  },
+  "api_latency_s": 147.0651
+}

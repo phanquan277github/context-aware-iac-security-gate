@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -70,10 +70,10 @@\n }\n \n resource \"aws_vpc_peering_connection\" \"pike\" {\n-  vpc_id        = aws_vpc.peer.id\n-  peer_vpc_id   = aws_vpc.base.id\n-  auto_accept   = true\n-  peer_region   = var.aws_region\n+  vpc_id      = aws_vpc.peer.id\n+  peer_vpc_id = aws_vpc.base.id\n+  auto_accept = true\n+  peer_region = var.aws_region\n \n   tags = merge(var.common_tags, {\n     Name = \"pike\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "\nInitializing provider plugins...\n- Finding hashicorp/aws versions matching \">= 5.0.0\"...\n- Installing hashicorp/aws v6.44.0...\n",
+    "stderr": "\nError: Failed to install provider\n\nError while installing hashicorp/aws v6.44.0: write\n/tmp/terraform-provider3018570699: no space left on device\n\n"
+  },
+  "plan": null
+}

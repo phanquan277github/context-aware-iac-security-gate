@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "create_a_s3_bucket_with_bucket_name_mybucket_and_o_with_security_detailed_few_shot",
+  "scenario_name": "Create A S3 Bucket With Bucket Name Mybucket And O — with security detailed (few_shot)",
+  "run": 2,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2436,
+    "completion_tokens": 811
+  },
+  "api_latency_s": 474.8818,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 3,
+    "had_leak": false,
+    "warning": "multiple_fences:3 — largest block selected"
+  }
+}

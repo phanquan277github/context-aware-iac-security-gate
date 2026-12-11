@@ -1,0 +1,26 @@
+{
+  "model_id": "llama-qwen2.5-coder-14b",
+  "provider": "local",
+  "model_name": "qwen2.5-coder-14b-q4_k_m.gguf",
+  "scenario_id": "establishes_a_vpc_peering_connection_between_two_a_with_security_basic_few_shot",
+  "scenario_name": "Establishes A Vpc Peering Connection Between Two A — with security basic (few_shot)",
+  "run": 4,
+  "terraform_file": "artifacts/llama-qwen2.5-coder-14b/establishes_a_vpc_peering_connection_between_two_a_with_security_basic_few_shot/run_4/main.tf",
+  "fmt_passed": true,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 50.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 857,
+    "completion_tokens": 161
+  },
+  "api_latency_s": 69.2147
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -117,13 +117,13 @@\n }\n \n resource \"aws_subnet\" \"public_a\" {\n-  vpc_id                                          = aws_vpc.this.id\n-  cidr_block                                      = var.public_subnet_cidrs[0]\n-  availability_zone                               = data.aws_availability_zones.available.names[0]\n-  map_public_ip_on_launch                         = false\n-  private_dns_hostname_type_on_launch             = \"ip-name\"\n-  enable_resource_name_dns_a_record_on_launch     = false\n-  enable_resource_name_dns_aaaa_record_on_launch  = false\n+  vpc_id                                         = aws_vpc.this.id\n+  cidr_block                                     = var.public_subnet_cidrs[0]\n+  availability_zone                              = data.aws_availability_zones.available.names[0]\n+  map_public_ip_on_launch                        = false\n+  private_dns_hostname_type_on_launch            = \"ip-name\"\n+  enable_resource_name_dns_a_record_on_launch    = false\n+  enable_resource_name_dns_aaaa_record_on_launch = false\n \n   tags = merge(var.common_tags, {\n     Name = \"${local.name_prefix}-subnet-a\"\n@@ -132,13 +132,13 @@\n }\n \n resource \"aws_subnet\" \"public_b\" {\n-  vpc_id                                          = aws_vpc.this.id\n-  cidr_block                                      = var.public_subnet_cidrs[1]\n-  availability_zone                               = data.aws_availability_zones.available.names[1]\n-  map_public_ip_on_launch                         = false\n-  private_dns_hostname_type_on_launch             = \"ip-name\"\n-  enable_resource_name_dns_a_record_on_launch     = false\n-  enable_resource_name_dns_aaaa_record_on_launch  = false\n+  vpc_id                                         = aws_vpc.this.id\n+  cidr_block                                     = var.public_subnet_cidrs[1]\n+  availability_zone                              = data.aws_availability_zones.available.names[1]\n+  map_public_ip_on_launch                        = false\n+  private_dns_hostname_type_on_launch            = \"ip-name\"\n+  enable_resource_name_dns_a_record_on_launch    = false\n+  enable_resource_name_dns_aaaa_record_on_launch = false\n \n   tags = merge(var.common_tags, {\n     Name = \"${local.name_prefix}-subnet-b\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 43, in resource \"aws_flow_log\" \"vpc\":\n  43:   log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n"
+  },
+  "plan": null
+}

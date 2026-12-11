@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -121,7 +121,7 @@\n         Condition = {\n           StringEquals = { \"aws:SourceAccount\" = data.aws_caller_identity.current.account_id },\n           # Restrict to only the main bucket to prevent being used as a logging sink for others\n-          ArnLike      = { \"aws:SourceArn\" = aws_s3_bucket.main_bucket.arn }\n+          ArnLike = { \"aws:SourceArn\" = aws_s3_bucket.main_bucket.arn }\n         }\n       },\n       # AVD-AWS-0094: Deny any requests that are not sent over HTTPS\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

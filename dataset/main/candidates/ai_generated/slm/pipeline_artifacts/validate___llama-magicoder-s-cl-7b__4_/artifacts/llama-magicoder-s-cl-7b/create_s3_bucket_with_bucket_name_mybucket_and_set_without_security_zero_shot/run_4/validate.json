@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -17,8 +17,8 @@\n \n # Variable Declaration\n variable \"bucket_name\" {\n-  type    = string\n-  default = \"mybucket\"\n+  type        = string\n+  default     = \"mybucket\"\n   description = \"Name of the S3 bucket.\"\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 31, in resource \"aws_s3_bucket\" \"example\":\n  31:   resource \"aws_s3_bucket_acl\" \"example\" {\n\nBlocks of type \"resource\" are not expected here.\n\nError: Reference to undeclared resource\n\n  on main.tf line 42, in output \"acl\":\n  42:   value = aws_s3_bucket_acl.example.acl\n\nA managed resource \"aws_s3_bucket_acl\" \"example\" has not been declared in the\nroot module.\n"
+  },
+  "plan": null
+}

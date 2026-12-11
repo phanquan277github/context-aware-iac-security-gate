@@ -1,0 +1,21 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "establishes_a_vpc_peering_connection_between_two_a_with_security_detailed_few_shot",
+  "scenario_name": "Establishes A Vpc Peering Connection Between Two A — with security detailed (few_shot)",
+  "run": 4,
+  "finish_reason": null,
+  "usage": {
+    "prompt_token_count": 2085,
+    "candidates_token_count": 1958,
+    "total_token_count": 5389
+  },
+  "api_latency_s": 25.2356,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

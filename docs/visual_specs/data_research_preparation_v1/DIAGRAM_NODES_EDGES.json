@@ -1,0 +1,700 @@
+{
+  "title": "Part 1 — Data & Research Preparation",
+  "layout": {
+    "aspect_ratio": "16:9 hoặc A3 landscape",
+    "lanes": [
+      "DATA SOURCES",
+      "AUTOMATED PROCESSING",
+      "HUMAN/RESEARCH INPUT",
+      "DATA ARTIFACTS & QA"
+    ],
+    "reading_direction": "Trái sang phải. đặt các đường QA, manual và rejected ở hàng phụ"
+  },
+  "legend": {
+    "source": "Nguồn upstream",
+    "process": "Biến đổi",
+    "decision": "Cổng chọn/phạm vi",
+    "data": "Artifact hoặc bảng tra",
+    "human": "Annotation/adjudication",
+    "qa": "Validation và freeze",
+    "output": "ML handoff",
+    "main": "Luồng chính",
+    "branch": "Artifact đầu vào hoặc nhánh phụ",
+    "manual": "Thao tác có researcher",
+    "validation": "Đối soát hoặc hợp đồng",
+    "rejected": "Ngoài tập downstream của bước lọc"
+  },
+  "nodes": [
+    {
+      "node_id": "DP01",
+      "title": "Snapshot GenIaC-SecBench",
+      "subtitle": "1.196 bản sinh · 100 task · 12 cấu hình",
+      "purpose": "Cố định nguồn IaC và metadata nghiên cứu",
+      "input": "Snapshot do Animesh Shaw công bố",
+      "process": "Đọc revision, prompts, master và generated source",
+      "output": "Corpus đa định dạng và lineage",
+      "artifact_path": "dataset/main/sources/geniac-secbench/",
+      "source_reference": "docs/dataset_source_provenance.md:131-166 · dataset/main/sources/geniac-secbench/README.md:53-118",
+      "visual_type": "source",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "node_id": "DP02",
+      "title": "Kiểm kê ứng viên theo task",
+      "subtitle": "240 ứng viên · 20 task",
+      "purpose": "Khoanh phạm vi ứng viên AWS Terraform",
+      "input": "Upstream master, prompts và generated files",
+      "process": "Đối chiếu hai prefix, artifact content và metadata · script hiện có tạo inventory 204 main.tf",
+      "output": "CSV candidate 240 và inventory main.tf 204",
+      "artifact_path": "results/source_corpus/geniac_aws_candidate_inventory.csv · results/source_corpus/geniac_aws_terraform_inventory.csv",
+      "source_reference": "scripts/inventory_geniac_aws_terraform.py:15-99 · geniac_aws_candidate_inventory.csv → scenario_id,detected_format",
+      "visual_type": "process",
+      "status": "MANUAL/RESEARCH PROCEDURE",
+      "status_note": "Builder inventory 240 và bộ phân loại format lịch sử NOT VERIFIED."
+    },
+    {
+      "node_id": "DP03",
+      "title": "Parse HCL và kiểm bề mặt",
+      "subtitle": "204 .tf → 171 parseable",
+      "purpose": "Xác nhận syntax và đối tượng để phân tích",
+      "input": "204 main.tf và inventory chuyên cho parse",
+      "process": "terraform fmt -check, dựng parseable roots, HCL block counts",
+      "output": "CSV parse và structure · 171 candidate roots",
+      "artifact_path": "results/source_corpus/geniac_validation/hcl_parse_summary.csv · results/source_corpus/geniac_hcl_validation/structure_summary.csv",
+      "source_reference": "scripts/check_geniac_hcl_parse.py:38-113 · scripts/audit_geniac_hcl_structure.py:45-193",
+      "visual_type": "process",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "node_id": "DP04",
+      "title": "Validate và phân tier",
+      "subtitle": "109 Tier A · 60 Tier B",
+      "purpose": "Dựng tập scan chính và khóa source bytes",
+      "input": "240 inventory, parse/structure, 171 roots",
+      "process": "init/validate, join candidate_id, phân tier theo format/syntax/surface/status, SHA-256 và copy",
+      "output": "Corpus manifest, 109 Tier A, 169 A+B extended",
+      "artifact_path": "dataset/main/manifests/geniac_corpus_manifest.csv · dataset/main/corpus/geniac_tier_a/",
+      "source_reference": "scripts/validate_geniac_hcl_candidates.py:132-255 · scripts/build_geniac_corpus_manifest.py:116-159,174-313,333-388",
+      "visual_type": "decision",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "node_id": "DP05",
+      "title": "Quét Tier A bằng Checkov",
+      "subtitle": "109 scan · 1.706 failed observations",
+      "purpose": "Thu scanner observations từ Terraform root",
+      "input": "109 main.tf và manifest Tier A",
+      "process": "Checkov 3.3.17 với Terraform framework, không tải module ngoài · lưu JSON và flatten failed checks",
+      "output": "Raw JSON, stderr logs, summary, raw findings CSV",
+      "artifact_path": "results/security_scans/checkov/geniac_tier_a/ · dataset/main/manifests/geniac_checkov_raw_sha256.csv",
+      "source_reference": "scripts/scan_geniac_tier_a_checkov.py:95-149,205-244,399-461,521-655 · run_metadata.json → findings_extracted",
+      "visual_type": "process",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "node_id": "DP06",
+      "title": "Chuẩn hóa và tạo finding ID",
+      "subtitle": "1.706 unique · 146 rule",
+      "purpose": "Gắn identity và source lineage cho occurrence",
+      "input": "Flat raw CSV, scan summary, corpus manifest",
+      "process": "Nối theo candidate_id · tách type/name/span · SHA-256 tuple occurrence · assert uniqueness",
+      "output": "Normalized CSV đầy đủ scanner observations",
+      "artifact_path": "dataset/main/findings/geniac_tier_a_checkov.csv",
+      "source_reference": "scripts/normalize_geniac_checkov_findings.py:30-96,110-246,249-273,342-389",
+      "visual_type": "process",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "node_id": "DP07",
+      "title": "Lọc 10 rule nghiên cứu",
+      "subtitle": "369 findings · 81 artifact",
+      "purpose": "Khóa scope và tạo hai inputs có vai trò khác nhau",
+      "input": "1.706 normalized findings, rule catalog, matrix",
+      "process": "Aggregate theo rule · exact allowlist · giữ metadata riêng · filter raw schema cho Phase 3",
+      "output": "369 research-scope metadata rows và Phase-3 input tạm",
+      "artifact_path": "dataset/main/research_scope/research_scope_findings.csv · /tmp/phase3_closeout_main_input.csv",
+      "source_reference": "scripts/build_research_scope_rules.py:16-177 · scripts/build_research_scope_findings.py:30-84 · results/main_context_features/feature_validation_report.md:7-36",
+      "visual_type": "decision",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "node_id": "C01",
+      "title": "Feature contracts và taxonomy",
+      "subtitle": "Matrix rule × feature · feature spec v1.0",
+      "purpose": "Áp chính sách applicability, domain và evidence",
+      "input": "D-003, D-007–D-012 và schema đã khóa",
+      "process": "Matrix bool, role/IAM taxonomy, evidence d009-v1",
+      "output": "Contract đọc bởi filter, extractor, validators và context allocator",
+      "artifact_path": "dataset/main/context/",
+      "source_reference": "docs/feature_spec_v1.md:7-25 · rule_context_applicability.csv → check_id · feature_evidence_contract.yaml → required_provenance",
+      "visual_type": "data",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "node_id": "DP08",
+      "title": "Trích technical context",
+      "subtitle": "9 feature logic trên mỗi finding",
+      "purpose": "Biến source facts thành feature và proof",
+      "input": "369 findings, Terraform theo candidate_id, schema/matrix/taxonomies",
+      "process": "Rule handlers, relationship tĩnh, statement scope, enforcement applicability và build evidence",
+      "output": "CSV 25 cột · nested feature_evidence",
+      "artifact_path": "/tmp/phase3_closeout_features.csv (output lịch sử ghi trong results/main_context_features/feature_validation_report.md)",
+      "source_reference": "scripts/extract_finding_context_features.py:821-1127,1201-1243,1247-1535 · scripts/context_evidence.py:1159-1245",
+      "visual_type": "process",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "node_id": "DP09",
+      "title": "QA và freeze Phase 3",
+      "subtitle": "369 × 9 · 216 unknown · 2.290 NA",
+      "purpose": "Chốt features và kiểm source evidence",
+      "input": "Technical values/evidence + source/contracts/tham chiếu scanner",
+      "process": "General/schema/evidence validation, semantic review · persist byte-identical",
+      "output": "Frozen features_v1.csv và acceptance report",
+      "artifact_path": "results/main_context_features/features_v1.csv · results/main_context_features/feature_validation_report.md",
+      "source_reference": "results/main_context_features/feature_validation_report.md:36-105 · scripts/validate_finding_context_features.py:186-279",
+      "visual_type": "qa",
+      "status": "IMPLEMENTED",
+      "status_note": "Semantic acceptance gồm MANUAL/RESEARCH PROCEDURE."
+    },
+    {
+      "node_id": "DP10",
+      "title": "Chọn artifact Tier-3",
+      "subtitle": "≥3 finding · 40 artifact · 300 finding",
+      "purpose": "Chọn đủ mật độ để xếp hạng, giữ từng finding in-scope",
+      "input": "369 frozen feature rows",
+      "process": "Group candidate_id · giữ đủ rows nếu đạt ngưỡng · family theo exact task",
+      "output": "Scope manifest 81 rows, 40 selected",
+      "artifact_path": "dataset/main/manifests/phase4_tier3_scope_v1.csv",
+      "source_reference": "scripts/build_phase4_tier3_scope.py:55-93 · docs/THESIS_CONTEXT.md:12968-13003",
+      "visual_type": "decision",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "node_id": "DP11",
+      "title": "Gán business context",
+      "subtitle": "8 profile × 5 artifact · 40 scenario",
+      "purpose": "Tạo điều kiện nghiệp vụ có kiểm soát",
+      "input": "Selected artifacts/families và profile domains",
+      "process": "Seeded max-flow · một profile/artifact, phân biệt các artifact cùng family",
+      "output": "Scenario-context CSV, P4V1-S001–S040",
+      "artifact_path": "dataset/main/context/phase4_scenario_context_v1.csv",
+      "source_reference": "scripts/build_phase4_scenario_context.py:21-41,78-172 · docs/THESIS_CONTEXT.md:13006-13052",
+      "visual_type": "process",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "node_id": "DP12",
+      "title": "Dựng blind annotation packet",
+      "subtitle": "300 finding · 40 scenario",
+      "purpose": "Cấp source facts và context cho rubric",
+      "input": "Scope, contexts, frozen features, normalized metadata và Terraform spans",
+      "process": "Nối bằng artifact_id/finding_id · excerpt · deterministic display order · allowlist",
+      "output": "Blind packet with business context, rule/resource, source excerpt",
+      "artifact_path": "results/main_annotation/annotation_packet_v1.csv",
+      "source_reference": "scripts/build_phase4_annotation_packet.py:27-38,69-140,142-196",
+      "visual_type": "process",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "node_id": "DP13",
+      "title": "Tạo recording template",
+      "subtitle": "300 hàng · 5 cột người chấm để trống",
+      "purpose": "Khóa định danh và schema thu annotation",
+      "input": "Frozen packet và rubric version",
+      "process": "Copy scenario/find/order, điền version, validate empty mode",
+      "output": "Template D-016 lịch sử",
+      "artifact_path": "results/main_annotation/annotation_v1.csv (tại checkpoint D-016)",
+      "source_reference": "scripts/build_phase4_annotation_template.py:14-82 · docs/CURRENT_STATE.md:34-45",
+      "visual_type": "data",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "node_id": "DP14",
+      "title": "Xếp hạng và freeze annotation",
+      "subtitle": "AI hỗ trợ · researcher phân xử · rank 1..N",
+      "purpose": "Tạo remediation-priority reference theo scenario",
+      "input": "Blind packet, template và rubric annotation-v1.0",
+      "process": "So urgency, unique ranks, rationale/confidence, adjudication, completed validator và global QA",
+      "output": "Frozen annotation_v1.csv và freeze JSON/SHA",
+      "artifact_path": "results/main_annotation/annotation_v1.csv · results/main_annotation/phase4_annotation_freeze_v1.json",
+      "source_reference": "docs/THESIS_CONTEXT.md:13054-13183 · scripts/validate_phase4_annotation.py:25-95 · phase4_annotation_freeze_v1.json → final_global_qa",
+      "visual_type": "human",
+      "status": "MANUAL/RESEARCH PROCEDURE"
+    },
+    {
+      "node_id": "DP15",
+      "title": "Dẫn xuất relevance và y",
+      "subtitle": "300 rows · hai vai trò riêng",
+      "purpose": "Tạo utility xếp hạng và target hồi quy",
+      "input": "Frozen ranks + scenario size N",
+      "process": "Rank 1/2/3/4+ thành grade 3/2/1/0 · y=(N-rank)/(N-1) nếu N>1",
+      "output": "Derived target CSV, contract JSON và SHA",
+      "artifact_path": "results/main_annotation/phase4_derived_targets_v1.csv",
+      "source_reference": "docs/THESIS_CONTEXT.md:13186-13215 · phase4_derived_targets_v1.json → priority_target_norm,relevance_grade",
+      "visual_type": "process",
+      "status": "MANUAL/RESEARCH PROCEDURE",
+      "status_note": "Builder NOT VERIFIED · công thức và artifact được đối chiếu."
+    },
+    {
+      "node_id": "DP16",
+      "title": "Nối và freeze benchmark v1",
+      "subtitle": "300 × 43 · 40 scenario · 10 family",
+      "purpose": "Hợp nhất raw predictors, labels và lineage",
+      "input": "Targets, frozen features, scenario context, research-scope metadata",
+      "process": "1:1 finding_id và n:1 scenario_id · giữ source_scenario_id riêng · QA population/hashes",
+      "output": "Benchmark CSV, accepted freeze JSON/sidecar",
+      "artifact_path": "results/main_benchmark/benchmark_v1.csv · results/main_benchmark/benchmark_v1.json",
+      "source_reference": "docs/THESIS_CONTEXT.md:13216-13253 · benchmark_v1.json → benchmark,join_contract,sources",
+      "visual_type": "qa",
+      "status": "MANUAL/RESEARCH PROCEDURE",
+      "status_note": "Builder NOT VERIFIED · joins và artifact được đối chiếu."
+    },
+    {
+      "node_id": "DP17",
+      "title": "Family-fold lookup",
+      "subtitle": "10 family · 5 fold IDs",
+      "purpose": "Bàn giao group assignment đóng băng",
+      "input": "Benchmark family membership",
+      "process": "D-021 GroupKFold theo family_id, không shuffle · lưu một test fold mỗi family",
+      "output": "Family-fold manifest CSV/JSON/SHA",
+      "artifact_path": "results/main_benchmark/family_fold_manifest_v1.csv",
+      "source_reference": "docs/THESIS_CONTEXT.md:13254-13288 · family_fold_manifest_v1.json → evaluation_policy,folds",
+      "visual_type": "data",
+      "status": "MANUAL/RESEARCH PROCEDURE",
+      "status_note": "Builder NOT VERIFIED · assignment có artifact frozen."
+    },
+    {
+      "node_id": "DP18",
+      "title": "Severity lookup của nghiên cứu",
+      "subtitle": "10 rule · 4 HIGH · 6 MEDIUM",
+      "purpose": "Bàn giao numeric severity study-defined",
+      "input": "Semantics của 10 benchmark check IDs",
+      "process": "D-022 lookup check_id bằng bảng cố định · native severity vẫn rỗng",
+      "output": "Severity mapping CSV/JSON/SHA",
+      "artifact_path": "results/main_benchmark/severity_mapping_v1.csv",
+      "source_reference": "docs/THESIS_CONTEXT.md:13289-13325 · severity_mapping_v1.json → mapping_artifact,severity_distribution",
+      "visual_type": "data",
+      "status": "MANUAL/RESEARCH PROCEDURE",
+      "status_note": "Builder NOT VERIFIED · lookup có artifact frozen."
+    },
+    {
+      "node_id": "DP19",
+      "title": "Bàn giao cho ML Training & Evaluation",
+      "subtitle": "12 context + 1 severity lookup · y · group",
+      "purpose": "Cung cấp hợp đồng dữ liệu cho downstream consumers",
+      "input": "Benchmark và hai frozen lookup CSVs",
+      "process": "Handoff raw logical predictors, priority_target_norm, relevance và grouping",
+      "output": "Dataset và metadata sẵn sàng cho bước kế tiếp",
+      "artifact_path": "results/main_benchmark/{benchmark_v1,family_fold_manifest_v1,severity_mapping_v1}.csv",
+      "source_reference": "scripts/evaluate_random_forest_v1.py:48-55,177-196,250-256,340-355",
+      "visual_type": "output",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "node_id": "R01",
+      "title": "Tập tham chiếu upstream",
+      "subtitle": "Trivy, KICS, upstream Checkov, human references",
+      "purpose": "Giữ nguồn tham chiếu",
+      "input": "Upstream multi-scanner outputs và human dataset",
+      "process": "Giữ vai trò provenance/tham chiếu",
+      "output": "Không có edge downstream tới MAIN",
+      "artifact_path": "dataset/main/sources/geniac-secbench/{scan_results,human_reference_dataset}/",
+      "source_reference": "dataset/main/sources/geniac-secbench/README.md:53-118 · docs/dataset_source_provenance.md:108-117",
+      "visual_type": "data",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "node_id": "R02",
+      "title": "Ngoài corpus scan chính",
+      "subtitle": "60 Tier B · 36 sai format · 33 lỗi HCL · 2 thiếu surface",
+      "purpose": "Hiển thị lý do loại khỏi main scan",
+      "input": "131 non-A candidates",
+      "process": "Tier B có mặt cùng A trong extended · các tier loại ghi lý do",
+      "output": "Manifest rows giữ provenance",
+      "artifact_path": "dataset/main/manifests/geniac_corpus_manifest.csv",
+      "source_reference": "scripts/build_geniac_corpus_manifest.py:174-300 · geniac_corpus_manifest.csv → corpus_tier",
+      "visual_type": "decision",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "node_id": "R03",
+      "title": "Rule ngoài phạm vi",
+      "subtitle": "1.337 failed observations",
+      "purpose": "Giữ scan coverage và lý do scope",
+      "input": "Normalized findings ngoài allowlist",
+      "process": "Không đi vào feature/benchmark chính",
+      "output": "Vẫn hiện diện trong full normalized corpus",
+      "artifact_path": "dataset/main/findings/geniac_tier_a_checkov.csv",
+      "source_reference": "scripts/build_research_scope_findings.py:30-59",
+      "visual_type": "decision",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "node_id": "R04",
+      "title": "Artifact mật độ thấp",
+      "subtitle": "41 artifact · 69 finding vẫn ở Phase 3",
+      "purpose": "Hiển thị ranh giới eligibility Tier-3",
+      "input": "Artifact chứa 1–2 in-scope findings",
+      "process": "Manifest selected=False · giữ nguyên frozen features",
+      "output": "Excluded scope rows và evidence Phase 3",
+      "artifact_path": "dataset/main/manifests/phase4_tier3_scope_v1.csv · results/main_context_features/features_v1.csv",
+      "source_reference": "scripts/build_phase4_tier3_scope.py:55-83 · docs/THESIS_CONTEXT.md:12977-12996",
+      "visual_type": "decision",
+      "status": "IMPLEMENTED"
+    }
+  ],
+  "edges": [
+    {
+      "from": "DP01",
+      "to": "DP02",
+      "data_payload": "Master, prompts, generated main.*",
+      "data_format": "CSV + JSON + IaC",
+      "join_key": "complexity, model, upstream scenario_id",
+      "conditions": "Chọn inventory theo hai prefix đã đối chiếu",
+      "edge_type": "main"
+    },
+    {
+      "from": "DP01",
+      "to": "R01",
+      "data_payload": "Upstream scans và human references",
+      "data_format": "JSON + IaC",
+      "join_key": null,
+      "conditions": "Chỉ tham chiếu · không đưa vào MAIN",
+      "edge_type": "branch"
+    },
+    {
+      "from": "DP02",
+      "to": "DP03",
+      "data_payload": "204 candidate main.tf",
+      "data_format": "CSV + HCL",
+      "join_key": "candidate_id",
+      "conditions": "Cả 204 dù chỉ 182 regex terraform_like",
+      "edge_type": "main"
+    },
+    {
+      "from": "DP02",
+      "to": "DP04",
+      "data_payload": "Inventory 240",
+      "data_format": "CSV",
+      "join_key": "candidate_id",
+      "conditions": "Giữ cả 36 sai định dạng trong manifest",
+      "edge_type": "branch"
+    },
+    {
+      "from": "DP03",
+      "to": "DP04",
+      "data_payload": "Parse, structure và 171 roots",
+      "data_format": "CSV + HCL",
+      "join_key": "candidate_id",
+      "conditions": "fmt exit 0/3 cho phép parse · kiểm resource hoặc module",
+      "edge_type": "main"
+    },
+    {
+      "from": "DP04",
+      "to": "R02",
+      "data_payload": "131 candidates ngoài Tier A",
+      "data_format": "CSV",
+      "join_key": "candidate_id",
+      "conditions": "include_main_evaluation=False",
+      "edge_type": "rejected"
+    },
+    {
+      "from": "DP04",
+      "to": "DP05",
+      "data_payload": "109 nguyên bản Tier A",
+      "data_format": "HCL + CSV",
+      "join_key": "candidate_id + source SHA-256",
+      "conditions": "include_main_evaluation=True",
+      "edge_type": "main"
+    },
+    {
+      "from": "DP04",
+      "to": "DP06",
+      "data_payload": "Source/corpus metadata",
+      "data_format": "CSV",
+      "join_key": "candidate_id",
+      "conditions": "Tier A manifest",
+      "edge_type": "validation"
+    },
+    {
+      "from": "DP05",
+      "to": "DP06",
+      "data_payload": "1.706 failed rows và scan summary",
+      "data_format": "CSV",
+      "join_key": "candidate_id",
+      "conditions": "scan_status=SCAN_OK, row count bảo toàn",
+      "edge_type": "main"
+    },
+    {
+      "from": "DP06",
+      "to": "DP07",
+      "data_payload": "1.706 unique normalized findings",
+      "data_format": "CSV",
+      "join_key": "check_id",
+      "conditions": "146 rule được lập catalog",
+      "edge_type": "main"
+    },
+    {
+      "from": "DP07",
+      "to": "R03",
+      "data_payload": "1.337 off-scope findings",
+      "data_format": "CSV",
+      "join_key": "check_id",
+      "conditions": "Ngoài 10 rule allowlist",
+      "edge_type": "rejected"
+    },
+    {
+      "from": "C01",
+      "to": "DP07",
+      "data_payload": "Rule key set của matrix",
+      "data_format": "CSV",
+      "join_key": "check_id",
+      "conditions": "Dùng dựng Phase-3 input giữ thứ tự cột/dòng",
+      "edge_type": "validation"
+    },
+    {
+      "from": "C01",
+      "to": "DP08",
+      "data_payload": "Schema, matrix, evidence và taxonomy",
+      "data_format": "YAML + CSV",
+      "join_key": "check_id, resource_type",
+      "conditions": "Applicability áp trước output",
+      "edge_type": "validation"
+    },
+    {
+      "from": "DP04",
+      "to": "DP08",
+      "data_payload": "Source Terraform của candidate",
+      "data_format": "HCL",
+      "join_key": "candidate_id",
+      "conditions": "Candidate root tĩnh. Finding span đến từ input Phase 3.",
+      "edge_type": "branch"
+    },
+    {
+      "from": "DP07",
+      "to": "DP08",
+      "data_payload": "369 dòng Phase-3 input đã lọc",
+      "data_format": "CSV",
+      "join_key": "finding_id",
+      "conditions": "Cùng ID set nhưng khác raw metadata CSV",
+      "edge_type": "main"
+    },
+    {
+      "from": "DP08",
+      "to": "DP09",
+      "data_payload": "Features và evidence theo finding",
+      "data_format": "CSV + JSON cell",
+      "join_key": "finding_id",
+      "conditions": "General, evidence validator và audit semantics",
+      "edge_type": "main"
+    },
+    {
+      "from": "C01",
+      "to": "DP09",
+      "data_payload": "Feature contracts versioned",
+      "data_format": "CSV + YAML",
+      "join_key": "check_id",
+      "conditions": "Đối chiếu domain, NA, unknown và provenance",
+      "edge_type": "validation"
+    },
+    {
+      "from": "DP09",
+      "to": "DP10",
+      "data_payload": "Frozen features_v1.csv",
+      "data_format": "CSV",
+      "join_key": "candidate_id",
+      "conditions": "Group theo artifact, giữ toàn bộ findings khi đủ điều kiện",
+      "edge_type": "main"
+    },
+    {
+      "from": "DP10",
+      "to": "R04",
+      "data_payload": "41 low-density artifact, 69 findings",
+      "data_format": "CSV",
+      "join_key": "candidate_id",
+      "conditions": "finding_count < 3",
+      "edge_type": "rejected"
+    },
+    {
+      "from": "DP10",
+      "to": "DP11",
+      "data_payload": "40 selected artifacts và family IDs",
+      "data_format": "CSV",
+      "join_key": "artifact_id, family_id",
+      "conditions": "Một assignment/artifact · distinct trong family",
+      "edge_type": "main"
+    },
+    {
+      "from": "C01",
+      "to": "DP11",
+      "data_payload": "Business context domain trong schema",
+      "data_format": "YAML",
+      "join_key": null,
+      "conditions": "Giá trị và profile thiết kế D-015",
+      "edge_type": "validation"
+    },
+    {
+      "from": "DP10",
+      "to": "DP12",
+      "data_payload": "Scope và membership",
+      "data_format": "CSV",
+      "join_key": "artifact_id",
+      "conditions": "40 selected / 300 frozen finding IDs",
+      "edge_type": "validation"
+    },
+    {
+      "from": "DP11",
+      "to": "DP12",
+      "data_payload": "40 context rows",
+      "data_format": "CSV",
+      "join_key": "artifact_id",
+      "conditions": "Gắn scenario_id mới và ba giá trị context",
+      "edge_type": "main"
+    },
+    {
+      "from": "DP09",
+      "to": "DP12",
+      "data_payload": "Identity và source refs của frozen features",
+      "data_format": "CSV + JSON cell",
+      "join_key": "finding_id",
+      "conditions": "Đọc refs và kiểm identity · vector feature ẩn",
+      "edge_type": "branch"
+    },
+    {
+      "from": "DP06",
+      "to": "DP12",
+      "data_payload": "Normalized rule và resource metadata",
+      "data_format": "CSV",
+      "join_key": "finding_id",
+      "conditions": "Đối chiếu metadata · ẩn severity và generator",
+      "edge_type": "branch"
+    },
+    {
+      "from": "DP04",
+      "to": "DP12",
+      "data_payload": "Terraform excerpt trong candidate",
+      "data_format": "HCL",
+      "join_key": "candidate_id, source_path, line span",
+      "conditions": "Hiển thị ref local main.tf",
+      "edge_type": "branch"
+    },
+    {
+      "from": "DP12",
+      "to": "DP13",
+      "data_payload": "Blind packet identity/order",
+      "data_format": "CSV",
+      "join_key": "scenario_id, finding_id",
+      "conditions": "SHA của packet khớp",
+      "edge_type": "main"
+    },
+    {
+      "from": "DP12",
+      "to": "DP14",
+      "data_payload": "Blind evidence và business scenario",
+      "data_format": "CSV",
+      "join_key": "scenario_id, finding_id",
+      "conditions": "Review toàn nhóm, theo rubric",
+      "edge_type": "manual"
+    },
+    {
+      "from": "DP13",
+      "to": "DP14",
+      "data_payload": "Recording schema và template",
+      "data_format": "CSV",
+      "join_key": "scenario_id, finding_id, finding_display_order",
+      "conditions": "Unique ranks 1..N và completed mode",
+      "edge_type": "manual"
+    },
+    {
+      "from": "DP14",
+      "to": "DP15",
+      "data_payload": "Frozen human_rank trước derivation",
+      "data_format": "CSV + JSON",
+      "join_key": "scenario_id, finding_id",
+      "conditions": "Qua QA và annotation freeze",
+      "edge_type": "main"
+    },
+    {
+      "from": "DP15",
+      "to": "DP16",
+      "data_payload": "Targets với annotation provenance",
+      "data_format": "CSV",
+      "join_key": "finding_id",
+      "conditions": "Base 300 rows, 40 scenario",
+      "edge_type": "main"
+    },
+    {
+      "from": "DP09",
+      "to": "DP16",
+      "data_payload": "Technical features đã freeze",
+      "data_format": "CSV",
+      "join_key": "finding_id",
+      "conditions": "Khớp 1:1 trên tập benchmark 300",
+      "edge_type": "branch"
+    },
+    {
+      "from": "DP07",
+      "to": "DP16",
+      "data_payload": "Canonical research-scope metadata",
+      "data_format": "CSV",
+      "join_key": "finding_id",
+      "conditions": "Join 1:1 trên subset được chọn",
+      "edge_type": "branch"
+    },
+    {
+      "from": "DP11",
+      "to": "DP16",
+      "data_payload": "Scenario context và family lineage",
+      "data_format": "CSV",
+      "join_key": "scenario_id",
+      "conditions": "n:1 · giữ upstream scenario dưới tên source_scenario_id",
+      "edge_type": "branch"
+    },
+    {
+      "from": "DP16",
+      "to": "DP17",
+      "data_payload": "Frozen family membership",
+      "data_format": "CSV",
+      "join_key": "family_id",
+      "conditions": "5 fold IDs và test assignment độc lập label",
+      "edge_type": "branch"
+    },
+    {
+      "from": "DP16",
+      "to": "DP18",
+      "data_payload": "Observed check IDs cho bảng tra",
+      "data_format": "CSV",
+      "join_key": "check_id",
+      "conditions": "Study-defined theo check semantics",
+      "edge_type": "branch"
+    },
+    {
+      "from": "DP16",
+      "to": "DP19",
+      "data_payload": "Frozen benchmark 300 × 43",
+      "data_format": "CSV",
+      "join_key": "finding_id, scenario_id",
+      "conditions": "Raw predictors và labels có vai trò riêng",
+      "edge_type": "main"
+    },
+    {
+      "from": "DP17",
+      "to": "DP19",
+      "data_payload": "Family-fold lookup",
+      "data_format": "CSV",
+      "join_key": "family_id",
+      "conditions": "Một fold/family",
+      "edge_type": "branch"
+    },
+    {
+      "from": "DP18",
+      "to": "DP19",
+      "data_payload": "Rule-level severity lookup",
+      "data_format": "CSV",
+      "join_key": "check_id",
+      "conditions": "13 predictors cho RF chính sau lookup · dùng 12 cho context-only",
+      "edge_type": "branch"
+    }
+  ]
+}

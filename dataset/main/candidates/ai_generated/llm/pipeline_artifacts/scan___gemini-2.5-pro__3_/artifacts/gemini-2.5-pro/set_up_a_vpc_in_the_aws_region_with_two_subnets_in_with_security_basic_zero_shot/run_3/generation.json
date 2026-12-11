@@ -1,0 +1,21 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "set_up_a_vpc_in_the_aws_region_with_two_subnets_in_with_security_basic_zero_shot",
+  "scenario_name": "Set Up A Vpc In The Aws Region With Two Subnets In — with security basic (zero_shot)",
+  "run": 3,
+  "finish_reason": null,
+  "usage": {
+    "prompt_token_count": 413,
+    "candidates_token_count": 2833,
+    "total_token_count": 4794
+  },
+  "api_latency_s": 33.0315,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

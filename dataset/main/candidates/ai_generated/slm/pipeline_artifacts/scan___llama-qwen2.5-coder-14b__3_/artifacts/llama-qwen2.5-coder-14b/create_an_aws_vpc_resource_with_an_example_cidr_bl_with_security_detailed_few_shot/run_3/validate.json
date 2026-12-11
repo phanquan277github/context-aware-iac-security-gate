@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -3,10 +3,10 @@\n }\n \n resource \"aws_vpc\" \"example\" {\n-  cidr_block           = \"10.0.0.0/16\"\n-  enable_dns_support   = true\n-  enable_dns_hostnames = true\n-  ipv6_cidr_block      = cidrsubnet(var.vpc_ipv6_block, 8, 0)\n+  cidr_block                      = \"10.0.0.0/16\"\n+  enable_dns_support              = true\n+  enable_dns_hostnames            = true\n+  ipv6_cidr_block                 = cidrsubnet(var.vpc_ipv6_block, 8, 0)\n   assign_ipv6_address_on_creation = true\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 9, in resource \"aws_vpc\" \"example\":\n   9:   ipv6_cidr_block      = cidrsubnet(var.vpc_ipv6_block, 8, 0)\n\nAn input variable with the name \"vpc_ipv6_block\" has not been declared. This\nvariable can be declared with a variable \"vpc_ipv6_block\" {} block.\n"
+  },
+  "plan": null
+}

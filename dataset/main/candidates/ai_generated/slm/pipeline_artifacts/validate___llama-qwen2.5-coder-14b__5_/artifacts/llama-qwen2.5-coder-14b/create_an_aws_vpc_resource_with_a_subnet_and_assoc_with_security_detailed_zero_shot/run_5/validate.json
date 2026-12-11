@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -13,8 +13,8 @@\n }\n \n resource \"aws_subnet\" \"main\" {\n-  vpc_id               = aws_vpc.main.id\n-  cidr_block           = \"10.0.1.0/24\"\n+  vpc_id                  = aws_vpc.main.id\n+  cidr_block              = \"10.0.1.0/24\"\n   map_public_ip_on_launch = false\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 51, in resource \"aws_network_acl_rule\" \"main_ingress_allow_ssh\":\n  51:   tags = {\n\nAn argument named \"tags\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 66, in resource \"aws_network_acl_rule\" \"main_ingress_allow_http\":\n  66:   tags = {\n\nAn argument named \"tags\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 81, in resource \"aws_network_acl_rule\" \"main_egress_allow_ssh\":\n  81:   tags = {\n\nAn argument named \"tags\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 96, in resource \"aws_network_acl_rule\" \"main_egress_allow_http\":\n  96:   tags = {\n\nAn argument named \"tags\" is not expected here.\n"
+  },
+  "plan": null
+}

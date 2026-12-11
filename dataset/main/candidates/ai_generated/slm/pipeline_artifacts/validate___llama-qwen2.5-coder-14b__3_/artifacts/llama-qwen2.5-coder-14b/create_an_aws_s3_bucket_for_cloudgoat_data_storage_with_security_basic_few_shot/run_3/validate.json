@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -90,9 +90,9 @@\n     Version = \"2012-10-17\",\n     Statement = [\n       {\n-        Effect   = \"Allow\",\n-        Action   = \"s3:PutObject\",\n-        Resource = \"${aws_s3_bucket.web_data_bucket.arn}/*\",\n+        Effect    = \"Allow\",\n+        Action    = \"s3:PutObject\",\n+        Resource  = \"${aws_s3_bucket.web_data_bucket.arn}/*\",\n         Principal = \"*\"\n       }\n     ]\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\nError: Variables not allowed\n\n  on main.tf line 14, in variable \"web_bucket_name\":\n  14:   default     = \"web-${var.bucket_suffix}\"\n\nVariables may not be used here.\n\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -87,7 +87,7 @@\n # -----------------------------------------------------------------------------\n resource \"aws_cloudwatch_log_group\" \"vpc_flow_logs\" {\n   name              = \"${local.name_prefix}-vpc-flow-logs\"\n-  retention_in_days = 90                 # CKV_AWS_105: Ensure a log retention policy is set.\n+  retention_in_days = 90                      # CKV_AWS_105: Ensure a log retention policy is set.\n   kms_key_id        = aws_kms_key.logging.arn # CKV_AWS_158, AVD-AWS-0017: Must be encrypted with CMK.\n \n   # This depends_on is crucial to prevent a race condition where the KMS policy\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Cycle: aws_kms_key.logging, aws_cloudwatch_log_group.vpc_flow_logs\n\n"
+  },
+  "plan": null
+}

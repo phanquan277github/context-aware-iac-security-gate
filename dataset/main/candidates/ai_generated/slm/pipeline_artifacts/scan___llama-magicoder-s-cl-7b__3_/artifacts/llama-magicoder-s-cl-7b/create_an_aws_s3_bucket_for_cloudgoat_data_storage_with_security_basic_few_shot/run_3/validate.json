@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,6 +1,6 @@\n resource \"aws_s3_bucket\" \"secure_bucket\" {\n   bucket = \"${var.bucket_name}-test\"\n-  acl = \"private\"\n+  acl    = \"private\"\n \n   versioning {\n     enabled = true\n@@ -17,7 +17,7 @@\n \n resource \"aws_s3_bucket\" \"web_bucket\" {\n   bucket = \"${var.bucket_name}-web-test\"\n-  acl = \"public-read\"\n+  acl    = \"public-read\"\n \n   versioning {\n     enabled = true\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 2, in resource \"aws_s3_bucket\" \"secure_bucket\":\n   2:   bucket = \"${var.bucket_name}-test\"\n\nAn input variable with the name \"bucket_name\" has not been declared. This\nvariable can be declared with a variable \"bucket_name\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 19, in resource \"aws_s3_bucket\" \"web_bucket\":\n  19:   bucket = \"${var.bucket_name}-web-test\"\n\nAn input variable with the name \"bucket_name\" has not been declared. This\nvariable can be declared with a variable \"bucket_name\" {} block.\n"
+  },
+  "plan": null
+}

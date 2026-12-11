@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -17,7 +17,7 @@\n \n   rule {\n     apply_server_side_encryption_by_default {\n-      sse_algorithm = \"aws:kms\"\n+      sse_algorithm     = \"aws:kms\"\n       kms_master_key_id = aws_kms_key.my_kms_key.arn\n     }\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

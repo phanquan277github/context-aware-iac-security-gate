@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: \"<subnet_cidr>\" is not a valid CIDR block: invalid CIDR address: <subnet_cidr>\n\n  with aws_subnet.example,\n  on main.tf line 27, in resource \"aws_subnet\" \"example\":\n  27:   cidr_block        = \"<subnet_cidr>\"\n\n"
+  },
+  "plan": null
+}

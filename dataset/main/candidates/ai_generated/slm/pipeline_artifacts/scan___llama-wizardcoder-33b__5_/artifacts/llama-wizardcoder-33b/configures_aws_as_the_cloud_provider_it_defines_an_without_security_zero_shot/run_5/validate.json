@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -29,7 +29,7 @@\n resource \"aws_network_acl_rule\" \"ingress\" {\n   network_acl_id = aws_network_acl.acl.id\n   rule_number    = 100\n-  protocol      = \"tcp\"\n+  protocol       = \"tcp\"\n   rule_action    = \"allow\"\n   cidr_block     = \"10.3.0.0/18\"\n   from_port      = 80\n@@ -39,7 +39,7 @@\n resource \"aws_network_acl_rule\" \"egress\" {\n   network_acl_id = aws_network_acl.acl.id\n   rule_number    = 200\n-  protocol      = \"tcp\"\n+  protocol       = \"tcp\"\n   rule_action    = \"allow\"\n   cidr_block     = \"10.3.0.0/18\"\n   from_port      = 443\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

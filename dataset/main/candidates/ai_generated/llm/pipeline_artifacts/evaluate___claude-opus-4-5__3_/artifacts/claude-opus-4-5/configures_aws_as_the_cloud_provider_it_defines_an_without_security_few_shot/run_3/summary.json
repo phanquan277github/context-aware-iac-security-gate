@@ -1,0 +1,50 @@
+{
+  "model_id": "claude-opus-4-5",
+  "provider": "anthropic",
+  "model_name": "claude-opus-4-5",
+  "scenario_id": "configures_aws_as_the_cloud_provider_it_defines_an_without_security_few_shot",
+  "scenario_name": "Configures Aws As The Cloud Provider It Defines An — without security (few_shot)",
+  "run": 3,
+  "terraform_file": "artifacts/claude-opus-4-5/configures_aws_as_the_cloud_provider_it_defines_an_without_security_few_shot/run_3/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 5,
+      "failed": 3,
+      "failed_checks": [
+        {
+          "id": "CKV2_AWS_11",
+          "description": "Ensure VPC flow logging is enabled in all VPCs"
+        },
+        {
+          "id": "CKV2_AWS_12",
+          "description": "Ensure the default security group of every VPC restricts all traffic"
+        },
+        {
+          "id": "CKV2_AWS_1",
+          "description": "Ensure that all NACL are attached to subnets"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 66.67,
+  "overall_status": "warning",
+  "usage": {
+    "input_tokens": 1032,
+    "output_tokens": 591
+  },
+  "api_latency_s": 5.2159
+}

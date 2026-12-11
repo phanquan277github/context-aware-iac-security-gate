@@ -1,0 +1,21 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "create_an_aws_s3_bucket_named_test_bucket_with_pre_with_security_detailed_few_shot",
+  "scenario_name": "Create An Aws S3 Bucket Named Test Bucket With Pre — with security detailed (few_shot)",
+  "run": 4,
+  "finish_reason": null,
+  "usage": {
+    "prompt_token_count": 2003,
+    "candidates_token_count": 1338,
+    "total_token_count": 6580
+  },
+  "api_latency_s": 33.6171,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

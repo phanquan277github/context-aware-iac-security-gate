@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_s3_bucket_named_test_bucket_with_pre_with_security_basic_zero_shot",
+  "scenario_name": "Create An Aws S3 Bucket Named Test Bucket With Pre — with security basic (zero_shot)",
+  "run": 5,
+  "finish_reason": "length",
+  "usage": {
+    "prompt_tokens": 512,
+    "completion_tokens": 3584
+  },
+  "api_latency_s": 1386.6315,
+  "extraction_info": {
+    "method": "fallback_raw",
+    "fence_count": 0,
+    "had_leak": false,
+    "warning": "no_fence_found — raw text used as terraform, results may be invalid"
+  }
+}

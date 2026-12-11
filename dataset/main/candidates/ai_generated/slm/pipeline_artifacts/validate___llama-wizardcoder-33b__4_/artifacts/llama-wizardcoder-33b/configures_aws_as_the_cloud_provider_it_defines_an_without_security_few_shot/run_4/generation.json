@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-wizardcoder-33b",
+  "provider": "local",
+  "model_name": "wizardcoder-33b-v1.1-q4_k_m.gguf",
+  "scenario_id": "configures_aws_as_the_cloud_provider_it_defines_an_without_security_few_shot",
+  "scenario_name": "Configures Aws As The Cloud Provider It Defines An — without security (few_shot)",
+  "run": 4,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1218,
+    "completion_tokens": 510
+  },
+  "api_latency_s": 344.4578,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

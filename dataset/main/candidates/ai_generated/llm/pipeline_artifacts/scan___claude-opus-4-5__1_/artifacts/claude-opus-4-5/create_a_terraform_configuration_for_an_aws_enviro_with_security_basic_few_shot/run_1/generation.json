@@ -1,0 +1,20 @@
+{
+  "model_id": "claude-opus-4-5",
+  "provider": "anthropic",
+  "model_name": "claude-opus-4-5",
+  "scenario_id": "create_a_terraform_configuration_for_an_aws_enviro_with_security_basic_few_shot",
+  "scenario_name": "Create A Terraform Configuration For An Aws Enviro — with security basic (few_shot)",
+  "run": 1,
+  "finish_reason": "end_turn",
+  "usage": {
+    "input_tokens": 986,
+    "output_tokens": 1431
+  },
+  "api_latency_s": 13.249,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

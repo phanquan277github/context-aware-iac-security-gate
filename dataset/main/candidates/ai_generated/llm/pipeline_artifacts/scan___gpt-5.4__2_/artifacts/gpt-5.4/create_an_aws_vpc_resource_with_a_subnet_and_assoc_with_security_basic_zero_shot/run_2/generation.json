@@ -1,0 +1,27 @@
+{
+  "model_id": "gpt-5.4",
+  "provider": "openai",
+  "model_name": "gpt-5.4",
+  "scenario_id": "create_an_aws_vpc_resource_with_a_subnet_and_assoc_with_security_basic_zero_shot",
+  "scenario_name": "Create An Aws Vpc Resource With A Subnet And Assoc — with security basic (zero_shot)",
+  "run": 2,
+  "finish_reason": "completed",
+  "usage": {
+    "input_tokens": 374,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 766,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1140
+  },
+  "api_latency_s": 11.3979,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

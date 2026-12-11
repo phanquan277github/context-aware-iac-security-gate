@@ -1,0 +1,16 @@
+method,configuration_id,metric,macro_mean,eligible_scenarios,eligible_families,provenance
+M1,severity_only,ndcg_at_3,0.6868145556231458,40,10,accepted frozen summary; not rerun
+M1,severity_only,ndcg_at_5,0.7119061638257226,20,7,accepted frozen summary; not rerun
+M1,severity_only,spearman_priority,0.5987812719294657,24,7,accepted frozen summary; not rerun
+M2,contextual_rule / primary,ndcg_at_3,0.5674927576748485,40,10,accepted frozen summary; not rerun
+M2,contextual_rule / primary,ndcg_at_5,0.6276728003899732,20,7,accepted frozen summary; not rerun
+M2,contextual_rule / primary,spearman_priority,-0.21578478505322668,40,10,accepted frozen summary; not rerun
+M3,rf_severity_context_v1,ndcg_at_3,0.726061026196233,40,10,accepted frozen summary; not rerun
+M3,rf_severity_context_v1,ndcg_at_5,0.6737746053377667,20,7,accepted frozen summary; not rerun
+M3,rf_severity_context_v1,spearman_priority,0.547934783535613,40,10,accepted frozen summary; not rerun
+M4,rf_context_only_v1,ndcg_at_3,0.7568859420745636,40,10,accepted frozen summary; not rerun
+M4,rf_context_only_v1,ndcg_at_5,0.7052402127279682,20,7,accepted frozen summary; not rerun
+M4,rf_context_only_v1,spearman_priority,0.5811435909397475,40,10,accepted frozen summary; not rerun
+M5,xgb_severity_context_v1,ndcg_at_3,0.750206229410254,40,10,new M5 OOF
+M5,xgb_severity_context_v1,ndcg_at_5,0.7140123641244194,20,7,new M5 OOF
+M5,xgb_severity_context_v1,spearman_priority,0.6129464012055973,40,10,new M5 OOF

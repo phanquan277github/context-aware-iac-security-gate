@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 2, in resource \"aws_s3_bucket_ownership_controls\" \"main\":\n   2:   bucket = aws_s3_bucket.main.id\n\nA managed resource \"aws_s3_bucket\" \"main\" has not been declared in the root\nmodule.\n\nError: Reference to undeclared resource\n\n  on main.tf line 10, in resource \"aws_s3_bucket_acl\" \"main\":\n  10:   bucket = aws_s3_bucket.main.id\n\nA managed resource \"aws_s3_bucket\" \"main\" has not been declared in the root\nmodule.\n"
+  },
+  "plan": null
+}

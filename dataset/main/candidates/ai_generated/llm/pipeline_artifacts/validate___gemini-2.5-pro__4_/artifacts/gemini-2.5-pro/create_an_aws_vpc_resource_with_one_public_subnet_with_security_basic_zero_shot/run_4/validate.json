@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -58,9 +58,9 @@\n   tags = merge(\n     local.tags,\n     {\n-      Name   = \"public-subnet-1\"\n-      Tier   = \"Public\"\n-      AZ     = \"us-east-1a\"\n+      Name = \"public-subnet-1\"\n+      Tier = \"Public\"\n+      AZ   = \"us-east-1a\"\n     }\n   )\n }\n@@ -74,9 +74,9 @@\n   tags = merge(\n     local.tags,\n     {\n-      Name   = \"private-subnet-1\"\n-      Tier   = \"Private\"\n-      AZ     = \"us-east-1a\"\n+      Name = \"private-subnet-1\"\n+      Tier = \"Private\"\n+      AZ   = \"us-east-1a\"\n     }\n   )\n }\n@@ -112,7 +112,7 @@\n #------------------------------------------------------------------------------\n \n resource \"aws_eip\" \"nat\" {\n-  domain = \"vpc\"\n+  domain     = \"vpc\"\n   depends_on = [aws_internet_gateway.main]\n \n   tags = merge(\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 251, in resource \"aws_flow_log\" \"main\":\n 251:   log_group_name       = aws_cloudwatch_log_group.flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n"
+  },
+  "plan": null
+}

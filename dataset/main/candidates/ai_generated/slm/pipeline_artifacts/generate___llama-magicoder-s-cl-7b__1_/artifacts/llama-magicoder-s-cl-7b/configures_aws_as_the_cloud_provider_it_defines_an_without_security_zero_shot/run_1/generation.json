@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-magicoder-s-cl-7b",
+  "provider": "local",
+  "model_name": "magicoder-s-cl-7b",
+  "scenario_id": "configures_aws_as_the_cloud_provider_it_defines_an_without_security_zero_shot",
+  "scenario_name": "Configures Aws As The Cloud Provider It Defines An — without security (zero_shot)",
+  "run": 1,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 559,
+    "completion_tokens": 445
+  },
+  "api_latency_s": 118.7156,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

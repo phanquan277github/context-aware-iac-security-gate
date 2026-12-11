@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,5 +1,5 @@\n provider \"aws\" {\n-  region = \"us-west-2\"  # Specify your desired AWS region\n+  region = \"us-west-2\" # Specify your desired AWS region\n }\n \n resource \"aws_s3_bucket\" \"mybucket\" {\n@@ -34,14 +34,14 @@\n   }\n \n   tags = {\n-    Name = \"MyBucket\"\n+    Name        = \"MyBucket\"\n     Environment = \"production\"\n   }\n \n   # Ensure the bucket is not publicly accessible\n   block_public_acls       = true\n-  block_public_policy    = true\n-  ignore_public_acls     = true\n+  block_public_policy     = true\n+  ignore_public_acls      = true\n   restrict_public_buckets = true\n }\n \n@@ -67,12 +67,12 @@\n   }\n \n   tags = {\n-    Name = \"MyBucketLogs\"\n+    Name        = \"MyBucketLogs\"\n     Environment = \"production\"\n   }\n \n   block_public_acls       = true\n-  block_public_policy    = true\n-  ignore_public_acls     = true\n+  block_public_policy     = true\n+  ignore_public_acls      = true\n   restrict_public_buckets = true\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 42, in resource \"aws_s3_bucket\" \"mybucket\":\n  42:   block_public_acls       = true\n\nAn argument named \"block_public_acls\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 43, in resource \"aws_s3_bucket\" \"mybucket\":\n  43:   block_public_policy    = true\n\nAn argument named \"block_public_policy\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 44, in resource \"aws_s3_bucket\" \"mybucket\":\n  44:   ignore_public_acls     = true\n\nAn argument named \"ignore_public_acls\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 45, in resource \"aws_s3_bucket\" \"mybucket\":\n  45:   restrict_public_buckets = true\n\nAn argument named \"restrict_public_buckets\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 74, in resource \"aws_s3_bucket\" \"mybucket_logs\":\n  74:   block_public_acls       = true\n\nAn argument named \"block_public_acls\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 75, in resource \"aws_s3_bucket\" \"mybucket_logs\":\n  75:   block_public_policy    = true\n\nAn argument named \"block_public_policy\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 76, in resource \"aws_s3_bucket\" \"mybucket_logs\":\n  76:   ignore_public_acls     = true\n\nAn argument named \"ignore_public_acls\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 77, in resource \"aws_s3_bucket\" \"mybucket_logs\":\n  77:   restrict_public_buckets = true\n\nAn argument named \"restrict_public_buckets\" is not expected here.\n"
+  },
+  "plan": null
+}

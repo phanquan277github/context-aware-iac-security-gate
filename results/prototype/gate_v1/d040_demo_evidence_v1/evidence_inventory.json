@@ -1,0 +1,327 @@
+{
+  "actual_observed_top_level_inventory": [
+    {
+      "name": "context-a-execution.json",
+      "sha256": "117ea6b99ea3807756456ebe33236de28cab6275717d92d6f09185152ee1b35f",
+      "size_bytes": 1542,
+      "type": "file"
+    },
+    {
+      "name": "context-a-invocation.json",
+      "sha256": "9a6f54c368f34b50f71d84517960c5652a912fdfb74780db547e48a35a9cf297",
+      "size_bytes": 1323,
+      "type": "file"
+    },
+    {
+      "name": "context-a-qa.json",
+      "sha256": "21de728c4f22d76d085ab3f66daf8bdb750245da3b401c54107935d983ecab8a",
+      "size_bytes": 2308,
+      "type": "file"
+    },
+    {
+      "name": "context-a-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "type": "file"
+    },
+    {
+      "name": "context-a-stdout.txt",
+      "sha256": "7da53231e0329ab986fce5869af3c0fd9b34584db9177055508923d319f7453e",
+      "size_bytes": 118,
+      "type": "file"
+    },
+    {
+      "name": "context-b-execution.json",
+      "sha256": "a328f2706a39818d0114dffe29ab74639cf37c83d7951f8260121cf21d0bf9a0",
+      "size_bytes": 1578,
+      "type": "file"
+    },
+    {
+      "name": "context-b-invocation.json",
+      "sha256": "58d7a0068797f0352f8f036d7d9a3f45db0e64c1ce4a60f1211484c7d85c5769",
+      "size_bytes": 1358,
+      "type": "file"
+    },
+    {
+      "name": "context-b-qa.json",
+      "sha256": "2d125ef0d89bc63ec1de91f1eb0192f741be04d03c7285331420e595cd89d1ca",
+      "size_bytes": 2306,
+      "type": "file"
+    },
+    {
+      "name": "context-b-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "type": "file"
+    },
+    {
+      "name": "context-b-stdout.txt",
+      "sha256": "5cf89b0ede5fb88dd27f762764551f2b989e6aaf24a97be17cc3f68bdd0bfa6c",
+      "size_bytes": 119,
+      "type": "file"
+    },
+    {
+      "name": "continuation.json",
+      "sha256": "3b2e1e2f856319b16c53892afb2dbfb49dbb50b61d5920a846540b6f2758deec",
+      "size_bytes": 858,
+      "type": "file"
+    },
+    {
+      "name": "environment-preflight.json",
+      "sha256": "b961b459ae06f5852c2600f5ee7f74f13c72ccb5a5213e0b6075ab5f3cc509e5",
+      "size_bytes": 2325,
+      "type": "file"
+    },
+    {
+      "name": "home",
+      "size_bytes": 4096,
+      "type": "directory"
+    },
+    {
+      "name": "output-parent.json",
+      "sha256": "c45bc8b6a10b579c5815c07b286e7a5437ede4204b6632aa440dceedeb3f16d7",
+      "size_bytes": 276,
+      "type": "file"
+    },
+    {
+      "name": "postflight.json",
+      "sha256": "899107bb9ba471623d974914e176840ed87459d1bd96ed773d58fbb2931aa162",
+      "size_bytes": 1435,
+      "type": "file"
+    },
+    {
+      "name": "preflight.json",
+      "sha256": "729bcc769b001e2bc94e0a7f188da7bd8aa6ae04a72603507c413ffe6c8248c1",
+      "size_bytes": 1095,
+      "type": "file"
+    },
+    {
+      "name": "qa_output.py",
+      "sha256": "ed0ace5b952671508685474b508b12df3defbae0af6c0b1e8fcf6f6cc1404906",
+      "size_bytes": 7632,
+      "type": "file"
+    },
+    {
+      "name": "status-before.txt",
+      "sha256": "db5c6e3b479c07e407b269ba9594a2003aadcfa2932e4a21b7ed2d45b34cd1aa",
+      "size_bytes": 2221,
+      "type": "file"
+    }
+  ],
+  "archive_id": "d040-demo-evidence-v1",
+  "audit_provenance": {
+    "audit_source_kind": "researcher-supplied report in conversation; not a repository artifact",
+    "independent_audit": "D-040D-R1 PASS WITH WARNINGS"
+  },
+  "available_evidence": [
+    "preflight",
+    "environment and GPG probe",
+    "output-parent creation",
+    "A/B invocation, process output and QA",
+    "continuation",
+    "postflight"
+  ],
+  "checkpoint": "D-040D-F",
+  "chronology_references": [
+    "context-a-invocation.json",
+    "context-a-execution.json",
+    "context-a-qa.json",
+    "continuation.json",
+    "context-b-invocation.json",
+    "context-b-execution.json"
+  ],
+  "created_at_utc": "2026-10-09T08:25:04.226880+00:00",
+  "excluded_files": [
+    {
+      "name": "home",
+      "reason": "Temporary private HOME; may contain runtime caches; not execution log"
+    },
+    {
+      "name": "qa_output.py",
+      "reason": "Temporary QA helper code, not original execution evidence"
+    },
+    {
+      "name": "status-before.txt",
+      "reason": "Unrelated full repository working-tree listing; postflight log already records integrity"
+    }
+  ],
+  "logs_archived": true,
+  "missing_evidence": [
+    "Original raw Checkov stdout JSON; only its SHA-256 and normalized findings are retained"
+  ],
+  "no_reexecution": true,
+  "original_bytes_preserved": true,
+  "security_review": {
+    "credential_values_archived": false,
+    "selected_environment_keys_allowlisted": true,
+    "symlinks_rejected": true
+  },
+  "selected_preserved_files": [
+    {
+      "archive_relative_path": "results/prototype/gate_v1/d040_demo_evidence_v1/preflight.json",
+      "archive_sha256": "729bcc769b001e2bc94e0a7f188da7bd8aa6ae04a72603507c413ffe6c8248c1",
+      "archive_size_bytes": 1095,
+      "byte_identical": true,
+      "kind": "original_unchanged",
+      "purpose": "Frozen hash, checksum, runtime and fixture preflight",
+      "source_absolute_path": "/tmp/d040ce-q09ffbas/preflight.json",
+      "source_sha256": "729bcc769b001e2bc94e0a7f188da7bd8aa6ae04a72603507c413ffe6c8248c1",
+      "source_size_bytes": 1095
+    },
+    {
+      "archive_relative_path": "results/prototype/gate_v1/d040_demo_evidence_v1/environment-preflight.json",
+      "archive_sha256": "b961b459ae06f5852c2600f5ee7f74f13c72ccb5a5213e0b6075ab5f3cc509e5",
+      "archive_size_bytes": 2325,
+      "byte_identical": true,
+      "kind": "original_unchanged",
+      "purpose": "Sanitized environment, GPG and isolated tool probes",
+      "source_absolute_path": "/tmp/d040ce-q09ffbas/environment-preflight.json",
+      "source_sha256": "b961b459ae06f5852c2600f5ee7f74f13c72ccb5a5213e0b6075ab5f3cc509e5",
+      "source_size_bytes": 2325
+    },
+    {
+      "archive_relative_path": "results/prototype/gate_v1/d040_demo_evidence_v1/output-parent.json",
+      "archive_sha256": "c45bc8b6a10b579c5815c07b286e7a5437ede4204b6632aa440dceedeb3f16d7",
+      "archive_size_bytes": 276,
+      "byte_identical": true,
+      "kind": "original_unchanged",
+      "purpose": "No-follow output-parent creation and identity",
+      "source_absolute_path": "/tmp/d040ce-q09ffbas/output-parent.json",
+      "source_sha256": "c45bc8b6a10b579c5815c07b286e7a5437ede4204b6632aa440dceedeb3f16d7",
+      "source_size_bytes": 276
+    },
+    {
+      "archive_relative_path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-a-invocation.json",
+      "archive_sha256": "9a6f54c368f34b50f71d84517960c5652a912fdfb74780db547e48a35a9cf297",
+      "archive_size_bytes": 1323,
+      "byte_identical": true,
+      "kind": "original_unchanged",
+      "purpose": "Context A exact command, environment and start",
+      "source_absolute_path": "/tmp/d040ce-q09ffbas/context-a-invocation.json",
+      "source_sha256": "9a6f54c368f34b50f71d84517960c5652a912fdfb74780db547e48a35a9cf297",
+      "source_size_bytes": 1323
+    },
+    {
+      "archive_relative_path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-a-execution.json",
+      "archive_sha256": "117ea6b99ea3807756456ebe33236de28cab6275717d92d6f09185152ee1b35f",
+      "archive_size_bytes": 1542,
+      "byte_identical": true,
+      "kind": "original_unchanged",
+      "purpose": "Context A process exit, stdout/stderr and end",
+      "source_absolute_path": "/tmp/d040ce-q09ffbas/context-a-execution.json",
+      "source_sha256": "117ea6b99ea3807756456ebe33236de28cab6275717d92d6f09185152ee1b35f",
+      "source_size_bytes": 1542
+    },
+    {
+      "archive_relative_path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-a-stdout.txt",
+      "archive_sha256": "7da53231e0329ab986fce5869af3c0fd9b34584db9177055508923d319f7453e",
+      "archive_size_bytes": 118,
+      "byte_identical": true,
+      "kind": "original_unchanged",
+      "purpose": "Context A process stdout bytes",
+      "source_absolute_path": "/tmp/d040ce-q09ffbas/context-a-stdout.txt",
+      "source_sha256": "7da53231e0329ab986fce5869af3c0fd9b34584db9177055508923d319f7453e",
+      "source_size_bytes": 118
+    },
+    {
+      "archive_relative_path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-a-stderr.txt",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_size_bytes": 0,
+      "byte_identical": true,
+      "kind": "original_unchanged",
+      "purpose": "Context A process stderr bytes",
+      "source_absolute_path": "/tmp/d040ce-q09ffbas/context-a-stderr.txt",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_size_bytes": 0
+    },
+    {
+      "archive_relative_path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-a-qa.json",
+      "archive_sha256": "21de728c4f22d76d085ab3f66daf8bdb750245da3b401c54107935d983ecab8a",
+      "archive_size_bytes": 2308,
+      "byte_identical": true,
+      "kind": "original_unchanged",
+      "purpose": "Context A output and ranking QA",
+      "source_absolute_path": "/tmp/d040ce-q09ffbas/context-a-qa.json",
+      "source_sha256": "21de728c4f22d76d085ab3f66daf8bdb750245da3b401c54107935d983ecab8a",
+      "source_size_bytes": 2308
+    },
+    {
+      "archive_relative_path": "results/prototype/gate_v1/d040_demo_evidence_v1/continuation.json",
+      "archive_sha256": "3b2e1e2f856319b16c53892afb2dbfb49dbb50b61d5920a846540b6f2758deec",
+      "archive_size_bytes": 858,
+      "byte_identical": true,
+      "kind": "original_unchanged",
+      "purpose": "Frozen gate allowing Context B",
+      "source_absolute_path": "/tmp/d040ce-q09ffbas/continuation.json",
+      "source_sha256": "3b2e1e2f856319b16c53892afb2dbfb49dbb50b61d5920a846540b6f2758deec",
+      "source_size_bytes": 858
+    },
+    {
+      "archive_relative_path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-b-invocation.json",
+      "archive_sha256": "58d7a0068797f0352f8f036d7d9a3f45db0e64c1ce4a60f1211484c7d85c5769",
+      "archive_size_bytes": 1358,
+      "byte_identical": true,
+      "kind": "original_unchanged",
+      "purpose": "Context B exact command, environment and start",
+      "source_absolute_path": "/tmp/d040ce-q09ffbas/context-b-invocation.json",
+      "source_sha256": "58d7a0068797f0352f8f036d7d9a3f45db0e64c1ce4a60f1211484c7d85c5769",
+      "source_size_bytes": 1358
+    },
+    {
+      "archive_relative_path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-b-execution.json",
+      "archive_sha256": "a328f2706a39818d0114dffe29ab74639cf37c83d7951f8260121cf21d0bf9a0",
+      "archive_size_bytes": 1578,
+      "byte_identical": true,
+      "kind": "original_unchanged",
+      "purpose": "Context B process exit, stdout/stderr and end",
+      "source_absolute_path": "/tmp/d040ce-q09ffbas/context-b-execution.json",
+      "source_sha256": "a328f2706a39818d0114dffe29ab74639cf37c83d7951f8260121cf21d0bf9a0",
+      "source_size_bytes": 1578
+    },
+    {
+      "archive_relative_path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-b-stdout.txt",
+      "archive_sha256": "5cf89b0ede5fb88dd27f762764551f2b989e6aaf24a97be17cc3f68bdd0bfa6c",
+      "archive_size_bytes": 119,
+      "byte_identical": true,
+      "kind": "original_unchanged",
+      "purpose": "Context B process stdout bytes",
+      "source_absolute_path": "/tmp/d040ce-q09ffbas/context-b-stdout.txt",
+      "source_sha256": "5cf89b0ede5fb88dd27f762764551f2b989e6aaf24a97be17cc3f68bdd0bfa6c",
+      "source_size_bytes": 119
+    },
+    {
+      "archive_relative_path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-b-stderr.txt",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive_size_bytes": 0,
+      "byte_identical": true,
+      "kind": "original_unchanged",
+      "purpose": "Context B process stderr bytes",
+      "source_absolute_path": "/tmp/d040ce-q09ffbas/context-b-stderr.txt",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_size_bytes": 0
+    },
+    {
+      "archive_relative_path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-b-qa.json",
+      "archive_sha256": "2d125ef0d89bc63ec1de91f1eb0192f741be04d03c7285331420e595cd89d1ca",
+      "archive_size_bytes": 2306,
+      "byte_identical": true,
+      "kind": "original_unchanged",
+      "purpose": "Context B output and ranking QA",
+      "source_absolute_path": "/tmp/d040ce-q09ffbas/context-b-qa.json",
+      "source_sha256": "2d125ef0d89bc63ec1de91f1eb0192f741be04d03c7285331420e595cd89d1ca",
+      "source_size_bytes": 2306
+    },
+    {
+      "archive_relative_path": "results/prototype/gate_v1/d040_demo_evidence_v1/postflight.json",
+      "archive_sha256": "899107bb9ba471623d974914e176840ed87459d1bd96ed773d58fbb2931aa162",
+      "archive_size_bytes": 1435,
+      "byte_identical": true,
+      "kind": "original_unchanged",
+      "purpose": "Frozen hash and repository postflight",
+      "source_absolute_path": "/tmp/d040ce-q09ffbas/postflight.json",
+      "source_sha256": "899107bb9ba471623d974914e176840ed87459d1bd96ed773d58fbb2931aa162",
+      "source_size_bytes": 1435
+    }
+  ],
+  "source_directory": "/tmp/d040ce-q09ffbas"
+}

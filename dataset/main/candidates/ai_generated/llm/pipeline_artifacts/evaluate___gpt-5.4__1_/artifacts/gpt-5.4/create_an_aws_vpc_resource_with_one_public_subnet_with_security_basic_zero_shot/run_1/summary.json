@@ -1,0 +1,57 @@
+{
+  "model_id": "gpt-5.4",
+  "provider": "openai",
+  "model_name": "gpt-5.4",
+  "scenario_id": "create_an_aws_vpc_resource_with_one_public_subnet_with_security_basic_zero_shot",
+  "scenario_name": "Create An Aws Vpc Resource With One Public Subnet — with security basic (zero_shot)",
+  "run": 1,
+  "terraform_file": "artifacts/gpt-5.4/create_an_aws_vpc_resource_with_one_public_subnet_with_security_basic_zero_shot/run_1/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": true,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 0,
+    "checkov": {
+      "passed": 41,
+      "failed": 3,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_338",
+          "description": "Ensure CloudWatch log groups retains logs for at least 1 year"
+        },
+        {
+          "id": "CKV2_AWS_12",
+          "description": "Ensure the default security group of every VPC restricts all traffic"
+        },
+        {
+          "id": "CKV2_AWS_64",
+          "description": "Ensure KMS key Policy is defined"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 80.0,
+  "overall_status": "warning",
+  "usage": {
+    "input_tokens": 366,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 1466,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1832
+  },
+  "api_latency_s": 17.8768
+}

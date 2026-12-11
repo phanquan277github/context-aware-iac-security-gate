@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Error in function call\n\n  on main.tf line 241, in resource \"aws_s3_object\" \"order_data\":\n 241:   etag         = filemd5(\"${path.module}/order_data2.csv\")\n    ├────────────────\n    │ while calling filemd5(path)\n    │ path.module is \".\"\n\nCall to function \"filemd5\" failed: open order_data2.csv: no such file or\ndirectory.\n"
+  },
+  "plan": null
+}

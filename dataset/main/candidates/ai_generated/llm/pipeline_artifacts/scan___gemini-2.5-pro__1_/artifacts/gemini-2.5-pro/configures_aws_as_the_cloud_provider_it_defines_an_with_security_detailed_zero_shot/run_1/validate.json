@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -188,7 +188,7 @@\n }\n \n resource \"aws_s3_bucket_logging\" \"cloudtrail_logs\" {\n-  bucket = aws_s3_bucket.cloudtrail_logs.id\n+  bucket        = aws_s3_bucket.cloudtrail_logs.id\n   target_bucket = aws_s3_bucket.log_storage.id\n   target_prefix = \"log/cloudtrail-s3/\"\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 21, in locals:\n  21:   region     = data.aws_region.current.name\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

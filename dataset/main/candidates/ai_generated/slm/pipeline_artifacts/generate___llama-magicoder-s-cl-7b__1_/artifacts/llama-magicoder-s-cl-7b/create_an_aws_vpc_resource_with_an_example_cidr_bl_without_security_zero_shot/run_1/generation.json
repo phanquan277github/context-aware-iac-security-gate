@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-magicoder-s-cl-7b",
+  "provider": "local",
+  "model_name": "magicoder-s-cl-7b",
+  "scenario_id": "create_an_aws_vpc_resource_with_an_example_cidr_bl_without_security_zero_shot",
+  "scenario_name": "Create An Aws Vpc Resource With An Example Cidr Bl — without security (zero_shot)",
+  "run": 1,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 482,
+    "completion_tokens": 222
+  },
+  "api_latency_s": 69.3962,
+  "extraction_info": {
+    "method": "fallback_raw",
+    "fence_count": 0,
+    "had_leak": false,
+    "warning": "no_fence_found — raw text used as terraform, results may be invalid"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -13,7 +13,7 @@\n   server_side_encryption_configuration {\n     rule {\n       apply_server_side_encryption_by_default {\n-        sse_algorithm     = \"AES256\"\n+        sse_algorithm = \"AES256\"\n       }\n     }\n   }\n@@ -32,6 +32,6 @@\n }\n \n resource \"aws_s3_bucket_object_lock_configuration\" \"secure_bucket\" {\n-  bucket = aws_s3_bucket.secure_bucket.id\n+  bucket                         = aws_s3_bucket.secure_bucket.id\n   object_lock_enabled_for_bucket = true\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 26, in resource \"aws_s3_bucket\" \"secure_bucket\":\n  26:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

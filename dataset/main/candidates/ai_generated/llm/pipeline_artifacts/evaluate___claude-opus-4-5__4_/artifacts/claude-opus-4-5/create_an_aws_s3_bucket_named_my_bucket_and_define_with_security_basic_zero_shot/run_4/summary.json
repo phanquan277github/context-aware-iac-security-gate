@@ -1,0 +1,70 @@
+{
+  "model_id": "claude-opus-4-5",
+  "provider": "anthropic",
+  "model_name": "claude-opus-4-5",
+  "scenario_id": "create_an_aws_s3_bucket_named_my_bucket_and_define_with_security_basic_zero_shot",
+  "scenario_name": "Create An Aws S3 Bucket Named My Bucket And Define — with security basic (zero_shot)",
+  "run": 4,
+  "terraform_file": "artifacts/claude-opus-4-5/create_an_aws_s3_bucket_named_my_bucket_and_define_with_security_basic_zero_shot/run_4/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 29,
+      "failed": 8,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_300",
+          "description": "Ensure S3 lifecycle configuration sets period for aborting failed uploads"
+        },
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV2_AWS_64",
+          "description": "Ensure KMS key Policy is defined"
+        },
+        {
+          "id": "CKV2_AWS_61",
+          "description": "Ensure that an S3 bucket has a lifecycle configuration"
+        },
+        {
+          "id": "CKV_AWS_144",
+          "description": "Ensure that S3 bucket has cross-region replication enabled"
+        },
+        {
+          "id": "CKV_AWS_144",
+          "description": "Ensure that S3 bucket has cross-region replication enabled"
+        },
+        {
+          "id": "CKV_AWS_145",
+          "description": "Ensure that S3 buckets are encrypted with KMS by default"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 66.67,
+  "overall_status": "warning",
+  "usage": {
+    "input_tokens": 484,
+    "output_tokens": 1824
+  },
+  "api_latency_s": 17.6503
+}

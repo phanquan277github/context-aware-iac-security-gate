@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -104,11 +104,11 @@\n \n # VPC Flow Log to capture all traffic\n resource \"aws_flow_log\" \"main\" {\n-  iam_role_arn         = aws_iam_role.flow_logs.arn\n-  log_destination_type = \"cloud-watch-logs\"\n-  log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n-  traffic_type         = \"ALL\"\n-  vpc_id               = aws_vpc.main.id\n+  iam_role_arn             = aws_iam_role.flow_logs.arn\n+  log_destination_type     = \"cloud-watch-logs\"\n+  log_group_name           = aws_cloudwatch_log_group.vpc_flow_logs.name\n+  traffic_type             = \"ALL\"\n+  vpc_id                   = aws_vpc.main.id\n   max_aggregation_interval = 60\n \n   tags = merge(\n@@ -151,12 +151,12 @@\n   }\n \n   ingress {\n-    protocol   = \"-1\" # all protocols\n-    rule_no    = 101\n-    action     = \"deny\"\n+    protocol        = \"-1\" # all protocols\n+    rule_no         = 101\n+    action          = \"deny\"\n     ipv6_cidr_block = \"::/0\"\n-    from_port  = 0\n-    to_port    = 0\n+    from_port       = 0\n+    to_port         = 0\n   }\n \n   # Explicitly deny all outbound traffic.\n@@ -170,12 +170,12 @@\n   }\n \n   egress {\n-    protocol   = \"-1\" # all protocols\n-    rule_no    = 101\n-    action     = \"deny\"\n+    protocol        = \"-1\" # all protocols\n+    rule_no         = 101\n+    action          = \"deny\"\n     ipv6_cidr_block = \"::/0\"\n-    from_port  = 0\n-    to_port    = 0\n+    from_port       = 0\n+    to_port         = 0\n   }\n \n   tags = merge(\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 109, in resource \"aws_flow_log\" \"main\":\n 109:   log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n"
+  },
+  "plan": null
+}

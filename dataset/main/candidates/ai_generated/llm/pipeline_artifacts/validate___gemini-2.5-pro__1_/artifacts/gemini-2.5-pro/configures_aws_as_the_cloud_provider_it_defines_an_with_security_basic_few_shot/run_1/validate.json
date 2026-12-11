@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: expected log_destination_type to be one of [\"cloud-watch-logs\" \"s3\" \"kinesis-data-firehose\"], got cloudwatch-logs\n\n  with aws_flow_log.main,\n  on main.tf line 114, in resource \"aws_flow_log\" \"main\":\n 114:   log_destination_type = \"cloudwatch-logs\"\n\n"
+  },
+  "plan": null
+}

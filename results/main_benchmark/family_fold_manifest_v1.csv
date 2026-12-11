@@ -1,0 +1,11 @@
+split_freeze_id,family_id,evaluation_fold,scenario_count,finding_count,scenario_ids,context_profile_ids,environments,asset_criticalities,data_sensitivities
+phase4-family-groupkfold-v1,complex-aws-tf-010,1,4,90,P4V1-S002|P4V1-S009|P4V1-S032|P4V1-S038,CTX02|CTX06|CTX07|CTX08,dev|prod,high|low,high|low
+phase4-family-groupkfold-v1,complex-aws-tf-006,2,3,47,P4V1-S019|P4V1-S028|P4V1-S037,CTX03|CTX04|CTX05,dev|prod,high|low,high|low
+phase4-family-groupkfold-v1,complex-aws-tf-008,2,1,5,P4V1-S022,CTX03,dev,high,low
+phase4-family-groupkfold-v1,aws-tf-004,3,7,44,P4V1-S008|P4V1-S013|P4V1-S025|P4V1-S031|P4V1-S033|P4V1-S036|P4V1-S039,CTX01|CTX02|CTX03|CTX04|CTX05|CTX06|CTX07,dev|prod,high|low,high|low
+phase4-family-groupkfold-v1,complex-aws-tf-001,3,2,11,P4V1-S030|P4V1-S035,CTX05|CTX07,prod,high|low,low
+phase4-family-groupkfold-v1,aws-tf-003,4,6,18,P4V1-S004|P4V1-S007|P4V1-S017|P4V1-S020|P4V1-S023|P4V1-S024,CTX01|CTX02|CTX04|CTX06|CTX07|CTX08,dev|prod,high|low,high|low
+phase4-family-groupkfold-v1,aws-tf-005,4,8,32,P4V1-S001|P4V1-S005|P4V1-S010|P4V1-S012|P4V1-S016|P4V1-S027|P4V1-S029|P4V1-S040,CTX01|CTX02|CTX03|CTX04|CTX05|CTX06|CTX07|CTX08,dev|prod,high|low,high|low
+phase4-family-groupkfold-v1,aws-tf-010,5,5,24,P4V1-S003|P4V1-S006|P4V1-S011|P4V1-S018|P4V1-S026,CTX03|CTX04|CTX05|CTX06|CTX08,dev|prod,high|low,high|low
+phase4-family-groupkfold-v1,complex-aws-tf-002,5,3,25,P4V1-S014|P4V1-S015|P4V1-S034,CTX01|CTX02|CTX08,dev|prod,high|low,high|low
+phase4-family-groupkfold-v1,complex-aws-tf-007,5,1,4,P4V1-S021,CTX01,dev,low,low

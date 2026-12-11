@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -2,7 +2,7 @@\n   required_version = \">=1.5.0\"\n   required_providers {\n     aws = {\n-      source = \"hashicorp/aws\"\n+      source  = \"hashicorp/aws\"\n       version = \">=5.0\"\n     }\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

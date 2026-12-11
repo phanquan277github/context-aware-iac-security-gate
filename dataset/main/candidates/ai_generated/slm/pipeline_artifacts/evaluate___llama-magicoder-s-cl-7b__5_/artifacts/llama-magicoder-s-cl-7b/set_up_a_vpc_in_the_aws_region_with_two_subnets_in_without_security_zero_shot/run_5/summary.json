@@ -1,0 +1,26 @@
+{
+  "model_id": "llama-magicoder-s-cl-7b",
+  "provider": "local",
+  "model_name": "magicoder-s-cl-7b",
+  "scenario_id": "set_up_a_vpc_in_the_aws_region_with_two_subnets_in_without_security_zero_shot",
+  "scenario_name": "Set Up A Vpc In The Aws Region With Two Subnets In — without security (zero_shot)",
+  "run": 5,
+  "terraform_file": "artifacts/llama-magicoder-s-cl-7b/set_up_a_vpc_in_the_aws_region_with_two_subnets_in_without_security_zero_shot/run_5/main.tf",
+  "fmt_passed": false,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 20.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 533,
+    "completion_tokens": 725
+  },
+  "api_latency_s": 200.5571
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -26,14 +26,14 @@\n   bucket = aws_s3_bucket.example.id\n   rule {\n     apply_server_side_encryption_by_default {\n-      sse_algorithm = \"AES256\"\n+      sse_algorithm     = \"AES256\"\n       kms_master_key_id = var.kms_key_arn\n     }\n   }\n }\n \n resource \"aws_s3_bucket_public_access_block\" \"example\" {\n-  bucket = aws_s3_bucket.example.id\n+  bucket                  = aws_s3_bucket.example.id\n   block_public_acls       = true\n   block_public_policy     = true\n   ignore_public_acls      = true\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 20, in resource \"aws_s3_bucket\" \"example\":\n  20:   lifecycle_rule {\n\nThe argument \"enabled\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 21, in resource \"aws_s3_bucket\" \"example\":\n  21:     prevent_destroy = true\n\nAn argument named \"prevent_destroy\" is not expected here.\n"
+  },
+  "plan": null
+}

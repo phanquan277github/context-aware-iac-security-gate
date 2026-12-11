@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 48, in data \"aws_iam_policy_document\" \"flow_logs_key_policy\":\n  48:       identifiers = [\"logs.${data.aws_region.current.name}.amazonaws.com\"]\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 82, in resource \"aws_flow_log\" \"vpc_flow_log\":\n  82:   log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 106, in resource \"aws_default_network_acl\" \"default\":\n 106:   ingress = [\n\nAn argument named \"ingress\" is not expected here. Did you mean to define a\nblock of type \"ingress\"?\n\nError: Unsupported argument\n\n  on main.tf line 125, in resource \"aws_default_network_acl\" \"default\":\n 125:   egress = [\n\nAn argument named \"egress\" is not expected here. Did you mean to define a\nblock of type \"egress\"?\n"
+  },
+  "plan": null
+}

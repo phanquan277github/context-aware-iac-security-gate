@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,19 +1,19 @@\n terraform {\n   required_providers {\n     aws = {\n-      source = \"hashicorp/aws\"\n+      source  = \"hashicorp/aws\"\n       version = \"~> 4.0\"\n     }\n   }\n }\n \n provider \"aws\" {\n-  region = \"us-west-2\"  # Change with your desired AWS region\n+  region = \"us-west-2\" # Change with your desired AWS region\n }\n \n resource \"aws_vpc\" \"example_vpc\" {\n-  cidr_block = \"10.0.0.0/16\"\n+  cidr_block           = \"10.0.0.0/16\"\n   enable_dns_hostnames = true\n-  enable_dns_support = true\n-  instance_tenancy = \"default\"\n+  enable_dns_support   = true\n+  instance_tenancy     = \"default\"\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

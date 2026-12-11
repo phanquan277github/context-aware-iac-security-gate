@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 8, in resource \"aws_s3_bucket_object_lock_configuration\" \"mybucket_object_lock\":\n   8:   object_lock_configuration {\n\nBlocks of type \"object_lock_configuration\" are not expected here.\n"
+  },
+  "plan": null
+}

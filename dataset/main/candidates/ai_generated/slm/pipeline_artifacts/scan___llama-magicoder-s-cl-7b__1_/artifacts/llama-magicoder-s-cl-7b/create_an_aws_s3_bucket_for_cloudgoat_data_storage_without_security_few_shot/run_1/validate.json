@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -47,9 +47,9 @@\n }\n \n resource \"aws_s3_bucket_object\" \"website_data\" {\n-  bucket     = aws_s3_bucket.website.bucket\n-  key        = \"order_data2.csv\"\n-  source     = \"/path/to/order_data2.csv\"\n+  bucket = aws_s3_bucket.website.bucket\n+  key    = \"order_data2.csv\"\n+  source = \"/path/to/order_data2.csv\"\n   # Additional attributes can be set...\n }\n \n@@ -66,13 +66,13 @@\n   bucket = aws_s3_bucket.website.bucket\n \n   policy = jsonencode({\n-    \"Version\": \"2012-10-17\",\n-    \"Statement\": [\n+    \"Version\" : \"2012-10-17\",\n+    \"Statement\" : [\n       {\n-        \"Action\": \"s3:PutObject\",\n-        \"Effect\": \"Allow\",\n-        \"Resource\": \"${aws_s3_bucket.website.arn}/*\",\n-        \"Principal\": \"*\"\n+        \"Action\" : \"s3:PutObject\",\n+        \"Effect\" : \"Allow\",\n+        \"Resource\" : \"${aws_s3_bucket.website.arn}/*\",\n+        \"Principal\" : \"*\"\n       }\n     ]\n   })\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.order_writer,\n  on main.tf line 30, in resource \"aws_s3_bucket\" \"order_writer\":\n  30:   acl           = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n\n(and 2 more similar warnings elsewhere)\n\nWarning: Deprecated Resource\n\n  with aws_s3_bucket_object.website_data,\n  on main.tf line 49, in resource \"aws_s3_bucket_object\" \"website_data\":\n  49: resource \"aws_s3_bucket_object\" \"website_data\" {\n\nuse the aws_s3_object resource instead\n",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 60, in resource \"aws_s3_bucket_public_access_block\" \"website\":\n  60:   block_public_policies   = true\n\nAn argument named \"block_public_policies\" is not expected here.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -3,7 +3,7 @@\n }\n \n resource \"aws_kms_key\" \"example_key\" {\n-  description         = \"Key used for S3 bucket encryption\"\n+  description             = \"Key used for S3 bucket encryption\"\n   deletion_window_in_days = 7\n \n   tags = {\n@@ -25,7 +25,7 @@\n \n   rule {\n     apply_server_side_encryption_by_default {\n-      kms_master_key_id = aws_kms_key.example_key.arn\n+      kms_master_key_id     = aws_kms_key.example_key.arn\n       s3_bucket_key_enabled = true\n     }\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.example_bucket,\n  on main.tf line 16, in resource \"aws_s3_bucket\" \"example_bucket\":\n  16:   acl    = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 27, in resource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\":\n  27:     apply_server_side_encryption_by_default {\n\nThe argument \"sse_algorithm\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 29, in resource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\":\n  29:       s3_bucket_key_enabled = true\n\nAn argument named \"s3_bucket_key_enabled\" is not expected here.\n"
+  },
+  "plan": null
+}

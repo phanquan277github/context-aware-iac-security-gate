@@ -1,0 +1,93 @@
+{
+  "schema_version": "phase8-security-gate-v1",
+  "run_id": "eeb02d7b414112c17851cb85b0bbc8ccc25e387081e12cc7201d06685c780cd0",
+  "artifact_id": "013efc6b9e2a0c7228237324124aa2ef0472a1ba9ddabb91be402279e91b2191",
+  "context_id": "09a5aa12a82f802b47efa9fb51915635f1cf74c6846fc7d3e15037bc48059e5e",
+  "created_at_utc": "2026-11-14T06:35:35.998970+00:00",
+  "input": {
+    "terraform_root": "/home/phanquan277/projects/context-aware-iac-security-gate/tests/phase8_extended/fixtures/iam/restricted",
+    "terraform_files": [
+      "main.tf",
+      "versions.tf"
+    ],
+    "artifact_sha256": "013efc6b9e2a0c7228237324124aa2ef0472a1ba9ddabb91be402279e91b2191"
+  },
+  "business_context": {
+    "environment": "dev",
+    "asset_criticality": "low",
+    "data_sensitivity": "low",
+    "context_profile_id": "CTX01"
+  },
+  "tool_versions": {
+    "python": "3.12.3",
+    "terraform": "1.16.2",
+    "checkov": "3.3.17"
+  },
+  "model_provenance": {
+    "deployment_model_id": "rf_severity_context_deployment_v1",
+    "deployment_model_sha256": "5ed8eb2bb44af178a748c1d6902917f5459a4361ba8171a5181960a06c6eb4c1",
+    "deployment_model_metadata_sha256": "14b0cc27474ace77426e25aaa73daa83302a31558503a39246689e7f7219b70c",
+    "scientific_model_identity": "rf_severity_context_v1",
+    "scientific_evaluation_source": "D-030 OOF Random Forest result",
+    "deployment_model_scientifically_evaluated": false,
+    "trust_status": "verified"
+  },
+  "execution_status": {
+    "terraform_init": {
+      "status": "success",
+      "returncode": 0,
+      "stdout": "Initializing provider plugins...\n- Finding hashicorp/aws versions matching \"5.100.0\"...\n- Installing hashicorp/aws v5.100.0...\n- Installed hashicorp/aws v5.100.0 (unauthenticated)\n\nTerraform has created a lock file .terraform.lock.hcl to record the provider\nselections it made above. Include this file in your version control repository\nso that Terraform can guarantee to make the same selections by default when\nyou run \"terraform init\" in the future.\n\n\nWarning: Incomplete lock file information for providers\n\nDue to your customized provider installation methods, Terraform was forced to\ncalculate lock file checksums locally for the following providers:\n  - hashicorp/aws\n\nThe current .terraform.lock.hcl file only includes checksums for linux_amd64,\nso Terraform running on another platform will fail to install these\nproviders.\n\nTo calculate additional checksums for another platform, run:\n  terraform providers lock -platform=linux_amd64\n(where linux_amd64 is the platform to generate)\nTerraform has been successfully initialized!\n",
+      "stderr": "",
+      "command": [
+        "terraform",
+        "init",
+        "-backend=false",
+        "-input=false",
+        "-no-color"
+      ]
+    },
+    "terraform_validate": {
+      "status": "success",
+      "returncode": 0,
+      "stdout": "Success! The configuration is valid.\n\n",
+      "stderr": "",
+      "command": [
+        "terraform",
+        "validate",
+        "-no-color"
+      ]
+    },
+    "checkov_scan": {
+      "status": "success",
+      "returncode": 0,
+      "command": [
+        "/home/phanquan277/projects/context-aware-iac-security-gate/.venv/bin/checkov",
+        "-d",
+        "/tmp/phase8-gate-9_a4acd7/terraform",
+        "--framework",
+        "terraform",
+        "-o",
+        "json",
+        "--soft-fail",
+        "--download-external-modules",
+        "false"
+      ],
+      "stderr": "2026-11-14 13:35:43,708 [MainThread  ] [WARNI]  Failed to get the checkov mappings and guidelines from https://api0.prismacloud.io/bridgecrew/api/v2/guidelines. Skips using BC_* IDs will not work.\nTraceback (most recent call last):\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connection.py\", line 239, in _new_conn\n    sock = connection.create_connection(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/util/connection.py\", line 60, in create_connection\n    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/socket.py\", line 963, in getaddrinfo\n    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsocket.gaierror: [Errno -3] Temporary failure in name resolution\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 793, in urlopen\n    response = self._make_request(\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 494, in _make_request\n    raise new_e\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 470, in _make_request\n    self._validate_conn(conn)\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 1125, in _validate_conn\n    conn.connect()\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connection.py\", line 827, in connect\n    self.sock = sock = self._new_conn()\n                       ^^^^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connection.py\", line 246, in _new_conn\n    raise NameResolutionError(self.host, self, e) from e\nurllib3.exceptions.NameResolutionError: HTTPSConnection(host='api0.prismacloud.io', port=443): Failed to resolve 'api0.prismacloud.io' ([Errno -3] Temporary failure in name resolution)\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/checkov/common/bridgecrew/platform_integration.py\", line 1276, in get_public_run_config\n    request = self.http.request(\"GET\", self.guidelines_api_url, headers=headers)  # type:ignore[no-untyped-call]\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/_request_methods.py\", line 135, in request\n    return self.request_encode_url(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/_request_methods.py\", line 182, in request_encode_url\n    return self.urlopen(method, url, **extra_kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/poolmanager.py\", line 459, in urlopen\n    response = conn.urlopen(method, u.request_uri, **kw)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 886, in urlopen\n    return self.urlopen(\n           ^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 886, in urlopen\n    return self.urlopen(\n           ^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 886, in urlopen\n    return self.urlopen(\n           ^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 847, in urlopen\n    retries = retries.increment(\n              ^^^^^^^^^^^^^^^^^^\n  File \"/home/phanquan277/projects/context-aware-iac-security-gate/.venv/lib/python3.12/site-packages/urllib3/util/retry.py\", line 555, in increment\n    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nurllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api0.prismacloud.io', port=443): Max retries exceeded with url: /bridgecrew/api/v2/guidelines (Caused by NameResolutionError(\"HTTPSConnection(host='api0.prismacloud.io', port=443): Failed to resolve 'api0.prismacloud.io' ([Errno -3] Temporary failure in name resolution)\"))\n",
+      "stdout_sha256": "72c7fe8974a94f822013dec130de7a46cd2b25470d08da446e979f4a7150fbbd"
+    },
+    "feature_extraction": "success",
+    "model_scoring": "success"
+  },
+  "gate_status": "PASS",
+  "exit_code": 0,
+  "counts": {
+    "failed_findings_total": 0,
+    "supported_findings": 0,
+    "unsupported_findings": 0,
+    "unscorable_findings": 0
+  },
+  "ranked_supported_findings": [],
+  "unsupported_findings": [],
+  "warnings": [],
+  "errors": []
+}

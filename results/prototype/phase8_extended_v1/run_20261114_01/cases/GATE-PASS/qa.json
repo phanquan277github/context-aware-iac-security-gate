@@ -1,0 +1,21 @@
+{
+  "case_id": "GATE-PASS",
+  "status": "PASS",
+  "problems": [],
+  "groups": [
+    8
+  ],
+  "expected_gate": "PASS",
+  "actual_gate": "PASS",
+  "process_returncode": 0,
+  "schema_checksum_qa": "PASS",
+  "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/GATE-PASS",
+  "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/GATE-PASS/result.json",
+  "expected_error": null,
+  "counts": {
+    "failed_findings_total": 0,
+    "supported_findings": 0,
+    "unsupported_findings": 0,
+    "unscorable_findings": 0
+  }
+}

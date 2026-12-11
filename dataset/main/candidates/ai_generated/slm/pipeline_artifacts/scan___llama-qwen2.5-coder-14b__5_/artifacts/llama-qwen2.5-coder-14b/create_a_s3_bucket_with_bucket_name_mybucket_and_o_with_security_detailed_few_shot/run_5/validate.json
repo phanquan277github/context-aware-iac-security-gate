@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -36,16 +36,16 @@\n     Version = \"2012-10-17\",\n     Statement = [\n       {\n-        Effect = \"Deny\",\n+        Effect    = \"Deny\",\n         Principal = \"*\",\n-        Action = \"s3:*\",\n+        Action    = \"s3:*\",\n         Resource = [\n           aws_s3_bucket.mybucket.arn,\n           \"${aws_s3_bucket.mybucket.arn}/*\"\n         ],\n         Condition = {\n           Bool = {\n-            \"aws:SecureTransport\": \"false\"\n+            \"aws:SecureTransport\" : \"false\"\n           }\n         }\n       }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 28, in resource \"aws_s3_bucket\" \"mybucket\":\n  28:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 35, in resource \"aws_s3_bucket\" \"mybucket\":\n  35:   bucket_policy = jsonencode({\n\nAn argument named \"bucket_policy\" is not expected here.\n"
+  },
+  "plan": null
+}

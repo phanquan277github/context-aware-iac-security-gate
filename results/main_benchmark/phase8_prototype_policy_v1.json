@@ -1,0 +1,646 @@
+{
+  "business_context": {
+    "context_profile_derivation": {
+      "dev|high|high": "CTX04",
+      "dev|high|low": "CTX03",
+      "dev|low|high": "CTX02",
+      "dev|low|low": "CTX01",
+      "prod|high|high": "CTX08",
+      "prod|high|low": "CTX07",
+      "prod|low|high": "CTX06",
+      "prod|low|low": "CTX05"
+    },
+    "context_profile_id_is_predictor": false,
+    "multiple_profiles_per_scan": false,
+    "no_name_based_inference": true,
+    "one_tuple_per_scan": true,
+    "required": {
+      "asset_criticality": [
+        "low",
+        "high"
+      ],
+      "data_sensitivity": [
+        "low",
+        "high"
+      ],
+      "environment": [
+        "dev",
+        "prod"
+      ]
+    }
+  },
+  "cli": {
+    "force_flag": false,
+    "module": "scripts.run_prototype_gate_v1",
+    "reject_existing_output_before_expensive_work": true,
+    "required_flags": [
+      "--terraform",
+      "--environment",
+      "--asset-criticality",
+      "--data-sensitivity",
+      "--output"
+    ],
+    "scientific_evaluator_calls": false
+  },
+  "decision_id": "D-037B",
+  "demo_fixture": {
+    "aws_terraform_only": true,
+    "choose_from_security_control_semantics_not_model_results": true,
+    "create_in_D037B": false,
+    "future_path": "demo/terraform_v1/",
+    "minimum_supported_findings": 2,
+    "no_apply_or_real_credentials": true,
+    "prefer_more_than_two": true,
+    "upstream_copy_requires_license_clearance": true
+  },
+  "deployment_model": {
+    "deployment_model_id": "rf_severity_context_deployment_v1",
+    "deployment_model_scientifically_evaluated": false,
+    "purpose": "operational_prototype",
+    "scientific_evaluation_source": "D-030 OOF Random Forest result",
+    "scientific_model_identity": "rf_severity_context_v1",
+    "scientific_performance_authority": "Accepted D-030 OOF artifacts only"
+  },
+  "deployment_training": {
+    "category_domains": {
+      "asset_criticality": [
+        "low",
+        "high"
+      ],
+      "data_sensitivity": [
+        "low",
+        "high"
+      ],
+      "encryption_missing": [
+        "yes",
+        "no",
+        "unknown",
+        "not_applicable"
+      ],
+      "environment": [
+        "dev",
+        "prod"
+      ],
+      "internet_exposure": [
+        "yes",
+        "no",
+        "unknown",
+        "not_applicable"
+      ],
+      "logging_missing": [
+        "yes",
+        "no",
+        "unknown",
+        "not_applicable"
+      ],
+      "privilege_impact": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "unknown",
+        "not_applicable"
+      ],
+      "public_access": [
+        "yes",
+        "no",
+        "unknown",
+        "not_applicable"
+      ],
+      "reachability": [
+        "internal",
+        "internet",
+        "unknown",
+        "not_applicable"
+      ],
+      "resource_role": [
+        "identity",
+        "primary_data",
+        "logging",
+        "network",
+        "compute",
+        "other"
+      ],
+      "wildcard_action": [
+        "yes",
+        "no",
+        "unknown",
+        "not_applicable"
+      ],
+      "wildcard_resource": [
+        "yes",
+        "no",
+        "unknown",
+        "not_applicable"
+      ]
+    },
+    "fit_count": 1,
+    "no_scientific_metrics": true,
+    "no_tuning": true,
+    "population_path": "results/main_benchmark/benchmark_v1.csv",
+    "population_rows": 300,
+    "predictors": [
+      "environment",
+      "asset_criticality",
+      "data_sensitivity",
+      "internet_exposure",
+      "reachability",
+      "privilege_impact",
+      "resource_role",
+      "public_access",
+      "wildcard_action",
+      "wildcard_resource",
+      "encryption_missing",
+      "logging_missing",
+      "severity_numeric"
+    ],
+    "preprocessing": {
+      "categorical_encoder": "OneHotEncoder",
+      "categories": "explicit fixed D-028 domains in predictor order",
+      "drop": null,
+      "fit_scope": "all 300 deployment rows only",
+      "handle_unknown": "error",
+      "remainder": "drop",
+      "severity": "passthrough",
+      "sparse_output": false,
+      "type": "ColumnTransformer"
+    },
+    "random_forest_parameters": {
+      "bootstrap": true,
+      "criterion": "squared_error",
+      "max_depth": 6,
+      "max_features": 1.0,
+      "min_samples_leaf": 5,
+      "min_samples_split": 10,
+      "n_estimators": 300,
+      "n_jobs": 1,
+      "random_state": 20261006
+    },
+    "severity_mapping_path": "results/main_benchmark/severity_mapping_v1.csv",
+    "target": "priority_target_norm",
+    "target_path": "results/main_annotation/phase4_derived_targets_v1.csv"
+  },
+  "execution": {
+    "aws_credentials_required": false,
+    "checkov_framework": "terraform",
+    "checkov_output": "json",
+    "checkov_version": "3.3.17",
+    "failed_checks_are_scan_error": false,
+    "input": "Terraform directory",
+    "provider_init_network_may_be_required": true,
+    "terraform_apply": false,
+    "terraform_init": [
+      "terraform",
+      "init",
+      "-backend=false",
+      "-input=false"
+    ],
+    "terraform_validate": [
+      "terraform",
+      "validate"
+    ]
+  },
+  "feature_schema": {
+    "applicability_path": "dataset/main/context/rule_context_applicability.csv",
+    "applicability_sha256": "f04c781262e42407fc9b265a47fa463857f245774dbccd867fd8e3e380595b8a",
+    "feature_spec_path": "docs/feature_spec_v1.md",
+    "feature_spec_sha256": "64df0d36e329289c3c3753e3f0f7bba0ea835e21791c67b76874611fb74e4b3e",
+    "path": "dataset/main/context/context_schema.yaml",
+    "sha256": "49ab0378bc817df0a91c9f33349eaa3c7840dee3d7dfdb3d94364dfb4068989e",
+    "version": "v1.0"
+  },
+  "feature_states": {
+    "privilege_impact": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "unknown",
+      "not_applicable"
+    ],
+    "software_failure_is_not_unknown": true,
+    "unknown_distinct_from_not_applicable_and_no": true
+  },
+  "finding_classes": [
+    "SUPPORTED",
+    "UNSUPPORTED_RULE",
+    "UNSCORABLE_FEATURE_EXTRACTION"
+  ],
+  "frozen_source_sha256": {
+    "dataset/main/context/context_schema.yaml": "49ab0378bc817df0a91c9f33349eaa3c7840dee3d7dfdb3d94364dfb4068989e",
+    "dataset/main/context/feature_definitions.yaml": "d5e4620329754207829f0c1d0d8fc18f59f3f1d69c60f9e1bae8da3a4e8f4bf3",
+    "dataset/main/context/phase4_scenario_context_v1.csv": "e6cbc4b847b82a6eba09b06deab7375bb8a63ae215029c8354465fdadb7ce95a",
+    "dataset/main/context/rule_context_applicability.csv": "f04c781262e42407fc9b265a47fa463857f245774dbccd867fd8e3e380595b8a",
+    "docs/feature_spec_v1.md": "64df0d36e329289c3c3753e3f0f7bba0ea835e21791c67b76874611fb74e4b3e",
+    "docs/phase4_contextual_baseline_v1.md": "b78bb2fc8e4f28a3ab51c398c5f2d4b165b41355880b73aa5ce3060c3a0ca050",
+    "docs/phase4_contextual_evaluation_v1.md": "05e8e14eab18c8cc1b9fb36aec41491ae15ec308fe9072255418a5177ea64371",
+    "docs/phase4_cross_method_comparison_v1.md": "b84d62a287e69f88ad77a7a0af172de129b2f0bf02d2ad7ea9e6986de04630e1",
+    "docs/phase4_random_forest_protocol_v1.md": "cfb5c2ef1aba6704d432be21b8b95632168cd26f7dd7536ca5c36b614512f1bb",
+    "docs/phase7_error_analysis_v1.md": "8ae7096a67ff4fc0e7e588563e93eb3d2921a36681ae2e9196f395ef0464c714",
+    "results/main_analysis/cross_method_comparison_v1.sha256": "1823d7f8da56dab0601db8da9ef18699b65d37ae10375207f967a1aa7c1c332f",
+    "results/main_analysis/cross_method_comparison_v1_acceptance.json": "c2a027b2a3332677a83278ba49d2e79503a0a36cf792ac24e0523705525ae9e3",
+    "results/main_analysis/cross_method_comparison_v1_acceptance.sha256": "45962fc11053840da45f50f5a307c13d5629ccd6d3baee789f63582869365fed",
+    "results/main_analysis/cross_method_comparison_v1_family.csv": "6e55e5c275a8cf14ec6290ef076e4a4c9e474a659af96afdf52465e95b12c9bd",
+    "results/main_analysis/cross_method_comparison_v1_paired.csv": "98dd0fb2d280e40349f3f7876f88fd26abb726ab1e39c99dbf3b147b490c54f8",
+    "results/main_analysis/cross_method_comparison_v1_summary.json": "5f29744bb5cca6b9dc998650deb061ae5757affedb1d9bf2ec9177f10022178f",
+    "results/main_analysis/phase7_case_review_v1.csv": "ae667f2eaa0c0de897d0a985cfc5507de8833d965c569bd9f58ac70f3acf1ad8",
+    "results/main_analysis/phase7_error_analysis_v1.sha256": "b3e71edb4ab5d4eb7bc023626be909f1d1537f7ee54097d79038ee6b14dd721f",
+    "results/main_analysis/phase7_error_analysis_v1_acceptance.json": "35bebcf8cd7302a470b26977024f09fb68a2f632ed6e9d5bae39ea7575684ccb",
+    "results/main_analysis/phase7_error_analysis_v1_acceptance.sha256": "68f586a5732820a76e39c2bb0060dd7ad666eb904561f4f51e025faa09bbb41c",
+    "results/main_analysis/phase7_error_analysis_v1_summary.json": "b620448f10c0348e58e0cb7211cd6f4cc6143eb2480aa72f2337503bb972757c",
+    "results/main_analysis/phase7_family_diagnostics_v1.csv": "874e4ba488f85585bf57aa1ff16122d6429214ad86b5b07c17098eb6f05101d6",
+    "results/main_analysis/phase7_finding_diagnostics_v1.csv": "f71919ea7c4e267c67b8748fc3033496ec14eabd8f3923f992eb0fbfe45097ae",
+    "results/main_analysis/phase7_scenario_diagnostics_v1.csv": "f5020833d094ea3d7cbb857bc1a36118caa34fd7c155c1309cf59197718ae16d",
+    "results/main_annotation/annotation_packet_v1.csv": "3894be3e5817cef31da5cb7034048f9070dd4cd7c093b4249c8afcf6359d77b8",
+    "results/main_annotation/annotation_v1.csv": "ef9fcd3de2d1c639bf3622f0f385887a86351e86680298672c27b30dc3f9fd4d",
+    "results/main_annotation/phase4_annotation_freeze_v1.json": "a1dcb687ed42700051ef7c964b2fbae636513cf1aaba5cf1c03a03b7e0aa4f1f",
+    "results/main_annotation/phase4_derived_targets_v1.csv": "74204c64b2cf4fbda2c130d6afa5ae76248cc6740b075c1ba51f658374c9fbde",
+    "results/main_baselines/contextual_baseline_v1.sha256": "a4bc408843237e209a88608a8112d4e6e3502a2b3728f58df3ab343f01835992",
+    "results/main_baselines/contextual_baseline_v1_acceptance.json": "c37c6ad6edec02ebaa6ef0d21cb608b119b4d56fdc288cdc05a1ea3a2817ab51",
+    "results/main_baselines/contextual_baseline_v1_scenario_metrics.csv": "9b36dee0b36173b85323a2088bc4ae7ec3d238351c5abc1e8629a84668006d5e",
+    "results/main_baselines/contextual_baseline_v1_scores.csv": "e56bbee3d0c62a18948a515289f1b881f1e95d57731a3e916782f8f501dcd37d",
+    "results/main_baselines/contextual_baseline_v1_summary.json": "d2ea2f56179889959d19ad90b242c4013faa728664c4f3c6e2801982ceda98e0",
+    "results/main_baselines/severity_baseline_v1.sha256": "45e031adb8e707121b3a04ff4538c2a061bdea473ac6de3dd2805b632aadd955",
+    "results/main_baselines/severity_baseline_v1_acceptance.json": "1c1571c4f107ed08f01b3417620c2b95f2235d56fedce14ef955fd8a7af0eb00",
+    "results/main_baselines/severity_baseline_v1_scenario_metrics.csv": "939f9bf79741ea4b65ff954e2ea925c7ad2a76a62df52f84591c6208b33d5db7",
+    "results/main_baselines/severity_baseline_v1_scores.csv": "46accf0cba87af9b352c00d03581ba38659ddb2c6b27128b18523e91432cb2f1",
+    "results/main_baselines/severity_baseline_v1_summary.json": "bfe825b903cb0531679f04735f3abd98a4fc548b865f508b52213f80d4139586",
+    "results/main_benchmark/benchmark_v1.csv": "17dbbc2ac1b909f580b2b1a8a9f5bbf258f1b3ae5cb241227738a110aedcc29a",
+    "results/main_benchmark/contextual_baseline_policy_v1.json": "b604f4d7dd2293b99adf4a903aec0f21968b54ded8ac03f074eea8757d137091",
+    "results/main_benchmark/contextual_evaluation_protocol_v1.json": "c95f85896af7123865394dd85ad6c4a9b7d409dd1d4aff3faa5bfd745b162f95",
+    "results/main_benchmark/cross_method_comparison_protocol_v1.json": "829233035788e157008d40606de6a27bfa5902c2e8356bfe8151407d8a7af69f",
+    "results/main_benchmark/cross_method_comparison_protocol_v1.sha256": "355ffa3fc9e288099e3f141cae51769d5800ec83afe898d27b8f081c0093c106",
+    "results/main_benchmark/family_fold_manifest_v1.csv": "b426135b519add4ec80b339cab77ce191c5506d39e7932b043b9dddaf1b9788a",
+    "results/main_benchmark/phase7_error_analysis_protocol_v1.json": "84041f6969d2a5de72dc969088f8550e7ff72f0e43ec2223681f24b6a4566243",
+    "results/main_benchmark/phase7_error_analysis_protocol_v1.sha256": "d6149d294f38a8ca234beb1f4f6cb31dfc6b6878001c3fb023534447594e120e",
+    "results/main_benchmark/random_forest_protocol_v1.json": "b2c040ed47c61b5edf75cddb65abbbfb2ab718094dfb9dbc21a9f162093c0707",
+    "results/main_benchmark/random_forest_protocol_v1.sha256": "0c003a6a5e2cb6af1cedb4c2651e693b27af9af343d20c268ca6faf2876f33f2",
+    "results/main_benchmark/severity_mapping_v1.csv": "6d765ab79b58c11ea1d65eef85f3429d74fef5f7a2ebcec3ff3fcaca160e4b9f",
+    "results/main_context_features/features_v1.csv": "67295a1742a01a77dd35a3a817e591a6206356a963f5fe46edae6481b6ac9164",
+    "results/main_ml/random_forest_v1.sha256": "463c06e55b6487e3eec949c90f3ca70d422c18a95714b7182f71c42bfdeb02dd",
+    "results/main_ml/random_forest_v1_acceptance.json": "00b8fafba330d67105302fd6c19fe0585e980bd7a32289b6cb571d6dfa8b73da",
+    "results/main_ml/random_forest_v1_oof_scores.csv": "cf858d6c44a391805da7fbbd47f8ab1fb37c0d64daa9cf7c3bdf5608db69226c",
+    "results/main_ml/random_forest_v1_scenario_metrics.csv": "38c1b9a6596c5f58cae7444356190a88f2a085a1d4fd0abc7b4be2f3d0b8ff24",
+    "results/main_ml/random_forest_v1_summary.json": "622a6cc3ea025960a7edd70c6f236b43d21c3b43a0142b335fd9ae8414e44e6c",
+    "scripts/analyze_phase7_errors_v1.py": "c4a9dc182417cc7944d3754b1a2140b6607fb468e89d373c9d68498806fbb8a2",
+    "scripts/compare_phase4_methods_v1.py": "965f31c82bb5c48f7d1c03a7703804b10ba58db010ad2d6e502e1e8dc7e292fa",
+    "scripts/evaluate_random_forest_v1.py": "d5b3aec5bab0e4dd8a3470f9e24e996b7f055d2f2b6928483ba8ecfc0d9588c4",
+    "scripts/test_analyze_phase7_errors_v1.py": "3b6fab2b05b636d6e944b11d1b1758b3bd41119de6bb2174d886dc314cfd9393",
+    "scripts/test_compare_phase4_methods_v1.py": "aaf2b4a877e9e0eeb22ad881173ba9de79a4751beb592b6c4d2bb26727a77e3d",
+    "scripts/test_evaluate_random_forest_v1.py": "5ca3cbd2e55bdc9cec91a910eec8e4c87ec753f3a97713a978d81d30f5f04bf4"
+  },
+  "gate": {
+    "ERROR": "init/validate, scanner/parsing, model, context, identity/provenance or internal failure",
+    "PASS": "successful init, validate, scan, zero failed findings, no processing error",
+    "REVIEW": "successful scan with at least one failed finding",
+    "exit_codes": {
+      "ERROR": 20,
+      "PASS": 0,
+      "REVIEW": 10
+    },
+    "no_findings_claim": "no failed finding reported by configured static pipeline, not proof of security",
+    "score_thresholds": null,
+    "severity_bands": null,
+    "states": [
+      "PASS",
+      "REVIEW",
+      "ERROR"
+    ]
+  },
+  "identity": {
+    "artifact_id": "sha256 UTF-8 phase8-artifact-v1\\0 prefix, then sorted UTF-8 POSIX relative *.tf paths and raw bytes, each preceded by unsigned 8-byte big-endian length; no external symlinks",
+    "canonical_json": "UTF-8 JSON sort_keys=True, ensure_ascii=False, separators=(comma,colon), no whitespace",
+    "context_id": "sha256 canonical JSON of environment, asset_criticality, data_sensitivity",
+    "duplicate_occurrence": "canonical complete scanner evidence; never scanner row order",
+    "feature_policy_version": "phase8-prototype-policy-v1",
+    "finding_id": "sha256 canonical JSON of check_id, normalized resource identity, POSIX relative path, integer line start and end; canonical evidence occurrence only if needed",
+    "finding_id_fields": [
+      "check_id",
+      "resource_identity",
+      "relative_source_path",
+      "line_start",
+      "line_end"
+    ],
+    "nonunique_identity": "ERROR",
+    "run_id_fields": [
+      "schema_version",
+      "artifact_id",
+      "context_id",
+      "terraform_version",
+      "checkov_version",
+      "deployment_model_id",
+      "deployment_model_sha256",
+      "feature_policy_version"
+    ],
+    "schema_version": "phase8-security-gate-v1"
+  },
+  "json_schema": {
+    "business_context": [
+      "environment",
+      "asset_criticality",
+      "data_sensitivity",
+      "context_profile_id"
+    ],
+    "counts": [
+      "failed_findings_total",
+      "supported_findings",
+      "unsupported_findings",
+      "unscorable_findings"
+    ],
+    "execution_status": [
+      "terraform_init",
+      "terraform_validate",
+      "checkov_scan",
+      "feature_extraction",
+      "model_scoring"
+    ],
+    "forbidden_operational_truth": [
+      "human_rank",
+      "relevance_grade",
+      "priority_target_norm"
+    ],
+    "input": [
+      "terraform_root",
+      "terraform_files",
+      "artifact_sha256"
+    ],
+    "model_provenance": [
+      "deployment_model_id",
+      "deployment_model_sha256",
+      "deployment_model_metadata_sha256",
+      "scientific_model_identity",
+      "scientific_evaluation_source",
+      "deployment_model_scientifically_evaluated"
+    ],
+    "schema_version": "phase8-security-gate-v1",
+    "supported_finding": [
+      "finding_id",
+      "priority_rank_expected",
+      "priority_tie_group_size",
+      "priority_score",
+      "check_id",
+      "check_name",
+      "resource",
+      "resource_type",
+      "source_path",
+      "line_start",
+      "line_end",
+      "severity_numeric",
+      "context_features",
+      "severity_mapping_version"
+    ],
+    "tool_versions": [
+      "python",
+      "terraform",
+      "checkov"
+    ],
+    "top_level": [
+      "schema_version",
+      "run_id",
+      "artifact_id",
+      "context_id",
+      "created_at_utc",
+      "input",
+      "business_context",
+      "tool_versions",
+      "model_provenance",
+      "execution_status",
+      "gate_status",
+      "counts",
+      "ranked_supported_findings",
+      "unsupported_findings",
+      "warnings",
+      "errors"
+    ],
+    "unsupported_finding": [
+      "finding_id",
+      "check_id",
+      "check_name",
+      "resource",
+      "resource_type",
+      "source_path",
+      "line_start",
+      "line_end",
+      "unsupported_for_ml",
+      "unsupported_reason",
+      "priority_score"
+    ]
+  },
+  "metadata_contract": {
+    "checksum_record_entries": [
+      "results/prototype/model_v1/deployment_model_v1.joblib",
+      "results/prototype/model_v1/deployment_model_v1_metadata.json"
+    ],
+    "metadata_self_sha256_in_metadata": false,
+    "model_sha256_in_metadata": true,
+    "policy": {
+      "path": "results/main_benchmark/phase8_prototype_policy_v1.json",
+      "policy_id": "phase8-prototype-policy-v1",
+      "sha256_derivation": "SHA-256 of the active policy JSON bytes at D-038 execution; recorded only in deployment metadata to avoid a circular self-hash"
+    },
+    "preprocessing": {
+      "categorical_encoder": {
+        "categories": {
+          "asset_criticality": [
+            "low",
+            "high"
+          ],
+          "data_sensitivity": [
+            "low",
+            "high"
+          ],
+          "encryption_missing": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ],
+          "environment": [
+            "dev",
+            "prod"
+          ],
+          "internet_exposure": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ],
+          "logging_missing": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ],
+          "privilege_impact": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "unknown",
+            "not_applicable"
+          ],
+          "public_access": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ],
+          "reachability": [
+            "internal",
+            "internet",
+            "unknown",
+            "not_applicable"
+          ],
+          "resource_role": [
+            "identity",
+            "primary_data",
+            "logging",
+            "network",
+            "compute",
+            "other"
+          ],
+          "wildcard_action": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ],
+          "wildcard_resource": [
+            "yes",
+            "no",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "drop": null,
+        "dtype": "float",
+        "handle_unknown": "error",
+        "sparse_output": false,
+        "type": "OneHotEncoder"
+      },
+      "categorical_predictors": [
+        "environment",
+        "asset_criticality",
+        "data_sensitivity",
+        "internet_exposure",
+        "reachability",
+        "privilege_impact",
+        "resource_role",
+        "public_access",
+        "wildcard_action",
+        "wildcard_resource",
+        "encryption_missing",
+        "logging_missing"
+      ],
+      "fit_scope": "full frozen 300-row deployment-training population",
+      "numeric_predictors": [
+        "severity_numeric"
+      ],
+      "remainder": "drop",
+      "severity_handling": "passthrough",
+      "type": "ColumnTransformer"
+    },
+    "target": {
+      "derivation_freeze_id": "phase4-derived-targets-v1",
+      "name": "priority_target_norm",
+      "role": "deployment_training_target",
+      "source_path": "results/main_annotation/phase4_derived_targets_v1.csv",
+      "source_sha256": "74204c64b2cf4fbda2c130d6afa5ae76248cc6740b075c1ba51f658374c9fbde"
+    }
+  },
+  "output_paths": [
+    "results/prototype/model_v1/deployment_model_v1.joblib",
+    "results/prototype/model_v1/deployment_model_v1_metadata.json",
+    "results/prototype/model_v1/deployment_model_v1.sha256"
+  ],
+  "output_safety": {
+    "exclusive_creation": true,
+    "force_flag": false,
+    "no_overwrite": true,
+    "partial_package_on_io_failure": "detect; no silent cleanup or retry",
+    "sha256_records": true
+  },
+  "policy_id": "phase8-prototype-policy-v1",
+  "priority": {
+    "display_tie_break": "finding_id only; rank unchanged",
+    "higher_is_higher_priority": true,
+    "no_clip_round_or_normalize": true,
+    "rank_formula": "1 + G + (M - 1) / 2",
+    "score": "raw finite model.predict output",
+    "tie_group_size": "M"
+  },
+  "project_execution_phase": "PHASE 8 — PROTOTYPE + THESIS + DEFENSE",
+  "protocol_amendment": {
+    "amendment_id": "D-037D",
+    "metadata_contract_changed": true,
+    "real_deployment_training_previously_run": false,
+    "reason": "D-037C identified incomplete explicit deployment metadata provenance",
+    "scientific_semantics_changed": false,
+    "superseded_d037b_hashes": {
+      "docs/phase8_prototype_architecture_v1.md": "7d6089c3331fc365cd254cb6661097cca7457f4fa3cf4d141f4c0ec8d2aee6bd",
+      "results/main_benchmark/phase8_prototype_policy_v1.json": "3f6abff80f079f7b2fc425d0204ee220ea42d536e662362acdee56b284bdcd0c",
+      "results/main_benchmark/phase8_prototype_policy_v1.sha256": "de2929ef34520c63b6c0d1812160c1ce8fce8f646538d822eff274e687007973",
+      "scripts/test_train_deployment_model_v1.py": "695359e3a2c7877a4b2c3205f60458eb9d119ecd5f2f976b4d28c8005c8728ad",
+      "scripts/train_deployment_model_v1.py": "ba60b78998c6ebe8eadc388c3e1a86745bfcdbe2c56734975c89de69aa563c8c"
+    },
+    "training_semantics_changed": false
+  },
+  "runtime_versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "python": "3.12.3",
+    "scikit_learn": "1.9.1"
+  },
+  "scientific_boundary": {
+    "accepted_oof": "D-030",
+    "deployment_fit_is_scientific_result": false,
+    "descriptive_interpretation": "D-036",
+    "formal_inference": "D-033",
+    "no_research_method_rerun_or_redesign": true
+  },
+  "specification": {
+    "path": "docs/phase8_prototype_architecture_v1.md",
+    "sha256": "2ec6a79e3039c2eb68f6e2b56f99bda223db85276cf6beaabdea7a49fd2044c0"
+  },
+  "status": "frozen",
+  "supported_rules": [
+    "CKV2_AWS_11",
+    "CKV2_AWS_6",
+    "CKV_AWS_117",
+    "CKV_AWS_130",
+    "CKV_AWS_145",
+    "CKV_AWS_260",
+    "CKV_AWS_290",
+    "CKV_AWS_355",
+    "CKV_AWS_38",
+    "CKV_AWS_382"
+  ],
+  "synthetic_tests": {
+    "path": "scripts/test_train_deployment_model_v1.py",
+    "sha256": "f144fbb7a04edf4a7a6e234230f5c39fbcc4b3464b3dd2e8c88ffc542c0e6cea"
+  },
+  "trainer": {
+    "path": "scripts/train_deployment_model_v1.py",
+    "real_run_guard": "--run-real",
+    "sha256": "ef0c4d75337ae3762ae12095ee8a5f43b899ea22d5c4b7049e430a1b0fb7133f"
+  },
+  "trusted_load": {
+    "allow_untrusted_model_path": false,
+    "fixed_local_model_path": "results/prototype/model_v1/deployment_model_v1.joblib",
+    "hash_mismatch": "ERROR",
+    "requires_separately_frozen_d038_model_and_metadata_hash_anchors": true,
+    "self_consistent_but_altered_checksum_is_insufficient": true,
+    "verify_checksum_before_joblib_load": true,
+    "verify_metadata_policy_identity": true,
+    "verify_runtime_versions": true
+  },
+  "unsupported_policy": {
+    "gate_status": "REVIEW",
+    "priority_score": null,
+    "retain_all_failed_findings": true,
+    "scan_all_rules": true,
+    "systemic_failure": "ERROR",
+    "unsupported_for_ml": true
+  }
+}

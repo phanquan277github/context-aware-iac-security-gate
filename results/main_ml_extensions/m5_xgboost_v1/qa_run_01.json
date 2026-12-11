@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "run": "/home/phanquan277/projects/context-aware-iac-security-gate/results/main_ml_extensions/m5_xgboost_v1/run_01",
+  "frozen_sources_verified": 1160,
+  "result_hashes_verified": 27,
+  "oof_findings": 300,
+  "scenarios": 40,
+  "families": 10,
+  "folds": 5,
+  "duplicate_predictions": 0,
+  "missing_predictions": 0,
+  "nonfinite_scores": 0,
+  "family_leakage": 0,
+  "independent_metric_cells": 240,
+  "expected_rank_cells": 600,
+  "independent_statistical_comparisons": 3,
+  "holm_family_size": 3,
+  "mismatch_count": 0,
+  "researcher_acceptance": "pending",
+  "tolerance": 1e-12
+}

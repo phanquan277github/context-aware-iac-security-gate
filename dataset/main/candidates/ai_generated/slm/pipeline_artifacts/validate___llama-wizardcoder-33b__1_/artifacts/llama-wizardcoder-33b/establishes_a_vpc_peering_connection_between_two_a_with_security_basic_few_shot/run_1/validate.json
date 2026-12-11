@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -5,8 +5,8 @@\n \n # Create the VPC Peering Connection\n resource \"aws_vpc_peering_connection\" \"peer\" {\n-  peer_vpc_id = \"${aws_vpc.base.id}\"\n-  vpc_id      = \"${aws_vpc.peer.id}\"\n+  peer_vpc_id = aws_vpc.base.id\n+  vpc_id      = aws_vpc.peer.id\n \n   auto_accept = true\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 13, in resource \"aws_vpc_peering_connection\" \"peer\":\n  13:   tags {\n\nBlocks of type \"tags\" are not expected here. Did you mean to define argument\n\"tags\"? If so, use the equals sign to assign it a value.\n"
+  },
+  "plan": null
+}

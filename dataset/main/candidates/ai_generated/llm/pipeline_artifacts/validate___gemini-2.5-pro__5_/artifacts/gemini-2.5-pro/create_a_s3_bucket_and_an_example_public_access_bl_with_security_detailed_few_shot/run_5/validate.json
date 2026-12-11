@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -101,7 +101,7 @@\n \n # IAM policy granting necessary permissions for replication\n resource \"aws_iam_policy\" \"replication\" {\n-  name   = \"s3-replication-policy-${random_pet.bucket_name.id}\"\n+  name = \"s3-replication-policy-${random_pet.bucket_name.id}\"\n   policy = jsonencode({\n     Version = \"2012-10-17\",\n     Statement = [\n@@ -277,7 +277,7 @@\n   bucket     = aws_s3_bucket.primary.id\n \n   rule {\n-    id = \"primary-replication-rule\"\n+    id     = \"primary-replication-rule\"\n     status = \"Enabled\"\n     delete_marker_replication {\n       status = \"Enabled\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.log_bucket,\n  on main.tf line 156, in resource \"aws_s3_bucket\" \"log_bucket\":\n 156:   acl    = \"log-delivery-write\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n\n(and 2 more similar warnings elsewhere)\n\nWarning: Invalid Attribute Combination\n\n  with aws_s3_bucket_lifecycle_configuration.log_bucket,\n  on main.tf line 184, in resource \"aws_s3_bucket_lifecycle_configuration\" \"log_bucket\":\n 184: resource \"aws_s3_bucket_lifecycle_configuration\" \"log_bucket\" {\n\nNo attribute specified when one (and only one) of\n[rule[0].filter,rule[0].prefix] is required\n\nThis will be an error in a future version of the provider\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

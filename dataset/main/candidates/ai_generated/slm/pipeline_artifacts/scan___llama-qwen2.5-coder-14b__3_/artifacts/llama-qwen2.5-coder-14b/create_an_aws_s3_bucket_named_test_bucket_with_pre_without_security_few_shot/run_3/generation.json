@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-qwen2.5-coder-14b",
+  "provider": "local",
+  "model_name": "qwen2.5-coder-14b-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_s3_bucket_named_test_bucket_with_pre_without_security_few_shot",
+  "scenario_name": "Create An Aws S3 Bucket Named Test Bucket With Pre — without security (few_shot)",
+  "run": 3,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 833,
+    "completion_tokens": 303
+  },
+  "api_latency_s": 88.7123,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

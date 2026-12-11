@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -3,29 +3,29 @@\n }\n \n resource \"aws_s3_bucket\" \"cloudgoat_data\" {\n-  bucket = \"cloudgoat-data-${var.bucket_suffix}\"\n-  acl = \"private\"\n+  bucket   = \"cloudgoat-data-${var.bucket_suffix}\"\n+  acl      = \"private\"\n   owner_id = \"ObjectWriter\"\n }\n \n resource \"aws_s3_bucket\" \"cloudgoat_web_data\" {\n   bucket = \"cloudgoat-web-data-${var.bucket_suffix}\"\n-  acl = \"private\"\n+  acl    = \"private\"\n }\n \n resource \"aws_s3_bucket_object\" \"order_data2\" {\n   bucket = aws_s3_bucket.cloudgoat_web_data.id\n-  key = \"order_data2.csv\"\n+  key    = \"order_data2.csv\"\n   source = \"./order_data2.csv\"\n-  etag = filemd5(\"./order_data2.csv\")\n+  etag   = filemd5(\"./order_data2.csv\")\n }\n \n resource \"aws_s3_bucket_public_access_block\" \"cloudgoat_web_data\" {\n   bucket = aws_s3_bucket.cloudgoat_web_data.id\n \n-  block_public_acls = true\n-  block_public_policy = true\n-  ignore_public_acls = true\n+  block_public_acls       = true\n+  block_public_policy     = true\n+  ignore_public_acls      = true\n   restrict_public_buckets = true\n }\n \n@@ -36,11 +36,11 @@\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Sid = \"Allow put objects\"\n-        Effect = \"Allow\"\n+        Sid       = \"Allow put objects\"\n+        Effect    = \"Allow\"\n         Principal = \"*\"\n-        Action = \"s3:PutObject\"\n-        Resource = \"${aws_s3_bucket.cloudgoat_web_data.arn}/*\"\n+        Action    = \"s3:PutObject\"\n+        Resource  = \"${aws_s3_bucket.cloudgoat_web_data.arn}/*\"\n       }\n     ]\n   })\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.cloudgoat_web_data,\n  on main.tf line 13, in resource \"aws_s3_bucket\" \"cloudgoat_web_data\":\n  13:   acl = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 8, in resource \"aws_s3_bucket\" \"cloudgoat_data\":\n   8:   owner_id = \"ObjectWriter\"\n\nAn argument named \"owner_id\" is not expected here.\n\nError: Error in function call\n\n  on main.tf line 20, in resource \"aws_s3_bucket_object\" \"order_data2\":\n  20:   etag = filemd5(\"./order_data2.csv\")\n    ├────────────────\n    │ while calling filemd5(path)\n\nCall to function \"filemd5\" failed: open order_data2.csv: no such file or\ndirectory.\n"
+  },
+  "plan": null
+}

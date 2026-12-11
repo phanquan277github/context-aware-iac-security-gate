@@ -1,0 +1,26 @@
+{
+  "model_id": "llama-wizardcoder-33b",
+  "provider": "local",
+  "model_name": "wizardcoder-33b-v1.1-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_s3_bucket_for_cloudgoat_data_storage_without_security_few_shot",
+  "scenario_name": "Create An Aws S3 Bucket For Cloudgoat Data Storage — without security (few_shot)",
+  "run": 3,
+  "terraform_file": "artifacts/llama-wizardcoder-33b/create_an_aws_s3_bucket_for_cloudgoat_data_storage_without_security_few_shot/run_3/main.tf",
+  "fmt_passed": false,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 20.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 1270,
+    "completion_tokens": 793
+  },
+  "api_latency_s": 383.5136
+}

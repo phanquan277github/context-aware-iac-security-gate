@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -47,8 +47,8 @@\n   }\n \n   public_access_block {\n-    ignore_public_acls = true\n-    block_public_acls   = true\n+    ignore_public_acls      = true\n+    block_public_acls       = true\n     restrict_public_buckets = true\n   }\n \n@@ -56,11 +56,11 @@\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Sid = \"AllowPutObject\"\n-        Effect = \"Allow\"\n+        Sid       = \"AllowPutObject\"\n+        Effect    = \"Allow\"\n         Principal = \"*\"\n-        Action = \"s3:PutObject\"\n-        Resource = \"arn:aws:s3:::${aws_s3_bucket.web_data_bucket.id}/*\"\n+        Action    = \"s3:PutObject\"\n+        Resource  = \"arn:aws:s3:::${aws_s3_bucket.web_data_bucket.id}/*\"\n       },\n     ]\n   })\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.cloudgoat_data_bucket,\n  on main.tf line 10, in resource \"aws_s3_bucket\" \"cloudgoat_data_bucket\":\n  10: resource \"aws_s3_bucket\" \"cloudgoat_data_bucket\" {\n\nversioning is deprecated. Use the aws_s3_bucket_versioning resource instead.\n\n(and 2 more similar warnings elsewhere)\n",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 49, in resource \"aws_s3_bucket\" \"web_data_bucket\":\n  49:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

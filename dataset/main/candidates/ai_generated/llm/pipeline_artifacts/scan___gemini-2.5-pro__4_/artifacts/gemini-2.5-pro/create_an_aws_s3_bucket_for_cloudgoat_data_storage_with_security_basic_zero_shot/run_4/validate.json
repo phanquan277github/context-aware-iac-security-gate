@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.cloudgoat_data,\n  on main.tf line 106, in resource \"aws_s3_bucket\" \"cloudgoat_data\":\n 106:   acl    = \"private\" # Set a private canned ACL.\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n",
+    "stderr": "\nError: Insufficient versioning_configuration blocks\n\n  on main.tf line 76, in resource \"aws_s3_bucket_versioning\" \"log_bucket\":\n  76: resource \"aws_s3_bucket_versioning\" \"log_bucket\" {\n\nAt least 1 \"versioning_configuration\" blocks are required.\n\nError: Unsupported block type\n\n  on main.tf line 78, in resource \"aws_s3_bucket_versioning\" \"log_bucket\":\n  78:   configuration {\n\nBlocks of type \"configuration\" are not expected here.\n\nError: Insufficient versioning_configuration blocks\n\n  on main.tf line 119, in resource \"aws_s3_bucket_versioning\" \"cloudgoat_data\":\n 119: resource \"aws_s3_bucket_versioning\" \"cloudgoat_data\" {\n\nAt least 1 \"versioning_configuration\" blocks are required.\n\nError: Unsupported block type\n\n  on main.tf line 121, in resource \"aws_s3_bucket_versioning\" \"cloudgoat_data\":\n 121:   configuration {\n\nBlocks of type \"configuration\" are not expected here.\n\nError: Insufficient versioning_configuration blocks\n\n  on main.tf line 165, in resource \"aws_s3_bucket_versioning\" \"web_data\":\n 165: resource \"aws_s3_bucket_versioning\" \"web_data\" {\n\nAt least 1 \"versioning_configuration\" blocks are required.\n\nError: Unsupported block type\n\n  on main.tf line 167, in resource \"aws_s3_bucket_versioning\" \"web_data\":\n 167:   configuration {\n\nBlocks of type \"configuration\" are not expected here.\n"
+  },
+  "plan": null
+}

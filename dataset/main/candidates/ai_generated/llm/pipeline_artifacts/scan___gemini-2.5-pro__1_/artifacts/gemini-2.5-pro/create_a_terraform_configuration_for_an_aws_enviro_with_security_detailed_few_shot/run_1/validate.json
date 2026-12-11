@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -187,7 +187,7 @@\n }\n \n resource \"aws_iam_policy\" \"replication\" {\n-  name   = \"tf-s3-replication-policy-${random_pet.suffix.id}\"\n+  name = \"tf-s3-replication-policy-${random_pet.suffix.id}\"\n   policy = jsonencode({\n     Version = \"2012-10-17\",\n     Statement = [\n@@ -228,11 +228,11 @@\n         Action = [\n           \"kms:Decrypt\"\n         ],\n-        Effect    = \"Allow\",\n-        Resource  = [aws_kms_key.replication.arn],\n+        Effect   = \"Allow\",\n+        Resource = [aws_kms_key.replication.arn],\n         Condition = {\n           StringLike = {\n-            \"kms:ViaService\"                 = \"s3.${aws_s3_bucket.replication.region}.amazonaws.com\",\n+            \"kms:ViaService\" = \"s3.${aws_s3_bucket.replication.region}.amazonaws.com\",\n             \"kms:EncryptionContext:aws:s3:arn\" = [\n               aws_s3_bucket.replication.arn,\n               \"${aws_s3_bucket.replication.arn}/*\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Invalid Attribute Combination\n\n  with aws_s3_bucket_lifecycle_configuration.logs,\n  on main.tf line 115, in resource \"aws_s3_bucket_lifecycle_configuration\" \"logs\":\n 115: resource \"aws_s3_bucket_lifecycle_configuration\" \"logs\" {\n\nNo attribute specified when one (and only one) of\n[rule[0].filter,rule[0].prefix] is required\n\nThis will be an error in a future version of the provider\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

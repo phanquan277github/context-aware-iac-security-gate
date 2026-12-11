@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 9, in resource \"aws_vpc\" \"example\":\n   9:   enable_ipv6          = true\n\nAn argument named \"enable_ipv6\" is not expected here.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,7 +1,7 @@\n-terraform  {\n+terraform {\n   required_version = \">= 1.5.0\"\n-  required_providers  {\n-    aws  {\n+  required_providers {\n+    aws {\n       source  = \"hashicorp/aws\"\n       version = \">= 5.0\"\n     }\n@@ -35,7 +35,7 @@\n     rule {\n       apply_server_side_encryption_by_default {\n         kms_master_key_id = var.kms_key_arn\n-        sse_algorithm      = \"aws:kms\"\n+        sse_algorithm     = \"aws:kms\"\n       }\n     }\n   }\n@@ -51,7 +51,7 @@\n   rule {\n     apply_server_side_encryption_by_default {\n       kms_master_key_id = var.kms_key_arn\n-      sse_algorithm      = \"aws:kms\"\n+      sse_algorithm     = \"aws:kms\"\n     }\n   }\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\nError: Unexpected \"aws\" block\n\n  on main.tf line 4, in terraform:\n   4:     aws  {\n\nBlocks are not allowed here.\n\n"
+  },
+  "plan": null
+}

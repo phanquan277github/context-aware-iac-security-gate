@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -9,9 +9,9 @@\n resource \"aws_subnet\" \"example\" {\n   count = 3\n \n-  cidr_block = \"10.0.${count.index}.0/24\"\n+  cidr_block        = \"10.0.${count.index}.0/24\"\n   availability_zone = data.aws_availability_zones.available.names[count.index]\n-  vpc_id = aws_vpc.example.id\n+  vpc_id            = aws_vpc.example.id\n }\n \n resource \"aws_internet_gateway\" \"example\" {\n@@ -30,6 +30,6 @@\n resource \"aws_route_table_association\" \"example\" {\n   count = 3\n \n-  subnet_id = aws_subnet.example[count.index].id\n+  subnet_id      = aws_subnet.example[count.index].id\n   route_table_id = aws_route_table.example.id\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 13, in resource \"aws_subnet\" \"example\":\n  13:   availability_zone = data.aws_availability_zones.available.names[count.index]\n\nA data resource \"aws_availability_zones\" \"available\" has not been declared in\nthe root module.\n"
+  },
+  "plan": null
+}

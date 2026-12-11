@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -28,13 +28,13 @@\n }\n \n resource \"aws_route_table_association\" \"example\" {\n-  subnet_id = aws_subnet.example.id\n+  subnet_id      = aws_subnet.example.id\n   route_table_id = aws_route_table.example.id\n }\n \n resource \"aws_subnet\" \"example\" {\n   cidr_block = \"10.0.1.0/24\"\n-  vpc_id = aws_vpc.example.id\n+  vpc_id     = aws_vpc.example.id\n \n   tags = {\n     Name = \"example\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 17, in resource \"aws_s3_bucket\" \"example\":\n  17:   block_public_acls       = true\n\nAn argument named \"block_public_acls\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 18, in resource \"aws_s3_bucket\" \"example\":\n  18:   block_public_policy     = true\n\nAn argument named \"block_public_policy\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 19, in resource \"aws_s3_bucket\" \"example\":\n  19:   ignore_public_acls      = true\n\nAn argument named \"ignore_public_acls\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 20, in resource \"aws_s3_bucket\" \"example\":\n  20:   restrict_public_buckets = true\n\nAn argument named \"restrict_public_buckets\" is not expected here.\n"
+  },
+  "plan": null
+}

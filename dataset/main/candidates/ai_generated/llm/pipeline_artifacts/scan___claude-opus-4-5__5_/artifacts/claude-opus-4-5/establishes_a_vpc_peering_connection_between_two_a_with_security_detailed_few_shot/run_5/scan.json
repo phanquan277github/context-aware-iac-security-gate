@@ -1,0 +1,17 @@
+{
+  "skipped": false,
+  "checkov": {
+    "passed": true,
+    "command": "checkov -d /builds/security-iac/security-first-evaluation-of-text-to-terraform/artifacts/claude-opus-4-5/establishes_a_vpc_peering_connection_between_two_a_with_security_detailed_few_shot/run_5 --config-file /builds/security-iac/security-first-evaluation-of-text-to-terraform/policies/.checkov.yml --quiet",
+    "exit_code": 0,
+    "stdout": "terraform scan results:\n\nPassed checks: 21, Failed checks: 0, Skipped checks: 0\n\n\n",
+    "stderr": ""
+  },
+  "trivy": {
+    "passed": true,
+    "command": "trivy config . --exit-code 1 --severity CRITICAL,HIGH,MEDIUM --format table",
+    "exit_code": 0,
+    "stdout": "\nReport Summary\n\n┌────────┬───────────┬───────────────────┐\n│ Target │   Type    │ Misconfigurations │\n├────────┼───────────┼───────────────────┤\n│ .      │ terraform │         0         │\n└────────┴───────────┴───────────────────┘\nLegend:\n- '-': Not scanned\n- '0': Clean (no security findings detected)\n\n",
+    "stderr": "2026-05-08T20:38:41Z\tINFO\t[misconfig] Misconfiguration scanning is enabled\n2026-05-08T20:38:41Z\tINFO\t[checks-client] Using existing checks from cache\tpath=\"/root/.cache/trivy/policy/content\"\n2026-05-08T20:38:42Z\tINFO\t[terraform scanner] Scanning root module\tfile_path=\".\"\n2026-05-08T20:38:42Z\tINFO\tDetected config files\tnum=1\n\n📣 \u001b[34mNotices:\u001b[0m\n  - Version 0.70.0 of Trivy is now available, current version is 0.69.3\n\nTo suppress version checks, run Trivy scans with the --skip-version-check flag\n\n"
+  }
+}

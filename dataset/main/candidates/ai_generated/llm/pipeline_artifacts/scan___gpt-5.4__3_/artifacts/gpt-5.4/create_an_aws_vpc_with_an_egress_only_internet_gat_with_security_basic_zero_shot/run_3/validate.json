@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -100,8 +100,8 @@\n \n   # IPv6 outbound-only internet access through the Egress-Only Internet Gateway.\n   route {\n-    ipv6_cidr_block             = \"::/0\"\n-    egress_only_gateway_id      = aws_egress_only_internet_gateway.this.id\n+    ipv6_cidr_block        = \"::/0\"\n+    egress_only_gateway_id = aws_egress_only_internet_gateway.this.id\n   }\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

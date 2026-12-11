@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -13,8 +13,8 @@\n   policy = jsonencode({\n     Version = \"2012-10-17\"\n     Statement = [{\n-      Action = [\"s3:GetObject\"]\n-      Effect = \"Allow\"\n+      Action   = [\"s3:GetObject\"]\n+      Effect   = \"Allow\"\n       Resource = [\"arn:aws:s3:::example-bucket/*\"]\n       Sid      = \"\"\n     }]\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

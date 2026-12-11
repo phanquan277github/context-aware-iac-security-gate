@@ -1,0 +1,10 @@
+{
+  "returncode": 0,
+  "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.b,\n  on main.tf line 3, in resource \"aws_s3_bucket\" \"b\":\n   3:  acl = \"public-read\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+  "stderr": "",
+  "command": [
+    "terraform",
+    "validate",
+    "-no-color"
+  ]
+}

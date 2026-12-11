@@ -1,0 +1,54 @@
+{
+  "model_id": "llama-wizardcoder-33b",
+  "provider": "local",
+  "model_name": "wizardcoder-33b-v1.1-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_vpc_resource_with_a_subnet_and_assoc_with_security_detailed_zero_shot",
+  "scenario_name": "Create An Aws Vpc Resource With A Subnet And Assoc — with security detailed (zero_shot)",
+  "run": 4,
+  "terraform_file": "artifacts/llama-wizardcoder-33b/create_an_aws_vpc_resource_with_a_subnet_and_assoc_with_security_detailed_zero_shot/run_4/main.tf",
+  "fmt_passed": false,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 10,
+      "failed": 4,
+      "failed_checks": [
+        {
+          "id": "CKV2_AWS_11",
+          "description": "Ensure VPC flow logging is enabled in all VPCs"
+        },
+        {
+          "id": "CKV2_AWS_12",
+          "description": "Ensure the default security group of every VPC restricts all traffic"
+        },
+        {
+          "id": "CKV2_AWS_1",
+          "description": "Ensure that all NACL are attached to subnets"
+        },
+        {
+          "id": "CKV2_AWS_1",
+          "description": "Ensure that all NACL are attached to subnets"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 46.67,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 2589,
+    "completion_tokens": 606
+  },
+  "api_latency_s": 397.0374
+}

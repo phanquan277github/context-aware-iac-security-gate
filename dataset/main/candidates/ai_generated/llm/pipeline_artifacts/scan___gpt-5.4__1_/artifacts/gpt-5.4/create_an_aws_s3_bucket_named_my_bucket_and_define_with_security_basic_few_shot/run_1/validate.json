@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -88,8 +88,8 @@\n     Id      = \"DenyAccessFromSpecificIP\"\n     Statement = [\n       {\n-        Sid    = \"DenyAllS3ActionsFromSpecificIP\"\n-        Effect = \"Deny\"\n+        Sid       = \"DenyAllS3ActionsFromSpecificIP\"\n+        Effect    = \"Deny\"\n         Principal = \"*\"\n         Action = [\n           \"s3:*\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

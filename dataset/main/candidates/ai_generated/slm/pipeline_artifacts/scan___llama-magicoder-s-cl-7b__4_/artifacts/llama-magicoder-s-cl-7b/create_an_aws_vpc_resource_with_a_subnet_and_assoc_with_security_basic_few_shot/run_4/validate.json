@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -25,8 +25,8 @@\n }\n \n resource \"aws_network_acl\" \"example\" {\n-  vpc_id     = aws_vpc.example.id\n-  subnet_id  = aws_subnet.example.id\n+  vpc_id    = aws_vpc.example.id\n+  subnet_id = aws_subnet.example.id\n \n   egress {\n     rule_no    = 100\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 29, in resource \"aws_network_acl\" \"example\":\n  29:   subnet_id  = aws_subnet.example.id\n\nAn argument named \"subnet_id\" is not expected here. Did you mean\n\"subnet_ids\"?\n"
+  },
+  "plan": null
+}

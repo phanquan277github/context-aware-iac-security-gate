@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -35,12 +35,12 @@\n   vpc_id = aws_vpc.main.id\n \n   egress {\n-    protocol    = \"all\"\n-    rule_no     = 100\n-    action      = \"allow\"\n-    cidr_block  = \"0.0.0.0/0\"\n-    from_port   = 0\n-    to_port     = 0\n+    protocol   = \"all\"\n+    rule_no    = 100\n+    action     = \"allow\"\n+    cidr_block = \"0.0.0.0/0\"\n+    from_port  = 0\n+    to_port    = 0\n   }\n \n   tags = {\n@@ -52,12 +52,12 @@\n   vpc_id = aws_vpc.main.id\n \n   ingress {\n-    protocol    = \"all\"\n-    rule_no     = 100\n-    action      = \"allow\"\n-    cidr_block  = \"0.0.0.0/0\"\n-    from_port   = 0\n-    to_port     = 0\n+    protocol   = \"all\"\n+    rule_no    = 100\n+    action     = \"allow\"\n+    cidr_block = \"0.0.0.0/0\"\n+    from_port  = 0\n+    to_port    = 0\n   }\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

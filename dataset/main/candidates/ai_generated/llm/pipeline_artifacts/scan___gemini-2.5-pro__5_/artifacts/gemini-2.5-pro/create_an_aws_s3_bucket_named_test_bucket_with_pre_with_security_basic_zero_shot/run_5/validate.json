@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -78,9 +78,9 @@\n resource \"aws_s3_bucket_public_access_block\" \"log_bucket_pab\" {\n   bucket = aws_s3_bucket.log_bucket.id\n \n-  block_public_acls       = true\n-  block_public_policy     = true\n-  ignore_public_acls      = true\n+  block_public_acls        = true\n+  block_public_policy      = true\n+  ignore_public_acls       = true\n   restrict_public_policies = true\n }\n \n@@ -153,9 +153,9 @@\n resource \"aws_s3_bucket_public_access_block\" \"primary_bucket_pab\" {\n   bucket = aws_s3_bucket.primary_bucket.id\n \n-  block_public_acls       = true\n-  block_public_policy     = true\n-  ignore_public_acls      = true\n+  block_public_acls        = true\n+  block_public_policy      = true\n+  ignore_public_acls       = true\n   restrict_public_policies = true\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 84, in resource \"aws_s3_bucket_public_access_block\" \"log_bucket_pab\":\n  84:   restrict_public_policies = true\n\nAn argument named \"restrict_public_policies\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 159, in resource \"aws_s3_bucket_public_access_block\" \"primary_bucket_pab\":\n 159:   restrict_public_policies = true\n\nAn argument named \"restrict_public_policies\" is not expected here.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -37,7 +37,7 @@\n   }\n ]\n TASK_DEFINITION\n-  network_mode = \"bridge\"\n+  network_mode          = \"bridge\"\n }\n \n resource \"aws_ecs_service\" \"example\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 60, in resource \"aws_alb\" \"example\":\n  60:   subnets         = [aws_subnet.public.id]\n\nA managed resource \"aws_subnet\" \"public\" has not been declared in the root\nmodule.\n\nError: Reference to undeclared resource\n\n  on main.tf line 67, in resource \"aws_alb_target_group\" \"example\":\n  67:   vpc_id   = aws_vpc.example.id\n\nA managed resource \"aws_vpc\" \"example\" has not been declared in the root\nmodule.\n"
+  },
+  "plan": null
+}

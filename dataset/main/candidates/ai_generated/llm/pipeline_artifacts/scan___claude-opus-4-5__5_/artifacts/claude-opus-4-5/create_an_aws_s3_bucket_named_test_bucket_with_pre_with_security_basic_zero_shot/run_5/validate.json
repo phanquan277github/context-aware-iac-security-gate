@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -80,9 +80,9 @@\n   }\n \n   tags = {\n-    Name        = \"test-bucket\"\n-    Purpose     = \"Secure storage\"\n-    Encryption  = \"AES256-KMS\"\n+    Name         = \"test-bucket\"\n+    Purpose      = \"Secure storage\"\n+    Encryption   = \"AES256-KMS\"\n     PublicAccess = \"blocked\"\n   }\n }\n@@ -208,10 +208,10 @@\n         }\n       },\n       {\n-        Sid    = \"DenyInsecureTransport\"\n-        Effect = \"Deny\"\n+        Sid       = \"DenyInsecureTransport\"\n+        Effect    = \"Deny\"\n         Principal = \"*\"\n-        Action = \"s3:*\"\n+        Action    = \"s3:*\"\n         Resource = [\n           aws_s3_bucket.access_logs_bucket.arn,\n           \"${aws_s3_bucket.access_logs_bucket.arn}/*\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -27,19 +27,19 @@\n   peer_vpc_id = aws_vpc.base.id\n \n   tags = {\n-    Name       = \"pike\"\n-    pike       = \"permissions\"\n+    Name = \"pike\"\n+    pike = \"permissions\"\n   }\n }\n \n resource \"aws_route\" \"peer_route\" {\n-  vpc_id            = aws_vpc.base.id\n-  destination_cidr_block = aws_vpc.peer.cidr_block\n+  vpc_id                    = aws_vpc.base.id\n+  destination_cidr_block    = aws_vpc.peer.cidr_block\n   vpc_peering_connection_id = aws_vpc_peering_connection.pike.id\n }\n \n resource \"aws_route\" \"base_route\" {\n-  vpc_id            = aws_vpc.peer.id\n-  destination_cidr_block = aws_vpc.base.cidr_block\n+  vpc_id                    = aws_vpc.peer.id\n+  destination_cidr_block    = aws_vpc.base.cidr_block\n   vpc_peering_connection_id = aws_vpc_peering_connection.pike.id\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 35, in resource \"aws_route\" \"peer_route\":\n  35: resource \"aws_route\" \"peer_route\" {\n\nThe argument \"route_table_id\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 36, in resource \"aws_route\" \"peer_route\":\n  36:   vpc_id            = aws_vpc.base.id\n\nAn argument named \"vpc_id\" is not expected here.\n\nError: Missing required argument\n\n  on main.tf line 41, in resource \"aws_route\" \"base_route\":\n  41: resource \"aws_route\" \"base_route\" {\n\nThe argument \"route_table_id\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 42, in resource \"aws_route\" \"base_route\":\n  42:   vpc_id            = aws_vpc.peer.id\n\nAn argument named \"vpc_id\" is not expected here.\n"
+  },
+  "plan": null
+}

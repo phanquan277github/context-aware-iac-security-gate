@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -96,13 +96,13 @@\n \n data \"aws_iam_policy_document\" \"primary_enforce_tls\" {\n   statement {\n-    sid       = \"EnforceTLSRequests\"\n-    effect    = \"Deny\"\n+    sid    = \"EnforceTLSRequests\"\n+    effect = \"Deny\"\n     principals {\n       type        = \"*\"\n       identifiers = [\"*\"]\n     }\n-    actions   = [\"s3:*\"]\n+    actions = [\"s3:*\"]\n     resources = [\n       aws_s3_bucket.primary.arn,\n       \"${aws_s3_bucket.primary.arn}/*\",\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

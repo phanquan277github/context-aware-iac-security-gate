@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -46,11 +46,11 @@\n \n   # Trust policy allowing the VPC Flow Logs service to assume this role\n   assume_role_policy = jsonencode({\n-    Version   = \"2012-10-17\"\n+    Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Action    = \"sts:AssumeRole\"\n-        Effect    = \"Allow\"\n+        Action = \"sts:AssumeRole\"\n+        Effect = \"Allow\"\n         Principal = {\n           Service = \"vpc-flow-logs.amazonaws.com\"\n         }\n@@ -72,7 +72,7 @@\n \n   # Least-privilege policy for writing flow logs\n   policy = jsonencode({\n-    Version   = \"2012-10-17\"\n+    Version = \"2012-10-17\"\n     Statement = [\n       {\n         Action = [\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

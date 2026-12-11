@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,5 +1,5 @@\n provider \"aws\" {\n-  region = \"your_region\"\n+  region     = \"your_region\"\n   access_key = \"your_access_key\"\n   secret_key = \"your_secret_key\"\n }\n@@ -12,17 +12,17 @@\n }\n \n resource \"aws_security_group\" \"sg\" {\n-  vpc_id = \"${aws_vpc.vpc.id}\"\n+  vpc_id = aws_vpc.vpc.id\n   ingress {\n-    from_port = 80\n-    to_port = 80\n-    protocol = \"tcp\"\n+    from_port   = 80\n+    to_port     = 80\n+    protocol    = \"tcp\"\n     cidr_blocks = [\"10.3.0.0/18\"]\n   }\n   egress {\n-    from_port = 443\n-    to_port = 443\n-    protocol = \"tcp\"\n+    from_port   = 443\n+    to_port     = 443\n+    protocol    = \"tcp\"\n     cidr_blocks = [\"10.3.0.0/18\"]\n   }\n   tags {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 9, in resource \"aws_vpc\" \"vpc\":\n   9:   tags {\n\nBlocks of type \"tags\" are not expected here. Did you mean to define argument\n\"tags\"? If so, use the equals sign to assign it a value.\n"
+  },
+  "plan": null
+}

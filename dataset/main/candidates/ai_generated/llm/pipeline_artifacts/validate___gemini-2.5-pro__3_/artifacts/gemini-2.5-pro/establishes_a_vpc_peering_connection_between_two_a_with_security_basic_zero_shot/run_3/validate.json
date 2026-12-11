@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -105,7 +105,7 @@\n   name = \"vpc-flow-logs-role\"\n \n   assume_role_policy = jsonencode({\n-    Version   = \"2012-10-17\"\n+    Version = \"2012-10-17\"\n     Statement = [\n       {\n         Action = \"sts:AssumeRole\"\n@@ -131,7 +131,7 @@\n   # Comment: This least-privilege IAM policy allows the service to write logs\n   # to CloudWatch, but nothing more.\n   policy = jsonencode({\n-    Version   = \"2012-10-17\"\n+    Version = \"2012-10-17\"\n     Statement = [\n       {\n         Action = [\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

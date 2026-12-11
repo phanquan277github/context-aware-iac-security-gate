@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 27, in resource \"aws_s3_bucket\" \"test_bucket\":\n  27:   object_lock_enabled_for_bucket = true\n\nAn argument named \"object_lock_enabled_for_bucket\" is not expected here.\n"
+  },
+  "plan": null
+}

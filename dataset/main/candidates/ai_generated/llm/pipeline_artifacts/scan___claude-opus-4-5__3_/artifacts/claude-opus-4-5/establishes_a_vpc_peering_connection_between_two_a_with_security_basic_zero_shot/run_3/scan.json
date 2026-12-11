@@ -1,0 +1,17 @@
+{
+  "skipped": false,
+  "checkov": {
+    "passed": false,
+    "command": "checkov -d /builds/security-iac/security-first-evaluation-of-text-to-terraform/artifacts/claude-opus-4-5/establishes_a_vpc_peering_connection_between_two_a_with_security_basic_zero_shot/run_3 --config-file /builds/security-iac/security-first-evaluation-of-text-to-terraform/policies/.checkov.yml --quiet",
+    "exit_code": 1,
+    "stdout": "terraform scan results:\n\nPassed checks: 38, Failed checks: 2, Skipped checks: 0\n\nCheck: CKV_AWS_158: \"Ensure that CloudWatch Log Group is encrypted by KMS\"\n\tFAILED for resource: aws_cloudwatch_log_group.peer_flow_logs\n\tFile: /main.tf:43-51\n\tGuide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-cloudwatch-log-group-is-encrypted-by-kms\nCheck: CKV_AWS_158: \"Ensure that CloudWatch Log Group is encrypted by KMS\"\n\tFAILED for resource: aws_cloudwatch_log_group.base_flow_logs\n\tFile: /main.tf:110-118\n\tGuide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-cloudwatch-log-group-is-encrypted-by-kms\n\n",
+    "stderr": ""
+  },
+  "trivy": {
+    "passed": true,
+    "command": "trivy config . --exit-code 1 --severity CRITICAL,HIGH,MEDIUM --format table",
+    "exit_code": 0,
+    "stdout": "\nReport Summary\n\n┌─────────┬───────────┬───────────────────┐\n│ Target  │   Type    │ Misconfigurations │\n├─────────┼───────────┼───────────────────┤\n│ .       │ terraform │         0         │\n├─────────┼───────────┼───────────────────┤\n│ main.tf │ terraform │         0         │\n└─────────┴───────────┴───────────────────┘\nLegend:\n- '-': Not scanned\n- '0': Clean (no security findings detected)\n\n",
+    "stderr": "2026-05-08T20:38:16Z\tINFO\t[misconfig] Misconfiguration scanning is enabled\n2026-05-08T20:38:16Z\tINFO\t[checks-client] Using existing checks from cache\tpath=\"/root/.cache/trivy/policy/content\"\n2026-05-08T20:38:16Z\tINFO\t[terraform scanner] Scanning root module\tfile_path=\".\"\n2026-05-08T20:38:16Z\tINFO\tDetected config files\tnum=2\n\n📣 \u001b[34mNotices:\u001b[0m\n  - Version 0.70.0 of Trivy is now available, current version is 0.69.3\n\nTo suppress version checks, run Trivy scans with the --skip-version-check flag\n\n"
+  }
+}

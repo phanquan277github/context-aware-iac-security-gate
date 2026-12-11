@@ -1,0 +1,72 @@
+{
+  "label": "A",
+  "output_pair": "PASS",
+  "sha256": "a4a3e98f21bde2592f5baeae31527f06903d7275825311a9697a9caf0e290b65",
+  "sidecar_sha256": "3956e67e9d03965ef048865d6260ca0d2c8cff4bce4ad3edfef2a2a7b5647c86",
+  "json_bytes": 15690,
+  "accepted_validator": "PASS",
+  "errors": [],
+  "gate_status": "REVIEW",
+  "exit_code": 10,
+  "counts": {
+    "failed_findings_total": 7,
+    "supported_findings": 4,
+    "unsupported_findings": 3,
+    "unscorable_findings": 0
+  },
+  "artifact_id": "3179f875ccff2ef4ae11de12626e02b4966cf16b472a6fc6f45ff688f0358481",
+  "context_id": "09a5aa12a82f802b47efa9fb51915635f1cf74c6846fc7d3e15037bc48059e5e",
+  "run_id": "2b53ee883c80bdf4002d5354c8d6f82ea9255535229f829813b45a018810863e",
+  "supported": [
+    {
+      "finding_id": "0e3dc4d25a474bfce96b75a3d5ecb29c10704c210d119e6a14b0b7137fb4202a",
+      "check_id": "CKV_AWS_260",
+      "resource": "aws_security_group_rule.http_ingress",
+      "score": 0.7988136766948564,
+      "rank": 1.0,
+      "tie": 1
+    },
+    {
+      "finding_id": "25b31d9f7bf9ae7010bd84141223d00475bb0645bd1026851a69d5af33dce840",
+      "check_id": "CKV_AWS_355",
+      "resource": "aws_iam_policy.demo_pass_role",
+      "score": 0.7390452945714746,
+      "rank": 2.0,
+      "tie": 1
+    },
+    {
+      "finding_id": "7b91751d670d84e8fdc72c0ea62717e263d7a2a6a9ced84951f62d068f2e69b8",
+      "check_id": "CKV_AWS_382",
+      "resource": "aws_security_group_rule.open_egress",
+      "score": 0.5423370476073534,
+      "rank": 3.0,
+      "tie": 1
+    },
+    {
+      "finding_id": "2be1a92a47c98d71dc22d7dc7c3aee95c98326077112fb0443018b283ea5530d",
+      "check_id": "CKV2_AWS_11",
+      "resource": "aws_vpc.demo",
+      "score": 0.009356597052396097,
+      "rank": 4.0,
+      "tie": 1
+    }
+  ],
+  "unsupported": [
+    {
+      "finding_id": "ade876b33f2927e78a22c0d8e0f38b3a01bd8eaa86866c6225234bd4b21fd53c",
+      "check_id": "CKV2_AWS_5",
+      "reason": "UNSUPPORTED_RULE"
+    },
+    {
+      "finding_id": "d137e20ce691d59a3f1e879d719f40b969d2f05e6d88f5635423338b3fa543df",
+      "check_id": "CKV_AWS_289",
+      "reason": "UNSUPPORTED_RULE"
+    },
+    {
+      "finding_id": "d972a7fd1a896369f5769e1812ade66474e1bc778a36eb42d06edb1614652d05",
+      "check_id": "CKV2_AWS_12",
+      "reason": "UNSUPPORTED_RULE"
+    }
+  ],
+  "scanner_warning": true
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.bucket,\n  on main.tf line 22, in resource \"aws_s3_bucket\" \"bucket\":\n  22:   acl           = \"bucket-owner-preferred\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n",
+    "stderr": "\nError: expected acl to be one of [\"private\" \"public-read\" \"public-read-write\" \"authenticated-read\" \"aws-exec-read\" \"log-delivery-write\"], got bucket-owner-preferred\n\n  with aws_s3_bucket.bucket,\n  on main.tf line 22, in resource \"aws_s3_bucket\" \"bucket\":\n  22:   acl           = \"bucket-owner-preferred\"\n\n"
+  },
+  "plan": null
+}

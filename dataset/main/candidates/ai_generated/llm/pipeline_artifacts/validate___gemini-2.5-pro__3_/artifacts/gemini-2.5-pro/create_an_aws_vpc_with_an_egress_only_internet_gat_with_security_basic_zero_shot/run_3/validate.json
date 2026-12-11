@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -193,12 +193,12 @@\n   }\n \n   egress {\n-    protocol         = \"-1\"\n-    rule_no          = 110\n-    action           = \"allow\"\n-    ipv6_cidr_block  = \"::/0\"\n-    from_port        = 0\n-    to_port          = 0\n+    protocol        = \"-1\"\n+    rule_no         = 110\n+    action          = \"allow\"\n+    ipv6_cidr_block = \"::/0\"\n+    from_port       = 0\n+    to_port         = 0\n   }\n \n   # Allow inbound traffic from ephemeral ports (return traffic for outbound requests).\n@@ -212,12 +212,12 @@\n   }\n \n   ingress {\n-    protocol         = \"tcp\"\n-    rule_no          = 110\n-    action           = \"allow\"\n-    ipv6_cidr_block  = \"::/0\"\n-    from_port        = 1024\n-    to_port          = 65535\n+    protocol        = \"tcp\"\n+    rule_no         = 110\n+    action          = \"allow\"\n+    ipv6_cidr_block = \"::/0\"\n+    from_port       = 1024\n+    to_port         = 65535\n   }\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 233, in resource \"aws_flow_log\" \"main\":\n 233:   log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 241, in resource \"aws_flow_log\" \"main\":\n 241:     transit_encryption_enabled = true\n\nAn argument named \"transit_encryption_enabled\" is not expected here.\n"
+  },
+  "plan": null
+}

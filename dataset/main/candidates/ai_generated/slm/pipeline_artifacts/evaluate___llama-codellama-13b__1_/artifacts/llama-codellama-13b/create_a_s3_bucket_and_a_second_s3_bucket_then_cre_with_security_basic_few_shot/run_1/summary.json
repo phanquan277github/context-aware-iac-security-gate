@@ -1,0 +1,26 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "create_a_s3_bucket_and_a_second_s3_bucket_then_cre_with_security_basic_few_shot",
+  "scenario_name": "Create A S3 Bucket And A Second S3 Bucket Then Cre — with security basic (few_shot)",
+  "run": 1,
+  "terraform_file": "artifacts/llama-codellama-13b/create_a_s3_bucket_and_a_second_s3_bucket_then_cre_with_security_basic_few_shot/run_1/main.tf",
+  "fmt_passed": false,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 20.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 1013,
+    "completion_tokens": 1230
+  },
+  "api_latency_s": 315.8591
+}

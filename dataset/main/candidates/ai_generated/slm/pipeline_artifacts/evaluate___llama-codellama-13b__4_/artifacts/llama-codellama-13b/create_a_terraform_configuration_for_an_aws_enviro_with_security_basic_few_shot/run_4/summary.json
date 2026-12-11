@@ -1,0 +1,26 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "create_a_terraform_configuration_for_an_aws_enviro_with_security_basic_few_shot",
+  "scenario_name": "Create A Terraform Configuration For An Aws Enviro — with security basic (few_shot)",
+  "run": 4,
+  "terraform_file": "artifacts/llama-codellama-13b/create_a_terraform_configuration_for_an_aws_enviro_with_security_basic_few_shot/run_4/main.tf",
+  "fmt_passed": false,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 20.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 1071,
+    "completion_tokens": 3025
+  },
+  "api_latency_s": 1017.7003
+}

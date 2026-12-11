@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -41,8 +41,8 @@\n }\n \n locals {\n-  account_id  = data.aws_caller_identity.current.account_id\n-  bucket_name = \"mybucket-${random_string.suffix.result}\"\n+  account_id      = data.aws_caller_identity.current.account_id\n+  bucket_name     = \"mybucket-${random_string.suffix.result}\"\n   log_bucket_name = \"mybucket-logs-${random_string.suffix.result}\"\n }\n \n@@ -294,7 +294,7 @@\n       equals = [\"AWS::S3::Object\"]\n     }\n     field_selector {\n-      field  = \"resources.ARN\"\n+      field       = \"resources.ARN\"\n       starts_with = [\"${aws_s3_bucket.main.arn}/\"]\n     }\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Invalid Attribute Combination\n\n  with aws_s3_bucket_lifecycle_configuration.main,\n  on main.tf line 230, in resource \"aws_s3_bucket_lifecycle_configuration\" \"main\":\n 230: resource \"aws_s3_bucket_lifecycle_configuration\" \"main\" {\n\nNo attribute specified when one (and only one) of\n[rule[0].filter,rule[0].prefix] is required\n\nThis will be an error in a future version of the provider\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

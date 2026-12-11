@@ -1,0 +1,91 @@
+{
+  "schema_version": "phase8-security-gate-v1",
+  "run_id": null,
+  "artifact_id": "3fc9fc85c00e46eb183d0de107571e6b9ca8c6c884687e83c7d6469299240040",
+  "context_id": "09a5aa12a82f802b47efa9fb51915635f1cf74c6846fc7d3e15037bc48059e5e",
+  "created_at_utc": "2026-11-14T06:38:11.156539+00:00",
+  "input": {
+    "terraform_root": "/home/phanquan277/projects/context-aware-iac-security-gate/tests/phase8_extended/fixtures/invalid/validation",
+    "terraform_files": [
+      "main.tf",
+      "versions.tf"
+    ],
+    "artifact_sha256": "3fc9fc85c00e46eb183d0de107571e6b9ca8c6c884687e83c7d6469299240040"
+  },
+  "business_context": {
+    "environment": "dev",
+    "asset_criticality": "low",
+    "data_sensitivity": "low",
+    "context_profile_id": null
+  },
+  "tool_versions": {
+    "python": "3.12.3",
+    "terraform": "1.16.2",
+    "checkov": "3.3.17"
+  },
+  "model_provenance": {
+    "deployment_model_id": "rf_severity_context_deployment_v1",
+    "deployment_model_sha256": "5ed8eb2bb44af178a748c1d6902917f5459a4361ba8171a5181960a06c6eb4c1",
+    "deployment_model_metadata_sha256": "14b0cc27474ace77426e25aaa73daa83302a31558503a39246689e7f7219b70c",
+    "scientific_model_identity": "rf_severity_context_v1",
+    "scientific_evaluation_source": "D-030 OOF Random Forest result",
+    "deployment_model_scientifically_evaluated": false,
+    "trust_status": "not_verified"
+  },
+  "execution_status": {
+    "terraform_init": {
+      "status": "success",
+      "returncode": 0,
+      "stdout": "Initializing provider plugins...\n- Finding hashicorp/aws versions matching \"5.100.0\"...\n- Installing hashicorp/aws v5.100.0...\n- Installed hashicorp/aws v5.100.0 (unauthenticated)\n\nTerraform has created a lock file .terraform.lock.hcl to record the provider\nselections it made above. Include this file in your version control repository\nso that Terraform can guarantee to make the same selections by default when\nyou run \"terraform init\" in the future.\n\n\nWarning: Incomplete lock file information for providers\n\nDue to your customized provider installation methods, Terraform was forced to\ncalculate lock file checksums locally for the following providers:\n  - hashicorp/aws\n\nThe current .terraform.lock.hcl file only includes checksums for linux_amd64,\nso Terraform running on another platform will fail to install these\nproviders.\n\nTo calculate additional checksums for another platform, run:\n  terraform providers lock -platform=linux_amd64\n(where linux_amd64 is the platform to generate)\nTerraform has been successfully initialized!\n",
+      "stderr": "",
+      "command": [
+        "terraform",
+        "init",
+        "-backend=false",
+        "-input=false",
+        "-no-color"
+      ]
+    },
+    "terraform_validate": {
+      "status": "error",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "\nError: Unsupported argument\n\n  on main.tf line 3, in resource \"aws_vpc\" \"v\":\n   3:  unsupported_fixture_attribute = true\n\nAn argument named \"unsupported_fixture_attribute\" is not expected here.\n",
+      "command": [
+        "terraform",
+        "validate",
+        "-no-color"
+      ]
+    },
+    "checkov_scan": "not_run",
+    "feature_extraction": "not_run",
+    "model_scoring": "not_run"
+  },
+  "gate_status": "ERROR",
+  "exit_code": 20,
+  "counts": {
+    "failed_findings_total": 0,
+    "supported_findings": 0,
+    "unsupported_findings": 0,
+    "unscorable_findings": 0
+  },
+  "ranked_supported_findings": [],
+  "unsupported_findings": [],
+  "warnings": [],
+  "errors": [
+    {
+      "code": "TERRAFORM_VALIDATE_ERROR",
+      "message": "terraform_validate failed",
+      "tool_result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "\nError: Unsupported argument\n\n  on main.tf line 3, in resource \"aws_vpc\" \"v\":\n   3:  unsupported_fixture_attribute = true\n\nAn argument named \"unsupported_fixture_attribute\" is not expected here.\n",
+        "command": [
+          "terraform",
+          "validate",
+          "-no-color"
+        ]
+      }
+    }
+  ]
+}

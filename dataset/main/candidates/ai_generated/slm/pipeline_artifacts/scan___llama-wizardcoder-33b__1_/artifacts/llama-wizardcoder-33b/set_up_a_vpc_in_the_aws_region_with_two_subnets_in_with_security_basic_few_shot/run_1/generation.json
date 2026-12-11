@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-wizardcoder-33b",
+  "provider": "local",
+  "model_name": "wizardcoder-33b-v1.1-q4_k_m.gguf",
+  "scenario_id": "set_up_a_vpc_in_the_aws_region_with_two_subnets_in_with_security_basic_few_shot",
+  "scenario_name": "Set Up A Vpc In The Aws Region With Two Subnets In — with security basic (few_shot)",
+  "run": 1,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1118,
+    "completion_tokens": 950
+  },
+  "api_latency_s": 407.6101,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

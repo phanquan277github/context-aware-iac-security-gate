@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-magicoder-s-cl-7b",
+  "provider": "local",
+  "model_name": "magicoder-s-cl-7b",
+  "scenario_id": "set_up_a_vpc_in_the_aws_region_with_two_subnets_in_without_security_zero_shot",
+  "scenario_name": "Set Up A Vpc In The Aws Region With Two Subnets In — without security (zero_shot)",
+  "run": 1,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 533,
+    "completion_tokens": 1163
+  },
+  "api_latency_s": 248.7035,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -81,7 +81,7 @@\n   bucket = aws_s3_bucket.logs.id\n   rule {\n     apply_server_side_encryption_by_default {\n-      sse_algorithm     = \"aws:kms\" # CKV_AWS_19: Encryption enabled\n+      sse_algorithm     = \"aws:kms\"              # CKV_AWS_19: Encryption enabled\n       kms_master_key_id = aws_kms_key.s3_cmk.arn # CKV_AWS_145, AVD-AWS-0087: Using CMK\n     }\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

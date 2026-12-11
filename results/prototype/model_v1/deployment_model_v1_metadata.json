@@ -1,0 +1,253 @@
+{
+  "category_domains": {
+    "asset_criticality": [
+      "low",
+      "high"
+    ],
+    "data_sensitivity": [
+      "low",
+      "high"
+    ],
+    "encryption_missing": [
+      "yes",
+      "no",
+      "unknown",
+      "not_applicable"
+    ],
+    "environment": [
+      "dev",
+      "prod"
+    ],
+    "internet_exposure": [
+      "yes",
+      "no",
+      "unknown",
+      "not_applicable"
+    ],
+    "logging_missing": [
+      "yes",
+      "no",
+      "unknown",
+      "not_applicable"
+    ],
+    "privilege_impact": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "unknown",
+      "not_applicable"
+    ],
+    "public_access": [
+      "yes",
+      "no",
+      "unknown",
+      "not_applicable"
+    ],
+    "reachability": [
+      "internal",
+      "internet",
+      "unknown",
+      "not_applicable"
+    ],
+    "resource_role": [
+      "identity",
+      "primary_data",
+      "logging",
+      "network",
+      "compute",
+      "other"
+    ],
+    "wildcard_action": [
+      "yes",
+      "no",
+      "unknown",
+      "not_applicable"
+    ],
+    "wildcard_resource": [
+      "yes",
+      "no",
+      "unknown",
+      "not_applicable"
+    ]
+  },
+  "deployment_model_id": "rf_severity_context_deployment_v1",
+  "deployment_model_scientifically_evaluated": false,
+  "feature_schema": {
+    "applicability_path": "dataset/main/context/rule_context_applicability.csv",
+    "applicability_sha256": "f04c781262e42407fc9b265a47fa463857f245774dbccd867fd8e3e380595b8a",
+    "feature_spec_path": "docs/feature_spec_v1.md",
+    "feature_spec_sha256": "64df0d36e329289c3c3753e3f0f7bba0ea835e21791c67b76874611fb74e4b3e",
+    "path": "dataset/main/context/context_schema.yaml",
+    "sha256": "49ab0378bc817df0a91c9f33349eaa3c7840dee3d7dfdb3d94364dfb4068989e",
+    "version": "v1.0"
+  },
+  "model_path": "results/prototype/model_v1/deployment_model_v1.joblib",
+  "model_sha256": "5ed8eb2bb44af178a748c1d6902917f5459a4361ba8171a5181960a06c6eb4c1",
+  "policy": {
+    "path": "results/main_benchmark/phase8_prototype_policy_v1.json",
+    "policy_id": "phase8-prototype-policy-v1",
+    "sha256": "735bff1ed574c93f9fe320ac27dd07aadbd06988c2c281346efab0b6262cdec5"
+  },
+  "policy_id": "phase8-prototype-policy-v1",
+  "policy_sha256": "735bff1ed574c93f9fe320ac27dd07aadbd06988c2c281346efab0b6262cdec5",
+  "predictors": [
+    "environment",
+    "asset_criticality",
+    "data_sensitivity",
+    "internet_exposure",
+    "reachability",
+    "privilege_impact",
+    "resource_role",
+    "public_access",
+    "wildcard_action",
+    "wildcard_resource",
+    "encryption_missing",
+    "logging_missing",
+    "severity_numeric"
+  ],
+  "preprocessing": {
+    "categorical_encoder": {
+      "categories": {
+        "asset_criticality": [
+          "low",
+          "high"
+        ],
+        "data_sensitivity": [
+          "low",
+          "high"
+        ],
+        "encryption_missing": [
+          "yes",
+          "no",
+          "unknown",
+          "not_applicable"
+        ],
+        "environment": [
+          "dev",
+          "prod"
+        ],
+        "internet_exposure": [
+          "yes",
+          "no",
+          "unknown",
+          "not_applicable"
+        ],
+        "logging_missing": [
+          "yes",
+          "no",
+          "unknown",
+          "not_applicable"
+        ],
+        "privilege_impact": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "unknown",
+          "not_applicable"
+        ],
+        "public_access": [
+          "yes",
+          "no",
+          "unknown",
+          "not_applicable"
+        ],
+        "reachability": [
+          "internal",
+          "internet",
+          "unknown",
+          "not_applicable"
+        ],
+        "resource_role": [
+          "identity",
+          "primary_data",
+          "logging",
+          "network",
+          "compute",
+          "other"
+        ],
+        "wildcard_action": [
+          "yes",
+          "no",
+          "unknown",
+          "not_applicable"
+        ],
+        "wildcard_resource": [
+          "yes",
+          "no",
+          "unknown",
+          "not_applicable"
+        ]
+      },
+      "drop": null,
+      "dtype": "float",
+      "handle_unknown": "error",
+      "sparse_output": false,
+      "type": "OneHotEncoder"
+    },
+    "categorical_predictors": [
+      "environment",
+      "asset_criticality",
+      "data_sensitivity",
+      "internet_exposure",
+      "reachability",
+      "privilege_impact",
+      "resource_role",
+      "public_access",
+      "wildcard_action",
+      "wildcard_resource",
+      "encryption_missing",
+      "logging_missing"
+    ],
+    "fit_scope": "full frozen 300-row deployment-training population",
+    "numeric_predictors": [
+      "severity_numeric"
+    ],
+    "remainder": "drop",
+    "severity_handling": "passthrough",
+    "type": "ColumnTransformer"
+  },
+  "purpose": "operational_prototype",
+  "random_forest_parameters": {
+    "bootstrap": true,
+    "criterion": "squared_error",
+    "max_depth": 6,
+    "max_features": 1.0,
+    "min_samples_leaf": 5,
+    "min_samples_split": 10,
+    "n_estimators": 300,
+    "n_jobs": 1,
+    "random_state": 20261006
+  },
+  "random_seed": 20261006,
+  "runtime_versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "python": "3.12.3",
+    "scikit_learn": "1.9.1"
+  },
+  "scientific_evaluation_source": "D-030 OOF Random Forest result",
+  "scientific_model_identity": "rf_severity_context_v1",
+  "scientific_performance_authority": "Accepted D-030 OOF artifacts, not the full-data fit",
+  "severity_mapping": {
+    "path": "results/main_benchmark/severity_mapping_v1.csv",
+    "sha256": "6d765ab79b58c11ea1d65eef85f3429d74fef5f7a2ebcec3ff3fcaca160e4b9f"
+  },
+  "target": {
+    "derivation_freeze_id": "phase4-derived-targets-v1",
+    "name": "priority_target_norm",
+    "role": "deployment_training_target",
+    "source_path": "results/main_annotation/phase4_derived_targets_v1.csv",
+    "source_sha256": "74204c64b2cf4fbda2c130d6afa5ae76248cc6740b075c1ba51f658374c9fbde"
+  },
+  "target_artifact": {
+    "path": "results/main_annotation/phase4_derived_targets_v1.csv",
+    "sha256": "74204c64b2cf4fbda2c130d6afa5ae76248cc6740b075c1ba51f658374c9fbde"
+  },
+  "trained_at_utc": "2026-10-07T16:26:02.925535+00:00",
+  "training_benchmark_path": "results/main_benchmark/benchmark_v1.csv",
+  "training_benchmark_sha256": "17dbbc2ac1b909f580b2b1a8a9f5bbf258f1b3ae5cb241227738a110aedcc29a",
+  "training_population_rows": 300
+}

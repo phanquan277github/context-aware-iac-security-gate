@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -31,12 +31,12 @@\n resource \"aws_subnet\" \"public\" {\n   count = length(data.aws_availability_zones.available.names)\n \n-  cidr_block = cidrsubnet(aws_vpc.main.cidr_block, 8, count.index)\n+  cidr_block        = cidrsubnet(aws_vpc.main.cidr_block, 8, count.index)\n   availability_zone = data.aws_availability_zones.available.names[count.index]\n-  vpc_id = aws_vpc.main.id\n+  vpc_id            = aws_vpc.main.id\n \n   map_public_ip_on_launch = true\n-  depends_on = [aws_internet_gateway.main]\n+  depends_on              = [aws_internet_gateway.main]\n }\n \n resource \"aws_internet_gateway\" \"main\" {\n@@ -55,9 +55,9 @@\n resource \"aws_route_table_association\" \"public\" {\n   count = length(data.aws_availability_zones.available.names)\n \n-  subnet_id = aws_subnet.public[count.index].id\n+  subnet_id      = aws_subnet.public[count.index].id\n   route_table_id = aws_route_table.public.id\n-  depends_on = [aws_route_table.public]\n+  depends_on     = [aws_route_table.public]\n }\n \n output \"name\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

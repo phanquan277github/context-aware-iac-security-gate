@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: expected cidr_block to contain a valid Value, got: <cidr_block> with err: invalid CIDR address: <cidr_block>\n\n  with aws_vpc.main,\n  on main.tf line 16, in resource \"aws_vpc\" \"main\":\n  16:   cidr_block = \"<cidr_block>\"\n\n\nError: Invalid resource type\n\n  on main.tf line 59, in resource \"aws_subnet_network_acl_association\" \"main\":\n  59: resource \"aws_subnet_network_acl_association\" \"main\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_subnet_network_acl_association\".\n"
+  },
+  "plan": null
+}

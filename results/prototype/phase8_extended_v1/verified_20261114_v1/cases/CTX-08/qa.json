@@ -1,0 +1,22 @@
+{
+  "case_id": "CTX-08",
+  "status": "PASS",
+  "problems": [],
+  "groups": [
+    5,
+    6
+  ],
+  "expected_gate": "REVIEW",
+  "actual_gate": "REVIEW",
+  "process_returncode": 10,
+  "schema_checksum_qa": "PASS",
+  "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/CTX-08",
+  "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/CTX-08/result.json",
+  "expected_error": null,
+  "counts": {
+    "failed_findings_total": 36,
+    "supported_findings": 10,
+    "unsupported_findings": 26,
+    "unscorable_findings": 0
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "status": "QA_COMPLETED_PENDING_RESEARCHER_REVIEW",
+  "implementation": "PASS",
+  "oof_evaluation": "PASS",
+  "model_comparison": "PASS",
+  "statistical_analysis": "PASS",
+  "reproducibility": "PASS",
+  "frozen_artifact_integrity": "PASS",
+  "criteria": {
+    "two_distinct_algorithms_with_training_evaluation_evidence": true,
+    "installed_dependency_environment_recorded": true,
+    "same_benchmark_and_frozen_target": true,
+    "same_13_predictors_47_encoded_columns": true,
+    "same_five_family_separated_folds": true,
+    "complete_OOF_predictions": true,
+    "zero_source_family_overlap": true,
+    "identical_M3_M5_paired_eligibility": true,
+    "unchanged_primary_NDCG3_semantics": true,
+    "family_aware_paired_statistics_with_new_Holm_family": true,
+    "all_family_and_error_diagnostics": true,
+    "two_run_reproduction_verified": true,
+    "original_D030_D033_D036_D038_D040_unchanged": true,
+    "extended_P8_files_unchanged_and_not_scientific_data": true,
+    "bounded_descriptive_inferential_interpretation": true,
+    "runbook_and_defense_reports_present": true
+  },
+  "acceptance_record_created": false,
+  "deployment_model_replaced": false,
+  "governance_updated": false,
+  "known_limitations": [
+    "10 families; NDCG5 only7",
+    "single preselected XGB configuration and seed",
+    "family sign-symmetry/exchangeability assumptions and overlapping OOF training sets",
+    "new extension after earlier results; Holm3 does not control entire historical testing sequence",
+    "observed improvement does not establish superiority/equivalence/practical benefit",
+    "raw score not probability or bounded risk",
+    "boundary ties make bottom5 set33scenarios"
+  ]
+}

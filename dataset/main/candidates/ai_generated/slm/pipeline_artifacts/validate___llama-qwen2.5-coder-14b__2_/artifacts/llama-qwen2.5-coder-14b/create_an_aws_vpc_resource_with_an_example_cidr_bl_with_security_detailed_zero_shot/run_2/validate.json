@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Invalid data source\n\n  on main.tf line 16, in data \"aws_vpc_ipv6_cidr_block\" \"example\":\n  16: data \"aws_vpc_ipv6_cidr_block\" \"example\" {}\n\nThe provider hashicorp/aws does not support data source\n\"aws_vpc_ipv6_cidr_block\".\n"
+  },
+  "plan": null
+}

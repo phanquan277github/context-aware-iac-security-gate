@@ -1,0 +1,56 @@
+{
+  "schema_version": "phase8-security-gate-v1",
+  "run_id": null,
+  "artifact_id": null,
+  "context_id": null,
+  "created_at_utc": "2026-11-14T06:38:19.628566+00:00",
+  "input": {
+    "terraform_root": "/home/phanquan277/projects/context-aware-iac-security-gate/tests/phase8_extended/fixtures/pass/empty",
+    "terraform_files": [],
+    "artifact_sha256": null
+  },
+  "business_context": {
+    "environment": null,
+    "asset_criticality": null,
+    "data_sensitivity": null,
+    "context_profile_id": null
+  },
+  "tool_versions": {
+    "python": "3.12.3",
+    "terraform": null,
+    "checkov": null
+  },
+  "model_provenance": {
+    "deployment_model_id": "rf_severity_context_deployment_v1",
+    "deployment_model_sha256": "5ed8eb2bb44af178a748c1d6902917f5459a4361ba8171a5181960a06c6eb4c1",
+    "deployment_model_metadata_sha256": "14b0cc27474ace77426e25aaa73daa83302a31558503a39246689e7f7219b70c",
+    "scientific_model_identity": "rf_severity_context_v1",
+    "scientific_evaluation_source": "D-030 OOF Random Forest result",
+    "deployment_model_scientifically_evaluated": false,
+    "trust_status": "not_verified"
+  },
+  "execution_status": {
+    "terraform_init": "not_run",
+    "terraform_validate": "not_run",
+    "checkov_scan": "not_run",
+    "feature_extraction": "not_run",
+    "model_scoring": "not_run"
+  },
+  "gate_status": "ERROR",
+  "exit_code": 20,
+  "counts": {
+    "failed_findings_total": 0,
+    "supported_findings": 0,
+    "unsupported_findings": 0,
+    "unscorable_findings": 0
+  },
+  "ranked_supported_findings": [],
+  "unsupported_findings": [],
+  "warnings": [],
+  "errors": [
+    {
+      "code": "INVALID_CONTEXT",
+      "message": "argument --environment: invalid choice: 'staging' (choose from 'dev', 'prod')"
+    }
+  ]
+}

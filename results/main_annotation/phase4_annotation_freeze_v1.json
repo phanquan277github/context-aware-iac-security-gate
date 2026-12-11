@@ -1,0 +1,57 @@
+{
+  "freeze_id": "phase4-annotation-freeze-v1",
+  "status": "accepted",
+  "freeze_timestamp_utc": "2026-10-05T16:03:32Z",
+  "ground_truth_description": "AI-assisted, researcher-adjudicated remediation-priority ground truth",
+  "authoritative_annotation": {
+    "path": "results/main_annotation/annotation_v1.csv",
+    "sha256": "ef9fcd3de2d1c639bf3622f0f385887a86351e86680298672c27b30dc3f9fd4d",
+    "rows": 300,
+    "scenarios": 40,
+    "unique_findings": 300,
+    "authoritative_label": "human_rank",
+    "rank_rule": "unique integer ranks 1..N within each scenario"
+  },
+  "blind_annotation_packet": {
+    "path": "results/main_annotation/annotation_packet_v1.csv",
+    "sha256": "3894be3e5817cef31da5cb7034048f9070dd4cd7c093b4249c8afcf6359d77b8"
+  },
+  "final_global_qa": {
+    "status": "PASS",
+    "structural_errors": 0,
+    "rank_sensitive_rationale_conflicts": 0,
+    "exact_duplicated_rationale_groups": 0,
+    "rank_3_rank_4_cutoff_flags_reviewed": 13,
+    "ranking_defects_requiring_change": 0,
+    "semantic_distinction_scenarios": [
+      "P4V1-S002",
+      "P4V1-S015",
+      "P4V1-S035",
+      "P4V1-S038"
+    ],
+    "forced_or_weak_tiebreak_scenarios": [
+      "P4V1-S009",
+      "P4V1-S011",
+      "P4V1-S019",
+      "P4V1-S025",
+      "P4V1-S028",
+      "P4V1-S030",
+      "P4V1-S031",
+      "P4V1-S032",
+      "P4V1-S039"
+    ]
+  },
+  "ndcg_relevance_mapping_frozen": {
+    "rank_1": 3,
+    "rank_2": 2,
+    "rank_3": 1,
+    "rank_4_plus": 0
+  },
+  "cutoff_interpretation": "Some unique human ranks cross the rank-3/rank-4 relevance boundary even when findings are substantively similar. These cases are retained because the annotation protocol requires unique within-scenario ranks. They are recorded as a limitation rather than resolved by post-hoc modification of the frozen relevance mapping.",
+  "post_freeze_policy": {
+    "annotation_edits": "prohibited without explicit versioned re-opening decision",
+    "relevance_derivation": "allowed only after this freeze",
+    "priority_target_derivation": "requires deterministic frozen transformation before ML training",
+    "baseline_or_ml_evaluation": "not authorized by D-018 alone"
+  }
+}

@@ -1,0 +1,1342 @@
+{
+  "input_sha256": "c6b962473037465228bfd019bbea94e15a4e6e7aa95bcb95c1360260d3bcb1a9",
+  "factor_contrasts": {
+    "Gemini": {
+      "environment": [
+        {
+          "context_a": "CTX01",
+          "context_b": "CTX05",
+          "absolute_score_differences": [
+            0.0032999904880604003,
+            0.0028765884414807263,
+            0.022748668037939276
+          ],
+          "mean_absolute_score_difference": 0.009641748989160134,
+          "max_absolute_score_difference": 0.022748668037939276,
+          "unchanged_pair_relations": 3,
+          "finding_pairs": 3,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX02",
+          "context_b": "CTX06",
+          "absolute_score_differences": [
+            0.023565501168442027,
+            0.0030256585072183095,
+            0.0064505296994799505
+          ],
+          "mean_absolute_score_difference": 0.011013896458380096,
+          "max_absolute_score_difference": 0.023565501168442027,
+          "unchanged_pair_relations": 3,
+          "finding_pairs": 3,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX03",
+          "context_b": "CTX07",
+          "absolute_score_differences": [
+            0.02558637053017221,
+            0.0020181237384801487,
+            0.1016834165770646
+          ],
+          "mean_absolute_score_difference": 0.043095970281905656,
+          "max_absolute_score_difference": 0.1016834165770646,
+          "unchanged_pair_relations": 3,
+          "finding_pairs": 3,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX04",
+          "context_b": "CTX08",
+          "absolute_score_differences": [
+            0.057310826403671356,
+            0.0015199876153425551,
+            0.08511514709108933
+          ],
+          "mean_absolute_score_difference": 0.04798198703670108,
+          "max_absolute_score_difference": 0.08511514709108933,
+          "unchanged_pair_relations": 3,
+          "finding_pairs": 3,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        }
+      ],
+      "asset_criticality": [
+        {
+          "context_a": "CTX01",
+          "context_b": "CTX03",
+          "absolute_score_differences": [
+            0.044585631909897505,
+            0.005412634329721222,
+            0.049925741319033545
+          ],
+          "mean_absolute_score_difference": 0.03330800251955076,
+          "max_absolute_score_difference": 0.049925741319033545,
+          "unchanged_pair_relations": 3,
+          "finding_pairs": 3,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX02",
+          "context_b": "CTX04",
+          "absolute_score_differences": [
+            0.0037749716720222315,
+            0.0025016154225402376,
+            0.01526661343240477
+          ],
+          "mean_absolute_score_difference": 0.007181066842322413,
+          "max_absolute_score_difference": 0.01526661343240477,
+          "unchanged_pair_relations": 3,
+          "finding_pairs": 3,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX05",
+          "context_b": "CTX07",
+          "absolute_score_differences": [
+            0.07347199292813011,
+            0.010307346509682097,
+            0.12886048985815887
+          ],
+          "mean_absolute_score_difference": 0.07087994309865703,
+          "max_absolute_score_difference": 0.12886048985815887,
+          "unchanged_pair_relations": 3,
+          "finding_pairs": 3,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX06",
+          "context_b": "CTX08",
+          "absolute_score_differences": [
+            0.029970353563207097,
+            0.007047261545101102,
+            0.09393123082401414
+          ],
+          "mean_absolute_score_difference": 0.04364961531077411,
+          "max_absolute_score_difference": 0.09393123082401414,
+          "unchanged_pair_relations": 3,
+          "finding_pairs": 3,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        }
+      ],
+      "data_sensitivity": [
+        {
+          "context_a": "CTX01",
+          "context_b": "CTX02",
+          "absolute_score_differences": [
+            0.05671473171623054,
+            0.0009569110269587733,
+            0.004029309586005478
+          ],
+          "mean_absolute_score_difference": 0.020566984109731595,
+          "max_absolute_score_difference": 0.05671473171623054,
+          "unchanged_pair_relations": 3,
+          "finding_pairs": 3,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX03",
+          "context_b": "CTX04",
+          "absolute_score_differences": [
+            0.008354128134310801,
+            0.001954107880222211,
+            0.03868843747263425
+          ],
+          "mean_absolute_score_difference": 0.01633222449572242,
+          "max_absolute_score_difference": 0.03868843747263425,
+          "unchanged_pair_relations": 3,
+          "finding_pairs": 3,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX05",
+          "context_b": "CTX06",
+          "absolute_score_differences": [
+            0.08358022337273296,
+            0.0008078409612211901,
+            0.020327447924464802
+          ],
+          "mean_absolute_score_difference": 0.03490517075280632,
+          "max_absolute_score_difference": 0.08358022337273296,
+          "unchanged_pair_relations": 3,
+          "finding_pairs": 3,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX07",
+          "context_b": "CTX08",
+          "absolute_score_differences": [
+            0.04007858400780995,
+            0.0024522440033598047,
+            0.05525670695860953
+          ],
+          "mean_absolute_score_difference": 0.032595844989926424,
+          "max_absolute_score_difference": 0.05525670695860953,
+          "unchanged_pair_relations": 3,
+          "finding_pairs": 3,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        }
+      ]
+    },
+    "Claude": {
+      "environment": [
+        {
+          "context_a": "CTX01",
+          "context_b": "CTX05",
+          "absolute_score_differences": [
+            0.0028765884414807263,
+            0.022748668037939276,
+            0.0032999904880604003,
+            0.01810699462857346,
+            0.01810699462857346
+          ],
+          "mean_absolute_score_difference": 0.013027847244925464,
+          "max_absolute_score_difference": 0.022748668037939276,
+          "unchanged_pair_relations": 10,
+          "finding_pairs": 10,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX02",
+          "context_b": "CTX06",
+          "absolute_score_differences": [
+            0.0030256585072183095,
+            0.0064505296994799505,
+            0.023565501168442027,
+            0.00025912820085882693,
+            0.00025912820085882693
+          ],
+          "mean_absolute_score_difference": 0.006711989155371588,
+          "max_absolute_score_difference": 0.023565501168442027,
+          "unchanged_pair_relations": 10,
+          "finding_pairs": 10,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX03",
+          "context_b": "CTX07",
+          "absolute_score_differences": [
+            0.0020181237384801487,
+            0.1016834165770646,
+            0.02558637053017221,
+            0.004139043439820189,
+            0.004139043439820189
+          ],
+          "mean_absolute_score_difference": 0.02751319954507147,
+          "max_absolute_score_difference": 0.1016834165770646,
+          "unchanged_pair_relations": 10,
+          "finding_pairs": 10,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX04",
+          "context_b": "CTX08",
+          "absolute_score_differences": [
+            0.0015199876153425551,
+            0.08511514709108933,
+            0.057310826403671356,
+            0.003041972178641883,
+            0.003041972178641883
+          ],
+          "mean_absolute_score_difference": 0.0300059810934774,
+          "max_absolute_score_difference": 0.08511514709108933,
+          "unchanged_pair_relations": 10,
+          "finding_pairs": 10,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        }
+      ],
+      "asset_criticality": [
+        {
+          "context_a": "CTX01",
+          "context_b": "CTX03",
+          "absolute_score_differences": [
+            0.005412634329721222,
+            0.049925741319033545,
+            0.044585631909897505,
+            0.08670386158606114,
+            0.08670386158606114
+          ],
+          "mean_absolute_score_difference": 0.05466634614615491,
+          "max_absolute_score_difference": 0.08670386158606114,
+          "unchanged_pair_relations": 10,
+          "finding_pairs": 10,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX02",
+          "context_b": "CTX04",
+          "absolute_score_differences": [
+            0.0025016154225402376,
+            0.01526661343240477,
+            0.0037749716720222315,
+            0.15692885458129302,
+            0.15692885458129302
+          ],
+          "mean_absolute_score_difference": 0.06708018193791065,
+          "max_absolute_score_difference": 0.15692885458129302,
+          "unchanged_pair_relations": 10,
+          "finding_pairs": 10,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX05",
+          "context_b": "CTX07",
+          "absolute_score_differences": [
+            0.010307346509682097,
+            0.12886048985815887,
+            0.07347199292813011,
+            0.1006718127748144,
+            0.1006718127748144
+          ],
+          "mean_absolute_score_difference": 0.08279669096911998,
+          "max_absolute_score_difference": 0.12886048985815887,
+          "unchanged_pair_relations": 10,
+          "finding_pairs": 10,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX06",
+          "context_b": "CTX08",
+          "absolute_score_differences": [
+            0.007047261545101102,
+            0.09393123082401414,
+            0.029970353563207097,
+            0.16022995496079373,
+            0.16022995496079373
+          ],
+          "mean_absolute_score_difference": 0.09028175117078197,
+          "max_absolute_score_difference": 0.16022995496079373,
+          "unchanged_pair_relations": 10,
+          "finding_pairs": 10,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        }
+      ],
+      "data_sensitivity": [
+        {
+          "context_a": "CTX01",
+          "context_b": "CTX02",
+          "absolute_score_differences": [
+            0.0009569110269587733,
+            0.004029309586005478,
+            0.05671473171623054,
+            0.10877968158695883,
+            0.10877968158695883
+          ],
+          "mean_absolute_score_difference": 0.05585206310062249,
+          "max_absolute_score_difference": 0.10877968158695883,
+          "unchanged_pair_relations": 10,
+          "finding_pairs": 10,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX03",
+          "context_b": "CTX04",
+          "absolute_score_differences": [
+            0.001954107880222211,
+            0.03868843747263425,
+            0.008354128134310801,
+            0.03855468859172695,
+            0.03855468859172695
+          ],
+          "mean_absolute_score_difference": 0.025221210134124233,
+          "max_absolute_score_difference": 0.03868843747263425,
+          "unchanged_pair_relations": 10,
+          "finding_pairs": 10,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX05",
+          "context_b": "CTX06",
+          "absolute_score_differences": [
+            0.0008078409612211901,
+            0.020327447924464802,
+            0.08358022337273296,
+            0.0909318151592442,
+            0.0909318151592442
+          ],
+          "mean_absolute_score_difference": 0.05731582851538147,
+          "max_absolute_score_difference": 0.0909318151592442,
+          "unchanged_pair_relations": 10,
+          "finding_pairs": 10,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX07",
+          "context_b": "CTX08",
+          "absolute_score_differences": [
+            0.0024522440033598047,
+            0.05525670695860953,
+            0.04007858400780995,
+            0.03137367297326488,
+            0.03137367297326488
+          ],
+          "mean_absolute_score_difference": 0.032106976183261804,
+          "max_absolute_score_difference": 0.05525670695860953,
+          "unchanged_pair_relations": 10,
+          "finding_pairs": 10,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        }
+      ]
+    },
+    "DeepSeek": {
+      "environment": [
+        {
+          "context_a": "CTX01",
+          "context_b": "CTX05",
+          "absolute_score_differences": [
+            0.022748668037939276,
+            0.0032999904880604003,
+            0.0028765884414807263,
+            0.01810699462857346,
+            0.0028765884414807263,
+            0.0032999904880604003,
+            0.01810699462857346
+          ],
+          "mean_absolute_score_difference": 0.010187973593452635,
+          "max_absolute_score_difference": 0.022748668037939276,
+          "unchanged_pair_relations": 21,
+          "finding_pairs": 21,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX02",
+          "context_b": "CTX06",
+          "absolute_score_differences": [
+            0.0064505296994799505,
+            0.023565501168442027,
+            0.0030256585072183095,
+            0.00025912820085882693,
+            0.0030256585072183095,
+            0.023565501168442027,
+            0.00025912820085882693
+          ],
+          "mean_absolute_score_difference": 0.008593015064645469,
+          "max_absolute_score_difference": 0.023565501168442027,
+          "unchanged_pair_relations": 21,
+          "finding_pairs": 21,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX03",
+          "context_b": "CTX07",
+          "absolute_score_differences": [
+            0.1016834165770646,
+            0.02558637053017221,
+            0.0020181237384801487,
+            0.004139043439820189,
+            0.0020181237384801487,
+            0.02558637053017221,
+            0.004139043439820189
+          ],
+          "mean_absolute_score_difference": 0.023595784570572813,
+          "max_absolute_score_difference": 0.1016834165770646,
+          "unchanged_pair_relations": 21,
+          "finding_pairs": 21,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX04",
+          "context_b": "CTX08",
+          "absolute_score_differences": [
+            0.08511514709108933,
+            0.057310826403671356,
+            0.0015199876153425551,
+            0.003041972178641883,
+            0.0015199876153425551,
+            0.057310826403671356,
+            0.003041972178641883
+          ],
+          "mean_absolute_score_difference": 0.029837245640914417,
+          "max_absolute_score_difference": 0.08511514709108933,
+          "unchanged_pair_relations": 21,
+          "finding_pairs": 21,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        }
+      ],
+      "asset_criticality": [
+        {
+          "context_a": "CTX01",
+          "context_b": "CTX03",
+          "absolute_score_differences": [
+            0.049925741319033545,
+            0.044585631909897505,
+            0.005412634329721222,
+            0.08670386158606114,
+            0.005412634329721222,
+            0.044585631909897505,
+            0.08670386158606114
+          ],
+          "mean_absolute_score_difference": 0.04618999956719904,
+          "max_absolute_score_difference": 0.08670386158606114,
+          "unchanged_pair_relations": 21,
+          "finding_pairs": 21,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX02",
+          "context_b": "CTX04",
+          "absolute_score_differences": [
+            0.01526661343240477,
+            0.0037749716720222315,
+            0.0025016154225402376,
+            0.15692885458129302,
+            0.0025016154225402376,
+            0.0037749716720222315,
+            0.15692885458129302
+          ],
+          "mean_absolute_score_difference": 0.04881107096915939,
+          "max_absolute_score_difference": 0.15692885458129302,
+          "unchanged_pair_relations": 21,
+          "finding_pairs": 21,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX05",
+          "context_b": "CTX07",
+          "absolute_score_differences": [
+            0.12886048985815887,
+            0.07347199292813011,
+            0.010307346509682097,
+            0.1006718127748144,
+            0.010307346509682097,
+            0.07347199292813011,
+            0.1006718127748144
+          ],
+          "mean_absolute_score_difference": 0.07110897061191601,
+          "max_absolute_score_difference": 0.12886048985815887,
+          "unchanged_pair_relations": 21,
+          "finding_pairs": 21,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX06",
+          "context_b": "CTX08",
+          "absolute_score_differences": [
+            0.09393123082401414,
+            0.029970353563207097,
+            0.007047261545101102,
+            0.16022995496079373,
+            0.007047261545101102,
+            0.029970353563207097,
+            0.16022995496079373
+          ],
+          "mean_absolute_score_difference": 0.06977519585174542,
+          "max_absolute_score_difference": 0.16022995496079373,
+          "unchanged_pair_relations": 21,
+          "finding_pairs": 21,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        }
+      ],
+      "data_sensitivity": [
+        {
+          "context_a": "CTX01",
+          "context_b": "CTX02",
+          "absolute_score_differences": [
+            0.004029309586005478,
+            0.05671473171623054,
+            0.0009569110269587733,
+            0.10877968158695883,
+            0.0009569110269587733,
+            0.05671473171623054,
+            0.10877968158695883
+          ],
+          "mean_absolute_score_difference": 0.04813313689232882,
+          "max_absolute_score_difference": 0.10877968158695883,
+          "unchanged_pair_relations": 21,
+          "finding_pairs": 21,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX03",
+          "context_b": "CTX04",
+          "absolute_score_differences": [
+            0.03868843747263425,
+            0.008354128134310801,
+            0.001954107880222211,
+            0.03855468859172695,
+            0.001954107880222211,
+            0.008354128134310801,
+            0.03855468859172695
+          ],
+          "mean_absolute_score_difference": 0.019487755240736312,
+          "max_absolute_score_difference": 0.03868843747263425,
+          "unchanged_pair_relations": 21,
+          "finding_pairs": 21,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX05",
+          "context_b": "CTX06",
+          "absolute_score_differences": [
+            0.020327447924464802,
+            0.08358022337273296,
+            0.0008078409612211901,
+            0.0909318151592442,
+            0.0008078409612211901,
+            0.08358022337273296,
+            0.0909318151592442
+          ],
+          "mean_absolute_score_difference": 0.052995315272980216,
+          "max_absolute_score_difference": 0.0909318151592442,
+          "unchanged_pair_relations": 21,
+          "finding_pairs": 21,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX07",
+          "context_b": "CTX08",
+          "absolute_score_differences": [
+            0.05525670695860953,
+            0.04007858400780995,
+            0.0024522440033598047,
+            0.03137367297326488,
+            0.0024522440033598047,
+            0.04007858400780995,
+            0.03137367297326488
+          ],
+          "mean_absolute_score_difference": 0.029009386989639827,
+          "max_absolute_score_difference": 0.05525670695860953,
+          "unchanged_pair_relations": 21,
+          "finding_pairs": 21,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        }
+      ]
+    },
+    "P8 Mixed": {
+      "environment": [
+        {
+          "context_a": "CTX01",
+          "context_b": "CTX05",
+          "absolute_score_differences": [
+            0.017339239279958896,
+            0.0028765884414807263,
+            0.042682100152646285,
+            0.02149223630508823,
+            0.0032999904880604003,
+            0.022748668037939276,
+            0.012541117203380914,
+            0.004673035841728956,
+            0.004673035841728956,
+            0.0028765884414807263
+          ],
+          "mean_absolute_score_difference": 0.013520260003349337,
+          "max_absolute_score_difference": 0.042682100152646285,
+          "unchanged_pair_relations": 45,
+          "finding_pairs": 45,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX02",
+          "context_b": "CTX06",
+          "absolute_score_differences": [
+            0.012957607300837282,
+            0.0030256585072183095,
+            0.024624865455915135,
+            0.013209434032193323,
+            0.023565501168442027,
+            0.0064505296994799505,
+            0.010509312170980722,
+            0.0007863778834478197,
+            0.0007863778834478197,
+            0.0030256585072183095
+          ],
+          "mean_absolute_score_difference": 0.00989413226091807,
+          "max_absolute_score_difference": 0.024624865455915135,
+          "unchanged_pair_relations": 44,
+          "finding_pairs": 45,
+          "tie_aware_stability": 0.9777777777777777,
+          "kendall_tau_b": 0.9534883720930234,
+          "strict_reversals": 1,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 2
+        },
+        {
+          "context_a": "CTX03",
+          "context_b": "CTX07",
+          "absolute_score_differences": [
+            0.02461982701355825,
+            0.0020181237384801487,
+            0.04283644828964861,
+            0.03291048630401561,
+            0.02558637053017221,
+            0.1016834165770646,
+            0.044289588123988755,
+            0.013916937614406655,
+            0.013916937614406655,
+            0.0020181237384801487
+          ],
+          "mean_absolute_score_difference": 0.030379625954422163,
+          "max_absolute_score_difference": 0.1016834165770646,
+          "unchanged_pair_relations": 44,
+          "finding_pairs": 45,
+          "tie_aware_stability": 0.9777777777777777,
+          "kendall_tau_b": 0.9534883720930234,
+          "strict_reversals": 1,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 2
+        },
+        {
+          "context_a": "CTX04",
+          "context_b": "CTX08",
+          "absolute_score_differences": [
+            0.022630924008318787,
+            0.0015199876153425551,
+            0.020361975639073826,
+            0.019717721209551953,
+            0.057310826403671356,
+            0.08511514709108933,
+            0.04101236735718028,
+            0.012073942572607854,
+            0.012073942572607854,
+            0.0015199876153425551
+          ],
+          "mean_absolute_score_difference": 0.027333682208478635,
+          "max_absolute_score_difference": 0.08511514709108933,
+          "unchanged_pair_relations": 45,
+          "finding_pairs": 45,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        }
+      ],
+      "asset_criticality": [
+        {
+          "context_a": "CTX01",
+          "context_b": "CTX03",
+          "absolute_score_differences": [
+            0.0093410672772693,
+            0.005412634329721222,
+            0.09694342597637462,
+            0.10569026623253264,
+            0.044585631909897505,
+            0.049925741319033545,
+            0.04290298630812406,
+            0.05248115242583806,
+            0.05248115242583806,
+            0.005412634329721222
+          ],
+          "mean_absolute_score_difference": 0.04651766925343502,
+          "max_absolute_score_difference": 0.10569026623253264,
+          "unchanged_pair_relations": 42,
+          "finding_pairs": 45,
+          "tie_aware_stability": 0.9333333333333333,
+          "kendall_tau_b": 0.8604651162790699,
+          "strict_reversals": 3,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 5
+        },
+        {
+          "context_a": "CTX02",
+          "context_b": "CTX04",
+          "absolute_score_differences": [
+            0.004905117723749908,
+            0.0025016154225402376,
+            0.06710837411597015,
+            0.09108919233977508,
+            0.0037749716720222315,
+            0.01526661343240477,
+            0.05282678215824432,
+            0.04890997788134055,
+            0.04890997788134055,
+            0.0025016154225402376
+          ],
+          "mean_absolute_score_difference": 0.033779423804992804,
+          "max_absolute_score_difference": 0.09108919233977508,
+          "unchanged_pair_relations": 43,
+          "finding_pairs": 45,
+          "tie_aware_stability": 0.9555555555555556,
+          "kendall_tau_b": 0.9069767441860466,
+          "strict_reversals": 2,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 3
+        },
+        {
+          "context_a": "CTX05",
+          "context_b": "CTX07",
+          "absolute_score_differences": [
+            0.016621655010868652,
+            0.010307346509682097,
+            0.0967890778393723,
+            0.09427201623360526,
+            0.07347199292813011,
+            0.12886048985815887,
+            0.011154515387516217,
+            0.06172505419851576,
+            0.06172505419851576,
+            0.010307346509682097
+          ],
+          "mean_absolute_score_difference": 0.05652345486740471,
+          "max_absolute_score_difference": 0.12886048985815887,
+          "unchanged_pair_relations": 43,
+          "finding_pairs": 45,
+          "tie_aware_stability": 0.9555555555555556,
+          "kendall_tau_b": 0.9069767441860466,
+          "strict_reversals": 2,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 3
+        },
+        {
+          "context_a": "CTX06",
+          "context_b": "CTX08",
+          "absolute_score_differences": [
+            0.014578434431231413,
+            0.007047261545101102,
+            0.07137126393281146,
+            0.08458090516241645,
+            0.029970353563207097,
+            0.09393123082401414,
+            0.022323726972044766,
+            0.060197542570500584,
+            0.060197542570500584,
+            0.007047261545101102
+          ],
+          "mean_absolute_score_difference": 0.04512455231169287,
+          "max_absolute_score_difference": 0.09393123082401414,
+          "unchanged_pair_relations": 42,
+          "finding_pairs": 45,
+          "tie_aware_stability": 0.9333333333333333,
+          "kendall_tau_b": 0.8604651162790699,
+          "strict_reversals": 3,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 5
+        }
+      ],
+      "data_sensitivity": [
+        {
+          "context_a": "CTX01",
+          "context_b": "CTX02",
+          "absolute_score_differences": [
+            0.0030345798434075477,
+            0.0009569110269587733,
+            0.019189668134936833,
+            0.013158820104651081,
+            0.05671473171623054,
+            0.004029309586005478,
+            0.03053951888317441,
+            0.015621417866346188,
+            0.015621417866346188,
+            0.0009569110269587733
+          ],
+          "mean_absolute_score_difference": 0.01598232860550158,
+          "max_absolute_score_difference": 0.05671473171623054,
+          "unchanged_pair_relations": 45,
+          "finding_pairs": 45,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        },
+        {
+          "context_a": "CTX03",
+          "context_b": "CTX04",
+          "absolute_score_differences": [
+            0.0014013697101118439,
+            0.001954107880222211,
+            0.010645383725467639,
+            0.0014422537881064734,
+            0.008354128134310801,
+            0.03868843747263425,
+            0.020615723033054145,
+            0.0191925924108437,
+            0.0191925924108437,
+            0.001954107880222211
+          ],
+          "mean_absolute_score_difference": 0.012344069644581698,
+          "max_absolute_score_difference": 0.03868843747263425,
+          "unchanged_pair_relations": 44,
+          "finding_pairs": 45,
+          "tie_aware_stability": 0.9777777777777777,
+          "kendall_tau_b": 0.9534883720930234,
+          "strict_reversals": 1,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 2
+        },
+        {
+          "context_a": "CTX05",
+          "context_b": "CTX06",
+          "absolute_score_differences": [
+            0.0013470521357140663,
+            0.0008078409612211901,
+            0.03724690283166798,
+            0.021441622377545988,
+            0.08358022337273296,
+            0.020327447924464802,
+            0.02850771385077422,
+            0.019508075824627324,
+            0.019508075824627324,
+            0.0008078409612211901
+          ],
+          "mean_absolute_score_difference": 0.023308279606459707,
+          "max_absolute_score_difference": 0.08358022337273296,
+          "unchanged_pair_relations": 44,
+          "finding_pairs": 45,
+          "tie_aware_stability": 0.9777777777777777,
+          "kendall_tau_b": 0.9534883720930234,
+          "strict_reversals": 1,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 2
+        },
+        {
+          "context_a": "CTX07",
+          "context_b": "CTX08",
+          "absolute_score_differences": [
+            0.0033902727153513057,
+            0.0024522440033598047,
+            0.011829088925107145,
+            0.011750511306357181,
+            0.04007858400780995,
+            0.05525670695860953,
+            0.01733850226624567,
+            0.0210355874526425,
+            0.0210355874526425,
+            0.0024522440033598047
+          ],
+          "mean_absolute_score_difference": 0.01866193290914854,
+          "max_absolute_score_difference": 0.05525670695860953,
+          "unchanged_pair_relations": 45,
+          "finding_pairs": 45,
+          "tie_aware_stability": 1.0,
+          "kendall_tau_b": 1.0,
+          "strict_reversals": 0,
+          "ties_formed": 0,
+          "ties_broken": 0,
+          "expected_ranks_changed": 0
+        }
+      ]
+    }
+  },
+  "by_workload": {
+    "Gemini": {
+      "environment": {
+        "context_pairs": 4,
+        "finding_score_deltas": 12,
+        "mean_abs_delta": 0.02793340069153674,
+        "max_abs_delta": 0.1016834165770646,
+        "stable_pair_relationships": 12,
+        "finding_pair_comparisons": 12,
+        "tie_aware_stability": 1.0,
+        "tau_b_mean": 1.0,
+        "tau_b_min": 1.0,
+        "tau_b_defined": 4,
+        "strict_reversal_occurrences": 0,
+        "ties_formed": 0,
+        "ties_broken": 0
+      },
+      "asset_criticality": {
+        "context_pairs": 4,
+        "finding_score_deltas": 12,
+        "mean_abs_delta": 0.03875465694282608,
+        "max_abs_delta": 0.12886048985815887,
+        "stable_pair_relationships": 12,
+        "finding_pair_comparisons": 12,
+        "tie_aware_stability": 1.0,
+        "tau_b_mean": 1.0,
+        "tau_b_min": 1.0,
+        "tau_b_defined": 4,
+        "strict_reversal_occurrences": 0,
+        "ties_formed": 0,
+        "ties_broken": 0
+      },
+      "data_sensitivity": {
+        "context_pairs": 4,
+        "finding_score_deltas": 12,
+        "mean_abs_delta": 0.02610005608704669,
+        "max_abs_delta": 0.08358022337273296,
+        "stable_pair_relationships": 12,
+        "finding_pair_comparisons": 12,
+        "tie_aware_stability": 1.0,
+        "tau_b_mean": 1.0,
+        "tau_b_min": 1.0,
+        "tau_b_defined": 4,
+        "strict_reversal_occurrences": 0,
+        "ties_formed": 0,
+        "ties_broken": 0
+      }
+    },
+    "Claude": {
+      "environment": {
+        "context_pairs": 4,
+        "finding_score_deltas": 20,
+        "mean_abs_delta": 0.01931475425971148,
+        "max_abs_delta": 0.1016834165770646,
+        "stable_pair_relationships": 40,
+        "finding_pair_comparisons": 40,
+        "tie_aware_stability": 1.0,
+        "tau_b_mean": 1.0,
+        "tau_b_min": 1.0,
+        "tau_b_defined": 4,
+        "strict_reversal_occurrences": 0,
+        "ties_formed": 0,
+        "ties_broken": 0
+      },
+      "asset_criticality": {
+        "context_pairs": 4,
+        "finding_score_deltas": 20,
+        "mean_abs_delta": 0.07370624255599188,
+        "max_abs_delta": 0.16022995496079373,
+        "stable_pair_relationships": 40,
+        "finding_pair_comparisons": 40,
+        "tie_aware_stability": 1.0,
+        "tau_b_mean": 1.0,
+        "tau_b_min": 1.0,
+        "tau_b_defined": 4,
+        "strict_reversal_occurrences": 0,
+        "ties_formed": 0,
+        "ties_broken": 0
+      },
+      "data_sensitivity": {
+        "context_pairs": 4,
+        "finding_score_deltas": 20,
+        "mean_abs_delta": 0.0426240194833475,
+        "max_abs_delta": 0.10877968158695883,
+        "stable_pair_relationships": 40,
+        "finding_pair_comparisons": 40,
+        "tie_aware_stability": 1.0,
+        "tau_b_mean": 1.0,
+        "tau_b_min": 1.0,
+        "tau_b_defined": 4,
+        "strict_reversal_occurrences": 0,
+        "ties_formed": 0,
+        "ties_broken": 0
+      }
+    },
+    "DeepSeek": {
+      "environment": {
+        "context_pairs": 4,
+        "finding_score_deltas": 28,
+        "mean_abs_delta": 0.018053504717396335,
+        "max_abs_delta": 0.1016834165770646,
+        "stable_pair_relationships": 84,
+        "finding_pair_comparisons": 84,
+        "tie_aware_stability": 1.0,
+        "tau_b_mean": 1.0,
+        "tau_b_min": 1.0,
+        "tau_b_defined": 4,
+        "strict_reversal_occurrences": 0,
+        "ties_formed": 0,
+        "ties_broken": 0
+      },
+      "asset_criticality": {
+        "context_pairs": 4,
+        "finding_score_deltas": 28,
+        "mean_abs_delta": 0.05897130925000497,
+        "max_abs_delta": 0.16022995496079373,
+        "stable_pair_relationships": 84,
+        "finding_pair_comparisons": 84,
+        "tie_aware_stability": 1.0,
+        "tau_b_mean": 1.0,
+        "tau_b_min": 1.0,
+        "tau_b_defined": 4,
+        "strict_reversal_occurrences": 0,
+        "ties_formed": 0,
+        "ties_broken": 0
+      },
+      "data_sensitivity": {
+        "context_pairs": 4,
+        "finding_score_deltas": 28,
+        "mean_abs_delta": 0.037406398598921295,
+        "max_abs_delta": 0.10877968158695883,
+        "stable_pair_relationships": 84,
+        "finding_pair_comparisons": 84,
+        "tie_aware_stability": 1.0,
+        "tau_b_mean": 1.0,
+        "tau_b_min": 1.0,
+        "tau_b_defined": 4,
+        "strict_reversal_occurrences": 0,
+        "ties_formed": 0,
+        "ties_broken": 0
+      }
+    },
+    "P8 Mixed": {
+      "environment": {
+        "context_pairs": 4,
+        "finding_score_deltas": 40,
+        "mean_abs_delta": 0.02028192510679205,
+        "max_abs_delta": 0.1016834165770646,
+        "stable_pair_relationships": 178,
+        "finding_pair_comparisons": 180,
+        "tie_aware_stability": 0.9888888888888889,
+        "tau_b_mean": 0.9767441860465117,
+        "tau_b_min": 0.9534883720930234,
+        "tau_b_defined": 4,
+        "strict_reversal_occurrences": 2,
+        "ties_formed": 0,
+        "ties_broken": 0
+      },
+      "asset_criticality": {
+        "context_pairs": 4,
+        "finding_score_deltas": 40,
+        "mean_abs_delta": 0.045486275059381354,
+        "max_abs_delta": 0.12886048985815887,
+        "stable_pair_relationships": 170,
+        "finding_pair_comparisons": 180,
+        "tie_aware_stability": 0.9444444444444444,
+        "tau_b_mean": 0.8837209302325582,
+        "tau_b_min": 0.8604651162790699,
+        "tau_b_defined": 4,
+        "strict_reversal_occurrences": 10,
+        "ties_formed": 0,
+        "ties_broken": 0
+      },
+      "data_sensitivity": {
+        "context_pairs": 4,
+        "finding_score_deltas": 40,
+        "mean_abs_delta": 0.01757415269142288,
+        "max_abs_delta": 0.08358022337273296,
+        "stable_pair_relationships": 178,
+        "finding_pair_comparisons": 180,
+        "tie_aware_stability": 0.9888888888888889,
+        "tau_b_mean": 0.9767441860465117,
+        "tau_b_min": 0.9534883720930234,
+        "tau_b_defined": 4,
+        "strict_reversal_occurrences": 2,
+        "ties_formed": 0,
+        "ties_broken": 0
+      }
+    }
+  },
+  "pooled_over_workload_finding_pairs": {
+    "environment": {
+      "context_pairs": 16,
+      "finding_score_deltas": 100,
+      "mean_abs_delta": 0.0203827102985145,
+      "max_abs_delta": 0.1016834165770646,
+      "stable_pair_relationships": 314,
+      "finding_pair_comparisons": 316,
+      "tie_aware_stability": 0.9936708860759493,
+      "tau_b_mean": 0.9941860465116279,
+      "tau_b_min": 0.9534883720930234,
+      "tau_b_defined": 16,
+      "strict_reversal_occurrences": 2,
+      "ties_formed": 0,
+      "ties_broken": 0
+    },
+    "asset_criticality": {
+      "context_pairs": 16,
+      "finding_score_deltas": 100,
+      "mean_abs_delta": 0.054098283958091437,
+      "max_abs_delta": 0.16022995496079373,
+      "stable_pair_relationships": 306,
+      "finding_pair_comparisons": 316,
+      "tie_aware_stability": 0.9683544303797469,
+      "tau_b_mean": 0.9709302325581396,
+      "tau_b_min": 0.8604651162790699,
+      "tau_b_defined": 16,
+      "strict_reversal_occurrences": 10,
+      "ties_formed": 0,
+      "ties_broken": 0
+    },
+    "data_sensitivity": {
+      "context_pairs": 16,
+      "finding_score_deltas": 100,
+      "mean_abs_delta": 0.029160263311382217,
+      "max_abs_delta": 0.10877968158695883,
+      "stable_pair_relationships": 314,
+      "finding_pair_comparisons": 316,
+      "tie_aware_stability": 0.9936708860759493,
+      "tau_b_mean": 0.9941860465116279,
+      "tau_b_min": 0.9534883720930234,
+      "tau_b_defined": 16,
+      "strict_reversal_occurrences": 2,
+      "ties_formed": 0,
+      "ties_broken": 0
+    }
+  }
+}

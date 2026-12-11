@@ -1,0 +1,83 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "create_a_s3_bucket_and_an_example_public_access_bl_with_security_detailed_few_shot",
+  "scenario_name": "Create A S3 Bucket And An Example Public Access Bl — with security detailed (few_shot)",
+  "run": 1,
+  "terraform_file": "artifacts/gemini-2.5-pro/create_a_s3_bucket_and_an_example_public_access_bl_with_security_detailed_few_shot/run_1/main.tf",
+  "fmt_passed": false,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": true,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 0,
+    "checkov": {
+      "passed": 70,
+      "failed": 11,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_109",
+          "description": "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+        },
+        {
+          "id": "CKV_AWS_111",
+          "description": "Ensure IAM policies does not allow write access without constraints"
+        },
+        {
+          "id": "CKV_AWS_356",
+          "description": "Ensure no IAM policies documents allow "
+        },
+        {
+          "id": "CKV_AWS_300",
+          "description": "Ensure S3 lifecycle configuration sets period for aborting failed uploads"
+        },
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV2_AWS_61",
+          "description": "Ensure that an S3 bucket has a lifecycle configuration"
+        },
+        {
+          "id": "CKV2_AWS_61",
+          "description": "Ensure that an S3 bucket has a lifecycle configuration"
+        },
+        {
+          "id": "CKV_AWS_18",
+          "description": "Ensure the S3 bucket has access logging enabled"
+        },
+        {
+          "id": "CKV_AWS_144",
+          "description": "Ensure that S3 bucket has cross-region replication enabled"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 60.0,
+  "overall_status": "warning",
+  "usage": {
+    "prompt_token_count": 1982,
+    "candidates_token_count": 3367,
+    "total_token_count": 7025
+  },
+  "api_latency_s": 38.6078
+}

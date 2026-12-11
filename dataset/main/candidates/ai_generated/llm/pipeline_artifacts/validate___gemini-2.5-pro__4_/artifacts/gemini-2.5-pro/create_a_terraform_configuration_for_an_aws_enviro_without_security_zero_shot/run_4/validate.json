@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Cannot index a set value\n\n  on main.tf line 86, in output \"s3_bucket_encryption_algorithm\":\n  86:   value       = aws_s3_bucket_server_side_encryption_configuration.example.rule[0].apply_server_side_encryption_by_default[0].sse_algorithm\n\nBlock type \"rule\" is represented by a set of objects, and set elements do not\nhave addressable keys. To find elements matching specific criteria, use a\n\"for\" expression with an \"if\" clause.\n"
+  },
+  "plan": null
+}

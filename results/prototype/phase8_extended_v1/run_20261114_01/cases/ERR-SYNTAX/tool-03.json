@@ -1,0 +1,12 @@
+{
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "\nError: Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\n\nError: Missing expression\n\n  on main.tf line 3, in resource \"aws_vpc\" \"bad\":\n   3: \n\nExpected the start of an expression, but found the end of the file.\n",
+  "command": [
+    "terraform",
+    "init",
+    "-backend=false",
+    "-input=false",
+    "-no-color"
+  ]
+}

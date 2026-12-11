@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Insufficient rule blocks\n\n  on main.tf line 10, in resource \"aws_s3_bucket_ownership_controls\" \"secure_bucket\":\n  10: resource \"aws_s3_bucket_ownership_controls\" \"secure_bucket\" {\n\nAt least 1 \"rule\" blocks are required.\n\nError: Unsupported argument\n\n  on main.tf line 13, in resource \"aws_s3_bucket_ownership_controls\" \"secure_bucket\":\n  13:   expected_bucket_owner = \"bucket-owner-id\"\n\nAn argument named \"expected_bucket_owner\" is not expected here.\n"
+  },
+  "plan": null
+}

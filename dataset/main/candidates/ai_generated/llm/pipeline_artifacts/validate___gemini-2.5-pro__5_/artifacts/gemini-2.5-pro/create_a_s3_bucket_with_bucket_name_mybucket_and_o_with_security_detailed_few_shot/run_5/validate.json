@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -38,7 +38,7 @@\n     resources = [\"*\"]\n   }\n   statement {\n-    sid = \"Allow S3 Replication Service\"\n+    sid    = \"Allow S3 Replication Service\"\n     effect = \"Allow\"\n     principals {\n       type        = \"Service\"\n@@ -317,10 +317,10 @@\n }\n \n resource \"aws_s3_bucket_logging\" \"primary_logging\" {\n-  provider       = aws.primary\n-  bucket         = aws_s3_bucket.primary.id\n-  target_bucket  = aws_s3_bucket.logging.id\n-  target_prefix  = \"log/\"\n+  provider      = aws.primary\n+  bucket        = aws_s3_bucket.primary.id\n+  target_bucket = aws_s3_bucket.logging.id\n+  target_prefix = \"log/\"\n   target_grants {\n     grantee {\n       type = \"Group\"\n@@ -343,7 +343,7 @@\n resource \"aws_s3_bucket_policy\" \"primary_policy\" {\n   provider = aws.primary\n   bucket   = aws_s3_bucket.primary.id\n-  policy   = jsonencode({\n+  policy = jsonencode({\n     \"Version\" : \"2012-10-17\",\n     \"Statement\" : [\n       {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 324, in resource \"aws_s3_bucket_logging\" \"primary_logging\":\n 324:   target_grants {\n\nBlocks of type \"target_grants\" are not expected here. Did you mean\n\"target_grant\"?\n"
+  },
+  "plan": null
+}

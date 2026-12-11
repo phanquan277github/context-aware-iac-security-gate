@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-qwen2.5-coder-14b",
+  "provider": "local",
+  "model_name": "qwen2.5-coder-14b-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_vpc_with_an_egress_only_internet_gat_with_security_detailed_zero_shot",
+  "scenario_name": "Create An Aws Vpc With An Egress Only Internet Gat — with security detailed (zero_shot)",
+  "run": 5,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2146,
+    "completion_tokens": 300
+  },
+  "api_latency_s": 82.4237,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

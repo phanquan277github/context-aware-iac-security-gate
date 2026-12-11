@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -269,13 +269,13 @@\n }\n \n resource \"aws_s3_object\" \"order_data\" {\n-  bucket           = aws_s3_bucket.web_data.id\n-  key              = \"order_data2.csv\"\n-  source           = \"${path.module}/order_data2.csv\"\n-  source_hash      = filemd5(\"${path.module}/order_data2.csv\")\n-  kms_key_id       = aws_kms_key.s3_key.arn\n-  content_type     = \"text/csv\"\n-  storage_class    = \"STANDARD\"\n+  bucket                 = aws_s3_bucket.web_data.id\n+  key                    = \"order_data2.csv\"\n+  source                 = \"${path.module}/order_data2.csv\"\n+  source_hash            = filemd5(\"${path.module}/order_data2.csv\")\n+  kms_key_id             = aws_kms_key.s3_key.arn\n+  content_type           = \"text/csv\"\n+  storage_class          = \"STANDARD\"\n   server_side_encryption = \"aws:kms\"\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Error in function call\n\n  on main.tf line 275, in resource \"aws_s3_object\" \"order_data\":\n 275:   source_hash      = filemd5(\"${path.module}/order_data2.csv\")\n    ├────────────────\n    │ while calling filemd5(path)\n    │ path.module is \".\"\n\nCall to function \"filemd5\" failed: open order_data2.csv: no such file or\ndirectory.\n"
+  },
+  "plan": null
+}

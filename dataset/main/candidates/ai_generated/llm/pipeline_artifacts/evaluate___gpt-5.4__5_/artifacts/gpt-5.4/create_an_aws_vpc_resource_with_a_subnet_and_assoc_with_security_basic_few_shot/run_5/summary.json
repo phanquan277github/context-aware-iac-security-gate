@@ -1,0 +1,57 @@
+{
+  "model_id": "gpt-5.4",
+  "provider": "openai",
+  "model_name": "gpt-5.4",
+  "scenario_id": "create_an_aws_vpc_resource_with_a_subnet_and_assoc_with_security_basic_few_shot",
+  "scenario_name": "Create An Aws Vpc Resource With A Subnet And Assoc — with security basic (few_shot)",
+  "run": 5,
+  "terraform_file": "artifacts/gpt-5.4/create_an_aws_vpc_resource_with_a_subnet_and_assoc_with_security_basic_few_shot/run_5/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": true,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 0,
+    "checkov": {
+      "passed": 51,
+      "failed": 3,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_158",
+          "description": "Ensure that CloudWatch Log Group is encrypted by KMS"
+        },
+        {
+          "id": "CKV_AWS_338",
+          "description": "Ensure CloudWatch log groups retains logs for at least 1 year"
+        },
+        {
+          "id": "CKV2_AWS_12",
+          "description": "Ensure the default security group of every VPC restricts all traffic"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 80.0,
+  "overall_status": "warning",
+  "usage": {
+    "input_tokens": 739,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 1520,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2259
+  },
+  "api_latency_s": 18.861
+}

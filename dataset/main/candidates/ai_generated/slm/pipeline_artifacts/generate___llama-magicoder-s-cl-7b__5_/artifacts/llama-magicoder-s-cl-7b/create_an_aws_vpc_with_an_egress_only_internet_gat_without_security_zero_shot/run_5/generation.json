@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-magicoder-s-cl-7b",
+  "provider": "local",
+  "model_name": "magicoder-s-cl-7b",
+  "scenario_id": "create_an_aws_vpc_with_an_egress_only_internet_gat_without_security_zero_shot",
+  "scenario_name": "Create An Aws Vpc With An Egress Only Internet Gat — without security (zero_shot)",
+  "run": 5,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 481,
+    "completion_tokens": 268
+  },
+  "api_latency_s": 64.5218,
+  "extraction_info": {
+    "method": "fallback_raw",
+    "fence_count": 0,
+    "had_leak": false,
+    "warning": "no_fence_found — raw text used as terraform, results may be invalid"
+  }
+}

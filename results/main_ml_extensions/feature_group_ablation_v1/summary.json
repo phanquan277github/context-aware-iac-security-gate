@@ -1,0 +1,709 @@
+{
+  "protocol_sha256": "5f204fe1a930cb3c3e0e399d3647a21d38b490b408351ca32352bad18827425e",
+  "runtime": {
+    "python": "3.12.3",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit_learn": "1.9.1"
+  },
+  "preprocessing_version": "rf-onehot-fixed-domain-v1",
+  "rf_parameters": {
+    "n_estimators": 300,
+    "criterion": "squared_error",
+    "max_depth": 6,
+    "min_samples_split": 10,
+    "min_samples_leaf": 5,
+    "max_features": 1.0,
+    "bootstrap": true,
+    "random_state": 20261006,
+    "n_jobs": 1
+  },
+  "variants": {
+    "M3": [
+      "environment",
+      "asset_criticality",
+      "data_sensitivity",
+      "internet_exposure",
+      "reachability",
+      "privilege_impact",
+      "resource_role",
+      "public_access",
+      "wildcard_action",
+      "wildcard_resource",
+      "encryption_missing",
+      "logging_missing",
+      "severity_numeric"
+    ],
+    "M4": [
+      "environment",
+      "asset_criticality",
+      "data_sensitivity",
+      "internet_exposure",
+      "reachability",
+      "privilege_impact",
+      "resource_role",
+      "public_access",
+      "wildcard_action",
+      "wildcard_resource",
+      "encryption_missing",
+      "logging_missing"
+    ],
+    "A1": [
+      "internet_exposure",
+      "reachability",
+      "privilege_impact",
+      "resource_role",
+      "public_access",
+      "wildcard_action",
+      "wildcard_resource",
+      "encryption_missing",
+      "logging_missing",
+      "severity_numeric"
+    ],
+    "A2": [
+      "environment",
+      "asset_criticality",
+      "data_sensitivity",
+      "severity_numeric"
+    ],
+    "A3": [
+      "severity_numeric"
+    ]
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train_findings": 210,
+      "test_findings": 90,
+      "test_families": [
+        "complex-aws-tf-010"
+      ]
+    },
+    {
+      "fold": 2,
+      "train_findings": 248,
+      "test_findings": 52,
+      "test_families": [
+        "complex-aws-tf-006",
+        "complex-aws-tf-008"
+      ]
+    },
+    {
+      "fold": 3,
+      "train_findings": 245,
+      "test_findings": 55,
+      "test_families": [
+        "aws-tf-004",
+        "complex-aws-tf-001"
+      ]
+    },
+    {
+      "fold": 4,
+      "train_findings": 250,
+      "test_findings": 50,
+      "test_families": [
+        "aws-tf-003",
+        "aws-tf-005"
+      ]
+    },
+    {
+      "fold": 5,
+      "train_findings": 247,
+      "test_findings": 53,
+      "test_families": [
+        "aws-tf-010",
+        "complex-aws-tf-002",
+        "complex-aws-tf-007"
+      ]
+    }
+  ],
+  "method_macro": {
+    "M3": {
+      "ndcg_at_3": {
+        "mean": 0.726061026196233,
+        "defined": 40
+      },
+      "ndcg_at_5": {
+        "mean": 0.6737746053377667,
+        "defined": 20
+      },
+      "spearman_priority": {
+        "mean": 0.547934783535613,
+        "defined": 40
+      }
+    },
+    "M4": {
+      "ndcg_at_3": {
+        "mean": 0.7568859420745636,
+        "defined": 40
+      },
+      "ndcg_at_5": {
+        "mean": 0.7052402127279682,
+        "defined": 20
+      },
+      "spearman_priority": {
+        "mean": 0.5811435909397475,
+        "defined": 40
+      }
+    },
+    "A1": {
+      "ndcg_at_3": {
+        "mean": 0.7632226416848238,
+        "defined": 40
+      },
+      "ndcg_at_5": {
+        "mean": 0.7231105825107766,
+        "defined": 20
+      },
+      "spearman_priority": {
+        "mean": 0.5885497188052782,
+        "defined": 40
+      }
+    },
+    "A2": {
+      "ndcg_at_3": {
+        "mean": 0.6868145556231456,
+        "defined": 40
+      },
+      "ndcg_at_5": {
+        "mean": 0.7119061638257226,
+        "defined": 20
+      },
+      "spearman_priority": {
+        "mean": 0.5987812719294656,
+        "defined": 24
+      }
+    },
+    "A3": {
+      "ndcg_at_3": {
+        "mean": 0.6868145556231456,
+        "defined": 40
+      },
+      "ndcg_at_5": {
+        "mean": 0.7119061638257226,
+        "defined": 20
+      },
+      "spearman_priority": {
+        "mean": 0.5987812719294656,
+        "defined": 24
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "comparison_id": "M3-A1-ndcg_at_3",
+      "analysis_role": "primary",
+      "method_a": "M3",
+      "method_b": "A1",
+      "metric": "ndcg_at_3",
+      "eligible_scenarios": 40,
+      "represented_families": 10,
+      "delta_macro": -0.037161615488590705,
+      "median_paired_difference": 0.0,
+      "wins": 4,
+      "ties": 28,
+      "losses": 8,
+      "win_proportion_including_ties": 0.1,
+      "win_proportion_excluding_ties": 0.3333333333333333,
+      "exact_assignments": 1024,
+      "raw_two_sided_p": 0.375,
+      "bootstrap_percentile_95": [
+        -0.09351394259418566,
+        0.020500661102486363
+      ],
+      "holm_adjusted_p": 1.0,
+      "holm_family_size": 3
+    },
+    {
+      "comparison_id": "M3-A2-ndcg_at_3",
+      "analysis_role": "primary",
+      "method_a": "M3",
+      "method_b": "A2",
+      "metric": "ndcg_at_3",
+      "eligible_scenarios": 40,
+      "represented_families": 10,
+      "delta_macro": 0.03924647057308738,
+      "median_paired_difference": 0.02500672761833378,
+      "wins": 23,
+      "ties": 0,
+      "losses": 17,
+      "win_proportion_including_ties": 0.575,
+      "win_proportion_excluding_ties": 0.575,
+      "exact_assignments": 1024,
+      "raw_two_sided_p": 0.57421875,
+      "bootstrap_percentile_95": [
+        -0.05061273650931616,
+        0.12278387438588437
+      ],
+      "holm_adjusted_p": 1.0,
+      "holm_family_size": 3
+    },
+    {
+      "comparison_id": "M3-M4-ndcg_at_3",
+      "analysis_role": "primary",
+      "method_a": "M3",
+      "method_b": "M4",
+      "metric": "ndcg_at_3",
+      "eligible_scenarios": 40,
+      "represented_families": 10,
+      "delta_macro": -0.030824915878330528,
+      "median_paired_difference": 0.0,
+      "wins": 4,
+      "ties": 26,
+      "losses": 10,
+      "win_proportion_including_ties": 0.1,
+      "win_proportion_excluding_ties": 0.2857142857142857,
+      "exact_assignments": 1024,
+      "raw_two_sided_p": 0.375,
+      "bootstrap_percentile_95": [
+        -0.08347986178791188,
+        0.025656566938518862
+      ],
+      "holm_adjusted_p": 1.0,
+      "holm_family_size": 3
+    },
+    {
+      "comparison_id": "M3-A1-ndcg_at_5",
+      "analysis_role": "secondary_exploratory",
+      "method_a": "M3",
+      "method_b": "A1",
+      "metric": "ndcg_at_5",
+      "eligible_scenarios": 20,
+      "represented_families": 7,
+      "delta_macro": -0.04933597717301004,
+      "median_paired_difference": 0.0,
+      "wins": 0,
+      "ties": 16,
+      "losses": 4,
+      "win_proportion_including_ties": 0.0,
+      "win_proportion_excluding_ties": 0.0,
+      "exact_assignments": 128,
+      "raw_two_sided_p": 0.25,
+      "bootstrap_percentile_95": [
+        -0.15560217747579952,
+        -0.0010296536963002255
+      ],
+      "holm_adjusted_p": 1.0,
+      "holm_family_size": 15
+    },
+    {
+      "comparison_id": "M3-A1-spearman_priority",
+      "analysis_role": "secondary_exploratory",
+      "method_a": "M3",
+      "method_b": "A1",
+      "metric": "spearman_priority",
+      "eligible_scenarios": 40,
+      "represented_families": 10,
+      "delta_macro": -0.040614935269665184,
+      "median_paired_difference": 0.0,
+      "wins": 7,
+      "ties": 26,
+      "losses": 7,
+      "win_proportion_including_ties": 0.175,
+      "win_proportion_excluding_ties": 0.5,
+      "exact_assignments": 1024,
+      "raw_two_sided_p": 0.5625,
+      "bootstrap_percentile_95": [
+        -0.17147197837896952,
+        0.09375547882128045
+      ],
+      "holm_adjusted_p": 1.0,
+      "holm_family_size": 15
+    },
+    {
+      "comparison_id": "M3-A2-ndcg_at_5",
+      "analysis_role": "secondary_exploratory",
+      "method_a": "M3",
+      "method_b": "A2",
+      "metric": "ndcg_at_5",
+      "eligible_scenarios": 20,
+      "represented_families": 7,
+      "delta_macro": -0.03813155848795597,
+      "median_paired_difference": -0.02224404129341573,
+      "wins": 6,
+      "ties": 0,
+      "losses": 14,
+      "win_proportion_including_ties": 0.3,
+      "win_proportion_excluding_ties": 0.3,
+      "exact_assignments": 128,
+      "raw_two_sided_p": 0.015625,
+      "bootstrap_percentile_95": [
+        -0.084525284274618,
+        -0.020742913871275866
+      ],
+      "holm_adjusted_p": 0.234375,
+      "holm_family_size": 15
+    },
+    {
+      "comparison_id": "M3-A2-spearman_priority",
+      "analysis_role": "secondary_exploratory",
+      "method_a": "M3",
+      "method_b": "A2",
+      "metric": "spearman_priority",
+      "eligible_scenarios": 24,
+      "represented_families": 7,
+      "delta_macro": -0.027615259086818694,
+      "median_paired_difference": -0.0701104261655986,
+      "wins": 11,
+      "ties": 0,
+      "losses": 13,
+      "win_proportion_including_ties": 0.4583333333333333,
+      "win_proportion_excluding_ties": 0.4583333333333333,
+      "exact_assignments": 128,
+      "raw_two_sided_p": 0.71875,
+      "bootstrap_percentile_95": [
+        -0.15363770702788979,
+        0.13163818932918817
+      ],
+      "holm_adjusted_p": 1.0,
+      "holm_family_size": 15
+    },
+    {
+      "comparison_id": "M3-M4-ndcg_at_5",
+      "analysis_role": "secondary_exploratory",
+      "method_a": "M3",
+      "method_b": "M4",
+      "metric": "ndcg_at_5",
+      "eligible_scenarios": 20,
+      "represented_families": 7,
+      "delta_macro": -0.03146560739020156,
+      "median_paired_difference": 0.0,
+      "wins": 1,
+      "ties": 13,
+      "losses": 6,
+      "win_proportion_including_ties": 0.05,
+      "win_proportion_excluding_ties": 0.14285714285714285,
+      "exact_assignments": 128,
+      "raw_two_sided_p": 0.375,
+      "bootstrap_percentile_95": [
+        -0.07289691596577313,
+        0.012468456241676853
+      ],
+      "holm_adjusted_p": 1.0,
+      "holm_family_size": 15
+    },
+    {
+      "comparison_id": "M3-M4-spearman_priority",
+      "analysis_role": "secondary_exploratory",
+      "method_a": "M3",
+      "method_b": "M4",
+      "metric": "spearman_priority",
+      "eligible_scenarios": 40,
+      "represented_families": 10,
+      "delta_macro": -0.03320880740413458,
+      "median_paired_difference": 0.0,
+      "wins": 6,
+      "ties": 25,
+      "losses": 9,
+      "win_proportion_including_ties": 0.15,
+      "win_proportion_excluding_ties": 0.4,
+      "exact_assignments": 1024,
+      "raw_two_sided_p": 0.796875,
+      "bootstrap_percentile_95": [
+        -0.16176933802346757,
+        0.0936283475990404
+      ],
+      "holm_adjusted_p": 1.0,
+      "holm_family_size": 15
+    },
+    {
+      "comparison_id": "A1-A3-ndcg_at_3",
+      "analysis_role": "secondary_exploratory",
+      "method_a": "A1",
+      "method_b": "A3",
+      "metric": "ndcg_at_3",
+      "eligible_scenarios": 40,
+      "represented_families": 10,
+      "delta_macro": 0.0764080860616781,
+      "median_paired_difference": 0.02500672761833378,
+      "wins": 26,
+      "ties": 0,
+      "losses": 14,
+      "win_proportion_including_ties": 0.65,
+      "win_proportion_excluding_ties": 0.65,
+      "exact_assignments": 1024,
+      "raw_two_sided_p": 0.2265625,
+      "bootstrap_percentile_95": [
+        -0.008723705388533846,
+        0.18710217225095185
+      ],
+      "holm_adjusted_p": 1.0,
+      "holm_family_size": 15
+    },
+    {
+      "comparison_id": "A1-A3-ndcg_at_5",
+      "analysis_role": "secondary_exploratory",
+      "method_a": "A1",
+      "method_b": "A3",
+      "metric": "ndcg_at_5",
+      "eligible_scenarios": 20,
+      "represented_families": 7,
+      "delta_macro": 0.011204418685054066,
+      "median_paired_difference": -0.007072374271352544,
+      "wins": 9,
+      "ties": 0,
+      "losses": 11,
+      "win_proportion_including_ties": 0.45,
+      "win_proportion_excluding_ties": 0.45,
+      "exact_assignments": 128,
+      "raw_two_sided_p": 0.75,
+      "bootstrap_percentile_95": [
+        -0.028181994058907305,
+        0.07414583563367584
+      ],
+      "holm_adjusted_p": 1.0,
+      "holm_family_size": 15
+    },
+    {
+      "comparison_id": "A1-A3-spearman_priority",
+      "analysis_role": "secondary_exploratory",
+      "method_a": "A1",
+      "method_b": "A3",
+      "metric": "spearman_priority",
+      "eligible_scenarios": 24,
+      "represented_families": 7,
+      "delta_macro": -0.027511678116235755,
+      "median_paired_difference": -0.0701104261655986,
+      "wins": 11,
+      "ties": 0,
+      "losses": 13,
+      "win_proportion_including_ties": 0.4583333333333333,
+      "win_proportion_excluding_ties": 0.4583333333333333,
+      "exact_assignments": 128,
+      "raw_two_sided_p": 0.703125,
+      "bootstrap_percentile_95": [
+        -0.18837566615968052,
+        0.13027750432681326
+      ],
+      "holm_adjusted_p": 1.0,
+      "holm_family_size": 15
+    },
+    {
+      "comparison_id": "A2-A3-ndcg_at_3",
+      "analysis_role": "secondary_exploratory",
+      "method_a": "A2",
+      "method_b": "A3",
+      "metric": "ndcg_at_3",
+      "eligible_scenarios": 40,
+      "represented_families": 10,
+      "delta_macro": 0.0,
+      "median_paired_difference": 0.0,
+      "wins": 0,
+      "ties": 40,
+      "losses": 0,
+      "win_proportion_including_ties": 0.0,
+      "win_proportion_excluding_ties": null,
+      "exact_assignments": 1024,
+      "raw_two_sided_p": 1.0,
+      "bootstrap_percentile_95": [
+        0.0,
+        0.0
+      ],
+      "holm_adjusted_p": 1.0,
+      "holm_family_size": 15
+    },
+    {
+      "comparison_id": "A2-A3-ndcg_at_5",
+      "analysis_role": "secondary_exploratory",
+      "method_a": "A2",
+      "method_b": "A3",
+      "metric": "ndcg_at_5",
+      "eligible_scenarios": 20,
+      "represented_families": 7,
+      "delta_macro": 0.0,
+      "median_paired_difference": 0.0,
+      "wins": 0,
+      "ties": 20,
+      "losses": 0,
+      "win_proportion_including_ties": 0.0,
+      "win_proportion_excluding_ties": null,
+      "exact_assignments": 128,
+      "raw_two_sided_p": 1.0,
+      "bootstrap_percentile_95": [
+        0.0,
+        0.0
+      ],
+      "holm_adjusted_p": 1.0,
+      "holm_family_size": 15
+    },
+    {
+      "comparison_id": "A2-A3-spearman_priority",
+      "analysis_role": "secondary_exploratory",
+      "method_a": "A2",
+      "method_b": "A3",
+      "metric": "spearman_priority",
+      "eligible_scenarios": 24,
+      "represented_families": 7,
+      "delta_macro": 0.0,
+      "median_paired_difference": 0.0,
+      "wins": 0,
+      "ties": 24,
+      "losses": 0,
+      "win_proportion_including_ties": 0.0,
+      "win_proportion_excluding_ties": null,
+      "exact_assignments": 128,
+      "raw_two_sided_p": 1.0,
+      "bootstrap_percentile_95": [
+        0.0,
+        0.0
+      ],
+      "holm_adjusted_p": 1.0,
+      "holm_family_size": 15
+    },
+    {
+      "comparison_id": "M3-A3-ndcg_at_3",
+      "analysis_role": "secondary_exploratory",
+      "method_a": "M3",
+      "method_b": "A3",
+      "metric": "ndcg_at_3",
+      "eligible_scenarios": 40,
+      "represented_families": 10,
+      "delta_macro": 0.03924647057308738,
+      "median_paired_difference": 0.02500672761833378,
+      "wins": 23,
+      "ties": 0,
+      "losses": 17,
+      "win_proportion_including_ties": 0.575,
+      "win_proportion_excluding_ties": 0.575,
+      "exact_assignments": 1024,
+      "raw_two_sided_p": 0.57421875,
+      "bootstrap_percentile_95": [
+        -0.05061273650931616,
+        0.12278387438588437
+      ],
+      "holm_adjusted_p": 1.0,
+      "holm_family_size": 15
+    },
+    {
+      "comparison_id": "M3-A3-ndcg_at_5",
+      "analysis_role": "secondary_exploratory",
+      "method_a": "M3",
+      "method_b": "A3",
+      "metric": "ndcg_at_5",
+      "eligible_scenarios": 20,
+      "represented_families": 7,
+      "delta_macro": -0.03813155848795597,
+      "median_paired_difference": -0.02224404129341573,
+      "wins": 6,
+      "ties": 0,
+      "losses": 14,
+      "win_proportion_including_ties": 0.3,
+      "win_proportion_excluding_ties": 0.3,
+      "exact_assignments": 128,
+      "raw_two_sided_p": 0.015625,
+      "bootstrap_percentile_95": [
+        -0.084525284274618,
+        -0.020742913871275866
+      ],
+      "holm_adjusted_p": 0.234375,
+      "holm_family_size": 15
+    },
+    {
+      "comparison_id": "M3-A3-spearman_priority",
+      "analysis_role": "secondary_exploratory",
+      "method_a": "M3",
+      "method_b": "A3",
+      "metric": "spearman_priority",
+      "eligible_scenarios": 24,
+      "represented_families": 7,
+      "delta_macro": -0.027615259086818694,
+      "median_paired_difference": -0.0701104261655986,
+      "wins": 11,
+      "ties": 0,
+      "losses": 13,
+      "win_proportion_including_ties": 0.4583333333333333,
+      "win_proportion_excluding_ties": 0.4583333333333333,
+      "exact_assignments": 128,
+      "raw_two_sided_p": 0.71875,
+      "bootstrap_percentile_95": [
+        -0.15363770702788979,
+        0.13163818932918817
+      ],
+      "holm_adjusted_p": 1.0,
+      "holm_family_size": 15
+    }
+  ],
+  "frozen_rf_sources": {
+    "annotation": {
+      "path": "results/main_annotation/annotation_v1.csv",
+      "sha256": "ef9fcd3de2d1c639bf3622f0f385887a86351e86680298672c27b30dc3f9fd4d"
+    },
+    "applicability": {
+      "path": "dataset/main/context/rule_context_applicability.csv",
+      "sha256": "f04c781262e42407fc9b265a47fa463857f245774dbccd867fd8e3e380595b8a"
+    },
+    "benchmark": {
+      "path": "results/main_benchmark/benchmark_v1.csv",
+      "sha256": "17dbbc2ac1b909f580b2b1a8a9f5bbf258f1b3ae5cb241227738a110aedcc29a"
+    },
+    "context_schema": {
+      "path": "dataset/main/context/context_schema.yaml",
+      "sha256": "49ab0378bc817df0a91c9f33349eaa3c7840dee3d7dfdb3d94364dfb4068989e"
+    },
+    "d025_policy": {
+      "path": "results/main_benchmark/contextual_baseline_policy_v1.json",
+      "sha256": "b604f4d7dd2293b99adf4a903aec0f21968b54ded8ac03f074eea8757d137091"
+    },
+    "d025_specification": {
+      "path": "docs/phase4_contextual_baseline_v1.md",
+      "sha256": "b78bb2fc8e4f28a3ab51c398c5f2d4b165b41355880b73aa5ce3060c3a0ca050"
+    },
+    "d026_protocol": {
+      "path": "results/main_benchmark/contextual_evaluation_protocol_v1.json",
+      "sha256": "c95f85896af7123865394dd85ad6c4a9b7d409dd1d4aff3faa5bfd745b162f95"
+    },
+    "d026_specification": {
+      "path": "docs/phase4_contextual_evaluation_v1.md",
+      "sha256": "05e8e14eab18c8cc1b9fb36aec41491ae15ec308fe9072255418a5177ea64371"
+    },
+    "derived_targets": {
+      "path": "results/main_annotation/phase4_derived_targets_v1.csv",
+      "sha256": "74204c64b2cf4fbda2c130d6afa5ae76248cc6740b075c1ba51f658374c9fbde"
+    },
+    "family_fold_manifest": {
+      "path": "results/main_benchmark/family_fold_manifest_v1.csv",
+      "sha256": "b426135b519add4ec80b339cab77ce191c5506d39e7932b043b9dddaf1b9788a"
+    },
+    "feature_definitions": {
+      "path": "dataset/main/context/feature_definitions.yaml",
+      "sha256": "d5e4620329754207829f0c1d0d8fc18f59f3f1d69c60f9e1bae8da3a4e8f4bf3"
+    },
+    "feature_spec": {
+      "path": "docs/feature_spec_v1.md",
+      "sha256": "64df0d36e329289c3c3753e3f0f7bba0ea835e21791c67b76874611fb74e4b3e"
+    },
+    "features": {
+      "path": "results/main_context_features/features_v1.csv",
+      "sha256": "67295a1742a01a77dd35a3a817e591a6206356a963f5fe46edae6481b6ac9164"
+    },
+    "scenario_context": {
+      "path": "dataset/main/context/phase4_scenario_context_v1.csv",
+      "sha256": "e6cbc4b847b82a6eba09b06deab7375bb8a63ae215029c8354465fdadb7ce95a"
+    },
+    "severity_mapping": {
+      "path": "results/main_benchmark/severity_mapping_v1.csv",
+      "sha256": "6d765ab79b58c11ea1d65eef85f3429d74fef5f7a2ebcec3ff3fcaca160e4b9f"
+    }
+  },
+  "frozen_statistics_parameters": {
+    "alpha": 0.05,
+    "win_tie_loss_tolerance": 1e-12,
+    "permutation_tolerance": 1e-12,
+    "bootstrap_seed": 20261007,
+    "bootstrap_replicates": 10000,
+    "bootstrap_ci": "percentile_95_numpy_linear",
+    "permutation": "complete_family_label_swap_two_sided"
+  },
+  "new_prediction_counts": {
+    "A1": 300,
+    "A2": 300,
+    "A3": 300
+  },
+  "benchmark": {
+    "findings": 300,
+    "scenarios": 40,
+    "families": 10,
+    "folds": 5
+  },
+  "reused_D030_result_parity": "exact"
+}

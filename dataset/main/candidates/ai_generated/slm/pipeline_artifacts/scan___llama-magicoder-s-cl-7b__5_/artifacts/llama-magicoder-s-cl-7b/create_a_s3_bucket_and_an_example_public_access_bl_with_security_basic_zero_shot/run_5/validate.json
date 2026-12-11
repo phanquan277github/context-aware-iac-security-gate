@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,6 +1,6 @@\n # Configure AWS Provider\n provider \"aws\" {\n-  region = \"us-east-1\"\n+  region     = \"us-east-1\"\n   access_key = \"ACCESS_KEY_HERE\"\n   secret_key = \"SECRET_KEY_HERE\"\n }\n@@ -12,9 +12,9 @@\n \n   # Public access block configuration\n   public_access_block {\n-    block_public_acls   = true\n-    ignore_public_acls  = true\n-    block_public_policy = true\n+    block_public_acls       = true\n+    ignore_public_acls      = true\n+    block_public_policy     = true\n     restrict_public_buckets = true\n   }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 14, in resource \"aws_s3_bucket\" \"mybucket\":\n  14:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

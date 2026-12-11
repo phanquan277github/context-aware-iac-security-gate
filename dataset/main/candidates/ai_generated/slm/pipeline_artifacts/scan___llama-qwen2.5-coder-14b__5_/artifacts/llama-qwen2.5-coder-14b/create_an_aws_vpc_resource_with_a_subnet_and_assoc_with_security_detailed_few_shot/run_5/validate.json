@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -13,9 +13,9 @@\n }\n \n resource \"aws_subnet\" \"example\" {\n-  vpc_id               = aws_vpc.example.id\n-  cidr_block           = \"10.0.1.0/24\"\n-  availability_zone    = \"us-west-2a\"\n+  vpc_id                  = aws_vpc.example.id\n+  cidr_block              = \"10.0.1.0/24\"\n+  availability_zone       = \"us-west-2a\"\n   map_public_ip_on_launch = false\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 34, in resource \"aws_network_acl_rule\" \"example_ingress_allow_all\":\n  34: resource \"aws_network_acl_rule\" \"example_ingress_allow_all\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 39, in resource \"aws_network_acl_rule\" \"example_ingress_allow_all\":\n  39:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n\nError: Missing required argument\n\n  on main.tf line 53, in resource \"aws_network_acl_rule\" \"example_egress_allow_all\":\n  53: resource \"aws_network_acl_rule\" \"example_egress_allow_all\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 58, in resource \"aws_network_acl_rule\" \"example_egress_allow_all\":\n  58:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n\nError: Invalid resource type\n\n  on main.tf line 64, in resource \"aws_subnet_network_acl_association\" \"example_ingress\":\n  64: resource \"aws_subnet_network_acl_association\" \"example_ingress\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_subnet_network_acl_association\".\n\nError: Invalid resource type\n\n  on main.tf line 69, in resource \"aws_subnet_network_acl_association\" \"example_egress\":\n  69: resource \"aws_subnet_network_acl_association\" \"example_egress\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_subnet_network_acl_association\".\n"
+  },
+  "plan": null
+}

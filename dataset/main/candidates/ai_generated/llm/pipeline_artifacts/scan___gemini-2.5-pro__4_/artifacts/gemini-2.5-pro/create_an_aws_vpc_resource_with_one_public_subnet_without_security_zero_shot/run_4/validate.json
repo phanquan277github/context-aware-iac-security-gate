@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -90,8 +90,8 @@\n   tags = merge(\n     local.common_tags,\n     {\n-      Name   = \"${var.project_name}-${var.environment}-public-subnet\"\n-      Tier   = \"Public\"\n+      Name = \"${var.project_name}-${var.environment}-public-subnet\"\n+      Tier = \"Public\"\n     }\n   )\n }\n@@ -151,8 +151,8 @@\n   tags = merge(\n     local.common_tags,\n     {\n-      Name   = \"${var.project_name}-${var.environment}-private-subnet\"\n-      Tier   = \"Private\"\n+      Name = \"${var.project_name}-${var.environment}-private-subnet\"\n+      Tier = \"Private\"\n     }\n   )\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,4 @@
+model_id,total_runs,avg_score,approved,warnings,failed,fmt_ok,validate_ok,checkov_ok,trivy_ok
+claude-opus-4-5,510,68.86390196078432,34,371,105,463,410,35,233
+gpt-5.4,510,62.01541176470588,1,377,132,411,435,2,77
+gemini-2.5-pro,510,59.91652941176471,1,364,145,344,401,2,172

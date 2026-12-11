@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -53,8 +53,8 @@\n resource \"aws_s3_bucket_public_access_block\" \"web_data_bucket\" {\n   bucket = aws_s3_bucket.web_data_bucket.id\n \n-  ignore_public_acls = true\n-  block_public_acls   = true\n+  ignore_public_acls      = true\n+  block_public_acls       = true\n   restrict_public_buckets = true\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.cloudgoat_bucket,\n  on main.tf line 15, in resource \"aws_s3_bucket\" \"cloudgoat_bucket\":\n  15:   acl    = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n\n(and 2 more similar warnings elsewhere)\n\nWarning: Deprecated Resource\n\n  with aws_s3_bucket_object.order_data,\n  on main.tf line 46, in resource \"aws_s3_bucket_object\" \"order_data\":\n  46: resource \"aws_s3_bucket_object\" \"order_data\" {\n\nuse the aws_s3_object resource instead\n",
+    "stderr": "\nError: Insufficient owner blocks\n\n  on main.tf line 22, in resource \"aws_s3_bucket_acl\" \"cloudgoat_bucket\":\n  22:   access_control_policy {\n\nAt least 1 \"owner\" blocks are required.\n"
+  },
+  "plan": null
+}

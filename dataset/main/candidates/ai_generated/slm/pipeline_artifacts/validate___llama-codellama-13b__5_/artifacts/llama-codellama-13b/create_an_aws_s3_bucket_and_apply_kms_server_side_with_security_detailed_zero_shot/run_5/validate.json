@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Insufficient rule blocks\n\n  on main.tf line 13, in resource \"aws_s3_bucket_server_side_encryption_configuration\" \"important-bucket-encryption\":\n  13: resource \"aws_s3_bucket_server_side_encryption_configuration\" \"important-bucket-encryption\" {\n\nAt least 1 \"rule\" blocks are required.\n\nError: Unsupported block type\n\n  on main.tf line 15, in resource \"aws_s3_bucket_server_side_encryption_configuration\" \"important-bucket-encryption\":\n  15:   server_side_encryption_configuration {\n\nBlocks of type \"server_side_encryption_configuration\" are not expected here.\n"
+  },
+  "plan": null
+}

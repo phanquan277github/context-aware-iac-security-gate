@@ -1,0 +1,27 @@
+{
+  "model_id": "gpt-5.4",
+  "provider": "openai",
+  "model_name": "gpt-5.4",
+  "scenario_id": "create_an_aws_vpc_resource_with_an_example_cidr_bl_with_security_basic_few_shot",
+  "scenario_name": "Create An Aws Vpc Resource With An Example Cidr Bl — with security basic (few_shot)",
+  "run": 4,
+  "finish_reason": "completed",
+  "usage": {
+    "input_tokens": 733,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 367,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1100
+  },
+  "api_latency_s": 5.1702,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

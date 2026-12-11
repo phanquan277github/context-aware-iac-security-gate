@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.log_bucket,\n  on main.tf line 100, in resource \"aws_s3_bucket\" \"log_bucket\":\n 100:   request_payer = \"BucketOwner\"\n\nrequest_payer is deprecated. Use the\naws_s3_bucket_request_payment_configuration resource instead.\n",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 147, in resource \"aws_s3_bucket\" \"main_bucket\":\n 147:   lifecycle_configuration_rules = [] # Suppress default rule creation from provider\n\nAn argument named \"lifecycle_configuration_rules\" is not expected here.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 2, in resource \"aws_vpc_peering_connection\" \"peer\":\n   2:   vpc_id      = aws_vpc.peer.id\n\nA managed resource \"aws_vpc\" \"peer\" has not been declared in the root module.\n\nError: Reference to undeclared resource\n\n  on main.tf line 3, in resource \"aws_vpc_peering_connection\" \"peer\":\n   3:   peer_vpc_id = aws_vpc.base.id\n\nA managed resource \"aws_vpc\" \"base\" has not been declared in the root module.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-magicoder-s-cl-7b",
+  "provider": "local",
+  "model_name": "magicoder-s-cl-7b",
+  "scenario_id": "configures_aws_as_the_cloud_provider_it_defines_an_without_security_few_shot",
+  "scenario_name": "Configures Aws As The Cloud Provider It Defines An — without security (few_shot)",
+  "run": 2,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1117,
+    "completion_tokens": 345
+  },
+  "api_latency_s": 24.0056,
+  "extraction_info": {
+    "method": "fallback_raw",
+    "fence_count": 0,
+    "had_leak": false,
+    "warning": "no_fence_found — raw text used as terraform, results may be invalid"
+  }
+}

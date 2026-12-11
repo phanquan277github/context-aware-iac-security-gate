@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -37,7 +37,7 @@\n \n   rule {\n     apply_server_side_encryption_by_default {\n-      kms_master_key_id = \"${aws_kms_key.mykey.arn}\"\n+      kms_master_key_id = aws_kms_key.mykey.arn\n       sse_algorithm     = \"aws:kms\"\n     }\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.mybucket,\n  on main.tf line 5, in resource \"aws_s3_bucket\" \"mybucket\":\n   5: resource \"aws_s3_bucket\" \"mybucket\" {\n\nserver_side_encryption_configuration is deprecated. Use the\naws_s3_bucket_server_side_encryption_configuration resource instead.\n\n(and 2 more similar warnings elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

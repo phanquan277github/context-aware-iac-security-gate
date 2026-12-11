@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_vpc_resource_with_an_example_cidr_bl_without_security_zero_shot",
+  "scenario_name": "Create An Aws Vpc Resource With An Example Cidr Bl — without security (zero_shot)",
+  "run": 4,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 482,
+    "completion_tokens": 119
+  },
+  "api_latency_s": 89.9887,
+  "extraction_info": {
+    "method": "fallback_raw",
+    "fence_count": 0,
+    "had_leak": false,
+    "warning": "no_fence_found — raw text used as terraform, results may be invalid"
+  }
+}

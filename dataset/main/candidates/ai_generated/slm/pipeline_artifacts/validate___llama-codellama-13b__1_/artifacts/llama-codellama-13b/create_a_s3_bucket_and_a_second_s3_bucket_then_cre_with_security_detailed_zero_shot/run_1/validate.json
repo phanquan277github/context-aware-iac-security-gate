@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -24,13 +24,13 @@\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Sid       = \"AllowLogDelivery\"\n-        Effect    = \"Allow\"\n+        Sid    = \"AllowLogDelivery\"\n+        Effect = \"Allow\"\n         Principal = {\n           Service = \"delivery.logs.amazonaws.com\"\n         }\n-        Action    = \"s3:PutObject\"\n-        Resource  = \"arn:aws:s3:::logs/*\"\n+        Action   = \"s3:PutObject\"\n+        Resource = \"arn:aws:s3:::logs/*\"\n         Condition = {\n           StringEquals = {\n             \"s3:x-amz-server-side-encryption\" = \"aws:kms\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 8, in resource \"aws_s3_bucket\" \"logs\":\n   8:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

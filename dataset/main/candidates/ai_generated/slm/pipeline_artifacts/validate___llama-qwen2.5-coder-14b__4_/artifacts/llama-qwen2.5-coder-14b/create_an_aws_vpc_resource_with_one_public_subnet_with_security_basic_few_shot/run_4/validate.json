@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -60,7 +60,7 @@\n }\n \n resource \"aws_flow_log\" \"vpc\" {\n-  vpc_id              = aws_vpc.main.id\n+  vpc_id               = aws_vpc.main.id\n   log_destination_type = \"s3\"\n   log_destination      = var.flow_logs_s3_bucket_arn\n   traffic_type         = \"ALL\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 2, in provider \"aws\":\n   2:   region = var.aws_region\n\nAn input variable with the name \"aws_region\" has not been declared. This\nvariable can be declared with a variable \"aws_region\" {} block.\n"
+  },
+  "plan": null
+}

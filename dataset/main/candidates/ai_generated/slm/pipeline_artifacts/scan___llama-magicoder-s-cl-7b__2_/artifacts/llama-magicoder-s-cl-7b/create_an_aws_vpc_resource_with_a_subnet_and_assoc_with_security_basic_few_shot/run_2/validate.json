@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -8,25 +8,25 @@\n }\n \n resource \"aws_network_acl\" \"my_acl\" {\n-  vpc_id     = aws_vpc.my_vpc.id\n-  subnet_id  = aws_subnet.my_subnet.id\n+  vpc_id    = aws_vpc.my_vpc.id\n+  subnet_id = aws_subnet.my_subnet.id\n \n   ingress {\n-    action          = \"deny\"\n-    cidr_block      = \"0.0.0.0/0\"\n-    from_port       = 0\n-    protocol        = \"-1\"\n-    rule_number     = 1\n-    rule_action     = \"deny\"\n+    action      = \"deny\"\n+    cidr_block  = \"0.0.0.0/0\"\n+    from_port   = 0\n+    protocol    = \"-1\"\n+    rule_number = 1\n+    rule_action = \"deny\"\n   }\n \n   egress {\n-    action          = \"deny\"\n-    cidr_block      = \"0.0.0.0/0\"\n-    from_port       = 0\n-    protocol        = \"-1\"\n-    rule_number     = 1\n-    rule_action     = \"deny\"\n+    action      = \"deny\"\n+    cidr_block  = \"0.0.0.0/0\"\n+    from_port   = 0\n+    protocol    = \"-1\"\n+    rule_number = 1\n+    rule_action = \"deny\"\n   }\n \n   tags = var.common_tags\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 32, in resource \"aws_network_acl\" \"my_acl\":\n  32:   tags = var.common_tags\n\nAn input variable with the name \"common_tags\" has not been declared. This\nvariable can be declared with a variable \"common_tags\" {} block.\n"
+  },
+  "plan": null
+}

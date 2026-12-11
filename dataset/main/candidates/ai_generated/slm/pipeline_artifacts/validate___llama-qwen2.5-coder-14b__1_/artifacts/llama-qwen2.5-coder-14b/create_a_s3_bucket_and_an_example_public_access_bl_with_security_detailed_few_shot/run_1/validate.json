@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -18,7 +18,7 @@\n   server_side_encryption_configuration {\n     rule {\n       apply_server_side_encryption_by_default {\n-        sse_algorithm = \"aws:kms\"\n+        sse_algorithm     = \"aws:kms\"\n         kms_master_key_id = aws_kms_key.example_kms.arn\n       }\n     }\n@@ -28,8 +28,8 @@\n     role = aws_iam_role.example_replication_role.arn\n \n     rules {\n-      id             = \"replication-rule\"\n-      status         = \"Enabled\"\n+      id     = \"replication-rule\"\n+      status = \"Enabled\"\n       destination {\n         bucket        = aws_s3_bucket.example_bucket_replica.arn\n         storage_class = \"STANDARD\"\n@@ -60,7 +60,7 @@\n         Principal = {\n           AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n         }\n-        Action = \"kms:*\"\n+        Action   = \"kms:*\"\n         Resource = \"*\"\n       }\n     ]\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.example_bucket,\n  on main.tf line 5, in resource \"aws_s3_bucket\" \"example_bucket\":\n   5: resource \"aws_s3_bucket\" \"example_bucket\" {\n\nversioning is deprecated. Use the aws_s3_bucket_versioning resource instead.\n\n(and 3 more similar warnings elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

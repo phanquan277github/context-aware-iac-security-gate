@@ -1,0 +1,608 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_339",
+                "bc_check_id": null,
+                "check_name": "Ensure EKS clusters run on a supported Kubernetes version",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "version"
+                    ]
+                },
+                "code_block": [
+                    [
+                        9,
+                        "resource \"aws_eks_cluster\" \"e\" {\n"
+                    ],
+                    [
+                        10,
+                        " name = \"p8-fixture\"\n"
+                    ],
+                    [
+                        11,
+                        " role_arn = \"arn:aws:iam::123456789012:role/p8-fixture\"\n"
+                    ],
+                    [
+                        12,
+                        " vpc_config {\n"
+                    ],
+                    [
+                        13,
+                        "  subnet_ids = [\"subnet-11111111\", \"subnet-22222222\"]\n"
+                    ],
+                    [
+                        14,
+                        " }\n"
+                    ],
+                    [
+                        15,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ynuh3c9d/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    9,
+                    15
+                ],
+                "resource": "aws_eks_cluster.e",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EKSPlatformVersion",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ynuh3c9d/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": null,
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        14,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        15,
+                        "  region                      = \"us-east-1\"\n"
+                    ],
+                    [
+                        16,
+                        "  skip_credentials_validation = true\n"
+                    ],
+                    [
+                        17,
+                        "  skip_metadata_api_check     = true\n"
+                    ],
+                    [
+                        18,
+                        "  skip_requesting_account_id  = true\n"
+                    ],
+                    [
+                        19,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/versions.tf",
+                "file_abs_path": "/tmp/phase8-gate-ynuh3c9d/terraform/versions.tf",
+                "repo_file_path": "/versions.tf",
+                "file_line_range": [
+                    14,
+                    19
+                ],
+                "resource": "aws.default",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ynuh3c9d/terraform/versions.tf"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AWS_130",
+                "bc_check_id": null,
+                "check_name": "Ensure VPC subnets do not assign public IP by default",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "map_public_ip_on_launch"
+                    ]
+                },
+                "code_block": [
+                    [
+                        4,
+                        "resource \"aws_subnet\" \"s\" {\n"
+                    ],
+                    [
+                        5,
+                        " vpc_id = aws_vpc.v.id\n"
+                    ],
+                    [
+                        6,
+                        " cidr_block = \"10.60.1.0/24\"\n"
+                    ],
+                    [
+                        7,
+                        " map_public_ip_on_launch = true\n"
+                    ],
+                    [
+                        8,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ynuh3c9d/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    4,
+                    8
+                ],
+                "resource": "aws_subnet.s",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SubnetPublicIP",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ynuh3c9d/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_39",
+                "bc_check_id": null,
+                "check_name": "Ensure Amazon EKS public endpoint disabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "vpc_config/[0]/endpoint_public_access"
+                    ]
+                },
+                "code_block": [
+                    [
+                        9,
+                        "resource \"aws_eks_cluster\" \"e\" {\n"
+                    ],
+                    [
+                        10,
+                        " name = \"p8-fixture\"\n"
+                    ],
+                    [
+                        11,
+                        " role_arn = \"arn:aws:iam::123456789012:role/p8-fixture\"\n"
+                    ],
+                    [
+                        12,
+                        " vpc_config {\n"
+                    ],
+                    [
+                        13,
+                        "  subnet_ids = [\"subnet-11111111\", \"subnet-22222222\"]\n"
+                    ],
+                    [
+                        14,
+                        " }\n"
+                    ],
+                    [
+                        15,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ynuh3c9d/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    9,
+                    15
+                ],
+                "resource": "aws_eks_cluster.e",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EKSPublicAccess",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ynuh3c9d/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_38",
+                "bc_check_id": null,
+                "check_name": "Ensure Amazon EKS public endpoint not accessible to 0.0.0.0/0",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        9,
+                        "resource \"aws_eks_cluster\" \"e\" {\n"
+                    ],
+                    [
+                        10,
+                        " name = \"p8-fixture\"\n"
+                    ],
+                    [
+                        11,
+                        " role_arn = \"arn:aws:iam::123456789012:role/p8-fixture\"\n"
+                    ],
+                    [
+                        12,
+                        " vpc_config {\n"
+                    ],
+                    [
+                        13,
+                        "  subnet_ids = [\"subnet-11111111\", \"subnet-22222222\"]\n"
+                    ],
+                    [
+                        14,
+                        " }\n"
+                    ],
+                    [
+                        15,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ynuh3c9d/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    9,
+                    15
+                ],
+                "resource": "aws_eks_cluster.e",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EKSPublicAccessCIDR",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ynuh3c9d/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_58",
+                "bc_check_id": null,
+                "check_name": "Ensure EKS Cluster has Secrets Encryption Enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "encryption_config/[0]/resources"
+                    ]
+                },
+                "code_block": [
+                    [
+                        9,
+                        "resource \"aws_eks_cluster\" \"e\" {\n"
+                    ],
+                    [
+                        10,
+                        " name = \"p8-fixture\"\n"
+                    ],
+                    [
+                        11,
+                        " role_arn = \"arn:aws:iam::123456789012:role/p8-fixture\"\n"
+                    ],
+                    [
+                        12,
+                        " vpc_config {\n"
+                    ],
+                    [
+                        13,
+                        "  subnet_ids = [\"subnet-11111111\", \"subnet-22222222\"]\n"
+                    ],
+                    [
+                        14,
+                        " }\n"
+                    ],
+                    [
+                        15,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ynuh3c9d/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    9,
+                    15
+                ],
+                "resource": "aws_eks_cluster.e",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EKSSecretsEncryption",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ynuh3c9d/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_37",
+                "bc_check_id": null,
+                "check_name": "Ensure Amazon EKS control plane logging is enabled for all log types",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "enabled_cluster_log_types"
+                    ]
+                },
+                "code_block": [
+                    [
+                        9,
+                        "resource \"aws_eks_cluster\" \"e\" {\n"
+                    ],
+                    [
+                        10,
+                        " name = \"p8-fixture\"\n"
+                    ],
+                    [
+                        11,
+                        " role_arn = \"arn:aws:iam::123456789012:role/p8-fixture\"\n"
+                    ],
+                    [
+                        12,
+                        " vpc_config {\n"
+                    ],
+                    [
+                        13,
+                        "  subnet_ids = [\"subnet-11111111\", \"subnet-22222222\"]\n"
+                    ],
+                    [
+                        14,
+                        " }\n"
+                    ],
+                    [
+                        15,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ynuh3c9d/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    9,
+                    15
+                ],
+                "resource": "aws_eks_cluster.e",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EKSControlPlaneLogging",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ynuh3c9d/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_12",
+                "bc_check_id": null,
+                "check_name": "Ensure the default security group of every VPC restricts all traffic",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_vpc": {
+                            "v": {
+                                "__end_line__": 3,
+                                "__start_line__": 1,
+                                "cidr_block": [
+                                    "10.60.0.0/16"
+                                ],
+                                "__address__": "aws_vpc.v"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "ingress/from_port",
+                        "ingress/to_port",
+                        "ingress/self",
+                        "egress/protocol",
+                        "egress/to_port",
+                        "egress/cidr_blocks",
+                        "ingress/protocol",
+                        "resource_type",
+                        "egress/from_port"
+                    ]
+                },
+                "code_block": [
+                    [
+                        1,
+                        "resource \"aws_vpc\" \"v\" {\n"
+                    ],
+                    [
+                        2,
+                        " cidr_block = \"10.60.0.0/16\"\n"
+                    ],
+                    [
+                        3,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ynuh3c9d/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    1,
+                    3
+                ],
+                "resource": "aws_vpc.v",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ynuh3c9d/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_11",
+                "bc_check_id": null,
+                "check_name": "Ensure VPC flow logging is enabled in all VPCs",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_vpc": {
+                            "v": {
+                                "__end_line__": 3,
+                                "__start_line__": 1,
+                                "cidr_block": [
+                                    "10.60.0.0/16"
+                                ],
+                                "__address__": "aws_vpc.v"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "networking",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        1,
+                        "resource \"aws_vpc\" \"v\" {\n"
+                    ],
+                    [
+                        2,
+                        " cidr_block = \"10.60.0.0/16\"\n"
+                    ],
+                    [
+                        3,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-ynuh3c9d/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    1,
+                    3
+                ],
+                "resource": "aws_vpc.v",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-ynuh3c9d/terraform/main.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 2,
+        "failed": 7,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 3,
+        "checkov_version": "3.3.17"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

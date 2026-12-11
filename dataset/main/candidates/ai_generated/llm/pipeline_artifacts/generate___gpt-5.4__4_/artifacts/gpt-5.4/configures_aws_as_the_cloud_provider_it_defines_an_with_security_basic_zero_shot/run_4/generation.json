@@ -1,0 +1,27 @@
+{
+  "model_id": "gpt-5.4",
+  "provider": "openai",
+  "model_name": "gpt-5.4",
+  "scenario_id": "configures_aws_as_the_cloud_provider_it_defines_an_with_security_basic_zero_shot",
+  "scenario_name": "Configures Aws As The Cloud Provider It Defines An — with security basic (zero_shot)",
+  "run": 4,
+  "finish_reason": "completed",
+  "usage": {
+    "input_tokens": 434,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 441,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 875
+  },
+  "api_latency_s": 7.6938,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

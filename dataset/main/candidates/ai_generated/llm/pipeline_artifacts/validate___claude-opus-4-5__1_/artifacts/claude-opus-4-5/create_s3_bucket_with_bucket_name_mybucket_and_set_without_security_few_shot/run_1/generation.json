@@ -1,0 +1,20 @@
+{
+  "model_id": "claude-opus-4-5",
+  "provider": "anthropic",
+  "model_name": "claude-opus-4-5",
+  "scenario_id": "create_s3_bucket_with_bucket_name_mybucket_and_set_without_security_few_shot",
+  "scenario_name": "Create S3 Bucket With Bucket Name Mybucket And Set — without security (few_shot)",
+  "run": 1,
+  "finish_reason": "end_turn",
+  "usage": {
+    "input_tokens": 1001,
+    "output_tokens": 363
+  },
+  "api_latency_s": 5.7425,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

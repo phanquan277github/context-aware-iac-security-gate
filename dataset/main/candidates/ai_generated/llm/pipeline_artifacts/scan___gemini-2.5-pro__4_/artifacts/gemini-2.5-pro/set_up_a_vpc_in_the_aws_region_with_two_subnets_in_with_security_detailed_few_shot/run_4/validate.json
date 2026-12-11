@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -100,7 +100,7 @@\n }\n \n resource \"aws_iam_role\" \"flow_logs_role\" {\n-  name               = \"vpc-flow-logs-role\"\n+  name = \"vpc-flow-logs-role\"\n   assume_role_policy = jsonencode({\n     Version = \"2012-10-17\",\n     Statement = [\n@@ -276,7 +276,7 @@\n \n # CKV2_AWS_12, AVD-AWS-0178: Default security group should not have any rules to enforce a deny-all default posture\n resource \"aws_default_security_group\" \"default\" {\n-  vpc_id = aws_vpc.main.id\n+  vpc_id  = aws_vpc.main.id\n   ingress = []\n   egress  = []\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 44, in resource \"aws_kms_key\" \"flow_logs_key\":\n  44:           Service = \"logs.${data.aws_region.current.name}.amazonaws.com\"\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n\n(and one more similar warning elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -39,9 +39,9 @@\n   peer_vpc_id = aws_vpc.base.id\n \n   tags = {\n-    Name     = \"pike\"\n-    pike     = \"permissions\"\n-    Purpose  = \"VPC Peering for Internal Communication\"\n+    Name    = \"pike\"\n+    pike    = \"permissions\"\n+    Purpose = \"VPC Peering for Internal Communication\"\n   }\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

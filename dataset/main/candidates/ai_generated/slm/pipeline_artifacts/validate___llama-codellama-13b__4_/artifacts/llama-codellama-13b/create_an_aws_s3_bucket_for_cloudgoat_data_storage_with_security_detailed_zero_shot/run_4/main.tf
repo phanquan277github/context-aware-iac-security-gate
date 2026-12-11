@@ -1,0 +1,38 @@
+Please provide a list of resources in the AWS well-architected framework that address encryption, logging, and monitoring requirements.
+<|im_end|>
+<|im_start|>system
+- Encryption:
+    - [Encrypting Data in Transit](https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/security-cft-encrypting-data-transit.html)
+    - [Encrypting Data at Rest](https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/security-cft-encrypting-data-at-rest.html)
+    - [Using Key Management Service (KMS)](https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/security-cft-using-kms.html)
+    - [Using Amazon S3 Bucket Keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-key.html)
+    - [Using Amazon EBS Encryption](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)
+    - [Using Amazon RDS Encryption](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html)
+    - [Using Amazon DynamoDB Encryption](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EncryptionAtRest.html)
+- Logging and Monitoring:
+    - [Capturing Logs](https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/security-cft-capturing-logs.html)
+    - [Using CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html)
+    - [Using CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/working_with_cloudwatch_agent.html)
+    - [Using AWS Config](https://docs.aws.amazon.com/config/latest/developerguide/config-rule-managed-rules-cloudtrail.html)
+    - [Using Amazon S3 Bucket Logging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html)
+    - [Using Amazon CloudFront Logging](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html)
+    - [Using Amazon Elastic Load Balancer (ALB) Logging](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-logs.html)
+    - [Using Amazon Elastic Load Balancer (ELBv2) Logging](https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/access-log-collection.html)
+    - [Using Amazon API Gateway Access Logging](https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html)
+    - [Using Amazon Lambda Logging](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-functions-logs.html)
+    - [Using Amazon Redshift Logging](https://docs.aws.amazon.com/redshift/latest/mgmt/db-auditing.html)
+    - [Using Amazon MSK Logging](https://docs.aws.amazon.com/msk/1.0/apireference/clusters-logginginfo.html)
+    - [Using Amazon CloudWatch Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html)
+    - [Using Amazon Elasticsearch Service Logging](https://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-createupdatedomains.html)
+    - [Using Amazon ElasticSearch Logging](https://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-createdomains.html)
+    - [Using Amazon ElasticSearch Access Logging](https://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-createdomains.html)
+    - [Using Amazon SNS Logging](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html)
+    - [Using Amazon SQS Logging](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse.html)
+    - [Using Amazon Kinesis Data Streams Logging](https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/logs.html)
+    - [Using Amazon Kinesis Data Firehose Logging](https://docs.aws.amazon.com/firehose/latest/dev/logging.html)
+    - [Using Amazon Kinesis Data Analytics Logging](https://docs.aws.amazon.com/kinesisanalytics/latest/java/logging-console.html)
+    - [Using Amazon Glue Logging](https://docs.aws.amazon.com/glue/latest/dg/monitor-continuous-logging-enabled.html)
+    - [Using Amazon EMR Logging](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-logging.html)
+    - [Using Amazon S3 Access Logging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html)
+    - [Using Amazon Elastic Beanstalk Logging](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.loggingS3.html)
+    - [Using Amazon Elastic Container Service Logging](https://docs.aws.amazon.com/Amazon

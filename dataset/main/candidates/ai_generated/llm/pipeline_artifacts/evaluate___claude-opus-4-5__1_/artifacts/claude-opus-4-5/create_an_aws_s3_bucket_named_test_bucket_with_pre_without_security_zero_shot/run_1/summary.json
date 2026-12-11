@@ -1,0 +1,62 @@
+{
+  "model_id": "claude-opus-4-5",
+  "provider": "anthropic",
+  "model_name": "claude-opus-4-5",
+  "scenario_id": "create_an_aws_s3_bucket_named_test_bucket_with_pre_without_security_zero_shot",
+  "scenario_name": "Create An Aws S3 Bucket Named Test Bucket With Pre — without security (zero_shot)",
+  "run": 1,
+  "terraform_file": "artifacts/claude-opus-4-5/create_an_aws_s3_bucket_named_test_bucket_with_pre_without_security_zero_shot/run_1/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 14,
+      "failed": 6,
+      "failed_checks": [
+        {
+          "id": "CKV2_AWS_65",
+          "description": "Ensure access control lists for S3 buckets are disabled"
+        },
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV_AWS_144",
+          "description": "Ensure that S3 bucket has cross-region replication enabled"
+        },
+        {
+          "id": "CKV2_AWS_61",
+          "description": "Ensure that an S3 bucket has a lifecycle configuration"
+        },
+        {
+          "id": "CKV_AWS_18",
+          "description": "Ensure the S3 bucket has access logging enabled"
+        },
+        {
+          "id": "CKV_AWS_145",
+          "description": "Ensure that S3 buckets are encrypted with KMS by default"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 66.67,
+  "overall_status": "warning",
+  "usage": {
+    "input_tokens": 433,
+    "output_tokens": 766
+  },
+  "api_latency_s": 7.5705
+}

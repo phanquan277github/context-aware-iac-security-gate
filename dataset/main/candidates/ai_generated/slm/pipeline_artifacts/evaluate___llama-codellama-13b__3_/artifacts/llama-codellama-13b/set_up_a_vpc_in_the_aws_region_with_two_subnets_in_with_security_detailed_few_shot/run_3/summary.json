@@ -1,0 +1,26 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "set_up_a_vpc_in_the_aws_region_with_two_subnets_in_with_security_detailed_few_shot",
+  "scenario_name": "Set Up A Vpc In The Aws Region With Two Subnets In — with security detailed (few_shot)",
+  "run": 3,
+  "terraform_file": "artifacts/llama-codellama-13b/set_up_a_vpc_in_the_aws_region_with_two_subnets_in_with_security_detailed_few_shot/run_3/main.tf",
+  "fmt_passed": false,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 20.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 2474,
+    "completion_tokens": 22
+  },
+  "api_latency_s": 144.8843
+}

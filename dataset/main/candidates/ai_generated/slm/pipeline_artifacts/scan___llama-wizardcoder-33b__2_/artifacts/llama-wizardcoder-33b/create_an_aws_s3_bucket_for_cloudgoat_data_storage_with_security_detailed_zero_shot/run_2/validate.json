@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -52,8 +52,8 @@\n   }\n \n   public_access_block {\n-    ignore_public_acls  = true\n-    block_public_acls   = true\n+    ignore_public_acls      = true\n+    block_public_acls       = true\n     restrict_public_buckets = true\n   }\n \n@@ -61,8 +61,8 @@\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Sid = \"AllowPublicRead\"\n-        Effect = \"Allow\"\n+        Sid       = \"AllowPublicRead\"\n+        Effect    = \"Allow\"\n         Principal = \"*\"\n         Action = [\n           \"s3:GetObject\"\n@@ -72,8 +72,8 @@\n         ]\n       },\n       {\n-        Sid = \"AllowPutObjects\"\n-        Effect = \"Allow\"\n+        Sid       = \"AllowPutObjects\"\n+        Effect    = \"Allow\"\n         Principal = \"*\"\n         Action = [\n           \"s3:PutObject\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 25, in resource \"aws_s3_bucket\" \"cloudgoat_data\":\n  25:   ownership_controls {\n\nBlocks of type \"ownership_controls\" are not expected here.\n\nError: Unsupported block type\n\n  on main.tf line 48, in resource \"aws_s3_bucket\" \"web_data\":\n  48:   ownership_controls {\n\nBlocks of type \"ownership_controls\" are not expected here.\n\nError: Unsupported block type\n\n  on main.tf line 54, in resource \"aws_s3_bucket\" \"web_data\":\n  54:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

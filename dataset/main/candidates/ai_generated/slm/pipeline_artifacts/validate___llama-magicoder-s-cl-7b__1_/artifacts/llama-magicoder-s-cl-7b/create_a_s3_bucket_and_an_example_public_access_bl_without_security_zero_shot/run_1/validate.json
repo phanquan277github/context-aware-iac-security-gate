@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -22,8 +22,8 @@\n # Variables\n variable \"bucket_name\" {\n   description = \"The name of the S3 bucket\"\n-  type         = string\n-  default      = \"my-s3-bucket\"\n+  type        = string\n+  default     = \"my-s3-bucket\"\n }\n \n # Resource: S3 Bucket\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 3, in provider \"aws\":\n   3:   version = \"~> 5.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n\n",
+    "stderr": "Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\nError: Duplicate provider configuration\n\n  on main.tf line 18:\n  18: provider \"aws\" {\n\nA default (non-aliased) provider configuration for \"aws\" was already given at\nmain.tf:2,1-15. If multiple configurations are required, set the \"alias\"\nargument for alternative configurations.\n\n"
+  },
+  "plan": null
+}

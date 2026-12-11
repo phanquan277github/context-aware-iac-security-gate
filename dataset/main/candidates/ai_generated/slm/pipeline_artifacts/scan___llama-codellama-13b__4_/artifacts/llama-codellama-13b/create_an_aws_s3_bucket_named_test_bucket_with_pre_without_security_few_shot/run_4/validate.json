@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -18,16 +18,16 @@\n }\n \n resource \"aws_subnet\" \"public\" {\n-  cidr_block  = \"10.1.0.0/24\"\n-  vpc_id      = aws_vpc.main.id\n-  availability_zone = \"us-east-1a\"\n+  cidr_block              = \"10.1.0.0/24\"\n+  vpc_id                  = aws_vpc.main.id\n+  availability_zone       = \"us-east-1a\"\n   map_public_ip_on_launch = true\n }\n \n resource \"aws_subnet\" \"private\" {\n-  cidr_block  = \"10.1.1.0/24\"\n-  vpc_id      = aws_vpc.main.id\n-  availability_zone = \"us-east-1b\"\n+  cidr_block              = \"10.1.1.0/24\"\n+  vpc_id                  = aws_vpc.main.id\n+  availability_zone       = \"us-east-1b\"\n   map_public_ip_on_launch = false\n }\n \n@@ -36,7 +36,7 @@\n }\n \n resource \"aws_nat_gateway\" \"main\" {\n-  subnet_id = aws_subnet.public.id\n+  subnet_id     = aws_subnet.public.id\n   allocation_id = aws_eip.main.id\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 44, in resource \"aws_eip\" \"main\":\n  44:   vpc = true\n\nAn argument named \"vpc\" is not expected here.\n"
+  },
+  "plan": null
+}

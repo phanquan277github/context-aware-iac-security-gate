@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -130,9 +130,9 @@\n # Security Control: Enforce encryption in transit (TLS) for all S3 operations\n data \"aws_iam_policy_document\" \"s3_tls_policy_doc\" {\n   statement {\n-    sid       = \"AllowOnlyTLSTraffic\"\n-    effect    = \"Deny\"\n-    actions   = [\"s3:*\"]\n+    sid     = \"AllowOnlyTLSTraffic\"\n+    effect  = \"Deny\"\n+    actions = [\"s3:*\"]\n     resources = [\n       aws_s3_bucket.main_bucket.arn,\n       \"${aws_s3_bucket.main_bucket.arn}/*\",\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

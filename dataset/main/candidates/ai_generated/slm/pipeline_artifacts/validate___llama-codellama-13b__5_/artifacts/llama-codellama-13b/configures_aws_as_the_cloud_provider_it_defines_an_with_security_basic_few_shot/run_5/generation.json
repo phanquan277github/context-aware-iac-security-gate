@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "configures_aws_as_the_cloud_provider_it_defines_an_with_security_basic_few_shot",
+  "scenario_name": "Configures Aws As The Cloud Provider It Defines An — with security basic (few_shot)",
+  "run": 5,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1062,
+    "completion_tokens": 1242
+  },
+  "api_latency_s": 296.471,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 3,
+    "had_leak": false,
+    "warning": "multiple_fences:3 — largest block selected"
+  }
+}

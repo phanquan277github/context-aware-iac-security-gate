@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -5,7 +5,7 @@\n \n # network ACLs\n resource \"aws_network_acl\" \"public_subnet\" {\n-  vpc_id = \"vpc-12345678\"\n+  vpc_id     = \"vpc-12345678\"\n   subnet_ids = [aws_subnet.public.id]\n   ingress {\n     rule_no    = 100\n@@ -29,7 +29,7 @@\n }\n \n resource \"aws_network_acl\" \"private_subnet\" {\n-  vpc_id = \"vpc-12345678\"\n+  vpc_id     = \"vpc-12345678\"\n   subnet_ids = [aws_subnet.private.id]\n   ingress {\n     rule_no    = 100\n@@ -54,9 +54,9 @@\n \n # subnets\n resource \"aws_subnet\" \"public\" {\n-  vpc_id     = \"vpc-12345678\"\n-  cidr_block = \"10.0.1.0/24\"\n-  availability_zone = \"us-east-1a\"\n+  vpc_id                  = \"vpc-12345678\"\n+  cidr_block              = \"10.0.1.0/24\"\n+  availability_zone       = \"us-east-1a\"\n   map_public_ip_on_launch = true\n   tags = {\n     Name = \"public_subnet\"\n@@ -64,9 +64,9 @@\n }\n \n resource \"aws_subnet\" \"private\" {\n-  vpc_id     = \"vpc-12345678\"\n-  cidr_block = \"10.0.2.0/24\"\n-  availability_zone = \"us-east-1a\"\n+  vpc_id                  = \"vpc-12345678\"\n+  cidr_block              = \"10.0.2.0/24\"\n+  availability_zone       = \"us-east-1a\"\n   map_public_ip_on_launch = false\n   tags = {\n     Name = \"private_subnet\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

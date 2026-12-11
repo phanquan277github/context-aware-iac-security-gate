@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,5 +1,5 @@\n provider \"aws\" {\n-  region  = \"us-west-2\"\n+  region = \"us-west-2\"\n }\n \n resource \"aws_s3_bucket\" \"example\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.example,\n  on main.tf line 5, in resource \"aws_s3_bucket\" \"example\":\n   5: resource \"aws_s3_bucket\" \"example\" {\n\nversioning is deprecated. Use the aws_s3_bucket_versioning resource instead.\n\n(and 2 more similar warnings elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,6 +1,6 @@\n provider \"aws\" {\n-  region = \"us-west-2\"  # change as per your needs\n-  version = \"~> 5.0\"   # use the latest 5.x version\n+  region  = \"us-west-2\" # change as per your needs\n+  version = \"~> 5.0\"    # use the latest 5.x version\n }\n \n resource \"aws_vpc\" \"main\" {\n@@ -12,8 +12,8 @@\n }\n \n resource \"aws_subnet\" \"public1\" {\n-  vpc_id     = aws_vpc.main.id\n-  cidr_block = \"10.0.1.0/24\"\n+  vpc_id            = aws_vpc.main.id\n+  cidr_block        = \"10.0.1.0/24\"\n   availability_zone = \"us-west-2a\"\n \n   tags = {\n@@ -22,8 +22,8 @@\n }\n \n resource \"aws_subnet\" \"public2\" {\n-  vpc_id     = aws_vpc.main.id\n-  cidr_block = \"10.0.2.0/24\"\n+  vpc_id            = aws_vpc.main.id\n+  cidr_block        = \"10.0.2.0/24\"\n   availability_zone = \"us-west-2b\"\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 3, in provider \"aws\":\n   3:   version = \"~> 5.0\"   # use the latest 5.x version\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n",
+    "stderr": "\nError: \"Default\" is not allowed as \"name\"\n\n  with aws_db_subnet_group.default,\n  on main.tf line 78, in resource \"aws_db_subnet_group\" \"default\":\n  78:   name       = \"default\"\n\n"
+  },
+  "plan": null
+}

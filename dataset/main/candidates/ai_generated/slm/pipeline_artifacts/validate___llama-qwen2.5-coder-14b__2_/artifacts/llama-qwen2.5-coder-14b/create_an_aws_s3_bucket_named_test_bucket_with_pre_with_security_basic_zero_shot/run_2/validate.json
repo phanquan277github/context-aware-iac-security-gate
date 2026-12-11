@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -3,9 +3,9 @@\n }\n \n resource \"aws_s3_bucket\" \"test_bucket\" {\n-  bucket        = \"test-bucket\"\n-  acl           = \"private\"\n-  force_destroy = false\n+  bucket            = \"test-bucket\"\n+  acl               = \"private\"\n+  force_destroy     = false\n   enable_versioning = true\n \n   server_side_encryption_configuration {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 2, in provider \"aws\":\n   2:   version = \"~> 4.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 9, in resource \"aws_s3_bucket\" \"test_bucket\":\n   9:   enable_versioning = true\n\nAn argument named \"enable_versioning\" is not expected here.\n"
+  },
+  "plan": null
+}

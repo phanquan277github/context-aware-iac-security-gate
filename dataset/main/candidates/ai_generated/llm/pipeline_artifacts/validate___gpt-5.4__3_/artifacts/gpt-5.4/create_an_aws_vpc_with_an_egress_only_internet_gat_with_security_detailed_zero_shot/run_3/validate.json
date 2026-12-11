@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -27,7 +27,7 @@\n \n resource \"aws_vpc\" \"this\" {\n   cidr_block                           = \"10.0.0.0/16\"\n-  assign_generated_ipv6_cidr_block    = true\n+  assign_generated_ipv6_cidr_block     = true\n   enable_dns_support                   = true\n   enable_dns_hostnames                 = true\n   instance_tenancy                     = \"default\"\n@@ -59,11 +59,11 @@\n }\n \n resource \"aws_flow_log\" \"vpc\" {\n-  iam_role_arn         = aws_iam_role.flow_logs.arn\n-  log_destination      = aws_cloudwatch_log_group.flow_logs.arn\n-  log_destination_type = \"cloud-watch-logs\"\n-  traffic_type         = \"ALL\"\n-  vpc_id               = aws_vpc.this.id\n+  iam_role_arn             = aws_iam_role.flow_logs.arn\n+  log_destination          = aws_cloudwatch_log_group.flow_logs.arn\n+  log_destination_type     = \"cloud-watch-logs\"\n+  traffic_type             = \"ALL\"\n+  vpc_id                   = aws_vpc.this.id\n   max_aggregation_interval = 60\n \n   tags = {\n@@ -90,8 +90,8 @@\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Sid      = \"EnableRootPermissions\"\n-        Effect   = \"Allow\"\n+        Sid    = \"EnableRootPermissions\"\n+        Effect = \"Allow\"\n         Principal = {\n           AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n         }\n@@ -99,8 +99,8 @@\n         Resource = \"*\"\n       },\n       {\n-        Sid      = \"AllowCloudWatchLogsUse\"\n-        Effect   = \"Allow\"\n+        Sid    = \"AllowCloudWatchLogsUse\"\n+        Effect = \"Allow\"\n         Principal = {\n           Service = \"logs.us-east-1.amazonaws.com\"\n         }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "\nInitializing provider plugins...\n- Finding hashicorp/aws versions matching \"~> 5.0\"...\n- Installing hashicorp/aws v5.100.0...\n",
+    "stderr": "\nError: Failed to install provider\n\nError while installing hashicorp/aws v5.100.0: write\n.terraform/providers/registry.terraform.io/hashicorp/aws/5.100.0/linux_arm64/terraform-provider-aws_v5.100.0_x5:\nno space left on device\n\n"
+  },
+  "plan": null
+}

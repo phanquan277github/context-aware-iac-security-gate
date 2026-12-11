@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -3,7 +3,7 @@\n }\n \n resource \"aws_vpc\" \"main\" {\n-  cidr_block = \"10.0.0.0/16\"\n+  cidr_block           = \"10.0.0.0/16\"\n   enable_dns_support   = true\n   enable_dns_hostnames = true\n \n@@ -13,10 +13,10 @@\n }\n \n resource \"aws_subnet\" \"public_subnet_1\" {\n-  vpc_id               = aws_vpc.main.id\n-  cidr_block           = \"10.0.1.0/24\"\n+  vpc_id                  = aws_vpc.main.id\n+  cidr_block              = \"10.0.1.0/24\"\n   map_public_ip_on_launch = true\n-  availability_zone      = \"us-west-2a\"\n+  availability_zone       = \"us-west-2a\"\n \n   tags = {\n     Name = \"public-subnet-1\"\n@@ -24,10 +24,10 @@\n }\n \n resource \"aws_subnet\" \"public_subnet_2\" {\n-  vpc_id               = aws_vpc.main.id\n-  cidr_block           = \"10.0.2.0/24\"\n+  vpc_id                  = aws_vpc.main.id\n+  cidr_block              = \"10.0.2.0/24\"\n   map_public_ip_on_launch = true\n-  availability_zone      = \"us-west-2b\"\n+  availability_zone       = \"us-west-2b\"\n \n   tags = {\n     Name = \"public-subnet-2\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

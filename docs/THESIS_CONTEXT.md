@@ -13000,3 +13000,1004 @@ context according to D-013.
 
 Family-level grouping remains mandatory for later experimental
 partitioning.
+
+---
+
+## Normative Clarification — D-015 Controlled Business Context Assignment
+
+For the main Phase-4 Tier-3 benchmark, business context is treated
+as an explicitly controlled experimental deployment condition.
+
+The Phase-4 v1 context space is the full factorial combination of:
+
+- environment: dev / prod;
+- asset criticality: low / high;
+- data sensitivity: low / high.
+
+This produces eight predefined context profiles.
+
+Each of the 40 artifacts selected under D-014 receives exactly
+one context profile in the main benchmark.
+
+Context values are not inferred from Terraform resource names,
+filenames, generator models, scanner findings, severity, frozen
+technical features, human labels, baseline results, or ML results.
+
+The assignment procedure must be deterministic, versioned,
+balanced across the eight profiles, and defined before human
+annotation.
+
+For the current 40-artifact scope, each of the eight profiles is
+assigned to exactly five artifacts.
+
+Family boundaries remain those frozen by D-014. Context profiles
+do not create new family boundaries.
+
+A final Phase-4 scenario consists of:
+
+one selected technical artifact
++
+one approved controlled context assignment
++
+all frozen in-scope findings belonging to that artifact.
+
+The main benchmark uses one context assignment per artifact.
+Multi-context A/B reuse of the same artifact remains a secondary
+contrastive-context analysis unless separately approved.
+
+Human annotation starts only after both the context-assignment
+protocol and annotation packet protocol have been frozen and the
+official scenario-context assignment has been validated.
+
+---
+
+## Normative Clarification — D-016 Blind Human Annotation Protocol
+
+The Phase-4 main benchmark uses blind human annotation to create
+relative remediation-priority ground truth.
+
+For each final contextual scenario, the annotator reviews all
+in-scope frozen findings together and assigns one unique
+`human_rank` from `1..N`.
+
+The annotator receives explicit business context, finding identity,
+rule/check information, affected-resource information and
+traceable technical/Terraform evidence.
+
+The main annotation packet does not expose scanner severity,
+severity-baseline output, deterministic contextual-baseline output,
+ML predictions, evaluation results, derived relevance, ML targets,
+or experimental split assignment.
+
+The frozen ML-ready feature vector is not presented as a scoring
+table to the annotator.
+
+Every final rank requires a non-empty rationale and annotation
+confidence.
+
+Final ranks contain no ties.
+
+After annotation, relevance is derived deterministically as:
+
+rank 1 -> 3
+rank 2 -> 2
+rank 3 -> 1
+rank 4+ -> 0
+
+Relevance is not entered by the annotator.
+
+Human annotation begins only after the D-015 scenario-context
+assignment has been materialized and the annotation packet has
+passed validation.
+
+
+---
+
+## Normative Clarification — D-017 AI-Assisted Human-Adjudicated Ground Truth
+
+Phase-4 remediation-priority labels are researcher-adjudicated
+ground truth produced with AI assistance.
+
+The final target originates from the researcher-approved
+`human_rank`, not from an autonomous AI output.
+
+Initial ranking assistance used the D-016 blind annotation packet
+and therefore operated without severity-baseline outputs,
+contextual-baseline outputs, ML predictions, derived relevance,
+experimental splits or final evaluation metrics.
+
+After the first complete ranking pass, six difficult scenarios were
+subjected to post-annotation cross-review:
+
+- P4V1-S002
+- P4V1-S009
+- P4V1-S014
+- P4V1-S019
+- P4V1-S032
+- P4V1-S038
+
+The existing ranking and rationale were visible during this stage
+because they were the direct objects of adjudication.
+
+This review is therefore not represented as an independent blind
+annotation pass.
+
+Instead, it is recorded as AI-assisted post-annotation QA with
+researcher adjudication.
+
+The adjudication process remained isolated from scanner severity,
+baseline results, ML predictions, derived relevance, split/fold
+assignment and final evaluation metrics.
+
+The final methodology shall use terminology such as:
+
+`AI-assisted, researcher-adjudicated ground truth`
+
+rather than claiming independent human-expert labeling.
+
+The original D-016 packet-visibility policy remains unchanged for
+the initial annotation stage.
+
+Final relevance labels and benchmark evaluation are not generated
+until after the annotation artifact passes final global QA and is
+explicitly frozen.
+
+## Normative Clarification — D-018 Final Annotation Freeze
+
+The Phase-4 annotation has passed final global QA and is frozen as the
+authoritative ranking ground truth.
+
+Frozen artifact:
+
+`results/main_annotation/annotation_v1.csv`
+
+SHA-256:
+
+`ef9fcd3de2d1c639bf3622f0f385887a86351e86680298672c27b30dc3f9fd4d`
+
+The artifact contains 300 findings across 40 contextual scenarios.
+
+The authoritative human-derived target remains `human_rank`.
+
+Final QA found no unresolved rank/rationale contradiction and no
+ranking defect requiring another rank modification.
+
+A dedicated rank-3/rank-4 cutoff audit reviewed 13 potentially
+sensitive relevance-boundary cases.
+
+Four represented defensible semantic distinctions and nine represented
+weak or required unique-rank tie-breaks.
+
+The latter cases are retained and documented as a threat to validity
+because unique total ordering can create an artificial boundary when
+the fixed NDCG mapping converts rank 3 to relevance 1 and rank 4 to
+relevance 0.
+
+The frozen relevance mapping remains unchanged:
+
+rank 1 -> 3, rank 2 -> 2, rank 3 -> 1, rank 4+ -> 0.
+
+No relevance label, baseline output or ML output was used to change the
+ranking during this final QA.
+
+Any future annotation modification requires explicit versioned
+re-opening and MUST NOT overwrite the D-018 frozen provenance record.
+
+## Normative Clarification — D-019 Derived Target Semantics
+
+After the D-018 annotation freeze, downstream labels are generated
+deterministically from the frozen within-scenario `human_rank`.
+
+The authoritative ground truth remains `human_rank`.
+
+For NDCG evaluation:
+
+`rank 1 -> 3, rank 2 -> 2, rank 3 -> 1, rank 4+ -> 0`
+
+is stored as `relevance_grade`.
+
+For Random Forest regression, the study uses:
+
+`priority_target_norm = (N - human_rank) / (N - 1)`
+
+for `N > 1`, where `N` is the number of frozen findings in the
+scenario.
+
+The defensive `N = 1` value is 1.0.
+
+This distinction prevents the top-k NDCG utility mapping from
+collapsing all ranks 4+ into the same regression target.
+
+Neither derived value is an independent human annotation.
+
+Both remain traceable to the D-018 frozen human ranking.
+
+
+## Normative Clarification — D-020 Frozen Prioritization Benchmark
+
+The Phase-4 research-ready benchmark is frozen as:
+
+`results/main_benchmark/benchmark_v1.csv`
+
+SHA-256:
+
+`17dbbc2ac1b909f580b2b1a8a9f5bbf258f1b3ae5cb241227738a110aedcc29a`
+
+It contains 300 findings across 40 contextual scenarios and
+10 leakage-control families.
+
+The benchmark preserves three identifier levels with distinct
+semantics:
+
+- `finding_id`: finding-level identity and primary feature/label
+  join key;
+- `scenario_id`: Phase-4 contextual evaluation scenario;
+- `family_id`: non-independent family/group identifier used for
+  leakage-safe splitting.
+
+The pre-annotation feature artifact's original `scenario_id`
+is retained as `source_scenario_id` and MUST NOT be confused
+with the Phase-4 contextual `scenario_id`.
+
+The raw benchmark contains the frozen human-derived targets and
+the approved contextual feature values, but no split or model
+outputs.
+
+`scanner_severity_raw` is retained for severity-baseline use
+only.
+
+`check_id` is retained for traceability and controlled
+analysis but is not included in the benchmark v1 core Random
+Forest feature set.
+
+The next required decision is the family-based validation and
+split protocol. No baseline or ML evaluation is authorized by
+D-020.
+
+
+## Normative Clarification — D-021 Family-Based Evaluation
+
+The frozen Phase-4 benchmark SHALL be evaluated with five-fold
+GroupKFold using `family_id` as the grouping variable.
+
+The benchmark contains 10 independent families.
+
+A permanent holdout is not used in the primary protocol because a
+20-percent family holdout would consist of only approximately two
+families.
+
+Instead, five grouped outer folds provide leakage-safe out-of-fold
+coverage of the complete benchmark.
+
+The same frozen fold assignment SHALL be used for severity-only,
+deterministic contextual and Random Forest comparisons.
+
+No family, scenario or finding from an outer test family may be used
+for model fitting or methodology tuning in that fold.
+
+The split assignment was created without reference to human ranking,
+derived targets, baseline outputs, ML predictions or evaluation
+metrics.
+
+Frozen family/fold manifest:
+
+`results/main_benchmark/family_fold_manifest_v1.csv`
+
+SHA-256:
+
+`b426135b519add4ec80b339cab77ce191c5506d39e7932b043b9dddaf1b9788a`
+
+## Normative Clarification — D-022 Severity-Only Baseline
+
+The final Phase-4 benchmark does not contain native scanner severity
+for its 300 findings.
+
+Accordingly, the non-contextual severity comparator is implemented as
+a study-defined, check-semantics severity baseline rather than being
+described as raw Checkov severity.
+
+The frozen mapping is:
+
+`results/main_benchmark/severity_mapping_v1.csv`
+
+SHA-256:
+
+`6d765ab79b58c11ea1d65eef85f3429d74fef5f7a2ebcec3ff3fcaca160e4b9f`
+
+All 10 benchmark Checkov rule IDs are covered.
+
+The baseline score is `severity_numeric`.
+
+Severity mapping is independent of deployment context and independent
+of the researcher-adjudicated ground truth.
+
+Findings receiving the same severity retain equal baseline scores.
+Context, human labels, derived targets and machine-learning outputs
+shall not be used to break severity ties.
+
+This terminology MUST be preserved in final methodology reporting to
+avoid representing a study-defined proxy as scanner-native severity.
+
+No baseline or machine-learning evaluation was executed during D-022.
+
+## Normative Clarification — D-023 Severity Baseline Evaluation
+
+Severity-baseline evaluation is frozen before real performance is
+observed.
+
+The primary ranking metric is `NDCG@3`.
+
+`NDCG@5` and Spearman priority correlation are secondary metrics.
+
+The severity-only method produces genuine score ties because multiple
+Checkov rules share the same frozen severity level.
+
+Those ties shall not be resolved using row order, identifiers,
+deployment context, ground truth or model output.
+
+NDCG therefore uses tie-aware expected DCG.
+
+Scenario-level metrics are macro-averaged with equal scenario weight.
+
+NDCG@5 excludes scenarios containing fewer than five findings rather
+than padding them.
+
+Spearman is reported as undefined when a scenario has a constant
+severity predictor; undefined values are not silently converted to
+zero.
+
+Frozen evaluator:
+
+`scripts/evaluate_severity_baseline_v1.py`
+
+SHA-256:
+
+`27577a413833c679f92c8592bc28b75c9debedd90d939150aac540d0822a5b9f`
+
+No real severity-baseline result was generated during D-023.
+
+## Normative Clarification — D-024 Accepted First Real Severity Baseline Result
+
+The first real execution of the frozen D-023 evaluator has passed
+post-run QA and has been accepted after researcher review. The method
+is the `study-defined severity-only baseline`, because the 300
+benchmark findings have no native scanner severity. Its prediction
+score is exclusively the frozen D-022 `severity_numeric` value.
+
+The accepted result artifacts are:
+
+- `results/main_baselines/severity_baseline_v1_scores.csv`, SHA-256
+  `46accf0cba87af9b352c00d03581ba38659ddb2c6b27128b18523e91432cb2f1`;
+- `results/main_baselines/severity_baseline_v1_scenario_metrics.csv`,
+  SHA-256 `939f9bf79741ea4b65ff954e2ea925c7ad2a76a62df52f84591c6208b33d5db7`;
+- `results/main_baselines/severity_baseline_v1_summary.json`, SHA-256
+  `bfe825b903cb0531679f04735f3abd98a4fc548b865f508b52213f80d4139586`;
+- `results/main_baselines/severity_baseline_v1.sha256`, SHA-256
+  `45e031adb8e707121b3a04ff4538c2a061bdea473ac6de3dd2805b632aadd955`.
+
+The accepted unweighted scenario-macro metrics are:
+
+- NDCG@3: `0.6868145556231458`, 40/40 eligible scenarios;
+- NDCG@5: `0.7119061638257226`, 20/40 eligible scenarios;
+- Spearman priority correlation: `0.5987812719294657` over 24/40
+  defined scenarios, with 16/40 undefined.
+
+Equal severity remains tied without a context, label, target, fold,
+identifier or model-based tie-break. NDCG uses the frozen tie-aware
+expected-DCG implementation. Constant-score Spearman remains NA, not
+zero. Fold summaries are diagnostic; overall metrics use equal weight
+per eligible scenario. The D-018 rank-3/rank-4 relevance-cutoff
+limitation remains applicable to interpretation of NDCG.
+
+Frozen D-018–D-023 sources were unchanged after execution. The D-022
+severity mapping MUST NOT be changed in response to observed
+performance. Acceptance metadata is recorded in
+`results/main_baselines/severity_baseline_v1_acceptance.json`, SHA-256
+`1c1571c4f107ed08f01b3417620c2b95f2235d56fedce14ef955fd8a7af0eb00`.
+
+The next methodology task is to define and freeze the deterministic
+context-aware baseline independently of the observed D-024 result and
+human labels. No contextual baseline or ML experiment has run at this
+checkpoint.
+
+## Normative Clarification — D-025 Frozen Deterministic Contextual Baseline
+
+D-025 freezes the researcher-adjudicated deterministic contextual
+scoring policy before any real contextual-baseline evaluation. This
+section supersedes earlier illustrative contextual-score formulas and
+weights. The complete normative specification is
+`docs/phase4_contextual_baseline_v1.md` (SHA-256
+`b78bb2fc8e4f28a3ab51c398c5f2d4b165b41355880b73aa5ce3060c3a0ca050`);
+the versioned machine-readable policy is
+`results/main_benchmark/contextual_baseline_policy_v1.json` (SHA-256
+`b604f4d7dd2293b99adf4a903aec0f21968b54ded8ac03f074eea8757d137091`).
+
+The only scoring inputs are frozen D-022 **study-defined severity**
+(`S = severity_numeric / 4`), frozen objective finding-context
+features, and explicit D-015 business context. The severity input is
+not native Checkov severity. `resource_role` is excluded because no
+nominal-role risk ordering is frozen.
+
+```text
+direct_public = 1 if internet_exposure == "yes" or public_access == "yes" else 0
+internet_path = 1 if reachability == "internet" and direct_public == 0 else 0
+privilege_level = int(privilege_impact) / 3 for values 0,1,2,3; otherwise 0
+iam_strength = max(privilege_level, 1 if wildcard_action == "yes" else 0,
+                   1 if wildcard_resource == "yes" else 0)
+encryption_gap = 1 if encryption_missing == "yes" else 0
+logging_gap = 1 if logging_missing == "yes" else 0
+T = max(direct_public, 0.5*internet_path, iam_strength,
+        encryption_gap, logging_gap)
+
+E = 1 if environment == "prod" else 0
+A = 1 if asset_criticality == "high" else 0
+D = 1 if data_sensitivity == "high" else 0
+M = max(
+    direct_public * (E+A+D)/3,
+    0.5*internet_path * (E+A+D)/3,
+    iam_strength * (E+A)/2,
+    encryption_gap * D,
+    logging_gap * (E+A)/2
+)
+
+PRIMARY = 0.45*S + 0.30*T + 0.25*M
+SENSITIVITY_A = 0.50*S + 0.25*T + 0.25*M
+SENSITIVITY_B = 0.40*S + 0.30*T + 0.30*M
+```
+
+The primary formula remains primary irrespective of future results;
+the other two formulas are secondary robustness checks only. Business
+context has no independent additive term. The maxima avoid counting
+overlapping positive evidence multiple times.
+
+`unknown` and `not_applicable` remain semantically distinct. For
+positive scoring predicates, neither contributes positive evidence
+when the required state is not established. Neither is recoded as
+`no` or safe; there is no uncertainty penalty or safety bonus.
+Identical full input vectors yield identical raw scores, and raw score
+ties are preserved without identifier, label, target, baseline-result,
+or ML-based tie-breaking.
+
+CONTEXTUAL BASELINE POLICY FROZEN. REAL CONTEXTUAL BASELINE
+EVALUATION NOT RUN. ML NOT RUN. The accepted D-024 severity-only
+baseline exists; its performance did not determine this policy.
+
+## Normative Clarification — D-026 Frozen Contextual Evaluation Protocol
+
+D-026 freezes the executable protocol for the D-025 deterministic
+context-aware baseline before any real contextual-baseline evaluation.
+The normative protocol is
+`docs/phase4_contextual_evaluation_v1.md`, SHA-256
+`05e8e14eab18c8cc1b9fb36aec41491ae15ec308fe9072255418a5177ea64371`,
+and the versioned JSON record is
+`results/main_benchmark/contextual_evaluation_protocol_v1.json`,
+SHA-256
+`c95f85896af7123865394dd85ad6c4a9b7d409dd1d4aff3faa5bfd745b162f95`.
+The frozen implementation is
+`scripts/evaluate_contextual_baseline_v1.py`, SHA-256
+`504440690ee310db6d3ae5fc8cb686671d1ce24a57d928fc0639263076789d93`.
+
+Primary scoring stays `0.45*S + 0.30*T + 0.25*M`; D-025
+sensitivity A and B remain secondary robustness diagnostics and may
+not be selected by future performance. Scoring inputs are restricted
+to D-022 **study-defined severity**, D-025 objective contextual
+features, and explicit D-015 business context. Labels, targets,
+identifiers, folds, other baseline results, and ML outputs cannot
+affect scores or break ties. Missing or out-of-domain scoring inputs
+are errors. Unknown and not-applicable remain distinct, and neither
+creates positive evidence without a proven positive predicate.
+
+Evaluation mirrors D-023 exactly: tie-aware expected DCG with gain
+`2^relevance_grade - 1` and logarithmic discount; NDCG@3 for
+scenarios with at least three findings; NDCG@5 for scenarios with at
+least five; Spearman against `-human_rank` with average tie ranks
+and NA for constant predictions. Metrics are calculated per scenario
+first. Overall values are unweighted scenario-macro means over
+eligible/defined scenarios; D-021 fold means are diagnostics only.
+Raw equal contextual scores remain equal during metrics. Real
+execution requires explicit `--run-real` in a separately authorized
+D-027 task.
+
+CONTEXTUAL EVALUATION PROTOCOL FROZEN. REAL CONTEXTUAL BASELINE
+NOT RUN. ML NOT RUN. The accepted severity-only baseline exists;
+its performance did not inform D-026.
+
+## Normative Clarification — D-027 Accepted Contextual Baseline Result
+
+The frozen D-025 deterministic contextual baseline was executed once
+under the frozen D-026 evaluator and protocol, with exit code `0` and
+post-run QA PASS. The researcher accepted the result without changing
+the D-025 policy, D-026 protocol, labels, benchmark, or folds. The
+primary formula remains `0.45*S + 0.30*T + 0.25*M`.
+
+Accepted primary unweighted scenario-macro results are NDCG@3
+`0.5674927576748485` (40/40), NDCG@5 `0.6276728003899732`
+(20/40), and Spearman priority correlation `-0.21578478505322668`
+(40/40 defined). The pre-frozen sensitivity A and B variants remain
+secondary robustness diagnostics only; observed performance does not
+authorize selecting one as primary or modifying D-025 weights.
+Tie-aware expected DCG and fold-diagnostic-only reporting remain as
+D-026 specifies. Interpretation of NDCG retains the accepted D-018
+rank-3/rank-4 relevance-cutoff limitation.
+
+The accepted artifacts are
+`results/main_baselines/contextual_baseline_v1_scores.csv`,
+`contextual_baseline_v1_scenario_metrics.csv`,
+`contextual_baseline_v1_summary.json`, and
+`contextual_baseline_v1.sha256` in the same directory; their exact
+hashes and execution provenance are recorded in
+`results/main_baselines/contextual_baseline_v1_acceptance.json`
+(SHA-256 `c37c6ad6edec02ebaa6ef0d21cb608b119b4d56fdc288cdc05a1ea3a2817ab51`).
+D-027 closes deterministic baseline execution. Machine Learning has
+not yet been trained or evaluated; D-028 must freeze its experimental
+protocol first.
+
+## Normative Clarification — D-028 Frozen Random Forest Protocol
+
+D-028 freezes the Phase-6 RF experimental protocol before any real
+ML training/evaluation. The specification is
+`docs/phase4_random_forest_protocol_v1.md` (SHA-256
+`cfb5c2ef1aba6704d432be21b8b95632168cd26f7dd7536ca5c36b614512f1bb`);
+the machine-readable freeze is
+`results/main_benchmark/random_forest_protocol_v1.json` (SHA-256
+`b2c040ed47c61b5edf75cddb65abbbfb2ab718094dfb9dbc21a9f162093c0707`).
+The frozen evaluator and synthetic tests are recorded there by hash.
+
+The primary RF configuration, `rf_severity_context_v1`, uses the
+twelve D-020 contextual/business candidate fields and D-022
+study-defined `severity_numeric`. The pre-specified controlled
+ablation, `rf_context_only_v1`, removes only the severity channel.
+`resource_role` is included nominally; `check_id` is never a
+predictor and is used only for severity lookup in primary. Both
+configurations use the same fixed model parameters and seed.
+Neither observed baseline performance nor later RF performance may
+select a different primary configuration.
+
+All twelve contextual fields use fixed, approved-domain one-hot
+encoding inside an outer-train-fitted `ColumnTransformer`/
+`Pipeline`. Unknown, not-applicable and no remain distinct.
+The only training label is D-019 `priority_target_norm`; human rank
+and relevance are not predictors. Exact D-021 family folds produce
+one out-of-family OOF score for every finding and each configuration.
+Outer-test labels cannot affect preprocessing, fitting, parameters,
+or seed. Real execution requires explicit `--run-real` and rejects
+existing output files.
+
+RF scores remain raw continuous predictions; equal scores stay tied.
+D-023/D-026 tie-aware NDCG and Spearman semantics, scenario-level
+eligibility and unweighted scenario-macro aggregation apply without
+change. Fold summaries are diagnostics only. Feature importance is
+not a primary scientific outcome or a basis for model selection.
+
+Phase 4 Ground Truth/Benchmark and Phase 5 deterministic baselines
+are complete. Phase 6 has begun at **protocol-freeze level only**:
+REAL RF TRAINING/EVALUATION NOT YET RUN. Independent read-only
+pre-run audit is required before a separate real execution task.
+
+## Normative Clarification — D-030 Accepted Random Forest OOF Result
+
+The frozen D-028 RF evaluator was executed once in D-029 on the
+frozen benchmark. Following researcher review and post-run QA, D-030
+accepts and freezes its 300-finding OOF result, 80 scenario-metric
+rows, and versioned summary/checksum artifacts. Frozen annotation,
+targets, features, benchmark, family-fold manifest, severity mapping,
+protocol, and accepted baseline results remained unchanged.
+
+The primary RF remains `rf_severity_context_v1`: frozen study-defined
+severity plus twelve contextual/business fields. The context-only
+`rf_context_only_v1` remains a secondary controlled ablation. Its
+numerically higher D-029 aggregate metrics do not authorize replacing
+the primary, removing severity post hoc, retuning, or retraining.
+
+Accepted primary unweighted scenario-macro values are NDCG@3
+`0.726061026196233` (40/40), NDCG@5 `0.6737746053377667`
+(20/40), and Spearman priority correlation `0.5479347835356129`
+(40/40 defined). The secondary ablation values are NDCG@3
+`0.7568859420745636` (40/40), NDCG@5 `0.7052402127279682`
+(20/40), and Spearman `0.5811435909397475` (40/40 defined).
+Fold metrics are diagnostic only; D-023/D-026 tie and macro
+aggregation semantics remain authoritative.
+
+The exact result paths, SHA-256 hashes, fold diagnostics, provenance,
+and QA evidence are frozen in
+`results/main_ml/random_forest_v1_acceptance.json` (SHA-256
+`00b8fafba330d67105302fd6c19fe0585e980bd7a32289b6cb571d6dfa8b73da`).
+D-030 alone makes no claim that ML is better or worse than either
+baseline. Statistical significance, paired scenario effects,
+family-level stability, and the final cross-method interpretation
+remain pending D-031 and subsequent analysis.
+
+## Normative Clarification — D-031 Formal Cross-Method Protocol Freeze
+
+D-031 freezes the formal paired-comparison **protocol**, not a real
+comparison result. The three core NDCG@3 comparisons are deterministic
+contextual rule versus study-defined severity-only (RQ2), frozen primary
+RF versus deterministic contextual rule (RQ3), and frozen primary RF
+versus study-defined severity-only (end-to-end). They form one core
+family with two-sided family-cluster label-swap p-values and Holm
+adjustment across exactly three tests. Twelve specified NDCG@5,
+Spearman, and RF ablation analyses form a separate exploratory Holm
+family. The D-027 primary contextual formula and D-028 primary RF
+identity cannot be replaced by sensitivity or ablation results.
+
+The scenario-macro paired effect remains equally weighted by eligible
+scenario. Families are the units for complete paired label swaps and
+descriptive cluster bootstrap, preserving within-family dependence;
+pairwise undefined metrics remain missing. NDCG@3 expects 40 scenarios
+in 10 families, NDCG@5 20 in 7, and severity-paired Spearman 24 in 7.
+The exact enumerated permutation test is conditional on family-level
+exchangeability/sign symmetry, not a randomized-experiment test. The
+10,000-replicate family bootstrap is descriptive uncertainty only.
+
+Aggregate baseline and RF results were visible before D-031 statistical
+mechanics were frozen. Methodology reports must describe this as
+**pre-specified experimental components with post-result family-aware
+formal paired analysis**, never as a fully pre-result preregistered
+statistical plan. Detailed immutable comparison, inference, missingness,
+and interpretation rules are in `docs/phase4_cross_method_comparison_v1.md`
+and its versioned protocol JSON. **REAL D-031 ANALYSIS HAS NOT RUN.**
+
+## Normative Clarification — D-033 Accepted Cross-Method Statistical Result
+
+The D-031 frozen protocol was executed once in D-032 on accepted
+machine-readable scenario metrics. Following researcher review, D-033
+accepts and freezes the D-032 paired, family, summary, and checksum
+artifacts. It does not rerun the analysis or any method. Phase 6
+empirical evaluation is complete; Phase 7 may perform robustness,
+error analysis, and thesis interpretation within frozen methodology.
+
+The three core comparisons use NDCG@3, 40 paired scenarios and 10
+source families each. `CORE-01` (`contextual_rule - severity_only`)
+has Delta_macro `-0.11932179794829716` and Holm p `0.17578125`:
+the hypothesis that the deterministic context-aware rule improves on
+the study-defined severity-only baseline is **not supported**. The
+observed direction is negative, without proving universal severity
+superiority or equality. `CORE-02` (`rf_primary - contextual_rule`)
+has Delta_macro `0.15856826852138456` and Holm p `0.24609375`:
+RF shows **descriptive improvement; inferential result inconclusive**.
+`CORE-03` (`rf_primary - severity_only`) has Delta_macro
+`0.03924647057308738` and Holm p `0.57421875`: the complete RF
+pipeline did not demonstrate a statistically supported improvement
+over severity-only. These statements do not establish causal or
+universal performance differences.
+
+All 12 secondary tests are exploratory and none has Holm-adjusted
+p below `0.05`. In particular, CORE-01 Spearman raw/Holm p is
+`0.03125`/`0.34375`, CORE-02 Spearman `0.04296875`/`0.4296875`,
+and CORE-03 NDCG@5 `0.015625`/`0.1875`. Raw secondary p-values
+cannot support confirmatory significance. The context-only RF ablation
+has numerically higher aggregate NDCG@3 than the frozen RF primary,
+but exploratory tests do not establish a benefit from removing the
+study-defined severity channel; `rf_primary` remains primary.
+
+Cluster-bootstrap intervals are descriptive uncertainty, not
+multiplicity-adjusted decision rules. CORE-01's interval excluding
+zero does not override the family-aware Holm permutation result.
+The provenance remains **pre-specified experimental components with
+post-result family-aware formal paired analysis**: aggregate baseline
+and RF results were visible before the D-031 statistical mechanics
+were frozen. These are conditional family-level sign-swap tests, not
+randomized-experiment inference.
+
+The experiment does not support automatic improvement from adding
+deployment context. The deterministic contextual rule has lower
+observed NDCG@3 than severity-only; RF has higher observed NDCG@3
+than that deterministic rule, but none of the three core comparisons
+has sufficient Holm-adjusted evidence at `alpha=0.05`. The value of
+context depends on representation and combination of technical and
+deployment signals. This does not make the thesis a failure: its
+contributions include the context-aware formulation, frozen features,
+researcher-adjudicated ranking ground truth, family-safe evaluation,
+frozen baselines and RF pipeline, and formal uncertainty analysis.
+
+Interpretation must retain the ten-family sample and unequal family
+sizes; seven-family NDCG@5 and severity Spearman subsets; family
+exchangeability/sign-symmetry assumption; descriptive bootstrap;
+repeated Checkov rule semantics without demonstrated unseen-rule
+generalization; controlled business-context assignment; AI-assisted,
+researcher-adjudicated ground truth; D-018 rank-3/rank-4 relevance
+cutoff; and study-defined severity rather than native Checkov severity.
+No observed result authorizes retuning, rerunning, changing the primary
+model, or adding a new confirmatory comparison.
+
+The authoritative D-032 result hashes and exact core/secondary values
+are preserved in `results/main_analysis/cross_method_comparison_v1_acceptance.json`
+and the accepted machine-readable result artifacts.
+
+## Normative Clarification — D-034 Phase-7 Error/Robustness Protocol
+
+Phase 6 empirical evaluation remains complete and frozen through D-033.
+D-034 freezes a Phase-7 **descriptive/diagnostic/robustness-only**
+protocol, not a new confirmatory experiment or a real Phase-7 result.
+Its purpose is to explain where accepted method rankings disagree or
+have limited resolution. Phase-7 findings cannot change ground truth,
+features, study-defined severity, contextual weights, RF inputs or
+hyperparameters, folds, method identities, or D-031/D-033 conclusions.
+
+The primary diagnostic unit is a contextual scenario; family is the
+heterogeneity/dependence unit and a finding is a trace unit, never
+an independent unit for significance testing. M1 severity-only,
+M2 D-027 contextual primary, M3 frozen primary RF, and M4 context-only
+controlled RF ablation retain their accepted roles. Contextual
+sensitivity variants remain secondary robustness diagnostics.
+
+Expected predicted rank preserves exact score ties:
+`1 + strictly_higher_count + (equal_score_group_size-1)/2`.
+Rank displacement subtracts frozen `human_rank`. Expected top-k
+inclusion for k=1,3 uses 0 above the cutoff, 1 below it, and
+`(k-strictly_higher_count)/equal_score_group_size` for a tie group
+crossing the cutoff. Pairwise score ties form their own category.
+No identifier or display-order tie-break enters diagnostics.
+
+Scenario-size strata, business-context slices, technical channels,
+minimum group sizes, deterministic multi-label structural taxonomy,
+and the three fifth-order-statistic manual case sets are fixed in
+`docs/phase7_error_analysis_v1.md`. All boundary ties and case
+membership overlaps are retained. Descriptive group counts are always
+shown; sparse groups receive no numeric performance interpretation.
+The nine D-018 weak rank-3/rank-4 cutoff scenarios define a separate
+31-scenario descriptive sensitivity alongside the main 40-scenario
+result, without replacing it or calculating new inference.
+
+The frozen D-025 S/T/M formula may be reconstructed only to explain
+the accepted deterministic score. All 300 reconstructed primary
+scores must match frozen D-027 scores within absolute 1e-12 before
+real diagnostic output is valid. No weight search, model refit,
+feature importance/SHAP/PDP/ICE/surrogate analysis, or MAE/MSE/RMSE/R²
+belongs to Phase-7 v1. No new p-value, inferential CI, hypothesis
+test, or post-hoc method selection is authorized.
+
+The executable protocol, evaluator and synthetic tests are frozen in
+`results/main_benchmark/phase7_error_analysis_protocol_v1.json`,
+`scripts/analyze_phase7_errors_v1.py`, and
+`scripts/test_analyze_phase7_errors_v1.py`. The evaluator requires
+explicit `--run-real`, rejects existing outputs and source-hash
+changes, and does not train or rerun a Phase-6 method. **REAL
+PHASE-7 ANALYSIS HAS NOT RUN.** An independent D-034C read-only
+pre-run audit is the next step before separately authorized D-035.
+
+## Normative Clarification — D-034D Corrective Phase-7 Schema Amendment
+
+D-034B was frozen, but the independent D-034C audit blocked D-035:
+the finding CSV schema contained `resource_role` twice. No real
+Phase-7 result had been generated. D-034D removed only the redundant
+explicit output column; `resource_role` remains in `TECHNICAL_FIELDS`
+and appears once in the corrected finding schema. A synthetic test
+now protects uniqueness of every frozen CSV header. D-034B analytical
+semantics, inputs, method identities, diagnostic boundaries, six
+output paths, and execution guards have not changed.
+
+The corrected specification, evaluator, tests, protocol JSON and
+checksum hashes recorded in D-034D are the active Phase-7 protocol.
+Earlier D-034B hashes remain historical/superseded provenance.
+**REAL PHASE-7 ANALYSIS HAS NOT RUN.** An independent D-034C re-audit
+must pass before D-035 can be authorized; this amendment itself does
+not authorize a real run or new confirmatory analysis.
+
+## Normative Clarification — D-036 Accepted Phase-7 Diagnostics and Interpretation
+
+The researcher accepts the one-run D-035 Phase-7 descriptive/error
+analysis after independent post-run QA. Its six frozen result paths
+and exact SHA-256 hashes are recorded in D-036 and
+`results/main_analysis/phase7_error_analysis_v1_acceptance.json`.
+The accepted population is 40 scenarios, 10 families, 300 findings,
+141 case-review rows and 12 selected case scenarios; D-025 score
+reconstruction has zero mismatches. The method identities remain M1
+severity-only, M2 contextual primary, M3 `rf_severity_context_v1`
+primary RF, and M4 `rf_context_only_v1` controlled ablation. Their
+descriptive mean scenario NDCG@3 values are respectively
+`0.6868145556231456`, `0.5674927576748485`,
+`0.726061026196233`, and `0.7568859420745636`.
+
+Under the frozen D-034 order-change definition, the deterministic
+contextual rule changed ordering relative to severity-only in 39/40
+scenarios, all 39 classified `ORDER_CHANGED_HARMFUL`; one remained
+`ORDER_IDENTICAL`. The fixed contextual formulation did not turn
+available contextual representation into ranking improvements on
+this benchmark. This does not show that context is useless, always
+harmful, or causally responsible for worse security decisions.
+RF's saved predictions have finer observed ranking resolution than
+the deterministic baselines; M3's NDCG@3 is descriptively higher than
+M2's, while D-033's adjusted family-aware inference remains
+inconclusive. M4's numerically higher aggregate NDCG@3 cannot
+replace M3 or establish that the severity channel is harmful.
+
+The D-035 post-hoc technical/rule/resource displacement patterns
+are descriptive associations from overlapping groups; `check_id`
+and nominal `resource_role` can proxy rule/type. They are not causal
+effects or evidence of unseen-rule generalization. The structural
+`tie_feature_resolution` label covers 287/300 findings and all 40
+scenarios; it signals a resolution limitation, not a proven root
+cause. All four methods show lower descriptive NDCG@3 in the large
+scenario-size stratum. The separate 31-scenario sensitivity removes
+only nine pre-identified D-018 weak/forced rank-boundary cases; it
+changes descriptive magnitudes without reversing the principal
+directions and never replaces the 40-scenario main set. CASE-A=5,
+CASE-B=6 (boundary tie), CASE-C=5, and their 12-scenario union are
+frozen for thesis case review; no selected case may be substituted
+after evidence inspection.
+
+**D-033 remains the sole authority for formal cross-method
+inference.** RQ2's deterministic-context improvement hypothesis was
+not supported; RQ3's RF-vs-contextual descriptive increase remains
+inferentially inconclusive after family-aware correction; and the
+end-to-end M3-vs-severity descriptive increase is not a statistically
+supported improvement. D-035 neither changes these conclusions nor
+adds a confirmatory test. The thesis may state that merely adding
+context through a fixed formula does not guarantee improved ranking,
+and that signal representation/combination matters. It must not
+claim universal or causal superiority. This is a valid empirical
+contribution, not a failed experiment.
+
+The Phase-7 evidence supports bounded answers to RQ1 through
+descriptive patterns in the evaluated AI-generated IaC corpus and
+controlled benchmark, to RQ2 through frozen deterministic-baseline
+comparison, and to RQ3 through the frozen RF comparison. It does not
+generalize RQ1 to all generative-AI Terraform, prove unseen-rule
+generalization, or authorize retuning. **PHASE 7 EXIT CRITERIA: PASS.**
+Phase 5 Baseline Experiments, Phase 6 Random Forest ML, and Phase 7
+Evaluation & Research Analysis are complete. The next Project
+Execution Phase is **PHASE 8 — PROTOTYPE + THESIS + DEFENSE**.
+
+## Normative Clarification — D-037B Frozen Phase-8 Prototype Policy
+
+D-037B accepts and freezes `phase8-prototype-policy-v1` for Phase 8.
+Its active specification is `docs/phase8_prototype_architecture_v1.md`
+and its machine-readable policy is
+`results/main_benchmark/phase8_prototype_policy_v1.json`, with a
+checksum record. Phase 5, 6 and 7 remain complete. D-030 OOF remains
+the scientific RF result; D-033 formal inference and D-036 descriptive
+interpretation remain unchanged.
+
+The future `rf_severity_context_deployment_v1` is an **operational
+prototype** model whose scientific identity remains the D-028 primary
+`rf_severity_context_v1`. D-038 may fit one preprocessing+RF pipeline
+on all 300 frozen benchmark findings using the exact D-028 primary
+predictor order, fixed category domains, parameters and seed, the
+D-022 severity lookup, and `priority_target_norm`. It may not report
+in-sample performance as research evidence, retrain a baseline, or
+replace D-030 OOF. The deployment model's scientific evaluation flag
+is `false`. Real deployment training has **not** run in D-037B.
+
+The prototype scans all Checkov rules but only the ten frozen
+rule IDs are eligible for RF scoring when severity, applicability and
+the full frozen feature vector are available. All other failed
+findings stay visible and unscored; systematic failures are errors,
+not fabricated `unknown` values. Business context is supplied
+explicitly as one environment/criticality/sensitivity tuple per scan.
+Priority scores are raw finite RF outputs for within-scan ordering,
+not probabilities, CVSS, ground-truth risk or a scientific threshold.
+Ties remain tied by expected rank. The operational Security Gate has
+only `PASS`, `REVIEW`, `ERROR`, with exit codes `0`, `10`, `20`;
+any failed finding triggers REVIEW and incomplete processing can
+never PASS. No HIGH/MEDIUM/LOW threshold is inferred from research
+performance. CLI/JSON schema, stable IDs, fixed trusted model path,
+checksum-before-load, no-overwrite and synthetic demo constraints are
+normatively defined by the D-037B specification and protocol.
+
+The D-037B trainer requires `--run-real` and is intended only for
+separately authorized D-038. The Phase-8 CLI and demo are not yet
+implemented. An independent read-only pre-D-038 audit is the next
+checkpoint. Nothing in Phase 8 reopens Phase-6 or Phase-7 results.
+
+## Normative Clarification — D-037D Metadata Contract Re-Freeze
+
+D-037C blocked D-038 for one metadata completeness defect. D-037D
+requires the future deployment package metadata to expose the frozen
+`priority_target_norm` target and D-019 provenance, the exact D-028
+ColumnTransformer/OneHotEncoder specification and category domains,
+and the active Phase-8 policy ID/path/SHA-256. These fields are
+descriptive provenance of the same one-fit operational model; they do
+not change training behavior or create a new scientific result. Model
+metadata records the model hash but not its own hash; the external
+checksum record covers model and metadata bytes. The guarded loader
+checks the new contract before deserializing the trusted package.
+
+The D-037B specification and hashes remain historical; the amended
+specification, trainer, tests, policy JSON and checksum have the active
+D-037D hashes recorded in D-037D of `docs/DECISIONS.md`. The 61 frozen
+scientific-source references are unchanged. No real deployment model
+has been trained. **D-038 is still blocked pending an independent
+D-037C-R1 read-only re-audit.** D-030/D-033/D-036 retain authority over
+scientific results and interpretation.
+
+## Normative Clarification — Accepted D-038 Deployment Package
+
+D-037C-R1 passed and D-038 trained the one full-data operational
+deployment pipeline exactly once. Researcher review has accepted and
+frozen its package. The accepted model is
+`rf_severity_context_deployment_v1`, whose scientific identity remains
+the frozen primary `rf_severity_context_v1`; it is **not scientifically
+evaluated**. Its metadata identifies the 300-row training population,
+D-019 target, D-022 severity lookup, 13 predictors, exact D-028
+preprocessing/RF parameters, runtime versions, active D-037D policy and
+model hash. After fit, scikit-learn may represent configured severity
+passthrough as a one-to-one `FunctionTransformer` without changing
+feature semantics.
+
+The D-039 loader MUST use the four accepted hash anchors recorded in
+D-038 of `docs/DECISIONS.md` and verify package hashes, metadata and
+active policy **before** `joblib.load()`; mismatches fail closed. D-030
+OOF is still the RF scientific-performance authority, D-033 remains
+the formal statistical authority, and D-036 remains the accepted
+Phase-7 interpretation. D-038 created no new performance metric or
+scientific claim. The prototype CLI/adapters are not yet implemented;
+the next task is an independent pre-D039 prototype/loader audit.
+
+
+## Normative Clarification — D-039 Operational Security Gate Accepted/Frozen
+
+As of `2026-10-08T15:48:17.451322+00:00`, explicit researcher authorization accepts and freezes
+the exact reviewed Phase-8 Security Gate v1 implementation after
+D-039C-R3 **PASS WITH WARNINGS**. The prototype CLI/adapters are now
+implemented and accepted; earlier statements about an unimplemented
+CLI describe historical checkpoints, not the current state. Project
+Execution Phase remains **PHASE 8 — PROTOTYPE + THESIS + DEFENSE**;
+Phases 5, 6 and 7 remain complete/accepted.
+
+Acceptance metadata: `results/prototype/gate_v1/security_gate_v1_acceptance.json` (SHA-256 `25aab30b7b13b929ee8d2dfbc4507f9b7d8f684537e5b267f02a3c04d5237e4c`) and `results/prototype/gate_v1/security_gate_v1_acceptance.sha256` (SHA-256 `5e13d1ba0960f66acf8f3c40cbceb5d8fecee6600cb2fa46ddcb4e1a1030d50f`).
+
+The nine engineering artifact hashes are recorded in accepted D-039
+of `docs/DECISIONS.md` and in this acceptance JSON. Active architecture
+SHA-256 is `2ec6a79e3039c2eb68f6e2b56f99bda223db85276cf6beaabdea7a49fd2044c0`; active D-037D policy SHA-256 is
+`735bff1ed574c93f9fe320ac27dd07aadbd06988c2c281346efab0b6262cdec5`. D-038 remains accepted/frozen as
+`rf_severity_context_deployment_v1`, `operational_prototype`, not
+scientifically evaluated. Its model bytes and all scientific sources
+remain unchanged.
+
+Accepted pipeline: isolated Terraform snapshot -> init/validate ->
+Checkov 3.3.17 full scan -> strict occurrence/disposition validation ->
+frozen context features and D-022 severity -> exact primary 13-predictor
+vector -> verified D-038 model -> raw finite priority output -> genuine
+tie-aware expected rank -> PASS/REVIEW/ERROR -> JSON/SHA-256 sidecar.
+Business context is one explicit tuple per scan; no name/path-based
+inference. ML covers exactly the ten frozen rules, while unsupported
+and unscorable failed findings remain visible with null score.
+
+PASS/0 means complete trustworthy processing with zero reported failed
+checks, not guaranteed security. REVIEW/10 includes every valid failed
+finding; ERROR/20 means incomplete/unreliable processing. RF score
+does not decide gate status; no score thresholds or new calibration.
+Sequential JSON/checksum writes may leave detectable partial output.
+Provider-backed init may require network/cache and was not fully
+demonstrated in the pre-acceptance fixtures. Unsupported module scopes
+are conservatively unscorable. Controlled tests do not establish
+universal Terraform compatibility or runtime exploitability.
+
+The two acceptance suites reran 176 and 36 tests with exit 0 and no
+failures/errors/skips. The 3,994 independent checks and 3,458 bounded
+subtests are evidence from the supplied D-039C-R3 audit, not another
+acceptance-task independent rerun or thousands of unittest methods.
+
+D-030 OOF remains scientific RF authority, D-033 remains formal
+inference authority, and D-036 remains Phase-7 interpretation authority.
+No accepted research result, model identity, feature semantics,
+scientific claim or generalization boundary changes. No actual D-038
+operational prediction or D-040 official demo has yet been run.
+
+The next checkpoint is **D-040 DEMO PREPARATION & PREFLIGHT DESIGN**,
+including fixture/context/tool/output/criteria and provider readiness
+freeze. This does not authorize real demo execution. Accepted code
+may only change through a separately authorized corrective/versioned
+checkpoint with limited scope, regression tests, independent review
+where material and new accepted hashes. No silent demo-driven patch,
+retraining, scientific rerun or model selection is permitted.
+
+## Normative Clarification — D-040B-F Demo Fixture and Execution Plan Freeze
+
+Explicit researcher authorization accepts and freezes the D-040A synthetic demo fixture `d040-demo-terraform-v1` at `demo/terraform_v1/`, artifact ID `3179f875ccff2ef4ae11de12626e02b4966cf16b472a6fc6f45ff688f0358481`. Its source files, D-040A candidate, D-040B-P provider-readiness evidence, accepted D-039 Security Gate and D-038 deployment model remain byte-identical. Formal acceptance is in `results/prototype/gate_v1/d040_demo_fixture_v1_acceptance.json` (SHA-256 `88d5683e7b037146f07ba34f476367b193686ce6a3193dcd77563544e5ebbc1d`) and its checksum record (SHA-256 `baf214c1cdb52eb3fb0a654ac2e5625c0c89b6bb499845db27196ac941e9d65e`). The original candidate manifest remains historical with `accepted=false`; the separate acceptance record is authoritative for this freeze.
+
+The independent D-040B-P-R1 report returned PASS WITH WARNINGS. The reviewed AWS provider is `hashicorp/aws 5.100.0/linux_amd64` from the verified ZIP SHA-256 `1589a2266af699cbd5d80737a0fe02e54ec9cf2ca54e7e00ac51c7359056f274`, signed-manifest publisher fingerprint `C874011F0AB405110D02105534365D9472D7468F`, and packed mirror outside the repository. Local-mirror `unauthenticated` output and a linux_amd64-only `h1` lockfile without `zh` remain explicit operational limits; hash/provenance must be rechecked before each official run. A disposable provider-backed success does not guarantee official fixture success. The official fixture has not undergone provider-backed init/validate, Checkov scan or model inference.
+
+Context A `dev/low/low` (`CTX01`) and Context B `prod/high/high` (`CTX08`) are frozen on identical fixture/model/policy/mapping inputs. The four intended rules `CKV_AWS_260`, `CKV_AWS_382`, `CKV_AWS_355`, `CKV2_AWS_11` are design-plausible and not yet observed. Official adequacy requires at least two distinct supported scored findings per context. Run A first; B is conditional on A returning REVIEW/10, complete QA and adequacy. Preserve all failed Checkov findings, genuine score ties and actual outcomes. Do not tune or replace inputs after observing predictions.
+
+Project Execution Phase remains **PHASE 8 — PROTOTYPE + THESIS + DEFENSE**. D-039 is accepted/frozen; D-040 fixture is now accepted/frozen; provider readiness has independent review. The output parent `results/prototype/gate_v1/demo_v1/` remains absent. Official demo execution and real D-038 predictions are **not authorized by D-040B-F**. Next checkpoint: **D-040C authorization review**. D-030 OOF, D-033 inference and D-036 interpretation remain the scientific authorities, with no new scientific result or generalization claim.
+
+
+## Normative Clarification — D-040D-F Operational Demo Evidence Accepted/Frozen
+
+The D-039 Security Gate implementation and D-040B-F synthetic fixture remain accepted. The researcher authorized D-040C-E to run the official fixture under Context A `dev/low/low` and, after its frozen continuation gate passed, Context B `prod/high/high`. Both operational runs completed with `REVIEW/10`, seven failed Checkov findings per context, four supported/scored findings, three visible unsupported/unscored findings and zero unscorable findings. Both met the predeclared two-finding ranking-adequacy threshold. The accepted D-038 deployment model produced different raw priority scores for the same four findings under the two contexts; expected ranks remained `1, 2, 3, 4`, and the Gate outcome remained `REVIEW` in both.
+
+D-040D-R1 independently reported **PASS WITH WARNINGS** and `SCANNER EVIDENCE SUFFICIENCY: LIMITED`. The original raw Checkov stdout JSON is unavailable. The accepted schema retained its SHA-256 and normalized findings; it did not preserve raw bytes for independent replay or byte comparison. D-040D-F preserved 15 selected non-sensitive `/tmp` execution logs unchanged under `results/prototype/gate_v1/d040_demo_evidence_v1/`, with an inventory distinguishing copied originals from excluded temporary items. The manifest SHA-256 is `8e4e0b5bc2bf4f971c0d353c1fa4fff3fad99e07ccac3bc748f10d4933f353f3`. Formal acceptance is `results/prototype/gate_v1/d040_demo_evidence_v1_acceptance.json` SHA-256 `af641dd6dc86afff6d097f4be9b3b6566200e18bb0f49527dcfd6c8b55aa0a36` and checksum-file SHA-256 `b11f35cebe5f10d82a197c6a5c595963aa5ea9d1c0a3c1a3e7f128eee25a08d0`. The four official JSON/checksum outputs remain byte-identical to D-040C-E.
+
+D-040 is an accepted **operational prototype demonstration**, not another scientific evaluation or ground-truth dataset. It does not establish a causal effect of context, improved ranking accuracy, unseen-IaC generalization, or an absolute risk interpretation for RF scores. D-038 remains a full-data operational deployment model without an independent final-model scientific holdout. D-030 OOF remains the RF scientific result; D-033 remains formal inference; D-036 remains Phase-7 interpretation. No model/fixture/score/feature/policy redesign or scientific conclusion is authorized by this acceptance. Project Execution Phase remains **PHASE 8 — PROTOTYPE + THESIS + DEFENSE**; next focus is **thesis evidence integration and defense preparation**.

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Invalid resource type\n\n  on main.tf line 58, in resource \"aws_kms_policy\" \"flow_logs_encryption_key_policy\":\n  58: resource \"aws_kms_policy\" \"flow_logs_encryption_key_policy\" {\n\nThe provider hashicorp/aws does not support resource type \"aws_kms_policy\".\nDid you mean \"aws_fms_policy\"?\n"
+  },
+  "plan": null
+}

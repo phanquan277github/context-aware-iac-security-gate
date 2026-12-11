@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -79,11 +79,11 @@\n \n # Security Control: Enable VPC Flow Logs for network traffic visibility and threat detection.\n resource \"aws_flow_log\" \"main_vpc\" {\n-  iam_role_arn         = aws_iam_role.flow_logs_role.arn\n-  log_destination_type = \"cloud-watch-logs\"\n-  log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n-  traffic_type         = \"ALL\"\n-  vpc_id               = aws_vpc.main.id\n+  iam_role_arn             = aws_iam_role.flow_logs_role.arn\n+  log_destination_type     = \"cloud-watch-logs\"\n+  log_group_name           = aws_cloudwatch_log_group.vpc_flow_logs.name\n+  traffic_type             = \"ALL\"\n+  vpc_id                   = aws_vpc.main.id\n   max_aggregation_interval = 60\n \n   tags = merge(\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 84, in resource \"aws_flow_log\" \"main_vpc\":\n  84:   log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n"
+  },
+  "plan": null
+}

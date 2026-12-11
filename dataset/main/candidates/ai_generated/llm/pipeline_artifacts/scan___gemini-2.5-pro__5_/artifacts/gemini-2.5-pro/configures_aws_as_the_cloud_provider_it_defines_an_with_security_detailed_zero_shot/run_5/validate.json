@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -114,13 +114,13 @@\n \n # IAM Role and Policy for VPC Flow Logs to write to CloudWatch\n resource \"aws_iam_role\" \"vpc_flow_logs\" {\n-  name               = \"${local.name_prefix}-vpc-flow-logs-role\"\n+  name = \"${local.name_prefix}-vpc-flow-logs-role\"\n   assume_role_policy = jsonencode({\n-    Version   = \"2012-10-17\"\n+    Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Action    = \"sts:AssumeRole\"\n-        Effect    = \"Allow\"\n+        Action = \"sts:AssumeRole\"\n+        Effect = \"Allow\"\n         Principal = {\n           Service = \"vpc-flow-logs.amazonaws.com\"\n         }\n@@ -156,11 +156,11 @@\n \n # Enable VPC Flow Logs\n resource \"aws_flow_log\" \"main\" {\n-  iam_role_arn         = aws_iam_role.vpc_flow_logs.arn\n-  log_destination_type = \"cloud-watch-logs\"\n-  log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n-  traffic_type         = \"ALL\"\n-  vpc_id               = aws_vpc.main.id\n+  iam_role_arn             = aws_iam_role.vpc_flow_logs.arn\n+  log_destination_type     = \"cloud-watch-logs\"\n+  log_group_name           = aws_cloudwatch_log_group.vpc_flow_logs.name\n+  traffic_type             = \"ALL\"\n+  vpc_id                   = aws_vpc.main.id\n   max_aggregation_interval = 60\n \n   destination_options {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 161, in resource \"aws_flow_log\" \"main\":\n 161:   log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n"
+  },
+  "plan": null
+}

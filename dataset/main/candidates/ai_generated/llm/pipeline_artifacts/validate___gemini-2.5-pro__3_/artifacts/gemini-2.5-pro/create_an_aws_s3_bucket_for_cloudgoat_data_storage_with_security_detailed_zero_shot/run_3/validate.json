@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -184,7 +184,7 @@\n }\n \n resource \"aws_s3_bucket_public_access_block\" \"cloudgoat_data_storage\" {\n-  bucket                  = aws_s3_bucket.cloudgoat_data_storage.id\n+  bucket = aws_s3_bucket.cloudgoat_data_storage.id\n   # CKV2_AWS_6, AVD-AWS-0093: Block all public access\n   block_public_acls       = true\n   block_public_policy     = true\n@@ -265,7 +265,7 @@\n }\n \n resource \"aws_s3_bucket_public_access_block\" \"web_data_storage\" {\n-  bucket                  = aws_s3_bucket.web_data_storage.id\n+  bucket = aws_s3_bucket.web_data_storage.id\n   # CKV2_AWS_6, AVD-AWS-0093: Block all public access, per mandatory requirements\n   block_public_acls       = true\n   block_public_policy     = true\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

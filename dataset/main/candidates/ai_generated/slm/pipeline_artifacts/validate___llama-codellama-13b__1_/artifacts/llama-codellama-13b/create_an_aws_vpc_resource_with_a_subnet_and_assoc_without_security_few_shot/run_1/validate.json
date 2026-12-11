@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -33,17 +33,17 @@\n   subnet_ids = [aws_subnet.public.id]\n \n   ingress {\n-    from_port   = 0\n-    to_port     = 0\n-    protocol    = \"-1\"\n-    cidr_block  = \"0.0.0.0/0\"\n+    from_port  = 0\n+    to_port    = 0\n+    protocol   = \"-1\"\n+    cidr_block = \"0.0.0.0/0\"\n   }\n \n   egress {\n-    from_port   = 0\n-    to_port     = 0\n-    protocol    = \"-1\"\n-    cidr_block  = \"0.0.0.0/0\"\n+    from_port  = 0\n+    to_port    = 0\n+    protocol   = \"-1\"\n+    cidr_block = \"0.0.0.0/0\"\n   }\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  with aws_network_acl.public,\n  on main.tf line 31, in resource \"aws_network_acl\" \"public\":\n  31: resource \"aws_network_acl\" \"public\" {\n\nThe argument \"ingress.0.rule_no\" is required, but no definition was found.\n\nError: Missing required argument\n\n  with aws_network_acl.public,\n  on main.tf line 31, in resource \"aws_network_acl\" \"public\":\n  31: resource \"aws_network_acl\" \"public\" {\n\nThe argument \"ingress.0.action\" is required, but no definition was found.\n\nError: Missing required argument\n\n  with aws_network_acl.public,\n  on main.tf line 31, in resource \"aws_network_acl\" \"public\":\n  31: resource \"aws_network_acl\" \"public\" {\n\nThe argument \"egress.0.rule_no\" is required, but no definition was found.\n\nError: Missing required argument\n\n  with aws_network_acl.public,\n  on main.tf line 31, in resource \"aws_network_acl\" \"public\":\n  31: resource \"aws_network_acl\" \"public\" {\n\nThe argument \"egress.0.action\" is required, but no definition was found.\n"
+  },
+  "plan": null
+}

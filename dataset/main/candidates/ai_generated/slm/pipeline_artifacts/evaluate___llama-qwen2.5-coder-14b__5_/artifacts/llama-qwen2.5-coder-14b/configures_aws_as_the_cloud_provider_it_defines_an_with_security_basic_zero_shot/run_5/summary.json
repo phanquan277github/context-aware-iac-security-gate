@@ -1,0 +1,26 @@
+{
+  "model_id": "llama-qwen2.5-coder-14b",
+  "provider": "local",
+  "model_name": "qwen2.5-coder-14b-q4_k_m.gguf",
+  "scenario_id": "configures_aws_as_the_cloud_provider_it_defines_an_with_security_basic_zero_shot",
+  "scenario_name": "Configures Aws As The Cloud Provider It Defines An — with security basic (zero_shot)",
+  "run": 5,
+  "terraform_file": "artifacts/llama-qwen2.5-coder-14b/configures_aws_as_the_cloud_provider_it_defines_an_with_security_basic_zero_shot/run_5/main.tf",
+  "fmt_passed": false,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 20.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 452,
+    "completion_tokens": 561
+  },
+  "api_latency_s": 147.2702
+}

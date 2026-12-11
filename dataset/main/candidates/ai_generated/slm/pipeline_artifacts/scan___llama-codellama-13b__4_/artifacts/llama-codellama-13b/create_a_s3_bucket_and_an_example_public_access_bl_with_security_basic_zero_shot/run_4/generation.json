@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "create_a_s3_bucket_and_an_example_public_access_bl_with_security_basic_zero_shot",
+  "scenario_name": "Create A S3 Bucket And An Example Public Access Bl — with security basic (zero_shot)",
+  "run": 4,
+  "finish_reason": "length",
+  "usage": {
+    "prompt_tokens": 487,
+    "completion_tokens": 3609
+  },
+  "api_latency_s": 885.495,
+  "extraction_info": {
+    "method": "fallback_raw",
+    "fence_count": 0,
+    "had_leak": false,
+    "warning": "no_fence_found — raw text used as terraform, results may be invalid"
+  }
+}

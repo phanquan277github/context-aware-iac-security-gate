@@ -1,0 +1,78 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_vpc_resource_with_one_public_subnet_with_security_basic_zero_shot",
+  "scenario_name": "Create An Aws Vpc Resource With One Public Subnet — with security basic (zero_shot)",
+  "run": 4,
+  "terraform_file": "artifacts/llama-codellama-13b/create_an_aws_vpc_resource_with_one_public_subnet_with_security_basic_zero_shot/run_4/main.tf",
+  "fmt_passed": false,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 6,
+      "failed": 10,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_96",
+          "description": "Ensure all data stored in Aurora is securely encrypted at rest"
+        },
+        {
+          "id": "CKV_AWS_313",
+          "description": "Ensure RDS cluster configured to copy tags to snapshots"
+        },
+        {
+          "id": "CKV_AWS_327",
+          "description": "Ensure RDS Clusters are encrypted using KMS CMKs"
+        },
+        {
+          "id": "CKV_AWS_162",
+          "description": "Ensure RDS cluster has IAM authentication enabled"
+        },
+        {
+          "id": "CKV_AWS_139",
+          "description": "Ensure that RDS clusters have deletion protection enabled"
+        },
+        {
+          "id": "CKV_AWS_226",
+          "description": "Ensure DB instance gets all minor upgrades automatically"
+        },
+        {
+          "id": "CKV_AWS_118",
+          "description": "Ensure that enhanced monitoring is enabled for Amazon RDS instances"
+        },
+        {
+          "id": "CKV_AWS_353",
+          "description": "Ensure that RDS instances have performance insights enabled"
+        },
+        {
+          "id": "CKV2_AWS_27",
+          "description": "Ensure Postgres RDS as aws_rds_cluster has Query Logging enabled"
+        },
+        {
+          "id": "CKV2_AWS_8",
+          "description": "Ensure that RDS clusters has backup plan of AWS Backup"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 1,
+      "medium": 1,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 46.67,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 485,
+    "completion_tokens": 1520
+  },
+  "api_latency_s": 622.4289
+}

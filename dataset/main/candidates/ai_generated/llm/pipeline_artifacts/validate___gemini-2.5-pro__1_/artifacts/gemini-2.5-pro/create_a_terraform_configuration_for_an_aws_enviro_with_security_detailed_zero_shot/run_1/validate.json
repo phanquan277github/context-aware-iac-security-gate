@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -49,13 +49,13 @@\n # AVD-AWS-0062: Password policy does not have a minimum of 15 characters.\n resource \"aws_iam_account_password_policy\" \"strict\" {\n   minimum_password_length        = 15\n-  require_lowercase_characters = true\n-  require_uppercase_characters = true\n-  require_numbers              = true\n-  require_symbols              = true\n+  require_lowercase_characters   = true\n+  require_uppercase_characters   = true\n+  require_numbers                = true\n+  require_symbols                = true\n   allow_users_to_change_password = true\n-  password_reuse_prevention    = 24\n-  max_password_age             = 90\n+  password_reuse_prevention      = 24\n+  max_password_age               = 90\n }\n \n # KMS Key for general resource encryption (S3, EBS, RDS, etc.)\n@@ -245,7 +245,7 @@\n \n # CKV2_AWS_26: Ensure S3 object lock is enabled\n resource \"aws_s3_bucket_object_lock_configuration\" \"application_data\" {\n-  bucket = aws_s3_bucket.application_data.id\n+  bucket              = aws_s3_bucket.application_data.id\n   object_lock_enabled = \"Enabled\"\n \n   rule {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

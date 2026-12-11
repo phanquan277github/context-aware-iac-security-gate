@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -70,10 +70,10 @@\n     Version = \"2012-10-17\",\n     Statement = [\n       {\n-        Effect   = \"Allow\",\n-        Action   = \"s3:PutObject\",\n+        Effect    = \"Allow\",\n+        Action    = \"s3:PutObject\",\n         Principal = \"*\",\n-        Resource = \"${aws_s3_bucket.web_data.arn}/*\"\n+        Resource  = \"${aws_s3_bucket.web_data.arn}/*\"\n       }\n     ]\n   })\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 32, in resource \"aws_s3_bucket\" \"cloudgoat_data\":\n  32:   object_ownership = \"BucketOwnerEnforced\"\n\nAn argument named \"object_ownership\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 44, in resource \"aws_s3_bucket\" \"web_data\":\n  44:   object_ownership = \"BucketOwnerEnforced\"\n\nAn argument named \"object_ownership\" is not expected here.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,37 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "establishes_a_vpc_peering_connection_between_two_a_without_security_few_shot",
+  "scenario_name": "Establishes A Vpc Peering Connection Between Two A — without security (few_shot)",
+  "run": 2,
+  "terraform_file": "artifacts/llama-codellama-13b/establishes_a_vpc_peering_connection_between_two_a_without_security_few_shot/run_2/main.tf",
+  "fmt_passed": false,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": true,
+  "trivy_passed": true,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 0,
+    "trivy_exit_code": 0,
+    "checkov": {
+      "passed": 14,
+      "failed": 0,
+      "failed_checks": []
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 80.0,
+  "overall_status": "warning",
+  "usage": {
+    "prompt_tokens": 1160,
+    "completion_tokens": 1595
+  },
+  "api_latency_s": 788.9126
+}

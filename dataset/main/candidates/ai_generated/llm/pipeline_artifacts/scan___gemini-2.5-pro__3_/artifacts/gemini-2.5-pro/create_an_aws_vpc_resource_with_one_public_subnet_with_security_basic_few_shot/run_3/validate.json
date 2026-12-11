@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -88,8 +88,8 @@\n   tags = merge(\n     var.common_tags,\n     {\n-      Name   = \"${var.environment}-public-subnet\"\n-      Tier   = \"Public\"\n+      Name = \"${var.environment}-public-subnet\"\n+      Tier = \"Public\"\n     }\n   )\n }\n@@ -102,8 +102,8 @@\n   tags = merge(\n     var.common_tags,\n     {\n-      Name   = \"${var.environment}-private-subnet\"\n-      Tier   = \"Private\"\n+      Name = \"${var.environment}-private-subnet\"\n+      Tier = \"Private\"\n     }\n   )\n }\n@@ -220,11 +220,11 @@\n   name = \"${var.environment}-vpc-flow-logs-role\"\n \n   assume_role_policy = jsonencode({\n-    Version   = \"2012-10-17\"\n+    Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Action    = \"sts:AssumeRole\"\n-        Effect    = \"Allow\"\n+        Action = \"sts:AssumeRole\"\n+        Effect = \"Allow\"\n         Principal = {\n           Service = \"vpc-flow-logs.amazonaws.com\"\n         }\n@@ -246,7 +246,7 @@\n   description = \"Allows VPC Flow Logs to publish to a specific CloudWatch Log Group\"\n \n   policy = jsonencode({\n-    Version   = \"2012-10-17\"\n+    Version = \"2012-10-17\"\n     Statement = [\n       {\n         Action = [\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 114, in resource \"aws_eip\" \"nat\":\n 114:   vpc = true\n\nAn argument named \"vpc\" is not expected here.\n"
+  },
+  "plan": null
+}

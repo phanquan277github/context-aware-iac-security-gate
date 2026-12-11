@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mMissing attribute separator\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 24, in resource \"aws_s3_bucket_policy\" \"policy\":\n\u001b[31m│\u001b[0m \u001b[0m  23:           NotIpAddress = {\n\u001b[31m│\u001b[0m \u001b[0m  24:             aws:SourceIp \u001b[4m=\u001b[0m \"54.214.242.100/32\"\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mExpected a newline or comma to mark the beginning of the next attribute.\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n"
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\nError: Missing attribute separator\n\n  on main.tf line 24, in resource \"aws_s3_bucket_policy\" \"policy\":\n  23:           NotIpAddress = {\n  24:             aws:SourceIp = \"54.214.242.100/32\"\n\nExpected a newline or comma to mark the beginning of the next attribute.\n\n"
+  },
+  "plan": null
+}

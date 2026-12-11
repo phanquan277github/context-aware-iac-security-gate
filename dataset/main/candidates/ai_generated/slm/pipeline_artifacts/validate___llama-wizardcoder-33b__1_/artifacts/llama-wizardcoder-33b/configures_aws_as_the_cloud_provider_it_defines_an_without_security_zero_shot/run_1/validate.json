@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -22,29 +22,29 @@\n \n variable \"network_acl_rules\" {\n   type = list(object({\n-    type         = string\n-    action      = string\n-    protocol    = string\n-    cidr_block  = string\n-    from_port   = number\n-    to_port     = number\n+    type       = string\n+    action     = string\n+    protocol   = string\n+    cidr_block = string\n+    from_port  = number\n+    to_port    = number\n   }))\n   default = [\n     {\n-      type        = \"ingress\"\n-      action      = \"allow\"\n-      protocol    = \"tcp\"\n-      cidr_block  = \"10.3.0.0/18\"\n-      from_port   = 80\n-      to_port     = 80\n+      type       = \"ingress\"\n+      action     = \"allow\"\n+      protocol   = \"tcp\"\n+      cidr_block = \"10.3.0.0/18\"\n+      from_port  = 80\n+      to_port    = 80\n     },\n     {\n-      type        = \"egress\"\n-      action      = \"allow\"\n-      protocol    = \"tcp\"\n-      cidr_block  = \"10.3.0.0/18\"\n-      from_port   = 443\n-      to_port     = 443\n+      type       = \"egress\"\n+      action     = \"allow\"\n+      protocol   = \"tcp\"\n+      cidr_block = \"10.3.0.0/18\"\n+      from_port  = 443\n+      to_port    = 443\n     },\n   ]\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 62, in resource \"aws_network_acl\" \"main\":\n  62:       rule_number = ingress.value[\"rule_number\"]\n\nAn argument named \"rule_number\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 64, in resource \"aws_network_acl\" \"main\":\n  64:       rule_action = ingress.value[\"action\"]\n\nAn argument named \"rule_action\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 74, in resource \"aws_network_acl\" \"main\":\n  74:       rule_number = egress.value[\"rule_number\"]\n\nAn argument named \"rule_number\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 76, in resource \"aws_network_acl\" \"main\":\n  76:       rule_action = egress.value[\"action\"]\n\nAn argument named \"rule_action\" is not expected here.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  with aws_vpc.example_vpc,\n  on main.tf line 9, in resource \"aws_vpc\" \"example_vpc\":\n   9:   ipv6_cidr_block      = cidrsubnet(\"2600:1f10:8000::/48\", 16, 1)\n\n\"ipv6_cidr_block\": all of `ipv6_cidr_block,ipv6_ipam_pool_id` must be\nspecified\n"
+  },
+  "plan": null
+}

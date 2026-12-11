@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mInvalid block definition\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 1:\n\u001b[31m│\u001b[0m \u001b[0m   1: Please provide the Terraform code for creating a secure S3 bucket\u001b[4m.\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mEither a quoted string block label or an opening brace (\"{\") is expected\n\u001b[31m│\u001b[0m \u001b[0mhere.\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mUnsupported operator\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 2:\n\u001b[31m│\u001b[0m \u001b[0m   2: <\u001b[4m|\u001b[0mim_end|>\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mBitwise operators are not supported. Did you mean boolean OR (\"||\")?\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mUnsupported operator\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 2:\n\u001b[31m│\u001b[0m \u001b[0m   2: <|im_end\u001b[4m|\u001b[0m>\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mBitwise operators are not supported. Did you mean boolean OR (\"||\")?\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n"
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\nError: Unsupported block type\n\n  on main.tf line 1:\n   1: Please provide the Terraform code for creating a secure S3 bucket.\n\nBlocks of type \"Please\" are not expected here.\n\n\nError: Invalid block definition\n\n  on main.tf line 1:\n   1: Please provide the Terraform code for creating a secure S3 bucket.\n\nEither a quoted string block label or an opening brace (\"{\") is expected\nhere.\n\n\nError: Unsupported operator\n\n  on main.tf line 2:\n   2: <|im_end|>\n\nBitwise operators are not supported. Did you mean boolean OR (\"||\")?\n\n\nError: Unsupported operator\n\n  on main.tf line 2:\n   2: <|im_end|>\n\nBitwise operators are not supported. Did you mean boolean OR (\"||\")?\n\n"
+  },
+  "plan": null
+}

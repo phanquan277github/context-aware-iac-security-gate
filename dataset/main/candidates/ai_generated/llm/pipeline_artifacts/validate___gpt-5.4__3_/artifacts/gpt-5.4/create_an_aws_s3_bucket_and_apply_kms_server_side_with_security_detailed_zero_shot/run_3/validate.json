@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -24,8 +24,8 @@\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Sid      = \"EnableRootPermissions\"\n-        Effect   = \"Allow\"\n+        Sid    = \"EnableRootPermissions\"\n+        Effect = \"Allow\"\n         Principal = {\n           AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n         }\n@@ -33,8 +33,8 @@\n         Resource = \"*\"\n       },\n       {\n-        Sid      = \"AllowS3UseOfKey\"\n-        Effect   = \"Allow\"\n+        Sid    = \"AllowS3UseOfKey\"\n+        Effect = \"Allow\"\n         Principal = {\n           Service = \"s3.amazonaws.com\"\n         }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "\nInitializing provider plugins...\n- Finding hashicorp/aws versions matching \"~> 5.0\"...\n- Installing hashicorp/aws v5.100.0...\n",
+    "stderr": "\nError: Failed to install provider\n\nError while installing hashicorp/aws v5.100.0: write\n/tmp/terraform-provider4225484157: no space left on device\n\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -9,7 +9,7 @@\n }\n \n provider \"aws\" {\n-  region     = \"us-east-1\"  # change if necessary\n+  region = \"us-east-1\" # change if necessary\n }\n \n resource \"aws_s3_bucket\" \"main\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 23, in resource \"aws_s3_bucket\" \"main\":\n  23:   ownership_controls {\n\nBlocks of type \"ownership_controls\" are not expected here.\n"
+  },
+  "plan": null
+}

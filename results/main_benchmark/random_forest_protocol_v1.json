@@ -1,0 +1,416 @@
+{
+  "ablation_configuration": {
+    "configuration_id": "rf_context_only_v1",
+    "may_replace_primary_after_results": false,
+    "predictors": [
+      "environment",
+      "asset_criticality",
+      "data_sensitivity",
+      "internet_exposure",
+      "reachability",
+      "privilege_impact",
+      "resource_role",
+      "public_access",
+      "wildcard_action",
+      "wildcard_resource",
+      "encryption_missing",
+      "logging_missing"
+    ],
+    "role": "secondary_controlled_ablation",
+    "severity_source": null
+  },
+  "anti_leakage_invariants": [
+    "family-disjoint outer train/test",
+    "exact D-021 frozen fold assignment",
+    "one out-of-family OOF prediction per finding per configuration",
+    "human_rank is not a predictor",
+    "relevance_grade is not a predictor",
+    "priority_target_norm is outer-train label only",
+    "no outer-test target in preprocessing or fitting",
+    "no outer-test target in hyperparameters",
+    "no baseline result in RF configuration selection",
+    "no identifier predictor",
+    "no check_id predictor",
+    "feature allowlists fixed before real run",
+    "preprocessing fixed before real run",
+    "RF parameters fixed before real run",
+    "seed fixed before real run",
+    "primary identity fixed after result",
+    "ablation never replaces primary based on performance",
+    "real execution separate from protocol freeze",
+    "existing real output cannot be overwritten",
+    "all real predictions are out-of-family OOF"
+  ],
+  "category_domains": {
+    "asset_criticality": [
+      "low",
+      "high"
+    ],
+    "data_sensitivity": [
+      "low",
+      "high"
+    ],
+    "encryption_missing": [
+      "yes",
+      "no",
+      "unknown",
+      "not_applicable"
+    ],
+    "environment": [
+      "dev",
+      "prod"
+    ],
+    "internet_exposure": [
+      "yes",
+      "no",
+      "unknown",
+      "not_applicable"
+    ],
+    "logging_missing": [
+      "yes",
+      "no",
+      "unknown",
+      "not_applicable"
+    ],
+    "privilege_impact": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "unknown",
+      "not_applicable"
+    ],
+    "public_access": [
+      "yes",
+      "no",
+      "unknown",
+      "not_applicable"
+    ],
+    "reachability": [
+      "internal",
+      "internet",
+      "unknown",
+      "not_applicable"
+    ],
+    "resource_role": [
+      "identity",
+      "primary_data",
+      "logging",
+      "network",
+      "compute",
+      "other"
+    ],
+    "wildcard_action": [
+      "yes",
+      "no",
+      "unknown",
+      "not_applicable"
+    ],
+    "wildcard_resource": [
+      "yes",
+      "no",
+      "unknown",
+      "not_applicable"
+    ]
+  },
+  "effective_random_forest_parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": 6,
+    "max_features": 1.0,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 5,
+    "min_samples_split": 10,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 300,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 20261006,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "evaluator": {
+    "path": "scripts/evaluate_random_forest_v1.py",
+    "sha256": "d5b3aec5bab0e4dd8a3470f9e24e996b7f055d2f2b6928483ba8ecfc0d9588c4"
+  },
+  "excluded_predictor_fields": [
+    "check_id",
+    "check_name",
+    "resource",
+    "resource_type",
+    "finding_id",
+    "scenario_id",
+    "family_id",
+    "source_scenario_id",
+    "finding_display_order",
+    "human_rank",
+    "relevance_grade",
+    "priority_target_norm",
+    "scanner_severity_raw",
+    "severity_class",
+    "policy_basis",
+    "baseline_score",
+    "ml_prediction"
+  ],
+  "feature_importance_policy": "not a primary result; no causal interpretation or model selection",
+  "fold_manifest": {
+    "path": "results/main_benchmark/family_fold_manifest_v1.csv",
+    "sha256": "b426135b519add4ec80b339cab77ce191c5506d39e7932b043b9dddaf1b9788a",
+    "strategy": "frozen five-fold GroupKFold by family_id; never recompute",
+    "test_folds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "freeze_id": "phase4-random-forest-protocol-v1",
+  "frozen_sources": {
+    "annotation": {
+      "path": "results/main_annotation/annotation_v1.csv",
+      "sha256": "ef9fcd3de2d1c639bf3622f0f385887a86351e86680298672c27b30dc3f9fd4d"
+    },
+    "applicability": {
+      "path": "dataset/main/context/rule_context_applicability.csv",
+      "sha256": "f04c781262e42407fc9b265a47fa463857f245774dbccd867fd8e3e380595b8a"
+    },
+    "benchmark": {
+      "path": "results/main_benchmark/benchmark_v1.csv",
+      "sha256": "17dbbc2ac1b909f580b2b1a8a9f5bbf258f1b3ae5cb241227738a110aedcc29a"
+    },
+    "context_schema": {
+      "path": "dataset/main/context/context_schema.yaml",
+      "sha256": "49ab0378bc817df0a91c9f33349eaa3c7840dee3d7dfdb3d94364dfb4068989e"
+    },
+    "d025_policy": {
+      "path": "results/main_benchmark/contextual_baseline_policy_v1.json",
+      "sha256": "b604f4d7dd2293b99adf4a903aec0f21968b54ded8ac03f074eea8757d137091"
+    },
+    "d025_specification": {
+      "path": "docs/phase4_contextual_baseline_v1.md",
+      "sha256": "b78bb2fc8e4f28a3ab51c398c5f2d4b165b41355880b73aa5ce3060c3a0ca050"
+    },
+    "d026_protocol": {
+      "path": "results/main_benchmark/contextual_evaluation_protocol_v1.json",
+      "sha256": "c95f85896af7123865394dd85ad6c4a9b7d409dd1d4aff3faa5bfd745b162f95"
+    },
+    "d026_specification": {
+      "path": "docs/phase4_contextual_evaluation_v1.md",
+      "sha256": "05e8e14eab18c8cc1b9fb36aec41491ae15ec308fe9072255418a5177ea64371"
+    },
+    "derived_targets": {
+      "path": "results/main_annotation/phase4_derived_targets_v1.csv",
+      "sha256": "74204c64b2cf4fbda2c130d6afa5ae76248cc6740b075c1ba51f658374c9fbde"
+    },
+    "family_fold_manifest": {
+      "path": "results/main_benchmark/family_fold_manifest_v1.csv",
+      "sha256": "b426135b519add4ec80b339cab77ce191c5506d39e7932b043b9dddaf1b9788a"
+    },
+    "feature_definitions": {
+      "path": "dataset/main/context/feature_definitions.yaml",
+      "sha256": "d5e4620329754207829f0c1d0d8fc18f59f3f1d69c60f9e1bae8da3a4e8f4bf3"
+    },
+    "feature_spec": {
+      "path": "docs/feature_spec_v1.md",
+      "sha256": "64df0d36e329289c3c3753e3f0f7bba0ea835e21791c67b76874611fb74e4b3e"
+    },
+    "features": {
+      "path": "results/main_context_features/features_v1.csv",
+      "sha256": "67295a1742a01a77dd35a3a817e591a6206356a963f5fe46edae6481b6ac9164"
+    },
+    "scenario_context": {
+      "path": "dataset/main/context/phase4_scenario_context_v1.csv",
+      "sha256": "e6cbc4b847b82a6eba09b06deab7375bb8a63ae215029c8354465fdadb7ce95a"
+    },
+    "severity_mapping": {
+      "path": "results/main_benchmark/severity_mapping_v1.csv",
+      "sha256": "6d765ab79b58c11ea1d65eef85f3429d74fef5f7a2ebcec3ff3fcaca160e4b9f"
+    }
+  },
+  "future_output_paths": [
+    "results/main_ml/random_forest_v1_oof_scores.csv",
+    "results/main_ml/random_forest_v1_scenario_metrics.csv",
+    "results/main_ml/random_forest_v1_summary.json",
+    "results/main_ml/random_forest_v1.sha256"
+  ],
+  "metric_semantics": {
+    "constant_score_spearman": "NA, not zero",
+    "fold_metrics": "diagnostic only",
+    "ndcg_at_3_eligibility": "scenario size >= 3",
+    "ndcg_at_5_eligibility": "scenario size >= 5",
+    "ndcg_discount": "1/log2(position+1)",
+    "ndcg_gain": "2^relevance_grade - 1",
+    "ndcg_ties": "expected DCG over full equal-score groups including cutoff crossing",
+    "overall_aggregation": "unweighted scenario macro over eligible/defined scenarios",
+    "primary": "NDCG@3",
+    "secondary": [
+      "NDCG@5",
+      "Spearman priority correlation"
+    ],
+    "spearman": "prediction score versus -human_rank; average ranks for ties"
+  },
+  "oof_contract": {
+    "expected_families": 10,
+    "expected_findings": 300,
+    "expected_oof_rows_per_configuration": 300,
+    "expected_scenarios": 40,
+    "fit": "independent preprocessing and RF per configuration per outer-train fold",
+    "in_sample_predictions_for_primary_evaluation": false,
+    "one_prediction_per_finding_per_configuration": true,
+    "test": "all and only frozen test-family findings"
+  },
+  "output_schemas": {
+    "oof_scores": [
+      "scenario_id",
+      "finding_id",
+      "family_id",
+      "evaluation_fold",
+      "human_rank",
+      "relevance_grade",
+      "priority_target_norm",
+      "primary_score",
+      "context_only_ablation_score",
+      "primary_configuration_id",
+      "ablation_configuration_id",
+      "fold_manifest_sha256",
+      "benchmark_sha256",
+      "feature_source_sha256",
+      "target_source_sha256",
+      "severity_mapping_sha256",
+      "evaluator_sha256",
+      "protocol_sha256",
+      "protocol_freeze_id",
+      "preprocessing_version",
+      "random_state"
+    ],
+    "scenario_metrics": [
+      "configuration_id",
+      "scenario_id",
+      "family_id",
+      "evaluation_fold",
+      "scenario_size",
+      "ndcg_at_3",
+      "ndcg_at_5",
+      "spearman_priority",
+      "score_unique_count",
+      "has_score_ties",
+      "all_scores_tied"
+    ],
+    "summary": "versioned JSON with runtime, population, provenance, configuration summaries and fold diagnostics"
+  },
+  "prediction_semantics": {
+    "clip": false,
+    "higher_score": "higher remediation priority",
+    "identifier_tie_break": false,
+    "natural_equal_scores_remain_tied": true,
+    "round_before_metrics": false,
+    "scenario_normalization": false
+  },
+  "preprocessing": {
+    "blank_or_out_of_domain": "hard error",
+    "categorical_encoder": {
+      "categories": "explicit category_domains in predictor order",
+      "drop": null,
+      "dtype": "float",
+      "handle_unknown": "error",
+      "sparse_output": false,
+      "type": "OneHotEncoder"
+    },
+    "categorical_fields": [
+      "environment",
+      "asset_criticality",
+      "data_sensitivity",
+      "internet_exposure",
+      "reachability",
+      "privilege_impact",
+      "resource_role",
+      "public_access",
+      "wildcard_action",
+      "wildcard_resource",
+      "encryption_missing",
+      "logging_missing"
+    ],
+    "column_transformer_remainder": "drop",
+    "fit_scope": "outer-train only",
+    "frequency_encoding": false,
+    "normalization": false,
+    "pipeline_steps": [
+      "preprocessing",
+      "model"
+    ],
+    "severity_transformer": "passthrough only for primary",
+    "target_encoding": false,
+    "transformer_order": [
+      "categorical",
+      "severity_for_primary_only"
+    ],
+    "unknown_and_not_applicable": "distinct literal one-hot states",
+    "version": "rf-onehot-fixed-domain-v1"
+  },
+  "primary_configuration": {
+    "configuration_id": "rf_severity_context_v1",
+    "predictors": [
+      "environment",
+      "asset_criticality",
+      "data_sensitivity",
+      "internet_exposure",
+      "reachability",
+      "privilege_impact",
+      "resource_role",
+      "public_access",
+      "wildcard_action",
+      "wildcard_resource",
+      "encryption_missing",
+      "logging_missing",
+      "severity_numeric"
+    ],
+    "role": "primary",
+    "selection_basis": "matched-input methodology, not baseline performance",
+    "severity_source": "frozen D-022 study-defined severity mapping"
+  },
+  "random_forest_parameters": {
+    "bootstrap": true,
+    "criterion": "squared_error",
+    "max_depth": 6,
+    "max_features": 1.0,
+    "min_samples_leaf": 5,
+    "min_samples_split": 10,
+    "n_estimators": 300,
+    "n_jobs": 1,
+    "random_state": 20261006
+  },
+  "real_run_guard": {
+    "force_option": false,
+    "if_any_output_exists": "nonzero exit before real training",
+    "overwrite_allowed": false,
+    "required_flag": "--run-real",
+    "without_flag": "nonzero exit and no output"
+  },
+  "runtime_versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "python": "3.12.3",
+    "scikit_learn": "1.9.1"
+  },
+  "seed": 20261006,
+  "specification": {
+    "path": "docs/phase4_random_forest_protocol_v1.md",
+    "sha256": "cfb5c2ef1aba6704d432be21b8b95632168cd26f7dd7536ca5c36b614512f1bb"
+  },
+  "status": "frozen",
+  "synthetic_tests": {
+    "path": "scripts/test_evaluate_random_forest_v1.py",
+    "sha256": "5ca3cbd2e55bdc9cec91a910eec8e4c87ec753f3a97713a978d81d30f5f04bf4"
+  },
+  "target": {
+    "formula": "(N - human_rank) / (N - 1) for N > 1; 1.0 for N = 1",
+    "ndcg_relevance": "relevance_grade",
+    "test_label_use": "evaluation/provenance only after predictions",
+    "training_label": "priority_target_norm"
+  }
+}

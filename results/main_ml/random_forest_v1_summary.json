@@ -1,0 +1,204 @@
+{
+  "ablation_configuration_id": "rf_context_only_v1",
+  "ablation_role": "secondary controlled ablation only",
+  "aggregation": "unweighted scenario macro over eligible/defined scenarios",
+  "configurations": {
+    "rf_context_only_v1": {
+      "fold_diagnostics_only": [
+        {
+          "evaluation_fold": 1,
+          "ndcg_at_3_macro": 0.41095958987031816,
+          "ndcg_at_5_macro": 0.42757081536381975,
+          "scenario_count": 4,
+          "spearman_macro_defined": 0.38435423034324573
+        },
+        {
+          "evaluation_fold": 2,
+          "ndcg_at_3_macro": 0.3833964642458542,
+          "ndcg_at_5_macro": 0.5490461562277474,
+          "scenario_count": 4,
+          "spearman_macro_defined": 0.3908894114550995
+        },
+        {
+          "evaluation_fold": 3,
+          "ndcg_at_3_macro": 0.7047399984764787,
+          "ndcg_at_5_macro": 0.8197574619622144,
+          "scenario_count": 9,
+          "spearman_macro_defined": 0.3279251960744273
+        },
+        {
+          "evaluation_fold": 4,
+          "ndcg_at_3_macro": 0.9312842661564584,
+          "ndcg_at_5_macro": null,
+          "scenario_count": 14,
+          "spearman_macro_defined": 0.7921047417431508
+        },
+        {
+          "evaluation_fold": 5,
+          "ndcg_at_3_macro": 0.8574859726710142,
+          "ndcg_at_5_macro": 0.8920068268915188,
+          "scenario_count": 9,
+          "spearman_macro_defined": 0.6782195468136182
+        }
+      ],
+      "ndcg_at_3": {
+        "eligible_scenarios": 40,
+        "macro_mean": 0.7568859420745636
+      },
+      "ndcg_at_5": {
+        "eligible_scenarios": 20,
+        "macro_mean": 0.7052402127279682
+      },
+      "scenario_count": 40,
+      "spearman_priority": {
+        "defined_scenarios": 40,
+        "macro_mean_defined_only": 0.5811435909397475,
+        "undefined_scenarios": 0
+      }
+    },
+    "rf_severity_context_v1": {
+      "fold_diagnostics_only": [
+        {
+          "evaluation_fold": 1,
+          "ndcg_at_3_macro": 0.41095958987031816,
+          "ndcg_at_5_macro": 0.4224225468823186,
+          "scenario_count": 4,
+          "spearman_macro_defined": 0.3709638208888262
+        },
+        {
+          "evaluation_fold": 2,
+          "ndcg_at_3_macro": 0.4077903969095393,
+          "ndcg_at_5_macro": 0.5734400888914325,
+          "scenario_count": 4,
+          "spearman_macro_defined": 0.49088941145509946
+        },
+        {
+          "evaluation_fold": 3,
+          "ndcg_at_3_macro": 0.6567414939728247,
+          "ndcg_at_5_macro": 0.7780645523709194,
+          "scenario_count": 9,
+          "spearman_macro_defined": 0.2903462417560466
+        },
+        {
+          "evaluation_fold": 4,
+          "ndcg_at_3_macro": 0.8776911942116105,
+          "ndcg_at_5_macro": null,
+          "scenario_count": 14,
+          "spearman_macro_defined": 0.682831732590672
+        },
+        {
+          "evaluation_fold": 5,
+          "ndcg_at_3_macro": 0.8410101040013251,
+          "ndcg_at_5_macro": 0.8091179394127785,
+          "scenario_count": 9,
+          "spearman_macro_defined": 0.6996908866638876
+        }
+      ],
+      "ndcg_at_3": {
+        "eligible_scenarios": 40,
+        "macro_mean": 0.726061026196233
+      },
+      "ndcg_at_5": {
+        "eligible_scenarios": 20,
+        "macro_mean": 0.6737746053377667
+      },
+      "scenario_count": 40,
+      "spearman_priority": {
+        "defined_scenarios": 40,
+        "macro_mean_defined_only": 0.547934783535613,
+        "undefined_scenarios": 0
+      }
+    }
+  },
+  "evaluator_sha256": "d5b3aec5bab0e4dd8a3470f9e24e996b7f055d2f2b6928483ba8ecfc0d9588c4",
+  "folds_diagnostic_only": true,
+  "frozen_sources": {
+    "annotation": {
+      "path": "results/main_annotation/annotation_v1.csv",
+      "sha256": "ef9fcd3de2d1c639bf3622f0f385887a86351e86680298672c27b30dc3f9fd4d"
+    },
+    "applicability": {
+      "path": "dataset/main/context/rule_context_applicability.csv",
+      "sha256": "f04c781262e42407fc9b265a47fa463857f245774dbccd867fd8e3e380595b8a"
+    },
+    "benchmark": {
+      "path": "results/main_benchmark/benchmark_v1.csv",
+      "sha256": "17dbbc2ac1b909f580b2b1a8a9f5bbf258f1b3ae5cb241227738a110aedcc29a"
+    },
+    "context_schema": {
+      "path": "dataset/main/context/context_schema.yaml",
+      "sha256": "49ab0378bc817df0a91c9f33349eaa3c7840dee3d7dfdb3d94364dfb4068989e"
+    },
+    "d025_policy": {
+      "path": "results/main_benchmark/contextual_baseline_policy_v1.json",
+      "sha256": "b604f4d7dd2293b99adf4a903aec0f21968b54ded8ac03f074eea8757d137091"
+    },
+    "d025_specification": {
+      "path": "docs/phase4_contextual_baseline_v1.md",
+      "sha256": "b78bb2fc8e4f28a3ab51c398c5f2d4b165b41355880b73aa5ce3060c3a0ca050"
+    },
+    "d026_protocol": {
+      "path": "results/main_benchmark/contextual_evaluation_protocol_v1.json",
+      "sha256": "c95f85896af7123865394dd85ad6c4a9b7d409dd1d4aff3faa5bfd745b162f95"
+    },
+    "d026_specification": {
+      "path": "docs/phase4_contextual_evaluation_v1.md",
+      "sha256": "05e8e14eab18c8cc1b9fb36aec41491ae15ec308fe9072255418a5177ea64371"
+    },
+    "derived_targets": {
+      "path": "results/main_annotation/phase4_derived_targets_v1.csv",
+      "sha256": "74204c64b2cf4fbda2c130d6afa5ae76248cc6740b075c1ba51f658374c9fbde"
+    },
+    "family_fold_manifest": {
+      "path": "results/main_benchmark/family_fold_manifest_v1.csv",
+      "sha256": "b426135b519add4ec80b339cab77ce191c5506d39e7932b043b9dddaf1b9788a"
+    },
+    "feature_definitions": {
+      "path": "dataset/main/context/feature_definitions.yaml",
+      "sha256": "d5e4620329754207829f0c1d0d8fc18f59f3f1d69c60f9e1bae8da3a4e8f4bf3"
+    },
+    "feature_spec": {
+      "path": "docs/feature_spec_v1.md",
+      "sha256": "64df0d36e329289c3c3753e3f0f7bba0ea835e21791c67b76874611fb74e4b3e"
+    },
+    "features": {
+      "path": "results/main_context_features/features_v1.csv",
+      "sha256": "67295a1742a01a77dd35a3a817e591a6206356a963f5fe46edae6481b6ac9164"
+    },
+    "scenario_context": {
+      "path": "dataset/main/context/phase4_scenario_context_v1.csv",
+      "sha256": "e6cbc4b847b82a6eba09b06deab7375bb8a63ae215029c8354465fdadb7ce95a"
+    },
+    "severity_mapping": {
+      "path": "results/main_benchmark/severity_mapping_v1.csv",
+      "sha256": "6d765ab79b58c11ea1d65eef85f3429d74fef5f7a2ebcec3ff3fcaca160e4b9f"
+    }
+  },
+  "population": {
+    "families": 10,
+    "findings": 300,
+    "folds": 5,
+    "scenarios": 40
+  },
+  "preprocessing_version": "rf-onehot-fixed-domain-v1",
+  "primary_configuration_id": "rf_severity_context_v1",
+  "protocol_freeze_id": "phase4-random-forest-protocol-v1",
+  "protocol_sha256": "b2c040ed47c61b5edf75cddb65abbbfb2ab718094dfb9dbc21a9f162093c0707",
+  "random_forest_parameters": {
+    "bootstrap": true,
+    "criterion": "squared_error",
+    "max_depth": 6,
+    "max_features": 1.0,
+    "min_samples_leaf": 5,
+    "min_samples_split": 10,
+    "n_estimators": 300,
+    "n_jobs": 1,
+    "random_state": 20261006
+  },
+  "runtime_versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "python": "3.12.3",
+    "scikit_learn": "1.9.1"
+  }
+}

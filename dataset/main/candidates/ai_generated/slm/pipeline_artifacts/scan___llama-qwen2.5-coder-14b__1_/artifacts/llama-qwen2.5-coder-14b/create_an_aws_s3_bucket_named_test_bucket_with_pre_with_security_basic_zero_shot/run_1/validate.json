@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,11 +1,11 @@\n provider \"aws\" {\n-  region = \"us-west-2\"\n+  region           = \"us-west-2\"\n   required_version = \"~> 4.0\"\n }\n \n resource \"aws_s3_bucket\" \"test_bucket\" {\n-  bucket = \"test-bucket\"\n-  acl    = \"private\"\n+  bucket        = \"test-bucket\"\n+  acl           = \"private\"\n   force_destroy = false\n \n   # Enable AES256 server-side encryption\n@@ -36,8 +36,8 @@\n }\n \n resource \"aws_s3_bucket\" \"test_bucket_logs\" {\n-  bucket = \"test-bucket-logs\"\n-  acl    = \"log-delivery-write\"\n+  bucket        = \"test-bucket-logs\"\n+  acl           = \"log-delivery-write\"\n   force_destroy = false\n \n   server_side_encryption_configuration {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 3, in provider \"aws\":\n   3:   required_version = \"~> 4.0\"\n\nAn argument named \"required_version\" is not expected here.\n"
+  },
+  "plan": null
+}

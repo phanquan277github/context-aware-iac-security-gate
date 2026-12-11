@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 35, in resource \"aws_s3_bucket\" \"main_logs\":\n  35:   bucket = var.bucket_name_logs\n\nAn input variable with the name \"bucket_name_logs\" has not been declared.\nThis variable can be declared with a variable \"bucket_name_logs\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 38, in resource \"aws_s3_bucket\" \"main_logs\":\n  38:     Name = var.bucket_name_logs\n\nAn input variable with the name \"bucket_name_logs\" has not been declared.\nThis variable can be declared with a variable \"bucket_name_logs\" {} block.\n\nError: Missing required argument\n\n  on main.tf line 42, in resource \"aws_s3_bucket_logging\" \"main\":\n  42: resource \"aws_s3_bucket_logging\" \"main\" {\n\nThe argument \"target_bucket\" is required, but no definition was found.\n\nError: Missing required argument\n\n  on main.tf line 42, in resource \"aws_s3_bucket_logging\" \"main\":\n  42: resource \"aws_s3_bucket_logging\" \"main\" {\n\nThe argument \"target_prefix\" is required, but no definition was found.\n\nError: Unsupported block type\n\n  on main.tf line 45, in resource \"aws_s3_bucket_logging\" \"main\":\n  45:   logging {\n\nBlocks of type \"logging\" are not expected here.\n"
+  },
+  "plan": null
+}

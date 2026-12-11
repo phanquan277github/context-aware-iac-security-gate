@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 22, in resource \"aws_vpc\" \"main\":\n  22:   cidr_block = var.vpc_cidr_block\n\nAn input variable with the name \"vpc_cidr_block\" has not been declared. This\nvariable can be declared with a variable \"vpc_cidr_block\" {} block.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,27 @@
+{
+  "model_id": "gpt-5.4",
+  "provider": "openai",
+  "model_name": "gpt-5.4",
+  "scenario_id": "create_an_aws_s3_bucket_named_my_bucket_and_define_with_security_detailed_zero_shot",
+  "scenario_name": "Create An Aws S3 Bucket Named My Bucket And Define — with security detailed (zero_shot)",
+  "run": 2,
+  "finish_reason": "completed",
+  "usage": {
+    "input_tokens": 1919,
+    "input_tokens_details": {
+      "cached_tokens": 1792
+    },
+    "output_tokens": 265,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2184
+  },
+  "api_latency_s": 5.8689,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

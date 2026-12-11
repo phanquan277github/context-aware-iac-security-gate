@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -10,15 +10,15 @@\n }\n \n provider \"aws\" {\n-  region = \"us-west-2\"  # Change this to your preferred region\n+  region = \"us-west-2\" # Change this to your preferred region\n }\n \n resource \"aws_s3_bucket\" \"example_bucket\" {\n-  bucket = \"my-example-bucket\"  # Change this to your bucket name\n+  bucket = \"my-example-bucket\" # Change this to your bucket name\n }\n \n resource \"aws_s3_bucket\" \"log_bucket\" {\n-  bucket = \"my-example-log-bucket\"  # Change this to your log bucket name\n+  bucket = \"my-example-log-bucket\" # Change this to your log bucket name\n }\n \n resource \"aws_s3_bucket_logging\" \"log\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

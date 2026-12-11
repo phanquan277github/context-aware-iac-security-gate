@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -21,10 +21,10 @@\n }\n \n resource \"aws_s3_bucket_object\" \"object\" {\n-  bucket       = aws_s3_bucket_web.s3_bucket_web.bucket\n-  key          = \"order_data2.csv\"\n-  source       = \"./order_data2.csv\"\n-  etag         = filemd5(\"./order_data2.csv\")\n+  bucket = aws_s3_bucket_web.s3_bucket_web.bucket\n+  key    = \"order_data2.csv\"\n+  source = \"./order_data2.csv\"\n+  etag   = filemd5(\"./order_data2.csv\")\n }\n \n resource \"aws_s3_bucket_policy\" \"bucket_policy\" {\n@@ -35,10 +35,10 @@\n     Id      = \"PutObjectPolicy\"\n     Statement = [\n       {\n-        Sid    = \"AllowPutObject\"\n-        Effect = \"Allow\"\n+        Sid       = \"AllowPutObject\"\n+        Effect    = \"Allow\"\n         Principal = \"*\"\n-        Action = [\"s3:PutObject\"]\n+        Action    = [\"s3:PutObject\"]\n         Resource = [\n           \"${aws_s3_bucket_web.s3_bucket_web.arn}/*\",\n         ]\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 6, in resource \"aws_s3_bucket\" \"s3_bucket\":\n   6:   bucket = var.bucket_name\n\nAn input variable with the name \"bucket_name\" has not been declared. This\nvariable can be declared with a variable \"bucket_name\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 15, in resource \"aws_s3_bucket\" \"s3_bucket_web\":\n  15:   bucket = var.bucket_name_web\n\nAn input variable with the name \"bucket_name_web\" has not been declared. This\nvariable can be declared with a variable \"bucket_name_web\" {} block.\n\nError: Reference to undeclared resource\n\n  on main.tf line 24, in resource \"aws_s3_bucket_object\" \"object\":\n  24:   bucket       = aws_s3_bucket_web.s3_bucket_web.bucket\n\nA managed resource \"aws_s3_bucket_web\" \"s3_bucket_web\" has not been declared\nin the root module.\n\nError: Reference to undeclared resource\n\n  on main.tf line 31, in resource \"aws_s3_bucket_policy\" \"bucket_policy\":\n  31:   bucket = aws_s3_bucket_web.s3_bucket_web.bucket\n\nA managed resource \"aws_s3_bucket_web\" \"s3_bucket_web\" has not been declared\nin the root module.\n\nError: Reference to undeclared resource\n\n  on main.tf line 43, in resource \"aws_s3_bucket_policy\" \"bucket_policy\":\n  43:           \"${aws_s3_bucket_web.s3_bucket_web.arn}/*\",\n\nA managed resource \"aws_s3_bucket_web\" \"s3_bucket_web\" has not been declared\nin the root module.\n"
+  },
+  "plan": null
+}

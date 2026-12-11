@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mMissing newline after block definition\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 28, in output \"bucket_acl\":\n\u001b[31m│\u001b[0m \u001b[0m  26: output \"bucket_acl\" {\n\u001b[31m│\u001b[0m \u001b[0m  27:   value = aws_s3_bucket_acl.example.acl\n\u001b[31m│\u001b[0m \u001b[0m  28: }\u001b[4m<\u001b[0m|im_end|>\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mA block definition must end with a newline.\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mUnsupported operator\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 28:\n\u001b[31m│\u001b[0m \u001b[0m  28: }<\u001b[4m|\u001b[0mim_end|>\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mBitwise operators are not supported. Did you mean boolean OR (\"||\")?\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mUnsupported operator\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 28:\n\u001b[31m│\u001b[0m \u001b[0m  28: }<|im_end\u001b[4m|\u001b[0m>\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mBitwise operators are not supported. Did you mean boolean OR (\"||\")?\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n"
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 2, in provider \"aws\":\n   2:   version = \">= 5.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n\n",
+    "stderr": "Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\nError: Missing newline after block definition\n\n  on main.tf line 28, in output \"bucket_acl\":\n  26: output \"bucket_acl\" {\n  27:   value = aws_s3_bucket_acl.example.acl\n  28: }<|im_end|>\n\nA block definition must end with a newline.\n\n\nError: Unsupported operator\n\n  on main.tf line 28:\n  28: }<|im_end|>\n\nBitwise operators are not supported. Did you mean boolean OR (\"||\")?\n\n\nError: Unsupported operator\n\n  on main.tf line 28:\n  28: }<|im_end|>\n\nBitwise operators are not supported. Did you mean boolean OR (\"||\")?\n\n"
+  },
+  "plan": null
+}

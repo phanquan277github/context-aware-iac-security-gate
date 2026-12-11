@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-wizardcoder-33b",
+  "provider": "local",
+  "model_name": "wizardcoder-33b-v1.1-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_vpc_resource_with_one_public_subnet_without_security_zero_shot",
+  "scenario_name": "Create An Aws Vpc Resource With One Public Subnet — without security (zero_shot)",
+  "run": 5,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 478,
+    "completion_tokens": 374
+  },
+  "api_latency_s": 211.0268,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

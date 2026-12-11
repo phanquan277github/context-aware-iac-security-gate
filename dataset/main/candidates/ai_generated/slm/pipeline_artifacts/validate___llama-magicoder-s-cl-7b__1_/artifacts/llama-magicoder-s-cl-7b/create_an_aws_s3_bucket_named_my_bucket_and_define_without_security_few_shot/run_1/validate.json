@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -18,8 +18,8 @@\n \n data \"aws_iam_policy_document\" \"deny_ip\" {\n   statement {\n-    actions = [\"*\"]\n-    effect  = \"Deny\"\n+    actions   = [\"*\"]\n+    effect    = \"Deny\"\n     resources = [\"*\"]\n     principals {\n       identifiers = [data.aws_caller_identity.current.arn]\n@@ -27,7 +27,7 @@\n     }\n     condition {\n       test     = \"IpAddress\"\n-      values   = [\"1.2.3.4/32\"]  # replace with the actual IP address or IP range\n+      values   = [\"1.2.3.4/32\"] # replace with the actual IP address or IP range\n       variable = \"aws:SourceIp\"\n     }\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

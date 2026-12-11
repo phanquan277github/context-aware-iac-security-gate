@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -5,10 +5,10 @@\n module \"my_vpc\" {\n   source = \"terraform-aws-modules/vpc/aws\"\n \n-  name = \"my-vpc\"\n-  cidr = \"10.0.0.0/16\"\n-  azs = [\"us-east-1a\", \"us-east-1b\"]\n-  public_subnets = [\"10.0.1.0/24\", \"10.0.2.0/24\"]\n+  name                         = \"my-vpc\"\n+  cidr                         = \"10.0.0.0/16\"\n+  azs                          = [\"us-east-1a\", \"us-east-1b\"]\n+  public_subnets               = [\"10.0.1.0/24\", \"10.0.2.0/24\"]\n   egress_only_internet_gateway = true\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 12, in module \"my_vpc\":\n  12:   egress_only_internet_gateway = true\n\nAn argument named \"egress_only_internet_gateway\" is not expected here.\n"
+  },
+  "plan": null
+}

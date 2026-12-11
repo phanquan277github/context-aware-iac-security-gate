@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -21,7 +21,7 @@\n \n   public_access_block {\n     block_public_acls       = true\n-    block_public_policy      = true\n+    block_public_policy     = true\n     ignore_public_acls      = true\n     restrict_public_buckets = true\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 22, in resource \"aws_s3_bucket\" \"test-bucket\":\n  22:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

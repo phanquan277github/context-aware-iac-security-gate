@@ -1,0 +1,26 @@
+{
+  "model_id": "llama-magicoder-s-cl-7b",
+  "provider": "local",
+  "model_name": "magicoder-s-cl-7b",
+  "scenario_id": "create_s3_bucket_with_bucket_name_mybucket_and_set_with_security_basic_zero_shot",
+  "scenario_name": "Create S3 Bucket With Bucket Name Mybucket And Set — with security basic (zero_shot)",
+  "run": 5,
+  "terraform_file": "artifacts/llama-magicoder-s-cl-7b/create_s3_bucket_with_bucket_name_mybucket_and_set_with_security_basic_zero_shot/run_5/main.tf",
+  "fmt_passed": false,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 20.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 525,
+    "completion_tokens": 235
+  },
+  "api_latency_s": 69.4877
+}

@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-magicoder-s-cl-7b",
+  "provider": "local",
+  "model_name": "magicoder-s-cl-7b",
+  "scenario_id": "create_an_aws_vpc_resource_with_a_subnet_and_assoc_with_security_detailed_zero_shot",
+  "scenario_name": "Create An Aws Vpc Resource With A Subnet And Assoc — with security detailed (zero_shot)",
+  "run": 5,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2557,
+    "completion_tokens": 30
+  },
+  "api_latency_s": 21.3607,
+  "extraction_info": {
+    "method": "fallback_raw",
+    "fence_count": 0,
+    "had_leak": false,
+    "warning": "no_fence_found — raw text used as terraform, results may be invalid"
+  }
+}

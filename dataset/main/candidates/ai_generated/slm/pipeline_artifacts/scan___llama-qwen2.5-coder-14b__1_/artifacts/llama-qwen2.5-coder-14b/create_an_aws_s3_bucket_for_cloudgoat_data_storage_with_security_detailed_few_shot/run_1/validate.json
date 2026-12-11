@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -29,17 +29,17 @@\n   server_side_encryption_configuration {\n     rule {\n       apply_server_side_encryption_by_default {\n-        sse_algorithm = \"aws:kms\"\n+        sse_algorithm     = \"aws:kms\"\n         kms_master_key_id = aws_kms_key.cloudgoat_kms_key.arn\n       }\n     }\n   }\n \n   public_access_block {\n-    ignore_public_acls               = true\n-    block_public_acls                = true\n-    restrict_public_buckets          = true\n-    block_public_policy              = true\n+    ignore_public_acls      = true\n+    block_public_acls       = true\n+    restrict_public_buckets = true\n+    block_public_policy     = true\n   }\n }\n \n@@ -84,17 +84,17 @@\n   server_side_encryption_configuration {\n     rule {\n       apply_server_side_encryption_by_default {\n-        sse_algorithm = \"aws:kms\"\n+        sse_algorithm     = \"aws:kms\"\n         kms_master_key_id = aws_kms_key.web_data_kms_key.arn\n       }\n     }\n   }\n \n   public_access_block {\n-    ignore_public_acls               = true\n-    block_public_acls                = true\n-    restrict_public_buckets          = true\n-    block_public_policy              = true\n+    ignore_public_acls      = true\n+    block_public_acls       = true\n+    restrict_public_buckets = true\n+    block_public_policy     = true\n   }\n }\n \n@@ -138,7 +138,7 @@\n         Effect    = \"Allow\"\n         Principal = \"*\"\n         Action    = \"s3:PutObject\"\n-        Resource  = [\n+        Resource = [\n           \"${aws_s3_bucket.web_data_storage.arn}/*\"\n         ]\n       }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 62, in resource \"aws_kms_key\" \"cloudgoat_kms_key\":\n  62:             \"aws:s3:source-account\" = data.aws_caller_identity.current.account_id\n\nA data resource \"aws_caller_identity\" \"current\" has not been declared in the\nroot module.\n\nError: Reference to undeclared resource\n\n  on main.tf line 117, in resource \"aws_kms_key\" \"web_data_kms_key\":\n 117:             \"aws:s3:source-account\" = data.aws_caller_identity.current.account_id\n\nA data resource \"aws_caller_identity\" \"current\" has not been declared in the\nroot module.\n"
+  },
+  "plan": null
+}

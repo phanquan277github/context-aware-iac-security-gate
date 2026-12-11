@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -105,14 +105,14 @@\n \n # IAM Role for VPC Flow Logs to publish to CloudWatch\n resource \"aws_iam_role\" \"vpc_flow_logs\" {\n-  name               = \"${local.name}-vpc-flow-logs-role\"\n+  name = \"${local.name}-vpc-flow-logs-role\"\n   assume_role_policy = jsonencode({\n-    Version   = \"2012-10-17\"\n+    Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Action    = \"sts:AssumeRole\"\n-        Effect    = \"Allow\"\n-        Sid       = \"\"\n+        Action = \"sts:AssumeRole\"\n+        Effect = \"Allow\"\n+        Sid    = \"\"\n         Principal = {\n           Service = \"vpc-flow-logs.amazonaws.com\"\n         }\n@@ -129,7 +129,7 @@\n   role = aws_iam_role.vpc_flow_logs.id\n \n   policy = jsonencode({\n-    Version   = \"2012-10-17\"\n+    Version = \"2012-10-17\"\n     Statement = [\n       {\n         Action = [\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

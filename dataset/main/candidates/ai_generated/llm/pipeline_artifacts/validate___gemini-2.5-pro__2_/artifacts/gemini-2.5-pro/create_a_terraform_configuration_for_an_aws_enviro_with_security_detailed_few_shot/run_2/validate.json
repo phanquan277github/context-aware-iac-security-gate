@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -308,7 +308,7 @@\n   bucket     = aws_s3_bucket.main_bucket.id\n \n   rule {\n-    id = \"ReplicateAll\"\n+    id     = \"ReplicateAll\"\n     status = \"Enabled\"\n \n     destination {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

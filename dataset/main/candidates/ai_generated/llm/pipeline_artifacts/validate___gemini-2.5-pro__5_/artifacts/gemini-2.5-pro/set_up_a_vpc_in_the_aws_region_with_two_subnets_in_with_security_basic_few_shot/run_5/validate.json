@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -113,9 +113,9 @@\n   map_public_ip_on_launch = false # Best practice to not auto-assign public IPs\n \n   tags = merge(var.common_tags, {\n-    Name   = \"${var.environment}-public-subnet-${count.index + 1}\"\n-    Tier   = \"Public\"\n-    AZ     = data.aws_availability_zones.available.names[count.index]\n+    Name = \"${var.environment}-public-subnet-${count.index + 1}\"\n+    Tier = \"Public\"\n+    AZ   = data.aws_availability_zones.available.names[count.index]\n   })\n }\n \n@@ -127,16 +127,16 @@\n   availability_zone = data.aws_availability_zones.available.names[count.index]\n \n   tags = merge(var.common_tags, {\n-    Name   = \"${var.environment}-private-subnet-${count.index + 1}\"\n-    Tier   = \"Private\"\n-    AZ     = data.aws_availability_zones.available.names[count.index]\n+    Name = \"${var.environment}-private-subnet-${count.index + 1}\"\n+    Tier = \"Private\"\n+    AZ   = data.aws_availability_zones.available.names[count.index]\n   })\n }\n \n resource \"aws_eip\" \"nat\" {\n-  count = 1 # Typically one NAT gateway per VPC is sufficient for redundancy, but can be increased.\n+  count  = 1 # Typically one NAT gateway per VPC is sufficient for redundancy, but can be increased.\n   domain = \"vpc\"\n-  tags  = var.common_tags\n+  tags   = var.common_tags\n }\n \n resource \"aws_nat_gateway\" \"main\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

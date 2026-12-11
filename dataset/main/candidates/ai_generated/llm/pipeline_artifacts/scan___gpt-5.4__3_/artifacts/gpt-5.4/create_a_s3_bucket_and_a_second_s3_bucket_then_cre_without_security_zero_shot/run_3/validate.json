@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -53,7 +53,7 @@\n         Principal = {\n           Service = \"logging.s3.amazonaws.com\"\n         }\n-        Action = \"s3:PutObject\"\n+        Action   = \"s3:PutObject\"\n         Resource = \"${aws_s3_bucket.logs.arn}/${local.log_prefix}*\"\n         Condition = {\n           ArnLike = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "\nInitializing provider plugins...\n- Finding hashicorp/aws versions matching \">= 5.0.0\"...\n- Installing hashicorp/aws v6.44.0...\n",
+    "stderr": "\nError: Failed to install provider\n\nError while installing hashicorp/aws v6.44.0: write\n/tmp/terraform-provider2356974137: no space left on device\n\n"
+  },
+  "plan": null
+}

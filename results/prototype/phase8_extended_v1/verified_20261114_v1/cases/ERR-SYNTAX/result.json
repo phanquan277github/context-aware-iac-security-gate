@@ -1,0 +1,83 @@
+{
+  "schema_version": "phase8-security-gate-v1",
+  "run_id": null,
+  "artifact_id": "4ce5a8cc98e523eebd27cba10f0e020b3cc7a5cc9fb90a157a419c76d2dc8170",
+  "context_id": "09a5aa12a82f802b47efa9fb51915635f1cf74c6846fc7d3e15037bc48059e5e",
+  "created_at_utc": "2026-11-14T06:38:09.065992+00:00",
+  "input": {
+    "terraform_root": "/home/phanquan277/projects/context-aware-iac-security-gate/tests/phase8_extended/fixtures/invalid/syntax",
+    "terraform_files": [
+      "main.tf",
+      "versions.tf"
+    ],
+    "artifact_sha256": "4ce5a8cc98e523eebd27cba10f0e020b3cc7a5cc9fb90a157a419c76d2dc8170"
+  },
+  "business_context": {
+    "environment": "dev",
+    "asset_criticality": "low",
+    "data_sensitivity": "low",
+    "context_profile_id": null
+  },
+  "tool_versions": {
+    "python": "3.12.3",
+    "terraform": "1.16.2",
+    "checkov": "3.3.17"
+  },
+  "model_provenance": {
+    "deployment_model_id": "rf_severity_context_deployment_v1",
+    "deployment_model_sha256": "5ed8eb2bb44af178a748c1d6902917f5459a4361ba8171a5181960a06c6eb4c1",
+    "deployment_model_metadata_sha256": "14b0cc27474ace77426e25aaa73daa83302a31558503a39246689e7f7219b70c",
+    "scientific_model_identity": "rf_severity_context_v1",
+    "scientific_evaluation_source": "D-030 OOF Random Forest result",
+    "deployment_model_scientifically_evaluated": false,
+    "trust_status": "not_verified"
+  },
+  "execution_status": {
+    "terraform_init": {
+      "status": "error",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "\nError: Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\n\nError: Missing expression\n\n  on main.tf line 3, in resource \"aws_vpc\" \"bad\":\n   3: \n\nExpected the start of an expression, but found the end of the file.\n",
+      "command": [
+        "terraform",
+        "init",
+        "-backend=false",
+        "-input=false",
+        "-no-color"
+      ]
+    },
+    "terraform_validate": "not_run",
+    "checkov_scan": "not_run",
+    "feature_extraction": "not_run",
+    "model_scoring": "not_run"
+  },
+  "gate_status": "ERROR",
+  "exit_code": 20,
+  "counts": {
+    "failed_findings_total": 0,
+    "supported_findings": 0,
+    "unsupported_findings": 0,
+    "unscorable_findings": 0
+  },
+  "ranked_supported_findings": [],
+  "unsupported_findings": [],
+  "warnings": [],
+  "errors": [
+    {
+      "code": "TERRAFORM_INIT_ERROR",
+      "message": "terraform_init failed",
+      "tool_result": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "\nError: Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\n\nError: Missing expression\n\n  on main.tf line 3, in resource \"aws_vpc\" \"bad\":\n   3: \n\nExpected the start of an expression, but found the end of the file.\n",
+        "command": [
+          "terraform",
+          "init",
+          "-backend=false",
+          "-input=false",
+          "-no-color"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -84,7 +84,7 @@\n \n # Security Control: Least-privilege IAM policy for the Flow Logs role.\n resource \"aws_iam_policy\" \"vpc_flow_log_policy\" {\n-  name   = \"${var.environment_name}-vpc-flow-log-policy\"\n+  name = \"${var.environment_name}-vpc-flow-log-policy\"\n   policy = jsonencode({\n     Version = \"2012-10-17\",\n     Statement = [\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

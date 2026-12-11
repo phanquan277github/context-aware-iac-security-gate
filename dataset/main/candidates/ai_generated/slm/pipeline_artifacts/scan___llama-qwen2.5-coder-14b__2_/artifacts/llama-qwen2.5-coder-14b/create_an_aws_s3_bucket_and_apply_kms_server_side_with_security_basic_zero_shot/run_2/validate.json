@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -27,7 +27,7 @@\n   server_side_encryption_configuration {\n     rule {\n       apply_server_side_encryption_by_default {\n-        sse_algorithm = \"aws:kms\"\n+        sse_algorithm     = \"aws:kms\"\n         kms_master_key_id = aws_kms_key.my_kms_key.arn\n       }\n     }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 2, in provider \"aws\":\n   2:   version = \"~> 3.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.my_s3_logs_bucket,\n  on main.tf line 45, in resource \"aws_s3_bucket\" \"my_s3_logs_bucket\":\n  45: resource \"aws_s3_bucket\" \"my_s3_logs_bucket\" {\n\nUse the aws_s3_bucket_versioning resource instead\n\n(and one more similar warning elsewhere)\n",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 37, in resource \"aws_s3_bucket\" \"my_secure_bucket\":\n  37:   block_public_access {\n\nBlocks of type \"block_public_access\" are not expected here.\n"
+  },
+  "plan": null
+}

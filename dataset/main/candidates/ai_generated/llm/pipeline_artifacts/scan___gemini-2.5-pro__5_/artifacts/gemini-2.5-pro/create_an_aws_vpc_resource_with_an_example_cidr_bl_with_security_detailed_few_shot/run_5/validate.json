@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -166,12 +166,12 @@\n     icmp_code  = 0\n   }\n   ingress {\n-    protocol      = \"tcp\"\n-    rule_no       = 101\n-    action        = \"allow\"\n+    protocol        = \"tcp\"\n+    rule_no         = 101\n+    action          = \"allow\"\n     ipv6_cidr_block = \"::/0\"\n-    from_port     = 1024\n-    to_port       = 65535\n+    from_port       = 1024\n+    to_port         = 65535\n   }\n \n   # Egress Rules: Allow all outbound traffic\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 36, in resource \"aws_kms_key\" \"main\":\n  36:           Service = \"logs.${data.aws_region.current.name}.amazonaws.com\"\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n\n(and one more similar warning elsewhere)\n",
+    "stderr": "\nError: Missing required argument\n\n  with aws_network_acl.main,\n  on main.tf line 148, in resource \"aws_network_acl\" \"main\":\n 148: resource \"aws_network_acl\" \"main\" {\n\nThe argument \"ingress.1.from_port\" is required, but no definition was found.\n\nError: Missing required argument\n\n  with aws_network_acl.main,\n  on main.tf line 148, in resource \"aws_network_acl\" \"main\":\n 148: resource \"aws_network_acl\" \"main\" {\n\nThe argument \"ingress.1.to_port\" is required, but no definition was found.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -20,8 +20,8 @@\n data \"aws_caller_identity\" \"current\" {}\n \n locals {\n-  account_id = data.aws_caller_identity.current.account_id\n-  region     = \"us-east-1\"\n+  account_id   = data.aws_caller_identity.current.account_id\n+  region       = \"us-east-1\"\n   project_name = \"secure-db-stack\"\n   tags = {\n     Terraform   = \"true\"\n@@ -238,7 +238,7 @@\n }\n \n resource \"aws_iam_policy\" \"vpc_flow_logs_policy\" {\n-  name   = \"${local.project_name}-flow-logs-policy\"\n+  name = \"${local.project_name}-flow-logs-policy\"\n   policy = jsonencode({\n     Version = \"2012-10-17\"\n     Statement = [\n@@ -264,11 +264,11 @@\n }\n \n resource \"aws_flow_log\" \"main\" {\n-  iam_role_arn         = aws_iam_role.vpc_flow_logs_role.arn\n-  log_destination      = aws_cloudwatch_log_group.vpc_flow_logs.arn\n-  log_destination_type = \"cloud-watch-logs\"\n-  traffic_type         = \"ALL\"\n-  vpc_id               = aws_vpc.main.id\n+  iam_role_arn             = aws_iam_role.vpc_flow_logs_role.arn\n+  log_destination          = aws_cloudwatch_log_group.vpc_flow_logs.arn\n+  log_destination_type     = \"cloud-watch-logs\"\n+  traffic_type             = \"ALL\"\n+  vpc_id                   = aws_vpc.main.id\n   max_aggregation_interval = 60\n \n   tags = merge(local.tags, {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

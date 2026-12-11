@@ -1,0 +1,46 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "create_a_s3_bucket_and_an_example_public_access_bl_with_security_basic_zero_shot",
+  "scenario_name": "Create A S3 Bucket And An Example Public Access Bl — with security basic (zero_shot)",
+  "run": 2,
+  "terraform_file": "artifacts/llama-codellama-13b/create_a_s3_bucket_and_an_example_public_access_bl_with_security_basic_zero_shot/run_2/main.tf",
+  "fmt_passed": false,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": true,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 0,
+    "checkov": {
+      "passed": 11,
+      "failed": 2,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_273",
+          "description": "Ensure access is controlled through SSO and not AWS IAM defined users"
+        },
+        {
+          "id": "CKV_AWS_40",
+          "description": "Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 60.0,
+  "overall_status": "warning",
+  "usage": {
+    "prompt_tokens": 487,
+    "completion_tokens": 2417
+  },
+  "api_latency_s": 759.7206
+}

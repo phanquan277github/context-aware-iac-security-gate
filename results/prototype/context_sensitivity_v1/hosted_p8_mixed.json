@@ -1,0 +1,130 @@
+{
+  "profiles": {
+    "CTX01": {
+      "push_signal_run": 48772316049,
+      "gate_run": 48772342311,
+      "attempt": 1,
+      "commit": "81606ffc112866ee2b118c4a9b876a8618699c7d",
+      "config_sha256": "7ef7d2d8d5c9f741260702587cd40486223f94704b8bde49b4b26b902ea2ba30",
+      "report_url": "https://phanquan277github.github.io/context-aware-iac-security-gate-ci/reports/48772342311/attempt-1/report.html",
+      "report_sha256": "ddc3ddf224c6f2ed2bd57c10419968ace9352e8af7d067dd5ba0491acd0f9c31",
+      "record_sha256": "9a7faf13e9e1394e78e577d9c9a627ee7faf63dbe7f59f753fefe679c2b42ebe",
+      "local_p8_result_sha256": "02b25e3afa18542f0ab2cec546a9a23e3b284587cb3786b5634cd67a8e08ee51",
+      "counts": {
+        "failed_findings_total": 36,
+        "supported_findings": 10,
+        "unscorable_findings": 0,
+        "unsupported_findings": 26
+      }
+    },
+    "CTX03": {
+      "push_signal_run": 48772415864,
+      "gate_run": 48772450924,
+      "attempt": 1,
+      "commit": "d01fc845520523ddef84bfc02f710087beb8556a",
+      "config_sha256": "d502bde2a5159810ae46ec5c0c4f025100e66c5c36ebfc649bb800ab97c16db0",
+      "report_url": "https://phanquan277github.github.io/context-aware-iac-security-gate-ci/reports/48772450924/attempt-1/report.html",
+      "report_sha256": "dff80b4cb468feda15375cc55195cd11015ac9ad117a56920ab6c54a03d0b03c",
+      "record_sha256": "ed978762243984b9f5c904649ec70633facf181bc86044c3a2981b388fc64d63",
+      "local_p8_result_sha256": "fc11f46114b605b25a15dcd9438307e7d7850238e06ddac22e0a1c490f0edebb",
+      "counts": {
+        "failed_findings_total": 36,
+        "supported_findings": 10,
+        "unscorable_findings": 0,
+        "unsupported_findings": 26
+      }
+    }
+  },
+  "model_runtime_and_input": {
+    "terraform_artifact_sha256": "48557d6f558334754432de4f65f522c80b907452f0fab7f0452388d7aac793d7",
+    "trusted_runtime_commit_sha": "bfb442e830511c657520d1477931593564459e29",
+    "runtime_archive_sha256": "975ae49a69a61af6e06d64c081368d31ed0308856677f2e7a64fadb97d76d434",
+    "manifest_sha256": "e9c723e256dfbe31ea927ad74990686b94b2f8d7831bc7c665b55ba109a73fa2",
+    "model_sha256": "5ed8eb2bb44af178a748c1d6902917f5459a4361ba8171a5181960a06c6eb4c1",
+    "deployment_model_id": "rf_severity_context_deployment_v1",
+    "model_trust_status": "verified"
+  },
+  "scores_changed": 10,
+  "expected_ranks_changed": 5,
+  "strict_rank_reversal_count": 3,
+  "strict_reversals": [
+    [
+      {
+        "id": "7b124c2816d67129454b8b3e77ea27c154c5b431d89472ea5439c24c8133a1d3",
+        "check_id": "CKV_AWS_290"
+      },
+      {
+        "id": "8629adbb35712d03b73699223cde657ea64dea7491e56464a2c6c867edb1dac9",
+        "check_id": "CKV_AWS_260"
+      }
+    ],
+    [
+      {
+        "id": "d1015ba35a5e1a449f2378fe5bd1d2ccd5e170a05edbd93f7b4acd65766945b3",
+        "check_id": "CKV_AWS_382"
+      },
+      {
+        "id": "f3f1fd2141a596fd4682bebf6fbb56da6d8a5cc34b89455bb7065da7edbebcb6",
+        "check_id": "CKV2_AWS_6"
+      }
+    ],
+    [
+      {
+        "id": "d1015ba35a5e1a449f2378fe5bd1d2ccd5e170a05edbd93f7b4acd65766945b3",
+        "check_id": "CKV_AWS_382"
+      },
+      {
+        "id": "f984fb2515db2db93a2457f670a95affdd2cf5795836582ec4ac6316f5c59c36",
+        "check_id": "CKV2_AWS_6"
+      }
+    ]
+  ],
+  "top1": {
+    "CTX01": [
+      {
+        "check_id": "CKV_AWS_290",
+        "finding_id": "7b124c2816d67129454b8b3e77ea27c154c5b431d89472ea5439c24c8133a1d3",
+        "score": 0.8502871519027713
+      }
+    ],
+    "CTX03": [
+      {
+        "check_id": "CKV_AWS_260",
+        "finding_id": "8629adbb35712d03b73699223cde657ea64dea7491e56464a2c6c867edb1dac9",
+        "score": 0.7542280447849589
+      }
+    ]
+  },
+  "technical_cells_checked_between_contexts": 90,
+  "local_hosted_mismatches": [],
+  "dashboard_observation": {
+    "status": "Đổi 10 điểm, 5 hạng · Ghép theo ID 36 · Chỉ A 0 · Chỉ B 0",
+    "experiments": 2,
+    "contextSummary": "Giá trị bối cảnh thay đổi — asset_criticality",
+    "matched": 36,
+    "top1_rows": {
+      "iam": [
+        "CKV_AWS_290 · 7b124c2816d6",
+        "A 0.8502871519027713\nB 0.7445968856702386",
+        "-0.10569026623253264",
+        "1 / 2",
+        "1",
+        "1 / 1",
+        "scored"
+      ],
+      "ingress": [
+        "CKV_AWS_260 · 8629adbb3571",
+        "A 0.7988136766948564\nB 0.7542280447849589",
+        "-0.044585631909897505",
+        "2 / 1",
+        "-1",
+        "1 / 1",
+        "scored"
+      ]
+    }
+  },
+  "hosted_acceptance": "PASS",
+  "control_main": "c561471bc1b41352c6699d726d83f46bb2e2fb1d",
+  "publication_approval": "project owner approved the two original synthetic Terraform files",
+  "aws_account_id_example_source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html"
+}

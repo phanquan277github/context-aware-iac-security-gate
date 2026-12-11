@@ -1,0 +1,55 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "establishes_a_vpc_peering_connection_between_two_a_with_security_basic_zero_shot",
+  "scenario_name": "Establishes A Vpc Peering Connection Between Two A — with security basic (zero_shot)",
+  "run": 4,
+  "terraform_file": "artifacts/gemini-2.5-pro/establishes_a_vpc_peering_connection_between_two_a_with_security_basic_zero_shot/run_4/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": true,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 0,
+    "checkov": {
+      "passed": 25,
+      "failed": 4,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_158",
+          "description": "Ensure that CloudWatch Log Group is encrypted by KMS"
+        },
+        {
+          "id": "CKV_AWS_338",
+          "description": "Ensure CloudWatch log groups retains logs for at least 1 year"
+        },
+        {
+          "id": "CKV2_AWS_12",
+          "description": "Ensure the default security group of every VPC restricts all traffic"
+        },
+        {
+          "id": "CKV2_AWS_12",
+          "description": "Ensure the default security group of every VPC restricts all traffic"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 80.0,
+  "overall_status": "warning",
+  "usage": {
+    "prompt_token_count": 472,
+    "candidates_token_count": 1278,
+    "total_token_count": 3021
+  },
+  "api_latency_s": 21.4153
+}

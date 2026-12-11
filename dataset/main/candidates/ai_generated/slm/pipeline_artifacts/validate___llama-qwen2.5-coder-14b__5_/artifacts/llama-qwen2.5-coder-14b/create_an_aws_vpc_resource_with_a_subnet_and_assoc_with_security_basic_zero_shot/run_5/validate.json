@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -30,8 +30,8 @@\n \n # Create a Subnet\n resource \"aws_subnet\" \"public\" {\n-  vpc_id            = aws_vpc.main.id\n-  cidr_block        = \"10.0.1.0/24\"\n+  vpc_id                  = aws_vpc.main.id\n+  cidr_block              = \"10.0.1.0/24\"\n   map_public_ip_on_launch = true\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 3, in provider \"aws\":\n   3:   required_providers {\n\nBlocks of type \"required_providers\" are not expected here.\n"
+  },
+  "plan": null
+}

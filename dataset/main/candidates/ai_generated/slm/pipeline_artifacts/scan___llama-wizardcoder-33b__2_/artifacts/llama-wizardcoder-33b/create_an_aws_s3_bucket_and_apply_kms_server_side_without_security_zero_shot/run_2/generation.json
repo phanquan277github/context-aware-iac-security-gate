@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-wizardcoder-33b",
+  "provider": "local",
+  "model_name": "wizardcoder-33b-v1.1-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_s3_bucket_and_apply_kms_server_side_without_security_zero_shot",
+  "scenario_name": "Create An Aws S3 Bucket And Apply Kms Server Side — without security (zero_shot)",
+  "run": 2,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 484,
+    "completion_tokens": 518
+  },
+  "api_latency_s": 256.4368,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

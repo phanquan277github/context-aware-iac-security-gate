@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -301,7 +301,7 @@\n   bucket     = aws_s3_bucket.cloudgoat_data.id\n \n   rule {\n-    id = \"cross-region-replication-rule\"\n+    id     = \"cross-region-replication-rule\"\n     status = \"Enabled\"\n     delete_marker_replication {\n       status = \"Enabled\"\n@@ -472,14 +472,14 @@\n }\n \n resource \"aws_s3_object\" \"object_upload\" {\n-  bucket           = aws_s3_bucket.web_data.id\n-  key              = \"order_data2.csv\"\n-  source           = local_file.order_data.filename\n-  source_hash      = filemd5(local_file.order_data.filename)\n-  kms_key_id       = aws_kms_key.s3_key.arn\n-  storage_class    = \"STANDARD\"\n+  bucket                 = aws_s3_bucket.web_data.id\n+  key                    = \"order_data2.csv\"\n+  source                 = local_file.order_data.filename\n+  source_hash            = filemd5(local_file.order_data.filename)\n+  kms_key_id             = aws_kms_key.s3_key.arn\n+  storage_class          = \"STANDARD\"\n   server_side_encryption = \"aws:kms\"\n-  acl              = \"private\"\n+  acl                    = \"private\"\n   tags = {\n     Name = \"Order Data CSV\"\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Invalid Attribute Combination\n\n  with aws_s3_bucket_lifecycle_configuration.logging_bucket_lc,\n  on main.tf line 121, in resource \"aws_s3_bucket_lifecycle_configuration\" \"logging_bucket_lc\":\n 121: resource \"aws_s3_bucket_lifecycle_configuration\" \"logging_bucket_lc\" {\n\nNo attribute specified when one (and only one) of\n[rule[0].filter,rule[0].prefix] is required\n\nThis will be an error in a future version of the provider\n",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 439, in resource \"aws_s3_bucket_replication_configuration\" \"web_data_replication\":\n 439:         replica_kms_key_id = aws_kms_key.arn\n\nA managed resource \"aws_kms_key\" \"arn\" has not been declared in the root\nmodule.\n"
+  },
+  "plan": null
+}

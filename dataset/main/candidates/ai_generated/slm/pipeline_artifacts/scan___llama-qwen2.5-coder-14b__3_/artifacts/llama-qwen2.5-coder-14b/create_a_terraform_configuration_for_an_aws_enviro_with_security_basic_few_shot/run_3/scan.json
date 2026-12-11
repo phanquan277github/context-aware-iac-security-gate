@@ -1,0 +1,6 @@
+{
+  "skipped": true,
+  "skipped_reason": "validate_failed",
+  "checkov": null,
+  "trivy": null
+}

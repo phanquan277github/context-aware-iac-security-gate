@@ -1,0 +1,15 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "scripts/evaluate_xgboost_v1.py",
+    "--run-real",
+    "--output",
+    "results/main_ml_extensions/m5_xgboost_v1/run_02"
+  ],
+  "started_at_utc": "2026-11-17T14:58:54.804356+00:00",
+  "ended_at_utc": "2026-11-17T14:58:56.811310+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 2.0069486050015257,
+  "purpose": "controlled identical-config reproduction; no tuning"
+}

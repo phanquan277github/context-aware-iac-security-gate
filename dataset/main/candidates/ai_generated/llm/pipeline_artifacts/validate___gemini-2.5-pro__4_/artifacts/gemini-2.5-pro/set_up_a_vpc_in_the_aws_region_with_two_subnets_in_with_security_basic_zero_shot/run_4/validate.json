@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -204,8 +204,8 @@\n \n # Security Control: Use NAT Gateways for private subnet outbound access\n resource \"aws_eip\" \"nat\" {\n-  count = length(aws_subnet.public)\n-  domain   = \"vpc\"\n+  count  = length(aws_subnet.public)\n+  domain = \"vpc\"\n \n   tags = merge(\n     local.common_tags,\n@@ -268,10 +268,10 @@\n \n   # Security Control: Encrypt VPC Flow Logs using the customer-managed KMS key\n   destination_options {\n-    file_format                = \"parquet\"\n-    per_hour_partition         = true\n-    append_to_existing_logs    = false\n-    s3_bucket_kms_key_arn      = aws_kms_key.main.arn\n+    file_format             = \"parquet\"\n+    per_hour_partition      = true\n+    append_to_existing_logs = false\n+    s3_bucket_kms_key_arn   = aws_kms_key.main.arn\n   }\n \n   tags = local.common_tags\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 100, in data \"aws_iam_policy_document\" \"vpc_flow_logs_s3\":\n 100:       values   = [\"arn:aws:logs:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:*\"]\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n\n(and one more similar warning elsewhere)\n",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 273, in resource \"aws_flow_log\" \"main\":\n 273:     append_to_existing_logs    = false\n\nAn argument named \"append_to_existing_logs\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 274, in resource \"aws_flow_log\" \"main\":\n 274:     s3_bucket_kms_key_arn      = aws_kms_key.main.arn\n\nAn argument named \"s3_bucket_kms_key_arn\" is not expected here.\n"
+  },
+  "plan": null
+}

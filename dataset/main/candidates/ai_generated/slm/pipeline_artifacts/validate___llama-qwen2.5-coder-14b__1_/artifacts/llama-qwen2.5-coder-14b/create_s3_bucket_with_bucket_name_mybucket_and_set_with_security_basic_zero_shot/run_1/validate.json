@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 2, in provider \"aws\":\n   2:   version = \">= 4.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.logging_bucket,\n  on main.tf line 41, in resource \"aws_s3_bucket\" \"logging_bucket\":\n  41:   acl    = \"log-delivery-write\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 21, in resource \"aws_s3_bucket\" \"mybucket\":\n  21:     target_bucket = aws_s3_bucket_logging_bucket.id\n\nA managed resource \"aws_s3_bucket_logging_bucket\" \"id\" has not been declared\nin the root module.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -77,12 +77,12 @@\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Sid      = \"EnableRootPermissions\"\n-        Effect   = \"Allow\"\n+        Sid    = \"EnableRootPermissions\"\n+        Effect = \"Allow\"\n         Principal = {\n           AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n         }\n-        Action   = [\n+        Action = [\n           \"kms:CreateAlias\",\n           \"kms:CreateGrant\",\n           \"kms:DescribeKey\",\n@@ -236,10 +236,10 @@\n }\n \n resource \"aws_subnet\" \"private\" {\n-  vpc_id                          = aws_vpc.secure.id\n-  cidr_block                      = var.subnet_cidr\n-  availability_zone               = var.availability_zone\n-  map_public_ip_on_launch         = false\n+  vpc_id                              = aws_vpc.secure.id\n+  cidr_block                          = var.subnet_cidr\n+  availability_zone                   = var.availability_zone\n+  map_public_ip_on_launch             = false\n   private_dns_hostname_type_on_launch = \"ip-name\"\n \n   tags = merge(var.common_tags, {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Cycle: aws_kms_key.flow_logs, aws_cloudwatch_log_group.vpc_flow_logs\n\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -140,7 +140,7 @@\n }\n \n resource \"aws_eip\" \"nat\" {\n-  count = 2\n+  count  = 2\n   domain = \"vpc\"\n   tags = merge(local.tags, {\n     Name = \"${local.name_prefix}-nat-eip-${count.index}\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 56, in resource \"aws_kms_key\" \"main\":\n  56:           Service = \"logs.${data.aws_region.current.name}.amazonaws.com\"\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n\n(and one more similar warning elsewhere)\n",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 375, in resource \"aws_flow_log\" \"main\":\n 375:   log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n"
+  },
+  "plan": null
+}

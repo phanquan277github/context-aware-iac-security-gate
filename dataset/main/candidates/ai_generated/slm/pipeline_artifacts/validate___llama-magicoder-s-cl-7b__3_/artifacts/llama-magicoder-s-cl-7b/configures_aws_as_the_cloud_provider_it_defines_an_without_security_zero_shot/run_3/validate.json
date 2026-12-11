@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 2, in resource \"aws_network_acl_rule\" \"ingress\":\n   2:   network_acl_id = aws_network_acl.acl.id\n\nA managed resource \"aws_network_acl\" \"acl\" has not been declared in the root\nmodule.\n\nError: Reference to undeclared resource\n\n  on main.tf line 13, in resource \"aws_network_acl_rule\" \"egress\":\n  13:   network_acl_id = aws_network_acl.acl.id\n\nA managed resource \"aws_network_acl\" \"acl\" has not been declared in the root\nmodule.\n"
+  },
+  "plan": null
+}

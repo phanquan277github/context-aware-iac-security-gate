@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -9,15 +9,15 @@\n resource \"aws_s3_bucket_policy\" \"my_bucket_policy\" {\n   bucket = aws_s3_bucket.my_bucket.id\n   policy = jsonencode({\n-    Id = \"Policy1671223456\"\n+    Id      = \"Policy1671223456\"\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Sid = \"DenyAccessFromSpecificIP\"\n-        Effect = \"Deny\"\n+        Sid       = \"DenyAccessFromSpecificIP\"\n+        Effect    = \"Deny\"\n         Principal = \"*\"\n-        Action = \"s3:*\"\n-        Resource = [\"${aws_s3_bucket.my_bucket.arn}/*\"]\n+        Action    = \"s3:*\"\n+        Resource  = [\"${aws_s3_bucket.my_bucket.arn}/*\"]\n         Condition = {\n           IpAddress = {\n             \"aws:SourceIp\" = \"8.8.8.8\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

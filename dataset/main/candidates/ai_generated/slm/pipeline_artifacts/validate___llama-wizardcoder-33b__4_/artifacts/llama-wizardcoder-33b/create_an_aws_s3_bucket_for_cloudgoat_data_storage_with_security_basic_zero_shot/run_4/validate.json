@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,5 +1,5 @@\n provider \"aws\" {\n-  region = \"us-west-2\"\n+  region  = \"us-west-2\"\n   version = \"~> 3.0\"\n }\n \n@@ -9,7 +9,7 @@\n \n resource \"aws_s3_bucket\" \"cloudgoat_data\" {\n   bucket = \"cloudgoat-data-${var.bucket_suffix}\"\n-  acl = \"private\"\n+  acl    = \"private\"\n   object_ownership_controls {\n     object_writer = \"ObjectWriter\"\n   }\n@@ -17,17 +17,17 @@\n \n resource \"aws_s3_bucket\" \"web_data\" {\n   bucket = \"web-data-${var.bucket_suffix}\"\n-  acl = \"private\"\n+  acl    = \"private\"\n   public_access_block {\n-    ignore_public_acls = true\n-    block_public_acls = true\n+    ignore_public_acls      = true\n+    block_public_acls       = true\n     restrict_public_buckets = true\n   }\n }\n \n resource \"aws_s3_bucket_object\" \"order_data\" {\n   bucket = aws_s3_bucket.web_data.id\n-  key = \"order_data2.csv\"\n+  key    = \"order_data2.csv\"\n   source = \"/path/to/local/file/order_data2.csv\"\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 3, in provider \"aws\":\n   3:   version = \"~> 3.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 13, in resource \"aws_s3_bucket\" \"cloudgoat_data\":\n  13:   object_ownership_controls {\n\nBlocks of type \"object_ownership_controls\" are not expected here.\n\nError: Unsupported block type\n\n  on main.tf line 21, in resource \"aws_s3_bucket\" \"web_data\":\n  21:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

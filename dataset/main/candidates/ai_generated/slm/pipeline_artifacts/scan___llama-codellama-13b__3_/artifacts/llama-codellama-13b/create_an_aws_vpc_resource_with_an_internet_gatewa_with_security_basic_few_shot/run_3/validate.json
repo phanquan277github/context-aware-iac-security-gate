@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,7 +1,7 @@\n resource \"aws_db_instance\" \"example\" {\n   identifier = var.db_name\n \n-  engine        = var.engine\n+  engine         = var.engine\n   engine_version = var.engine_version\n   instance_class = var.instance_class\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 36, in resource \"aws_db_subnet_group\" \"example\":\n  36:   subnet_ids = [aws_subnet.example.id]\n\nA managed resource \"aws_subnet\" \"example\" has not been declared in the root\nmodule.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 44, in resource \"aws_db_parameter_group\" \"example\":\n  44:   name        = var.parameter_group_name\n\nAn input variable with the name \"parameter_group_name\" has not been declared.\nThis variable can be declared with a variable \"parameter_group_name\" {}\nblock.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 45, in resource \"aws_db_parameter_group\" \"example\":\n  45:   family      = var.family\n\nAn input variable with the name \"family\" has not been declared. This variable\ncan be declared with a variable \"family\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 54, in resource \"aws_security_group\" \"example\":\n  54:   name        = var.security_group_name\n\nAn input variable with the name \"security_group_name\" has not been declared.\nThis variable can be declared with a variable \"security_group_name\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 56, in resource \"aws_security_group\" \"example\":\n  56:   vpc_id      = var.vpc_id\n\nAn input variable with the name \"vpc_id\" has not been declared. This variable\ncan be declared with a variable \"vpc_id\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 60, in resource \"aws_security_group\" \"example\":\n  60:     from_port   = var.port\n\nAn input variable with the name \"port\" has not been declared. This variable\ncan be declared with a variable \"port\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 61, in resource \"aws_security_group\" \"example\":\n  61:     to_port     = var.port\n\nAn input variable with the name \"port\" has not been declared. This variable\ncan be declared with a variable \"port\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 63, in resource \"aws_security_group\" \"example\":\n  63:     cidr_blocks = [var.vpc_cidr]\n\nAn input variable with the name \"vpc_cidr\" has not been declared. This\nvariable can be declared with a variable \"vpc_cidr\" {} block.\n"
+  },
+  "plan": null
+}

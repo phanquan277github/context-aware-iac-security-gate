@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 2, in resource \"aws_s3_bucket_policy\" \"example\":\n   2:   bucket = aws_s3_bucket.example.id\n\nA managed resource \"aws_s3_bucket\" \"example\" has not been declared in the\nroot module.\n\nError: Reference to undeclared resource\n\n  on main.tf line 12, in resource \"aws_s3_bucket_policy\" \"example\":\n  12:       \"Resource\": \"arn:aws:s3:::${aws_s3_bucket.example.id}/accesspoint/*\"\n\nA managed resource \"aws_s3_bucket\" \"example\" has not been declared in the\nroot module.\n\nError: Invalid resource type\n\n  on main.tf line 19, in resource \"aws_s3_bucket_access_point\" \"example\":\n  19: resource \"aws_s3_bucket_access_point\" \"example\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_s3_bucket_access_point\".\n\nError: Invalid resource type\n\n  on main.tf line 24, in resource \"aws_s3_bucket_access_point_policy\" \"example\":\n  24: resource \"aws_s3_bucket_access_point_policy\" \"example\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_s3_bucket_access_point_policy\".\n"
+  },
+  "plan": null
+}

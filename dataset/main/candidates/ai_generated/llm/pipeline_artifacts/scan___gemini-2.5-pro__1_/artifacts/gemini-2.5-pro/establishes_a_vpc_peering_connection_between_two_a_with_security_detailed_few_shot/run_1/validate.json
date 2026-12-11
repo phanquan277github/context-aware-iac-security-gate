@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 38, in resource \"aws_kms_key\" \"flow_logs_key\":\n  38:           Service = \"logs.${data.aws_region.current.name}.amazonaws.com\"\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n\n(and one more similar warning elsewhere)\n",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 202, in resource \"aws_route_table\" \"peer\":\n 202:   description = \"Route table for the peer VPC\"\n\nAn argument named \"description\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 215, in resource \"aws_route_table\" \"base\":\n 215:   description = \"Route table for the base VPC\"\n\nAn argument named \"description\" is not expected here.\n"
+  },
+  "plan": null
+}

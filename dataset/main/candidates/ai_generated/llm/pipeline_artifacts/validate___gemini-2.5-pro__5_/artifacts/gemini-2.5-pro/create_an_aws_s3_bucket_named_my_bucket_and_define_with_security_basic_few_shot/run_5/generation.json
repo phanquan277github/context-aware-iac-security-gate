@@ -1,0 +1,21 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "create_an_aws_s3_bucket_named_my_bucket_and_define_with_security_basic_few_shot",
+  "scenario_name": "Create An Aws S3 Bucket Named My Bucket And Define — with security basic (few_shot)",
+  "run": 5,
+  "finish_reason": null,
+  "usage": {
+    "prompt_token_count": 913,
+    "candidates_token_count": 1144,
+    "total_token_count": 3037
+  },
+  "api_latency_s": 18.178,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

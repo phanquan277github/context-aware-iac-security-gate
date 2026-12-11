@@ -1,0 +1,1 @@
+In addition, the security engineer should also ensure that the generated Terraform HCL code aligns with the best practices of the organization and adheres to the organization's security policies and standards.

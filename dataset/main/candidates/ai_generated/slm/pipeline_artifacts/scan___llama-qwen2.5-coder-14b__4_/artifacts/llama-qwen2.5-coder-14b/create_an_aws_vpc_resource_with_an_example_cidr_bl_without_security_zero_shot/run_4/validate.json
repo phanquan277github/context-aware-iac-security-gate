@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -31,11 +31,11 @@\n }\n \n resource \"aws_vpc\" \"example\" {\n-  cidr_block           = var.vpc_cidr_block\n-  ipv6_cidr_block      = var.vpc_ipv6_cidr_block\n+  cidr_block                       = var.vpc_cidr_block\n+  ipv6_cidr_block                  = var.vpc_ipv6_cidr_block\n   assign_generated_ipv6_cidr_block = true\n-  enable_dns_support   = true\n-  enable_dns_hostnames = true\n+  enable_dns_support               = true\n+  enable_dns_hostnames             = true\n   tags = {\n     Name = var.vpc_name\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  with aws_vpc.example,\n  on main.tf line 35, in resource \"aws_vpc\" \"example\":\n  35:   ipv6_cidr_block      = var.vpc_ipv6_cidr_block\n\n\"ipv6_cidr_block\": all of `ipv6_cidr_block,ipv6_ipam_pool_id` must be\nspecified\n"
+  },
+  "plan": null
+}

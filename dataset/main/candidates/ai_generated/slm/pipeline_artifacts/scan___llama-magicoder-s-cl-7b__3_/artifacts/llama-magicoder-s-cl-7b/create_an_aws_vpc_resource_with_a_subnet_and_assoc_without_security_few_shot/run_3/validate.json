@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -6,15 +6,15 @@\n   source  = \"terraform-aws-modules/vpc/aws\"\n   version = \"~> 3.0\"\n \n-  name                 = \"example-vpc\"\n-  cidr                 = \"10.0.0.0/16\"\n-  azs                  = [\"us-west-2a\", \"us-west-2b\", \"us-west-2c\"]\n-  public_subnets       = [\"10.0.1.0/24\", \"10.0.2.0/24\", \"10.0.3.0/24\"]\n-  private_subnets      = [\"10.0.101.0/24\", \"10.0.102.0/24\", \"10.0.103.0/24\"]\n-  database_subnets     = [\"10.0.201.0/24\", \"10.0.202.0/24\", \"10.0.203.0/24\"]\n+  name                    = \"example-vpc\"\n+  cidr                    = \"10.0.0.0/16\"\n+  azs                     = [\"us-west-2a\", \"us-west-2b\", \"us-west-2c\"]\n+  public_subnets          = [\"10.0.1.0/24\", \"10.0.2.0/24\", \"10.0.3.0/24\"]\n+  private_subnets         = [\"10.0.101.0/24\", \"10.0.102.0/24\", \"10.0.103.0/24\"]\n+  database_subnets        = [\"10.0.201.0/24\", \"10.0.202.0/24\", \"10.0.203.0/24\"]\n   create_database_subnets = false\n-  enable_nat_gateway   = true\n-  single_nat_gateway   = true\n+  enable_nat_gateway      = true\n+  single_nat_gateway      = true\n \n   public_subnet_tags = {\n     \"kubernetes.io/role/internal-elb\" = \"1\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 15, in module \"vpc\":\n  15:   create_database_subnets = false\n\nAn argument named \"create_database_subnets\" is not expected here.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -46,12 +46,12 @@\n resource \"aws_network_acl\" \"egress\" {\n   vpc_id = aws_vpc.example.id\n   egress {\n-    protocol    = \"all\"\n-    action      = \"allow\"\n-    rule_no     = 1\n-    cidr_block  = \"0.0.0.0/0\"\n-    from_port   = 0\n-    to_port     = 0\n+    protocol   = \"all\"\n+    action     = \"allow\"\n+    rule_no    = 1\n+    cidr_block = \"0.0.0.0/0\"\n+    from_port  = 0\n+    to_port    = 0\n   }\n \n   tags = {\n@@ -62,12 +62,12 @@\n resource \"aws_network_acl\" \"ingress\" {\n   vpc_id = aws_vpc.example.id\n   ingress {\n-    protocol    = \"all\"\n-    action      = \"allow\"\n-    rule_no     = 1\n-    cidr_block  = \"0.0.0.0/0\"\n-    from_port   = 0\n-    to_port     = 0\n+    protocol   = \"all\"\n+    action     = \"allow\"\n+    rule_no    = 1\n+    cidr_block = \"0.0.0.0/0\"\n+    from_port  = 0\n+    to_port    = 0\n   }\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Invalid resource type\n\n  on main.tf line 78, in resource \"aws_subnet_network_acl_association\" \"example\":\n  78: resource \"aws_subnet_network_acl_association\" \"example\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_subnet_network_acl_association\".\n"
+  },
+  "plan": null
+}

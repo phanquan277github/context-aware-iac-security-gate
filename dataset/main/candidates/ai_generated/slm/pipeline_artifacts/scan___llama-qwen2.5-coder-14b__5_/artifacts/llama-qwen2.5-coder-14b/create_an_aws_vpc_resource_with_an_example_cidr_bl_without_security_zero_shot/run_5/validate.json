@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Error in function call\n\n  on main.tf line 32, in resource \"aws_vpc\" \"example_vpc\":\n  32:   ipv6_cidr_block      = cidrsubnet(\"2001:db8::\", 16, 0)\n    ├────────────────\n    │ while calling cidrsubnet(prefix, newbits, netnum)\n\nCall to function \"cidrsubnet\" failed: invalid CIDR expression: invalid CIDR\naddress: 2001:db8::.\n"
+  },
+  "plan": null
+}

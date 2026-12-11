@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -169,20 +169,20 @@\n   }\n   # Allow outbound HTTPS/HTTP over IPv6\n   egress {\n-    protocol   = \"tcp\"\n-    rule_no    = 120\n-    action     = \"allow\"\n+    protocol        = \"tcp\"\n+    rule_no         = 120\n+    action          = \"allow\"\n     ipv6_cidr_block = \"::/0\"\n-    from_port  = 443\n-    to_port    = 443\n+    from_port       = 443\n+    to_port         = 443\n   }\n   egress {\n-    protocol   = \"tcp\"\n-    rule_no    = 130\n-    action     = \"allow\"\n+    protocol        = \"tcp\"\n+    rule_no         = 130\n+    action          = \"allow\"\n     ipv6_cidr_block = \"::/0\"\n-    from_port  = 80\n-    to_port    = 80\n+    from_port       = 80\n+    to_port         = 80\n   }\n   # Allow inbound responses on ephemeral ports\n   ingress {\n@@ -195,12 +195,12 @@\n   }\n   # Allow inbound responses on ephemeral ports for IPv6\n   ingress {\n-    protocol   = \"tcp\"\n-    rule_no    = 110\n-    action     = \"allow\"\n+    protocol        = \"tcp\"\n+    rule_no         = 110\n+    action          = \"allow\"\n     ipv6_cidr_block = \"::/0\"\n-    from_port  = 1024\n-    to_port    = 65535\n+    from_port       = 1024\n+    to_port         = 65535\n   }\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Invalid resource type\n\n  on main.tf line 86, in resource \"aws_vpc_flow_log\" \"main\":\n  86: resource \"aws_vpc_flow_log\" \"main\" {\n\nThe provider hashicorp/aws does not support resource type \"aws_vpc_flow_log\".\n"
+  },
+  "plan": null
+}

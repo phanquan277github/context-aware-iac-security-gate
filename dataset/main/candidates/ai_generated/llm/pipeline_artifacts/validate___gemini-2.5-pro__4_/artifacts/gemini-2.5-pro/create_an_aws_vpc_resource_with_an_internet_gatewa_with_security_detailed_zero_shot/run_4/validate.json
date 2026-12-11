@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -213,8 +213,8 @@\n         Resource  = \"${aws_s3_bucket.cloudtrail_logs.arn}/AWSLogs/${data.aws_caller_identity.current.account_id}/*\",\n         Condition = {\n           StringEquals = {\n-            \"s3:x-amz-acl\"      = \"bucket-owner-full-control\",\n-            \"aws:SourceArn\"     = \"arn:aws:cloudtrail:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:trail/management-events-trail\"\n+            \"s3:x-amz-acl\"  = \"bucket-owner-full-control\",\n+            \"aws:SourceArn\" = \"arn:aws:cloudtrail:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:trail/management-events-trail\"\n           }\n         }\n       }\n@@ -306,8 +306,8 @@\n     Version = \"2012-10-17\",\n     Statement = [\n       {\n-        Action    = \"sts:AssumeRole\",\n-        Effect    = \"Allow\",\n+        Action = \"sts:AssumeRole\",\n+        Effect = \"Allow\",\n         Principal = {\n           Service = \"cloudtrail.amazonaws.com\"\n         }\n@@ -449,8 +449,8 @@\n     Version = \"2012-10-17\",\n     Statement = [\n       {\n-        Action    = \"sts:AssumeRole\",\n-        Effect    = \"Allow\",\n+        Action = \"sts:AssumeRole\",\n+        Effect = \"Allow\",\n         Principal = {\n           Service = \"vpc-flow-logs.amazonaws.com\"\n         }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 52, in resource \"aws_kms_key\" \"log_encryption_key\":\n  52:           Service = \"logs.${data.aws_region.current.name}.amazonaws.com\"\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n\n(and 5 more similar warnings elsewhere)\n",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 409, in resource \"aws_default_network_acl\" \"default\":\n 409:   ingress = [\n\nAn argument named \"ingress\" is not expected here. Did you mean to define a\nblock of type \"ingress\"?\n\nError: Unsupported argument\n\n  on main.tf line 419, in resource \"aws_default_network_acl\" \"default\":\n 419:   egress = [\n\nAn argument named \"egress\" is not expected here. Did you mean to define a\nblock of type \"egress\"?\n\nError: Unsupported argument\n\n  on main.tf line 487, in resource \"aws_flow_log\" \"main_vpc_flow_log\":\n 487:   log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n"
+  },
+  "plan": null
+}

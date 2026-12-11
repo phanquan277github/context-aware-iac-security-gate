@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -142,12 +142,12 @@\n   }\n \n   ingress {\n-    protocol   = \"-1\"\n-    rule_no    = 101\n-    action     = \"deny\"\n+    protocol        = \"-1\"\n+    rule_no         = 101\n+    action          = \"deny\"\n     ipv6_cidr_block = \"::/0\"\n-    from_port  = 0\n-    to_port    = 0\n+    from_port       = 0\n+    to_port         = 0\n   }\n \n   egress {\n@@ -160,12 +160,12 @@\n   }\n \n   egress {\n-    protocol   = \"-1\"\n-    rule_no    = 101\n-    action     = \"deny\"\n+    protocol        = \"-1\"\n+    rule_no         = 101\n+    action          = \"deny\"\n     ipv6_cidr_block = \"::/0\"\n-    from_port  = 0\n-    to_port    = 0\n+    from_port       = 0\n+    to_port         = 0\n   }\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 99, in resource \"aws_flow_log\" \"vpc\":\n  99:   log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n"
+  },
+  "plan": null
+}

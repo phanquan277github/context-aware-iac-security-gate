@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,5 +1,5 @@\n resource \"aws_security_group\" \"security_group\" {\n-  name   = \"security_group\"\n+  name = \"security_group\"\n   ingress {\n     from_port   = 80\n     to_port     = 80\n@@ -9,10 +9,10 @@\n }\n \n resource \"aws_instance\" \"instance\" {\n-  ami           = var.ami_id\n-  instance_type = \"t2.micro\"\n+  ami                         = var.ami_id\n+  instance_type               = \"t2.micro\"\n   associate_public_ip_address = true\n-  security_groups = [aws_security_group.security_group.name]\n+  security_groups             = [aws_security_group.security_group.name]\n   tags = {\n     Name = \"instance\"\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 12, in resource \"aws_instance\" \"instance\":\n  12:   ami           = var.ami_id\n\nAn input variable with the name \"ami_id\" has not been declared. This variable\ncan be declared with a variable \"ami_id\" {} block.\n"
+  },
+  "plan": null
+}

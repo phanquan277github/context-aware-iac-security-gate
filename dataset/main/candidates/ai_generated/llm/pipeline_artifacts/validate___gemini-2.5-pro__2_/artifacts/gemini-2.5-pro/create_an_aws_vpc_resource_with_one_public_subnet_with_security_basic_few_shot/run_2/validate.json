@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 264, in resource \"aws_flow_log\" \"main\":\n 264:   log_group_name       = aws_cloudwatch_log_group.flow_logs_group.name\n\nAn argument named \"log_group_name\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 273, in resource \"aws_flow_log\" \"main\":\n 273:     append_to_existing_file    = \"disable\"\n\nAn argument named \"append_to_existing_file\" is not expected here.\n"
+  },
+  "plan": null
+}

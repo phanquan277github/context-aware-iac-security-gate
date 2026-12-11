@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-magicoder-s-cl-7b",
+  "provider": "local",
+  "model_name": "magicoder-s-cl-7b",
+  "scenario_id": "create_an_aws_s3_bucket_named_my_bucket_and_define_with_security_basic_zero_shot",
+  "scenario_name": "Create An Aws S3 Bucket Named My Bucket And Define — with security basic (zero_shot)",
+  "run": 4,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 545,
+    "completion_tokens": 409
+  },
+  "api_latency_s": 214.7264,
+  "extraction_info": {
+    "method": "fallback_raw",
+    "fence_count": 0,
+    "had_leak": false,
+    "warning": "no_fence_found — raw text used as terraform, results may be invalid"
+  }
+}

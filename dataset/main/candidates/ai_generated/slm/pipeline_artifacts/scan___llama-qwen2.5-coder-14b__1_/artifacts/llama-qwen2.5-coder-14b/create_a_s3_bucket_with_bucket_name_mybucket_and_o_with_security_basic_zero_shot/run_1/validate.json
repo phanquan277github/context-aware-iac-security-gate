@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 2, in provider \"aws\":\n   2:   version = \"~> 4.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.mybucket,\n  on main.tf line 6, in resource \"aws_s3_bucket\" \"mybucket\":\n   6: resource \"aws_s3_bucket\" \"mybucket\" {\n\nUse the aws_s3_bucket_server_side_encryption_configuration resource instead\n\n(and 8 more similar warnings elsewhere)\n",
+    "stderr": "\nError: expected object_lock_configuration.0.object_lock_enabled to be one of [Enabled], got true\n\n  with aws_s3_bucket.mybucket,\n  on main.tf line 16, in resource \"aws_s3_bucket\" \"mybucket\":\n  16:     object_lock_enabled = true\n\n"
+  },
+  "plan": null
+}

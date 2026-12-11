@@ -1,0 +1,86 @@
+{
+  "benchmark": {
+    "families": 10,
+    "path": "results/main_benchmark/benchmark_v1.csv",
+    "rows": 300,
+    "scenarios": 40,
+    "sha256": "17dbbc2ac1b909f580b2b1a8a9f5bbf258f1b3ae5cb241227738a110aedcc29a",
+    "unique_findings": 300
+  },
+  "core_ml_candidate_features": [
+    "environment",
+    "asset_criticality",
+    "data_sensitivity",
+    "internet_exposure",
+    "reachability",
+    "privilege_impact",
+    "resource_role",
+    "public_access",
+    "wildcard_action",
+    "wildcard_resource",
+    "encryption_missing",
+    "logging_missing"
+  ],
+  "created_timestamp_utc": "2026-10-05T16:28:16Z",
+  "eligibility": {
+    "ndcg_at_3_scenarios": 40,
+    "ndcg_at_5_scenarios": 20
+  },
+  "excluded_from_core_ml": {
+    "check_id": "metadata only; identifier memorization risk",
+    "human_rank": "authoritative ground truth only",
+    "identifiers_and_provenance": "grouping / leakage QA / traceability only",
+    "priority_target_norm": "regression target only",
+    "relevance_grade": "ranking evaluation only",
+    "scanner_severity_raw": "severity-baseline input only"
+  },
+  "experiment_status": {
+    "contextual_baseline_run": false,
+    "ml_evaluation_run": false,
+    "ml_training_run": false,
+    "severity_baseline_run": false
+  },
+  "family_leakage_readiness": {
+    "family_count": 10,
+    "family_id_complete": true,
+    "required_future_constraint": "the same family_id must never appear across evaluation partitions",
+    "split_created": false
+  },
+  "freeze_id": "phase4-benchmark-freeze-v1",
+  "join_contract": {
+    "feature_scenario_id_semantics": "preserved as source_scenario_id; not the Phase-4 contextual scenario_id",
+    "phase4_group_key": "family_id",
+    "target_to_context": "scenario_id / many_to_one",
+    "target_to_features": "finding_id / one_to_one",
+    "target_to_metadata": "finding_id / one_to_one"
+  },
+  "post_freeze_policy": {
+    "benchmark_change_requires": "explicit versioned reopening and new checksum",
+    "next_checkpoint": "freeze family-based validation and split strategy before experiments",
+    "silent_benchmark_change": "prohibited"
+  },
+  "sources": {
+    "annotation": {
+      "path": "results/main_annotation/annotation_v1.csv",
+      "sha256": "ef9fcd3de2d1c639bf3622f0f385887a86351e86680298672c27b30dc3f9fd4d"
+    },
+    "contextual_features": {
+      "path": "results/main_context_features/features_v1.csv",
+      "sha256": "67295a1742a01a77dd35a3a817e591a6206356a963f5fe46edae6481b6ac9164"
+    },
+    "derived_targets": {
+      "path": "results/main_annotation/phase4_derived_targets_v1.csv",
+      "sha256": "74204c64b2cf4fbda2c130d6afa5ae76248cc6740b075c1ba51f658374c9fbde"
+    },
+    "finding_metadata": {
+      "path": "dataset/main/research_scope/research_scope_findings.csv",
+      "role": "canonical research-scope finding metadata",
+      "sha256": "6f24b8bdef15b703102b184b79a46be04ffd9bc9b85d51044f254bd9819632d2"
+    },
+    "scenario_context": {
+      "path": "dataset/main/context/phase4_scenario_context_v1.csv",
+      "sha256": "e6cbc4b847b82a6eba09b06deab7375bb8a63ae215029c8354465fdadb7ce95a"
+    }
+  },
+  "status": "accepted"
+}

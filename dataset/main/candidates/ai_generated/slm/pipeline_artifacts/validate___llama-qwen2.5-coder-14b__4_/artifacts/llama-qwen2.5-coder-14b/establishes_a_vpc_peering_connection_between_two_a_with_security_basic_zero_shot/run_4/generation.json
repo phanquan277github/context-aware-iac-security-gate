@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-qwen2.5-coder-14b",
+  "provider": "local",
+  "model_name": "qwen2.5-coder-14b-q4_k_m.gguf",
+  "scenario_id": "establishes_a_vpc_peering_connection_between_two_a_with_security_basic_zero_shot",
+  "scenario_name": "Establishes A Vpc Peering Connection Between Two A — with security basic (zero_shot)",
+  "run": 4,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 489,
+    "completion_tokens": 251
+  },
+  "api_latency_s": 80.4553,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

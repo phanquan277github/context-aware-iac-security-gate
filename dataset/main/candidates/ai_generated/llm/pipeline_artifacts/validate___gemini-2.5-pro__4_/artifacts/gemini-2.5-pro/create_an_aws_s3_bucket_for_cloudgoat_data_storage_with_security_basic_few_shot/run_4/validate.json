@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -46,7 +46,7 @@\n variable \"common_tags\" {\n   description = \"A map of common tags to apply to all resources.\"\n   type        = map(string)\n-  default     = {\n+  default = {\n     Environment = \"Production\"\n     ManagedBy   = \"Terraform\"\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.cloudgoat_data,\n  on main.tf line 67, in resource \"aws_s3_bucket\" \"cloudgoat_data\":\n  67:   acl = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n\n(and one more similar warning elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

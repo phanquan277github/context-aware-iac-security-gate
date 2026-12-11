@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -9,7 +9,7 @@\n }\n \n provider \"aws\" {\n-  region = \"us-west-2\"  # Specify your desired AWS region\n+  region = \"us-west-2\" # Specify your desired AWS region\n }\n \n variable \"vpc_cidr_block\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 49, in resource \"aws_network_acl_rule\" \"ingress_http\":\n  49: resource \"aws_network_acl_rule\" \"ingress_http\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 53, in resource \"aws_network_acl_rule\" \"ingress_http\":\n  53:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 55, in resource \"aws_network_acl_rule\" \"ingress_http\":\n  55:   rule_type      = \"ingress\"\n\nAn argument named \"rule_type\" is not expected here.\n\nError: Missing required argument\n\n  on main.tf line 61, in resource \"aws_network_acl_rule\" \"egress_https\":\n  61: resource \"aws_network_acl_rule\" \"egress_https\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 65, in resource \"aws_network_acl_rule\" \"egress_https\":\n  65:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 67, in resource \"aws_network_acl_rule\" \"egress_https\":\n  67:   rule_type      = \"egress\"\n\nAn argument named \"rule_type\" is not expected here.\n"
+  },
+  "plan": null
+}

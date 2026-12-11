@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -15,7 +15,7 @@\n }\n \n resource \"aws_s3_bucket_acl\" \"mybucket_acl\" {\n-  bucket = aws_s3_bucket.mybucket.id\n-  acl    = \"private\"\n+  bucket     = aws_s3_bucket.mybucket.id\n+  acl        = \"private\"\n   depends_on = [aws_s3_bucket_ownership_controls.mybucket_ownership]\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 2, in provider \"aws\":\n   2:   region = var.region\n\nAn input variable with the name \"region\" has not been declared. This variable\ncan be declared with a variable \"region\" {} block.\n"
+  },
+  "plan": null
+}

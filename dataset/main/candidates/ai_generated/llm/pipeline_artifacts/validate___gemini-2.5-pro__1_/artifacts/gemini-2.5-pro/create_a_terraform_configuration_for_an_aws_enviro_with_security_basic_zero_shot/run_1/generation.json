@@ -1,0 +1,21 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "create_a_terraform_configuration_for_an_aws_enviro_with_security_basic_zero_shot",
+  "scenario_name": "Create A Terraform Configuration For An Aws Enviro — with security basic (zero_shot)",
+  "run": 1,
+  "finish_reason": null,
+  "usage": {
+    "prompt_token_count": 446,
+    "candidates_token_count": 1405,
+    "total_token_count": 3674
+  },
+  "api_latency_s": 29.2095,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

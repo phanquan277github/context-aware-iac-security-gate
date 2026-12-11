@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,5 +1,5 @@\n provider \"aws\" {\n-  region = \"us-west-2\"\n+  region  = \"us-west-2\"\n   version = \"~> 2.0\"\n }\n \n@@ -21,7 +21,7 @@\n \n   logging {\n     target_bucket = aws_s3_bucket.logbucket.id\n-    target_prefix  = \"log/\"\n+    target_prefix = \"log/\"\n   }\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 3, in provider \"aws\":\n   3:   version = \"~> 2.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 16, in resource \"aws_s3_bucket\" \"mybucket\":\n  16:       apply_server_side_encryption_by_default {\n\nThe argument \"sse_algorithm\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 17, in resource \"aws_s3_bucket\" \"mybucket\":\n  17:         s3_bucket_key_enabled = true\n\nAn argument named \"s3_bucket_key_enabled\" is not expected here.\n"
+  },
+  "plan": null
+}

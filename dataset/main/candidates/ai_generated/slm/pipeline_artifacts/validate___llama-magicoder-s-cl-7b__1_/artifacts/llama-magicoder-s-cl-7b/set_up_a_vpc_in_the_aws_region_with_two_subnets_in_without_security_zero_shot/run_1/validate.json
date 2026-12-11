@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -21,14 +21,14 @@\n \n # Subnets definition\n resource \"aws_subnet\" \"subnet1\" {\n-  vpc_id     = aws_vpc.example.id\n-  cidr_block = \"10.0.1.0/24\"\n+  vpc_id            = aws_vpc.example.id\n+  cidr_block        = \"10.0.1.0/24\"\n   availability_zone = \"us-west-2a\"\n }\n \n resource \"aws_subnet\" \"subnet2\" {\n-  vpc_id     = aws_vpc.example.id\n-  cidr_block = \"10.0.2.0/24\"\n+  vpc_id            = aws_vpc.example.id\n+  cidr_block        = \"10.0.2.0/24\"\n   availability_zone = \"us-west-2b\"\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

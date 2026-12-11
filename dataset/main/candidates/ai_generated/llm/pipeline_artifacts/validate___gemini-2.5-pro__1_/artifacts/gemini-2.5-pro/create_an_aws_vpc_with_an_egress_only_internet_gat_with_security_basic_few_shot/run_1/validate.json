@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -124,9 +124,9 @@\n \n # Private subnet where resources will not have public IPv4 addresses\n resource \"aws_subnet\" \"private\" {\n-  vpc_id                  = aws_vpc.main.id\n-  cidr_block              = var.private_subnet_ipv4_cidr_block\n-  ipv6_cidr_block         = cidrsubnet(aws_vpc.main.ipv6_cidr_block, 8, 1)\n+  vpc_id                          = aws_vpc.main.id\n+  cidr_block                      = var.private_subnet_ipv4_cidr_block\n+  ipv6_cidr_block                 = cidrsubnet(aws_vpc.main.ipv6_cidr_block, 8, 1)\n   assign_ipv6_address_on_creation = true\n \n   # Security: Disable public IP assignment to enforce private networking\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

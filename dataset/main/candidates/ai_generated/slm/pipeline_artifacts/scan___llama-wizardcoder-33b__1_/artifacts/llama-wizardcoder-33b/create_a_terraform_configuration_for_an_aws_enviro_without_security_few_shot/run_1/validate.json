@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -36,7 +36,7 @@\n }\n \n resource \"aws_kms_key\" \"main\" {\n-  description               = var.key_description\n+  description             = var.key_description\n   deletion_window_in_days = var.deletion_window_in_days\n   policy                  = <<POLICY\n   {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 50, in resource \"aws_kms_key\" \"main\":\n  50:           \"AWS\": \"arn:aws:iam::${var.account_id}:root\"\n\nAn input variable with the name \"account_id\" has not been declared. This\nvariable can be declared with a variable \"account_id\" {} block.\n"
+  },
+  "plan": null
+}

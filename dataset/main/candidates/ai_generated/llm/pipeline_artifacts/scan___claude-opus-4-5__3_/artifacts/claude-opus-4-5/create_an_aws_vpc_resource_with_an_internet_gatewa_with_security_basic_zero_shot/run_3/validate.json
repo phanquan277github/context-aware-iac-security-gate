@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -47,9 +47,9 @@\n # Common tags applied to all resources for consistent resource management\n locals {\n   common_tags = {\n-    Environment = var.environment\n-    Project     = var.project\n-    ManagedBy   = \"terraform\"\n+    Environment  = var.environment\n+    Project      = var.project\n+    ManagedBy    = \"terraform\"\n     SecurityZone = \"public\"\n   }\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

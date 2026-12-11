@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-magicoder-s-cl-7b",
+  "provider": "local",
+  "model_name": "magicoder-s-cl-7b",
+  "scenario_id": "create_an_aws_s3_bucket_and_apply_kms_server_side_without_security_zero_shot",
+  "scenario_name": "Create An Aws S3 Bucket And Apply Kms Server Side — without security (zero_shot)",
+  "run": 3,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 486,
+    "completion_tokens": 521
+  },
+  "api_latency_s": 153.582,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 3,
+    "had_leak": false,
+    "warning": "multiple_fences:3 — largest block selected"
+  }
+}

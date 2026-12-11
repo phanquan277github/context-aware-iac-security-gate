@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -9,7 +9,7 @@\n }\n \n provider \"aws\" {\n-  region = \"us-west-2\"  # change this to your region\n+  region = \"us-west-2\" # change this to your region\n }\n \n resource \"aws_s3_bucket\" \"test_bucket\" {\n@@ -31,9 +31,9 @@\n }\n \n resource \"aws_s3_bucket_public_access_block\" \"test_bucket\" {\n-  bucket = aws_s3_bucket.test_bucket.id\n-  block_public_acls = true\n-  block_public_policy = true\n-  ignore_public_acls = true\n+  bucket                  = aws_s3_bucket.test_bucket.id\n+  block_public_acls       = true\n+  block_public_policy     = true\n+  ignore_public_acls      = true\n   restrict_public_buckets = true\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.test_bucket,\n  on main.tf line 15, in resource \"aws_s3_bucket\" \"test_bucket\":\n  15: resource \"aws_s3_bucket\" \"test_bucket\" {\n\nversioning is deprecated. Use the aws_s3_bucket_versioning resource instead.\n\n(and 2 more similar warnings elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

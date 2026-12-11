@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -174,9 +174,9 @@\n }\n \n resource \"aws_vpc_peering_connection\" \"pike\" {\n-  vpc_id        = aws_vpc.peer.id\n-  peer_vpc_id   = aws_vpc.base.id\n-  auto_accept   = true\n+  vpc_id      = aws_vpc.peer.id\n+  peer_vpc_id = aws_vpc.base.id\n+  auto_accept = true\n \n   # Enable private DNS resolution across the peering connection\n   requester {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

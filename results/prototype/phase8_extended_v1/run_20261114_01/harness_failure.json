@@ -1,0 +1,6 @@
+{
+  "stage": "aggregate verify_run after 33 executions completed",
+  "exception": "json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "cause": "New QA aggregate attempted JSON decoding of preserved sentinel file in ERR-COLLISION; per-case QA had correctly passed expected output rejection.",
+  "production_runtime_changed": false
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -23,7 +23,7 @@\n \n locals {\n   # Name is based on the user request but made unique.\n-  bucket_name = \"test-bucket-${random_pet.suffix.id}\"\n+  bucket_name     = \"test-bucket-${random_pet.suffix.id}\"\n   log_bucket_name = \"test-bucket-${random_pet.suffix.id}-logs\"\n   common_tags = {\n     Terraform   = \"true\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported attribute\n\n  on main.tf line 156, in data \"aws_iam_policy_document\" \"log_bucket_policy\":\n 156:       values   = [aws_s3_bucket.main.owner]\n\nThis object has no argument, nested block, or exported attribute named\n\"owner\".\n"
+  },
+  "plan": null
+}

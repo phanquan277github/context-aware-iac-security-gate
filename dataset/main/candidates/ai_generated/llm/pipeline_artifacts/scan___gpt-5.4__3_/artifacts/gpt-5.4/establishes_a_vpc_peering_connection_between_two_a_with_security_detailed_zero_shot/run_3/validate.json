@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -23,11 +23,11 @@\n data \"aws_region\" \"current\" {}\n \n resource \"aws_vpc\" \"peer\" {\n-  cidr_block                           = \"10.0.0.0/24\"\n-  enable_dns_support                   = true\n-  enable_dns_hostnames                 = true\n-  instance_tenancy                     = \"default\"\n-  assign_generated_ipv6_cidr_block     = false\n+  cidr_block                       = \"10.0.0.0/24\"\n+  enable_dns_support               = true\n+  enable_dns_hostnames             = true\n+  instance_tenancy                 = \"default\"\n+  assign_generated_ipv6_cidr_block = false\n \n   tags = {\n     Name = \"peer\"\n@@ -73,11 +73,11 @@\n }\n \n resource \"aws_vpc\" \"base\" {\n-  cidr_block                           = \"10.1.0.0/24\"\n-  enable_dns_support                   = true\n-  enable_dns_hostnames                 = true\n-  instance_tenancy                     = \"default\"\n-  assign_generated_ipv6_cidr_block     = false\n+  cidr_block                       = \"10.1.0.0/24\"\n+  enable_dns_support               = true\n+  enable_dns_hostnames             = true\n+  instance_tenancy                 = \"default\"\n+  assign_generated_ipv6_cidr_block = false\n \n   tags = {\n     Name = \"base\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "\nInitializing provider plugins...\n- Finding hashicorp/aws versions matching \"~> 5.0\"...\n- Installing hashicorp/aws v5.100.0...\n",
+    "stderr": "\nError: Failed to install provider\n\nError while installing hashicorp/aws v5.100.0: write\n/tmp/terraform-provider4150856399: no space left on device\n\n"
+  },
+  "plan": null
+}

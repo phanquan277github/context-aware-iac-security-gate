@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -9,7 +9,7 @@\n }\n \n provider \"aws\" {\n-  region = \"us-west-2\" \n+  region = \"us-west-2\"\n }\n \n variable \"vpc_cidr_block\" {\n@@ -25,10 +25,10 @@\n }\n \n resource \"aws_vpc\" \"example\" {\n-  cidr_block = var.vpc_cidr_block\n+  cidr_block           = var.vpc_cidr_block\n   enable_dns_support   = true\n   enable_dns_hostnames = true\n-  instance_tenancy    = \"default\"\n+  instance_tenancy     = \"default\"\n   ipv6_cidr_block      = var.enable_ipv6 ? \"2a05:d011db80:85a3:0000:0000:8a2e:0370:7334\" : null\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  with aws_vpc.example,\n  on main.tf line 32, in resource \"aws_vpc\" \"example\":\n  32:   ipv6_cidr_block      = var.enable_ipv6 ? \"2a05:d011db80:85a3:0000:0000:8a2e:0370:7334\" : null\n\n\"ipv6_cidr_block\": all of `ipv6_cidr_block,ipv6_ipam_pool_id` must be\nspecified\n"
+  },
+  "plan": null
+}

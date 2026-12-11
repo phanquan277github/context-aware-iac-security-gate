@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -39,8 +39,8 @@\n }\n \n resource \"aws_subnet\" \"main\" {\n-  vpc_id     = aws_vpc.main.id\n-  cidr_block = var.subnet_cidr\n+  vpc_id            = aws_vpc.main.id\n+  cidr_block        = var.subnet_cidr\n   availability_zone = \"us-east-1a\"\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 75, in resource \"aws_network_acl_rule\" \"allow_all_ingress\":\n  75:   tags = {\n\nAn argument named \"tags\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 88, in resource \"aws_network_acl_rule\" \"allow_all_egress\":\n  88:   tags = {\n\nAn argument named \"tags\" is not expected here.\n"
+  },
+  "plan": null
+}

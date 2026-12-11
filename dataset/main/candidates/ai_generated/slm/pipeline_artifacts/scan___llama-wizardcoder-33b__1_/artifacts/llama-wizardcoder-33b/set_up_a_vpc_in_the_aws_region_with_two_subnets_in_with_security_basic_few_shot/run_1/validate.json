@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -58,20 +58,20 @@\n }\n \n resource \"aws_security_group\" \"database\" {\n-  name = \"DatabaseSG\"\n+  name        = \"DatabaseSG\"\n   description = \"Security group for MySQL and PostgreSQL\"\n \n   ingress {\n-    from_port = 3306\n-    to_port   = 3306\n-    protocol  = \"tcp\"\n+    from_port   = 3306\n+    to_port     = 3306\n+    protocol    = \"tcp\"\n     cidr_blocks = [\"0.0.0.0/0\"]\n   }\n \n   ingress {\n-    from_port = 5432\n-    to_port   = 5432\n-    protocol  = \"tcp\"\n+    from_port   = 5432\n+    to_port     = 5432\n+    protocol    = \"tcp\"\n     cidr_blocks = [\"0.0.0.0/0\"]\n   }\n \n@@ -79,7 +79,7 @@\n     from_port   = 0\n     to_port     = 0\n     protocol    = \"-1\"\n-    cidr_blocks  = [\"0.0.0.0/0\"]\n+    cidr_blocks = [\"0.0.0.0/0\"]\n   }\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

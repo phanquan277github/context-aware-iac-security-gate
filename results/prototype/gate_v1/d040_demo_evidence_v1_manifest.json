@@ -1,0 +1,302 @@
+{
+  "checkpoint": "D-040D-F",
+  "contexts": {
+    "A": {
+      "business_context": {
+        "asset_criticality": "low",
+        "context_profile_id": "CTX01",
+        "data_sensitivity": "low",
+        "environment": "dev"
+      },
+      "context_id": "09a5aa12a82f802b47efa9fb51915635f1cf74c6846fc7d3e15037bc48059e5e",
+      "counts": {
+        "failed_findings_total": 7,
+        "supported_findings": 4,
+        "unscorable_findings": 0,
+        "unsupported_findings": 3
+      },
+      "gate_status": "REVIEW",
+      "process_exit_code": 10,
+      "run_id": "2b53ee883c80bdf4002d5354c8d6f82ea9255535229f829813b45a018810863e",
+      "scored_rules": [
+        {
+          "check_id": "CKV_AWS_260",
+          "expected_rank": 1.0,
+          "finding_id": "0e3dc4d25a474bfce96b75a3d5ecb29c10704c210d119e6a14b0b7137fb4202a",
+          "score": 0.7988136766948564
+        },
+        {
+          "check_id": "CKV_AWS_355",
+          "expected_rank": 2.0,
+          "finding_id": "25b31d9f7bf9ae7010bd84141223d00475bb0645bd1026851a69d5af33dce840",
+          "score": 0.7390452945714746
+        },
+        {
+          "check_id": "CKV_AWS_382",
+          "expected_rank": 3.0,
+          "finding_id": "7b91751d670d84e8fdc72c0ea62717e263d7a2a6a9ced84951f62d068f2e69b8",
+          "score": 0.5423370476073534
+        },
+        {
+          "check_id": "CKV2_AWS_11",
+          "expected_rank": 4.0,
+          "finding_id": "2be1a92a47c98d71dc22d7dc7c3aee95c98326077112fb0443018b283ea5530d",
+          "score": 0.009356597052396097
+        }
+      ]
+    },
+    "B": {
+      "business_context": {
+        "asset_criticality": "high",
+        "context_profile_id": "CTX08",
+        "data_sensitivity": "high",
+        "environment": "prod"
+      },
+      "context_id": "32156d6945519d5da42a6d9828bb3bdb7ecdeef293cd511de7976e9402a0a637",
+      "counts": {
+        "failed_findings_total": 7,
+        "supported_findings": 4,
+        "unscorable_findings": 0,
+        "unsupported_findings": 3
+      },
+      "gate_status": "REVIEW",
+      "process_exit_code": 10,
+      "run_id": "aea6ae7af327df1fd9fbf1d48818f026b3a8b367164d72c835e126456d4b10a4",
+      "scored_rules": [
+        {
+          "check_id": "CKV_AWS_260",
+          "expected_rank": 1.0,
+          "finding_id": "0e3dc4d25a474bfce96b75a3d5ecb29c10704c210d119e6a14b0b7137fb4202a",
+          "score": 0.6885630902469767
+        },
+        {
+          "check_id": "CKV_AWS_355",
+          "expected_rank": 2.0,
+          "finding_id": "25b31d9f7bf9ae7010bd84141223d00475bb0645bd1026851a69d5af33dce840",
+          "score": 0.6731092279596415
+        },
+        {
+          "check_id": "CKV_AWS_382",
+          "expected_rank": 3.0,
+          "finding_id": "7b91751d670d84e8fdc72c0ea62717e263d7a2a6a9ced84951f62d068f2e69b8",
+          "score": 0.523611943525243
+        },
+        {
+          "check_id": "CKV2_AWS_11",
+          "expected_rank": 4.0,
+          "finding_id": "2be1a92a47c98d71dc22d7dc7c3aee95c98326077112fb0443018b283ea5530d",
+          "score": 0.10570904798988472
+        }
+      ]
+    }
+  },
+  "created_at_utc": "2026-10-09T08:25:36.957432+00:00",
+  "evidence_archive": {
+    "archived_files": [
+      {
+        "path": "results/prototype/gate_v1/d040_demo_evidence_v1/preflight.json",
+        "purpose": "Frozen hash, checksum, runtime and fixture preflight",
+        "sha256": "729bcc769b001e2bc94e0a7f188da7bd8aa6ae04a72603507c413ffe6c8248c1",
+        "size_bytes": 1095
+      },
+      {
+        "path": "results/prototype/gate_v1/d040_demo_evidence_v1/environment-preflight.json",
+        "purpose": "Sanitized environment, GPG and isolated tool probes",
+        "sha256": "b961b459ae06f5852c2600f5ee7f74f13c72ccb5a5213e0b6075ab5f3cc509e5",
+        "size_bytes": 2325
+      },
+      {
+        "path": "results/prototype/gate_v1/d040_demo_evidence_v1/output-parent.json",
+        "purpose": "No-follow output-parent creation and identity",
+        "sha256": "c45bc8b6a10b579c5815c07b286e7a5437ede4204b6632aa440dceedeb3f16d7",
+        "size_bytes": 276
+      },
+      {
+        "path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-a-invocation.json",
+        "purpose": "Context A exact command, environment and start",
+        "sha256": "9a6f54c368f34b50f71d84517960c5652a912fdfb74780db547e48a35a9cf297",
+        "size_bytes": 1323
+      },
+      {
+        "path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-a-execution.json",
+        "purpose": "Context A process exit, stdout/stderr and end",
+        "sha256": "117ea6b99ea3807756456ebe33236de28cab6275717d92d6f09185152ee1b35f",
+        "size_bytes": 1542
+      },
+      {
+        "path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-a-stdout.txt",
+        "purpose": "Context A process stdout bytes",
+        "sha256": "7da53231e0329ab986fce5869af3c0fd9b34584db9177055508923d319f7453e",
+        "size_bytes": 118
+      },
+      {
+        "path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-a-stderr.txt",
+        "purpose": "Context A process stderr bytes",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0
+      },
+      {
+        "path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-a-qa.json",
+        "purpose": "Context A output and ranking QA",
+        "sha256": "21de728c4f22d76d085ab3f66daf8bdb750245da3b401c54107935d983ecab8a",
+        "size_bytes": 2308
+      },
+      {
+        "path": "results/prototype/gate_v1/d040_demo_evidence_v1/continuation.json",
+        "purpose": "Frozen gate allowing Context B",
+        "sha256": "3b2e1e2f856319b16c53892afb2dbfb49dbb50b61d5920a846540b6f2758deec",
+        "size_bytes": 858
+      },
+      {
+        "path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-b-invocation.json",
+        "purpose": "Context B exact command, environment and start",
+        "sha256": "58d7a0068797f0352f8f036d7d9a3f45db0e64c1ce4a60f1211484c7d85c5769",
+        "size_bytes": 1358
+      },
+      {
+        "path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-b-execution.json",
+        "purpose": "Context B process exit, stdout/stderr and end",
+        "sha256": "a328f2706a39818d0114dffe29ab74639cf37c83d7951f8260121cf21d0bf9a0",
+        "size_bytes": 1578
+      },
+      {
+        "path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-b-stdout.txt",
+        "purpose": "Context B process stdout bytes",
+        "sha256": "5cf89b0ede5fb88dd27f762764551f2b989e6aaf24a97be17cc3f68bdd0bfa6c",
+        "size_bytes": 119
+      },
+      {
+        "path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-b-stderr.txt",
+        "purpose": "Context B process stderr bytes",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0
+      },
+      {
+        "path": "results/prototype/gate_v1/d040_demo_evidence_v1/context-b-qa.json",
+        "purpose": "Context B output and ranking QA",
+        "sha256": "2d125ef0d89bc63ec1de91f1eb0192f741be04d03c7285331420e595cd89d1ca",
+        "size_bytes": 2306
+      },
+      {
+        "path": "results/prototype/gate_v1/d040_demo_evidence_v1/postflight.json",
+        "purpose": "Frozen hash and repository postflight",
+        "sha256": "899107bb9ba471623d974914e176840ed87459d1bd96ed773d58fbb2931aa162",
+        "size_bytes": 1435
+      }
+    ],
+    "byte_identical_to_available_tmp_logs": true,
+    "directory": "results/prototype/gate_v1/d040_demo_evidence_v1",
+    "excluded_count": 3,
+    "inventory_path": "results/prototype/gate_v1/d040_demo_evidence_v1/evidence_inventory.json",
+    "inventory_sha256": "868a18b6a50e7caaf3a7ffbefee7b0e5f76dfd1a4f090595a52c8a6dfb620c0c",
+    "inventory_size_bytes": 13259,
+    "logs_archived": true,
+    "selected_log_count": 15
+  },
+  "execution_chronology": {
+    "A_end_utc": "2026-10-09T08:01:12.912798+00:00",
+    "A_qa_before_B": true,
+    "A_start_utc": "2026-10-09T08:01:02.121823+00:00",
+    "B_end_utc": "2026-10-09T08:03:39.748738+00:00",
+    "B_start_utc": "2026-10-09T08:03:26.747002+00:00",
+    "actual_invocations": {
+      "A": 1,
+      "B": 1
+    },
+    "continuation_policy": "B only after A REVIEW/10, valid QA and >=2 distinct supported scored findings"
+  },
+  "fixture": {
+    "artifact_id": "3179f875ccff2ef4ae11de12626e02b4966cf16b472a6fc6f45ff688f0358481",
+    "fixture_id": "d040-demo-terraform-v1",
+    "root": "demo/terraform_v1/",
+    "source_files": [
+      {
+        "relative_path": "main.tf",
+        "repository_path": "demo/terraform_v1/main.tf",
+        "sha256": "fe4a61a44e09844d8bee39f550495106adf6faa98fa4d82419ed40821751debd",
+        "size_bytes": 1876
+      },
+      {
+        "relative_path": "versions.tf",
+        "repository_path": "demo/terraform_v1/versions.tf",
+        "sha256": "598144bb68416e282f0afb74a279f25f3ea53c1e9ad9ea12825c5a919556c2d3",
+        "size_bytes": 452
+      }
+    ]
+  },
+  "manifest_id": "d040-demo-evidence-v1",
+  "no_reexecution": true,
+  "official_outputs": [
+    {
+      "path": "results/prototype/gate_v1/demo_v1/context_dev.json",
+      "sha256": "a4a3e98f21bde2592f5baeae31527f06903d7275825311a9697a9caf0e290b65",
+      "size_bytes": 15690
+    },
+    {
+      "path": "results/prototype/gate_v1/demo_v1/context_dev.json.sha256",
+      "sha256": "3956e67e9d03965ef048865d6260ca0d2c8cff4bce4ad3edfef2a2a7b5647c86",
+      "size_bytes": 83
+    },
+    {
+      "path": "results/prototype/gate_v1/demo_v1/context_prod.json",
+      "sha256": "8b1a3a23cf0e964b360e3863e889270a0b6f97002b74bbfedec0e1b2574430df",
+      "size_bytes": 15703
+    },
+    {
+      "path": "results/prototype/gate_v1/demo_v1/context_prod.json.sha256",
+      "sha256": "ad08684142d11f285a634fa5f3f60f69cbd8531eb700de4fe8758121a6f2d052",
+      "size_bytes": 84
+    }
+  ],
+  "provider_provenance": {
+    "platform": "linux_amd64",
+    "publisher_fingerprint": "C874011F0AB405110D02105534365D9472D7468F",
+    "source": "registry.terraform.io/hashicorp/aws",
+    "terraform_cli_config_path": "/home/phanquan277/.local/share/context-aware-iac-security-gate/d040_provider_mirror_v1/terraform-cli.tfrc",
+    "terraform_cli_config_sha256": "60835d60c43aa88eae2bf83db18aaddb3acd51194986557d23a2829859f10fc3",
+    "version": "5.100.0",
+    "zip_sha256": "1589a2266af699cbd5d80737a0fe02e54ec9cf2ca54e7e00ac51c7359056f274"
+  },
+  "qa": {
+    "independent_audit_source_kind": "researcher-supplied conversation report; no repository artifact",
+    "independent_audit_verdict": "D-040D-R1 PASS WITH WARNINGS",
+    "minimum_distinct_supported_scored_per_context": 2,
+    "operational_correctness": {
+      "A": "PASS",
+      "B": "PASS"
+    },
+    "ranking_adequacy": {
+      "A": "PASS",
+      "B": "PASS"
+    }
+  },
+  "scanner_evidence": {
+    "A_raw_stdout_sha256": "f5e42c18dea107bfc0158def9237fb3b69eeec21e8c82afcd8e628c25bc342f5",
+    "B_raw_stdout_sha256": "7d39f9e596231231abee9fcda0ce4108a91d83747a09234910570a1f80a39a50",
+    "independent_raw_byte_comparison_possible": false,
+    "new_scan_performed": false,
+    "normalized_findings_and_counts_retained": true,
+    "raw_checkov_json_retained": false,
+    "scanner_completeness_independently_reconstructed": false,
+    "sufficiency": "LIMITED"
+  },
+  "scientific_boundary": {
+    "causal_context_claim": false,
+    "deployment_model_scientifically_evaluated": false,
+    "new_ground_truth": false,
+    "new_scientific_metric": false,
+    "operational_demo_only": true,
+    "scientific_authorities": [
+      "D-030 OOF",
+      "D-033 formal inference",
+      "D-036 Phase-7 interpretation"
+    ],
+    "unseen_scenario_generalization_claim": false
+  },
+  "status": "evidence_preserved_for_acceptance",
+  "warnings": [
+    "Checkov optional Prisma Cloud guidance lookup failed DNS inside isolated network namespace; scans returned success.",
+    "Custom Terraform provider mirror printed unauthenticated; origin signed checksum/ZIP and pinned config were verified.",
+    "Archived /tmp logs are byte-identical to available files; they are execution records, not independent operating-system traces."
+  ]
+}

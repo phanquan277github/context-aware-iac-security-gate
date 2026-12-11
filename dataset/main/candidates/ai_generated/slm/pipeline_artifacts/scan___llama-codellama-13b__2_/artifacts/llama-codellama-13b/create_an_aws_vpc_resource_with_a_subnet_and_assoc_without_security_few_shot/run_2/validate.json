@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,7 +1,7 @@\n resource \"aws_vpc\" \"main\" {\n-  cidr_block = \"10.0.0.0/16\"\n-  enable_dns_hostnames = true\n-  enable_dns_support = true\n+  cidr_block                       = \"10.0.0.0/16\"\n+  enable_dns_hostnames             = true\n+  enable_dns_support               = true\n   assign_generated_ipv6_cidr_block = true\n \n   tags = {\n@@ -10,8 +10,8 @@\n }\n \n resource \"aws_subnet\" \"main\" {\n-  vpc_id = aws_vpc.main.id\n-  cidr_block = \"10.0.1.0/24\"\n+  vpc_id            = aws_vpc.main.id\n+  cidr_block        = \"10.0.1.0/24\"\n   availability_zone = \"us-east-1a\"\n \n   tags = {\n@@ -20,16 +20,16 @@\n }\n \n resource \"aws_network_acl\" \"ingress\" {\n-  vpc_id = aws_vpc.main.id\n+  vpc_id     = aws_vpc.main.id\n   subnet_ids = [aws_subnet.main.id]\n \n   ingress {\n-    protocol = \"tcp\"\n-    rule_no = 100\n-    action = \"allow\"\n+    protocol   = \"tcp\"\n+    rule_no    = 100\n+    action     = \"allow\"\n     cidr_block = \"0.0.0.0/0\"\n-    from_port = 80\n-    to_port = 80\n+    from_port  = 80\n+    to_port    = 80\n   }\n \n   tags = {\n@@ -38,16 +38,16 @@\n }\n \n resource \"aws_network_acl\" \"egress\" {\n-  vpc_id = aws_vpc.main.id\n+  vpc_id     = aws_vpc.main.id\n   subnet_ids = [aws_subnet.main.id]\n \n   egress {\n-    protocol = \"all\"\n-    rule_no = 100\n-    action = \"allow\"\n+    protocol   = \"all\"\n+    rule_no    = 100\n+    action     = \"allow\"\n     cidr_block = \"0.0.0.0/0\"\n-    from_port = 0\n-    to_port = 0\n+    from_port  = 0\n+    to_port    = 0\n   }\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

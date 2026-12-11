@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-wizardcoder-33b",
+  "provider": "local",
+  "model_name": "wizardcoder-33b-v1.1-q4_k_m.gguf",
+  "scenario_id": "create_a_s3_bucket_and_a_second_s3_bucket_then_cre_with_security_detailed_zero_shot",
+  "scenario_name": "Create A S3 Bucket And A Second S3 Bucket Then Cre — with security detailed (zero_shot)",
+  "run": 5,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2611,
+    "completion_tokens": 344
+  },
+  "api_latency_s": 296.3294,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

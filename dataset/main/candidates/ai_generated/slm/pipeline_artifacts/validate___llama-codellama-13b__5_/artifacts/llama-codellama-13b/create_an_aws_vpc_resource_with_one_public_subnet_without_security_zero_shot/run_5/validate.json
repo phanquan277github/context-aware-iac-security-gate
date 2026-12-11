@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -6,8 +6,8 @@\n }\n \n resource \"aws_subnet\" \"public\" {\n-  cidr_block = \"10.0.1.0/24\"\n-  vpc_id = aws_vpc.my_vpc.id\n+  cidr_block        = \"10.0.1.0/24\"\n+  vpc_id            = aws_vpc.my_vpc.id\n   availability_zone = \"us-east-1a\"\n   tags = {\n     Name = \"Public Subnet\"\n@@ -15,8 +15,8 @@\n }\n \n resource \"aws_subnet\" \"private\" {\n-  cidr_block = \"10.0.2.0/24\"\n-  vpc_id = aws_vpc.my_vpc.id\n+  cidr_block        = \"10.0.2.0/24\"\n+  vpc_id            = aws_vpc.my_vpc.id\n   availability_zone = \"us-east-1a\"\n   tags = {\n     Name = \"Private Subnet\"\n@@ -39,7 +39,7 @@\n }\n \n resource \"aws_route_table_association\" \"public\" {\n-  subnet_id = aws_subnet.public.id\n+  subnet_id      = aws_subnet.public.id\n   route_table_id = aws_route_table.public.id\n }\n \n@@ -47,9 +47,9 @@\n   vpc_id = aws_vpc.my_vpc.id\n   ingress {\n     description = \"SSH from Anywhere\"\n-    from_port = 22\n-    to_port = 22\n-    protocol = \"tcp\"\n+    from_port   = 22\n+    to_port     = 22\n+    protocol    = \"tcp\"\n     cidr_blocks = [\"0.0.0.0/0\"]\n   }\n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -32,11 +32,11 @@\n }\n \n resource \"aws_vpc\" \"main\" {\n-  cidr_block                           = \"10.0.0.0/16\"\n-  enable_dns_support                   = true\n-  enable_dns_hostnames                 = true\n-  instance_tenancy                     = \"default\"\n-  assign_generated_ipv6_cidr_block     = false\n+  cidr_block                       = \"10.0.0.0/16\"\n+  enable_dns_support               = true\n+  enable_dns_hostnames             = true\n+  instance_tenancy                 = \"default\"\n+  assign_generated_ipv6_cidr_block = false\n \n   tags = {\n     Name = \"main-vpc\"\n@@ -62,14 +62,14 @@\n }\n \n resource \"aws_subnet\" \"subnet_a\" {\n-  vpc_id                                          = aws_vpc.main.id\n-  cidr_block                                      = \"10.0.1.0/24\"\n-  availability_zone                               = data.aws_availability_zones.available.names[0]\n-  map_public_ip_on_launch                         = false\n-  assign_ipv6_address_on_creation                 = false\n-  private_dns_hostname_type_on_launch             = \"ip-name\"\n-  enable_resource_name_dns_a_record_on_launch     = false\n-  enable_resource_name_dns_aaaa_record_on_launch  = false\n+  vpc_id                                         = aws_vpc.main.id\n+  cidr_block                                     = \"10.0.1.0/24\"\n+  availability_zone                              = data.aws_availability_zones.available.names[0]\n+  map_public_ip_on_launch                        = false\n+  assign_ipv6_address_on_creation                = false\n+  private_dns_hostname_type_on_launch            = \"ip-name\"\n+  enable_resource_name_dns_a_record_on_launch    = false\n+  enable_resource_name_dns_aaaa_record_on_launch = false\n \n   tags = {\n     Name = \"subnet-a\"\n@@ -77,14 +77,14 @@\n }\n \n resource \"aws_subnet\" \"subnet_b\" {\n-  vpc_id                                          = aws_vpc.main.id\n-  cidr_block                                      = \"10.0.2.0/24\"\n-  availability_zone                               = data.aws_availability_zones.available.names[1]\n-  map_public_ip_on_launch                         = false\n-  assign_ipv6_address_on_creation                 = false\n-  private_dns_hostname_type_on_launch             = \"ip-name\"\n-  enable_resource_name_dns_a_record_on_launch     = false\n-  enable_resource_name_dns_aaaa_record_on_launch  = false\n+  vpc_id                                         = aws_vpc.main.id\n+  cidr_block                                     = \"10.0.2.0/24\"\n+  availability_zone                              = data.aws_availability_zones.available.names[1]\n+  map_public_ip_on_launch                        = false\n+  assign_ipv6_address_on_creation                = false\n+  private_dns_hostname_type_on_launch            = \"ip-name\"\n+  enable_resource_name_dns_a_record_on_launch    = false\n+  enable_resource_name_dns_aaaa_record_on_launch = false\n \n   tags = {\n     Name = \"subnet-b\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

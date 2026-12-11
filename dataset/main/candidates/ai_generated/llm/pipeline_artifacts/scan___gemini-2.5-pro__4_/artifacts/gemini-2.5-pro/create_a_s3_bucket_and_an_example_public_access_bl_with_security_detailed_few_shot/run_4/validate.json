@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -202,7 +202,7 @@\n }\n \n resource \"aws_iam_policy\" \"s3_replication_policy\" {\n-  name   = \"s3-replication-policy-secure-app\"\n+  name = \"s3-replication-policy-secure-app\"\n   policy = jsonencode({\n     Version = \"2012-10-17\"\n     Statement = [\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Invalid Attribute Combination\n\n  with aws_s3_bucket_lifecycle_configuration.access_logs_lifecycle,\n  on main.tf line 120, in resource \"aws_s3_bucket_lifecycle_configuration\" \"access_logs_lifecycle\":\n 120: resource \"aws_s3_bucket_lifecycle_configuration\" \"access_logs_lifecycle\" {\n\nNo attribute specified when one (and only one) of\n[rule[0].filter,rule[0].prefix] is required\n\nThis will be an error in a future version of the provider\n\n(and one more similar warning elsewhere)\n",
+    "stderr": "\nError: Invalid resource type\n\n  on main.tf line 309, in resource \"aws_s3_bucket_logging_configuration\" \"primary_app_bucket_logging\":\n 309: resource \"aws_s3_bucket_logging_configuration\" \"primary_app_bucket_logging\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_s3_bucket_logging_configuration\".\n"
+  },
+  "plan": null
+}

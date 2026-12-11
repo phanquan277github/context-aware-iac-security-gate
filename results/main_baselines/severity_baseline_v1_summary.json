@@ -1,0 +1,89 @@
+{
+  "aggregation": {
+    "fold_means": "diagnostic only",
+    "overall_is_not_mean_of_fold_means": true,
+    "primary_summary": "unweighted macro mean over eligible scenarios"
+  },
+  "baseline_id": "phase4-severity-baseline-v1",
+  "baseline_score": "severity_numeric",
+  "evaluation_protocol": "phase4-severity-evaluation-v1",
+  "experiment_note": "Baseline requires no fitting. D-021 folds are used to preserve the same outer evaluation partitioning and reporting structure used by subsequent methods.",
+  "fold_summary": [
+    {
+      "evaluation_fold": 1,
+      "ndcg_at_3_macro": 0.3275416648158468,
+      "ndcg_at_5_eligible": 4,
+      "ndcg_at_5_macro": 0.45320274252148685,
+      "scenario_count": 4,
+      "spearman_defined": 4,
+      "spearman_macro_defined": 0.6620688883972984
+    },
+    {
+      "evaluation_fold": 2,
+      "ndcg_at_3_macro": 0.49920562398338497,
+      "ndcg_at_5_eligible": 4,
+      "ndcg_at_5_macro": 0.6115201331635399,
+      "scenario_count": 4,
+      "spearman_defined": 4,
+      "spearman_macro_defined": 0.2686161279277494
+    },
+    {
+      "evaluation_fold": 3,
+      "ndcg_at_3_macro": 0.7640015546482486,
+      "ndcg_at_5_eligible": 7,
+      "ndcg_at_5_macro": 0.8368265114535546,
+      "scenario_count": 9,
+      "spearman_defined": 7,
+      "spearman_macro_defined": 0.6486646888495187
+    },
+    {
+      "evaluation_fold": 4,
+      "ndcg_at_3_macro": 0.7130158689868773,
+      "ndcg_at_5_eligible": 0,
+      "ndcg_at_5_macro": null,
+      "scenario_count": 14,
+      "spearman_defined": 0,
+      "spearman_macro_defined": null
+    },
+    {
+      "evaluation_fold": 5,
+      "ndcg_at_3_macro": 0.8119285457864867,
+      "ndcg_at_5_eligible": 5,
+      "ndcg_at_5_macro": 0.8242892387198927,
+      "scenario_count": 9,
+      "spearman_defined": 9,
+      "spearman_macro_defined": 0.6785952932289282
+    }
+  ],
+  "metrics": {
+    "ndcg_at_3": {
+      "eligible_scenarios": 40,
+      "macro_mean": 0.6868145556231458
+    },
+    "ndcg_at_5": {
+      "eligible_scenarios": 20,
+      "macro_mean": 0.7119061638257226
+    },
+    "primary": "NDCG@3",
+    "secondary": [
+      "NDCG@5",
+      "Spearman priority correlation"
+    ],
+    "spearman_priority": {
+      "constant_prediction_policy": "undefined/NA; never imputed to zero",
+      "defined_scenarios": 24,
+      "macro_mean_defined_only": 0.5987812719294657,
+      "undefined_scenarios": 16
+    }
+  },
+  "population": {
+    "families": 10,
+    "findings": 300,
+    "scenarios": 40
+  },
+  "tie_policy": {
+    "ndcg": "expected DCG across all permutations within equal-score groups",
+    "score_ties_preserved": true,
+    "tie_breaker": null
+  }
+}

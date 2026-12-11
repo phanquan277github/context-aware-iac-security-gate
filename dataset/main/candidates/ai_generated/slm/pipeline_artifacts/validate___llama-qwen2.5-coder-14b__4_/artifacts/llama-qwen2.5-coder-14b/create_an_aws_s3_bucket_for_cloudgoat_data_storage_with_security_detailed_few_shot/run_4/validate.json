@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -93,8 +93,8 @@\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Effect = \"Allow\"\n-        Action = \"s3:PutObject\"\n+        Effect    = \"Allow\"\n+        Action    = \"s3:PutObject\"\n         Principal = \"*\"\n         Resource = [\n           \"${aws_s3_bucket.web_bucket.arn}/*\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 36, in resource \"aws_s3_bucket\" \"cloudgoat_bucket\":\n  36:   ownership_controls {\n\nBlocks of type \"ownership_controls\" are not expected here.\n\nError: Unsupported block type\n\n  on main.tf line 42, in resource \"aws_s3_bucket\" \"cloudgoat_bucket\":\n  42:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n\nError: Unsupported block type\n\n  on main.tf line 75, in resource \"aws_s3_bucket\" \"web_bucket\":\n  75:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

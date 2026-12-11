@@ -1,0 +1,11 @@
+{
+  "created": true,
+  "path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/gate_v1/demo_v1",
+  "device": 2096,
+  "inode": 41427,
+  "uid": 1000,
+  "mode": "0o700",
+  "output_paths_absent": 4,
+  "parent_device": 2096,
+  "parent_inode": 163725
+}

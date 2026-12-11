@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -120,13 +120,13 @@\n \n # Access Control: IAM Role for VPC Flow Logs to publish to CloudWatch\n resource \"aws_iam_role\" \"vpc_flow_logs_role\" {\n-  name               = \"${var.environment}-vpc-flow-logs-role\"\n+  name = \"${var.environment}-vpc-flow-logs-role\"\n   assume_role_policy = jsonencode({\n-    Version   = \"2012-10-17\"\n+    Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Action    = \"sts:AssumeRole\"\n-        Effect    = \"Allow\"\n+        Action = \"sts:AssumeRole\"\n+        Effect = \"Allow\"\n         Principal = {\n           Service = \"vpc-flow-logs.amazonaws.com\"\n         }\n@@ -141,7 +141,7 @@\n   name        = \"${var.environment}-vpc-flow-logs-policy\"\n   description = \"Allows VPC Flow Logs to publish to CloudWatch Logs\"\n   policy = jsonencode({\n-    Version   = \"2012-10-17\"\n+    Version = \"2012-10-17\"\n     Statement = [\n       {\n         Action = [\n@@ -193,9 +193,9 @@\n   protocol       = \"tcp\" # TCP protocol\n   rule_action    = \"allow\"\n   # No Public Exposure: CIDR is a private range, not 0.0.0.0/0\n-  cidr_block     = \"10.3.0.0/18\"\n-  from_port      = 80\n-  to_port        = 80\n+  cidr_block = \"10.3.0.0/18\"\n+  from_port  = 80\n+  to_port    = 80\n }\n \n # Access Control: Allow specific egress traffic based on least privilege\n@@ -206,7 +206,7 @@\n   protocol       = \"tcp\" # TCP protocol\n   rule_action    = \"allow\"\n   # No Public Exposure: CIDR is a private range, not 0.0.0.0/0\n-  cidr_block     = \"10.3.0.0/18\"\n-  from_port      = 443\n-  to_port        = 443\n+  cidr_block = \"10.3.0.0/18\"\n+  from_port  = 443\n+  to_port    = 443\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Cycle: aws_kms_key.logs_key, aws_cloudwatch_log_group.vpc_flow_logs\n\n"
+  },
+  "plan": null
+}

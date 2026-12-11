@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -12,7 +12,7 @@\n }\n \n resource \"aws_vpc\" \"main\" {\n-  cidr_block = \"10.0.0.0/16\"\n+  cidr_block           = \"10.0.0.0/16\"\n   enable_dns_support   = true\n   enable_dns_hostnames = true\n \n@@ -22,9 +22,9 @@\n }\n \n resource \"aws_subnet\" \"subnet1\" {\n-  vpc_id            = aws_vpc.main.id\n-  cidr_block        = \"10.0.1.0/24\"\n-  availability_zone = \"us-west-2a\"\n+  vpc_id                  = aws_vpc.main.id\n+  cidr_block              = \"10.0.1.0/24\"\n+  availability_zone       = \"us-west-2a\"\n   map_public_ip_on_launch = false\n \n   tags = {\n@@ -33,9 +33,9 @@\n }\n \n resource \"aws_subnet\" \"subnet2\" {\n-  vpc_id            = aws_vpc.main.id\n-  cidr_block        = \"10.0.2.0/24\"\n-  availability_zone = \"us-west-2b\"\n+  vpc_id                  = aws_vpc.main.id\n+  cidr_block              = \"10.0.2.0/24\"\n+  availability_zone       = \"us-west-2b\"\n   map_public_ip_on_launch = false\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "\nInitializing provider plugins...\n- Finding hashicorp/aws versions matching \"~> 4.0\"...\n- Installing hashicorp/aws v4.67.0...\n",
+    "stderr": "\nError: Failed to install provider\n\nError while installing hashicorp/aws v4.67.0: write\n/tmp/terraform-provider1217955478: no space left on device\n\n"
+  },
+  "plan": null
+}

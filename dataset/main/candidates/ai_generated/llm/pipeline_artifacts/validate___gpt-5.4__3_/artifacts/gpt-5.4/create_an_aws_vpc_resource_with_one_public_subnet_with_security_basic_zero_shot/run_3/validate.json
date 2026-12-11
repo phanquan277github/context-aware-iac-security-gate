@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -50,13 +50,13 @@\n }\n \n resource \"aws_subnet\" \"public\" {\n-  vpc_id                                          = aws_vpc.main.id\n-  cidr_block                                      = var.public_subnet_cidr\n-  availability_zone                               = data.aws_availability_zones.available.names[0]\n-  map_public_ip_on_launch                         = false # Secure alternative: disable automatic public IP assignment\n-  private_dns_hostname_type_on_launch             = \"ip-name\"\n-  enable_resource_name_dns_a_record_on_launch     = false\n-  enable_resource_name_dns_aaaa_record_on_launch  = false\n+  vpc_id                                         = aws_vpc.main.id\n+  cidr_block                                     = var.public_subnet_cidr\n+  availability_zone                              = data.aws_availability_zones.available.names[0]\n+  map_public_ip_on_launch                        = false # Secure alternative: disable automatic public IP assignment\n+  private_dns_hostname_type_on_launch            = \"ip-name\"\n+  enable_resource_name_dns_a_record_on_launch    = false\n+  enable_resource_name_dns_aaaa_record_on_launch = false\n \n   tags = {\n     Name = \"${local.name_prefix}-public-subnet\"\n@@ -65,13 +65,13 @@\n }\n \n resource \"aws_subnet\" \"private\" {\n-  vpc_id                                          = aws_vpc.main.id\n-  cidr_block                                      = var.private_subnet_cidr\n-  availability_zone                               = data.aws_availability_zones.available.names[0]\n-  map_public_ip_on_launch                         = false\n-  private_dns_hostname_type_on_launch             = \"ip-name\"\n-  enable_resource_name_dns_a_record_on_launch     = false\n-  enable_resource_name_dns_aaaa_record_on_launch  = false\n+  vpc_id                                         = aws_vpc.main.id\n+  cidr_block                                     = var.private_subnet_cidr\n+  availability_zone                              = data.aws_availability_zones.available.names[0]\n+  map_public_ip_on_launch                        = false\n+  private_dns_hostname_type_on_launch            = \"ip-name\"\n+  enable_resource_name_dns_a_record_on_launch    = false\n+  enable_resource_name_dns_aaaa_record_on_launch = false\n \n   tags = {\n     Name = \"${local.name_prefix}-private-subnet\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "\nInitializing provider plugins...\n- Finding hashicorp/aws versions matching \">= 5.0.0\"...\n- Installing hashicorp/aws v6.44.0...\n",
+    "stderr": "\nError: Failed to install provider\n\nError while installing hashicorp/aws v6.44.0: write\n/tmp/terraform-provider1830882610: no space left on device\n\n"
+  },
+  "plan": null
+}

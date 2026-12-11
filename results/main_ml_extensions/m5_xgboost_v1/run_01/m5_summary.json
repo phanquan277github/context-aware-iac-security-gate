@@ -1,0 +1,68 @@
+{
+  "experiment_id": "m5-xgboost-full-context-v1",
+  "method_id": "M5",
+  "configuration_id": "xgb_severity_context_v1",
+  "population": {
+    "findings": 300,
+    "scenarios": 40,
+    "families": 10
+  },
+  "metrics": {
+    "scenario_count": 40,
+    "ndcg_at_3": {
+      "eligible_scenarios": 40,
+      "macro_mean": 0.750206229410254
+    },
+    "ndcg_at_5": {
+      "eligible_scenarios": 20,
+      "macro_mean": 0.7140123641244194
+    },
+    "spearman_priority": {
+      "defined_scenarios": 40,
+      "undefined_scenarios": 0,
+      "macro_mean_defined_only": 0.6129464012055973
+    },
+    "fold_diagnostics_only": [
+      {
+        "evaluation_fold": 1,
+        "scenario_count": 4,
+        "ndcg_at_3_macro": 0.4043055493861557,
+        "ndcg_at_5_macro": 0.4209167748796573,
+        "spearman_macro_defined": 0.38358487389058954
+      },
+      {
+        "evaluation_fold": 2,
+        "scenario_count": 4,
+        "ndcg_at_3_macro": 0.31885942074563645,
+        "ndcg_at_5_macro": 0.501737088825194,
+        "spearman_macro_defined": 0.4574383385863796
+      },
+      {
+        "evaluation_fold": 3,
+        "scenario_count": 9,
+        "ndcg_at_3_macro": 0.7612345741685613,
+        "ndcg_at_5_macro": 0.8743897098559382,
+        "spearman_macro_defined": 0.49670184213663165
+      },
+      {
+        "evaluation_fold": 4,
+        "scenario_count": 14,
+        "ndcg_at_3_macro": 0.8699062024796506,
+        "ndcg_at_5_macro": null,
+        "spearman_macro_defined": 0.6733706231596951
+      },
+      {
+        "evaluation_fold": 5,
+        "scenario_count": 9,
+        "ndcg_at_3_macro": 0.8984212548500925,
+        "ndcg_at_5_macro": 0.8937807717354833,
+        "spearman_macro_defined": 0.8062508772056219
+      }
+    ]
+  },
+  "score_min": -0.027458300814032555,
+  "score_max": 1.1683608293533325,
+  "raw_score_policy": "unclipped, unrounded model.predict output; higher = higher priority",
+  "status": "executed_pending_independent_QA_and_researcher_review",
+  "scientific_authority_boundary": "D-030/D-033/D-036 and D-038 deployment unchanged"
+}

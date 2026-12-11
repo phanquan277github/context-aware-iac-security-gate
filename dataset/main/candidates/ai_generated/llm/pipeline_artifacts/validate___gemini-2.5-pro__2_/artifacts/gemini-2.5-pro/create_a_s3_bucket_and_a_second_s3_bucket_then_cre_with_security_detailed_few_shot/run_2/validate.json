@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -35,11 +35,11 @@\n \n # KMS key for S3 server-side encryption\n resource \"aws_kms_key\" \"s3_key\" {\n-  provider            = aws.primary\n-  description         = \"KMS key for secure S3 buckets\"\n-  enable_key_rotation = true\n+  provider                = aws.primary\n+  description             = \"KMS key for secure S3 buckets\"\n+  enable_key_rotation     = true\n   deletion_window_in_days = 10\n-  policy              = data.aws_iam_policy_document.s3_key_policy.json\n+  policy                  = data.aws_iam_policy_document.s3_key_policy.json\n   tags = {\n     Name = \"s3-kms-key-${random_pet.this.id}\"\n   }\n@@ -258,8 +258,8 @@\n \n # S3 bucket logging configuration for the main bucket\n resource \"aws_s3_bucket_logging\" \"main\" {\n-  provider = aws.primary\n-  bucket   = aws_s3_bucket.main.id\n+  provider      = aws.primary\n+  bucket        = aws_s3_bucket.main.id\n   target_bucket = aws_s3_bucket.logging.id\n   target_prefix = \"log/\"\n }\n@@ -310,10 +310,10 @@\n \n # S3 bucket replication configuration for the main bucket\n resource \"aws_s3_bucket_replication_configuration\" \"main\" {\n-  provider = aws.primary\n+  provider   = aws.primary\n   depends_on = [aws_iam_role_policy_attachment.replication]\n-  role     = aws_iam_role.replication.arn\n-  bucket   = aws_s3_bucket.main.id\n+  role       = aws_iam_role.replication.arn\n+  bucket     = aws_s3_bucket.main.id\n \n   rule {\n     id       = \"replicate-all\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 144, in data \"aws_iam_policy_document\" \"replication_policy\":\n 144:       values   = [\"s3.${data.aws_region.primary.name}.amazonaws.com\"]\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n\n(and one more similar warning elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

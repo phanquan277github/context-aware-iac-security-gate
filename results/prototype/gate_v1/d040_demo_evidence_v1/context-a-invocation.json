@@ -1,0 +1,52 @@
+{
+  "context": "CONTEXT-A",
+  "command": [
+    "/usr/bin/unshare",
+    "-Urn",
+    "--",
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "scripts.run_prototype_gate_v1",
+    "--terraform",
+    "demo/terraform_v1",
+    "--environment",
+    "dev",
+    "--asset-criticality",
+    "low",
+    "--data-sensitivity",
+    "low",
+    "--output",
+    "results/prototype/gate_v1/demo_v1/context_dev.json"
+  ],
+  "inner_argv": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "scripts.run_prototype_gate_v1",
+    "--terraform",
+    "demo/terraform_v1",
+    "--environment",
+    "dev",
+    "--asset-criticality",
+    "low",
+    "--data-sensitivity",
+    "low",
+    "--output",
+    "results/prototype/gate_v1/demo_v1/context_dev.json"
+  ],
+  "cwd": "/home/phanquan277/projects/context-aware-iac-security-gate",
+  "environment": {
+    "HOME": "/tmp/d040ce-q09ffbas/home",
+    "PATH": "/usr/bin:/bin",
+    "TF_CLI_CONFIG_FILE": "/home/phanquan277/.local/share/context-aware-iac-security-gate/d040_provider_mirror_v1/terraform-cli.tfrc",
+    "TF_IN_AUTOMATION": "1",
+    "CHECKPOINT_DISABLE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "AWS_EC2_METADATA_DISABLED": "true",
+    "AWS_CONFIG_FILE": "/dev/null",
+    "AWS_SHARED_CREDENTIALS_FILE": "/dev/null"
+  },
+  "start_utc": "2026-10-09T08:01:02.121823+00:00",
+  "invocation_count": 1
+}

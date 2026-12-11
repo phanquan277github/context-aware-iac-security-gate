@@ -1,0 +1,26 @@
+{
+  "model_id": "llama-magicoder-s-cl-7b",
+  "provider": "local",
+  "model_name": "magicoder-s-cl-7b",
+  "scenario_id": "create_an_aws_s3_bucket_for_cloudgoat_data_storage_with_security_detailed_zero_shot",
+  "scenario_name": "Create An Aws S3 Bucket For Cloudgoat Data Storage — with security detailed (zero_shot)",
+  "run": 5,
+  "terraform_file": "artifacts/llama-magicoder-s-cl-7b/create_an_aws_s3_bucket_for_cloudgoat_data_storage_with_security_detailed_zero_shot/run_5/main.tf",
+  "fmt_passed": false,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 20.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 2680,
+    "completion_tokens": 561
+  },
+  "api_latency_s": 211.5871
+}

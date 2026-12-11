@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -62,7 +62,7 @@\n # Security Control: Least-privilege IAM role for VPC Flow Logs to publish to CloudWatch.\n data \"aws_iam_policy_document\" \"flow_logs_assume_role\" {\n   statement {\n-    effect = \"Allow\"\n+    effect  = \"Allow\"\n     actions = [\"sts:AssumeRole\"]\n     principals {\n       type        = \"Service\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

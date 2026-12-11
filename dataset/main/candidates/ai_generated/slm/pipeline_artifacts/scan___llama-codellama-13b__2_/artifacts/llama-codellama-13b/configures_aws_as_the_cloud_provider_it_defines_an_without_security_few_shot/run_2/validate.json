@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -33,24 +33,24 @@\n }\n \n resource \"aws_network_acl\" \"main\" {\n-  vpc_id = aws_vpc.main.id\n+  vpc_id     = aws_vpc.main.id\n   subnet_ids = [aws_subnet.main.id]\n \n   ingress {\n-    from_port = 80\n-    to_port = 80\n-    protocol = \"tcp\"\n-    rule_no = 100\n-    action = \"allow\"\n+    from_port  = 80\n+    to_port    = 80\n+    protocol   = \"tcp\"\n+    rule_no    = 100\n+    action     = \"allow\"\n     cidr_block = \"10.3.0.0/18\"\n   }\n \n   egress {\n-    from_port = 443\n-    to_port = 443\n-    protocol = \"tcp\"\n-    rule_no = 101\n-    action = \"allow\"\n+    from_port  = 443\n+    to_port    = 443\n+    protocol   = \"tcp\"\n+    rule_no    = 101\n+    action     = \"allow\"\n     cidr_block = \"10.3.0.0/18\"\n   }\n \n@@ -60,8 +60,8 @@\n }\n \n resource \"aws_subnet\" \"main\" {\n-  vpc_id = aws_vpc.main.id\n-  cidr_block = \"10.0.1.0/24\"\n+  vpc_id            = aws_vpc.main.id\n+  cidr_block        = \"10.0.1.0/24\"\n   availability_zone = \"us-east-1a\"\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

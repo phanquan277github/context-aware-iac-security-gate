@@ -1,0 +1,26 @@
+{
+  "model_id": "llama-wizardcoder-33b",
+  "provider": "local",
+  "model_name": "wizardcoder-33b-v1.1-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_s3_bucket_named_test_bucket_with_pre_with_security_basic_zero_shot",
+  "scenario_name": "Create An Aws S3 Bucket Named Test Bucket With Pre — with security basic (zero_shot)",
+  "run": 5,
+  "terraform_file": "artifacts/llama-wizardcoder-33b/create_an_aws_s3_bucket_named_test_bucket_with_pre_with_security_basic_zero_shot/run_5/main.tf",
+  "fmt_passed": false,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 20.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 513,
+    "completion_tokens": 362
+  },
+  "api_latency_s": 218.0259
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mInvalid character\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 1:\n\u001b[31m│\u001b[0m \u001b[0m   1: \u001b[4m`\u001b[0m``hcl\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mThe \"`\" character is not valid. To create a multi-line string, use the\n\u001b[31m│\u001b[0m \u001b[0m\"heredoc\" syntax, like \"<<EOT\".\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mArgument or block definition required\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 1:\n\u001b[31m│\u001b[0m \u001b[0m   1: \u001b[4m`\u001b[0m``hcl\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mAn argument or block definition is required here.\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n\u001b[31m\u001b[31m╷\u001b[0m\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[1m\u001b[31mError: \u001b[0m\u001b[0m\u001b[1mInvalid character\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\u001b[0m  on main.tf line 1:\n\u001b[31m│\u001b[0m \u001b[0m   1: ``\u001b[4m`\u001b[0mhcl\u001b[0m\n\u001b[31m│\u001b[0m \u001b[0m\n\u001b[31m│\u001b[0m \u001b[0mThe \"`\" character is not valid. To create a multi-line string, use the\n\u001b[31m│\u001b[0m \u001b[0m\"heredoc\" syntax, like \"<<EOT\".\n\u001b[31m╵\u001b[0m\u001b[0m\n\u001b[0m\u001b[0m\n"
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\nError: Invalid character\n\n  on main.tf line 1:\n   1: ```hcl\n\nThe \"`\" character is not valid. To create a multi-line string, use the\n\"heredoc\" syntax, like \"<<EOT\".\n\n\nError: Argument or block definition required\n\n  on main.tf line 1:\n   1: ```hcl\n\nAn argument or block definition is required here.\n\n\nError: Invalid character\n\n  on main.tf line 1:\n   1: ```hcl\n\nThe \"`\" character is not valid. To create a multi-line string, use the\n\"heredoc\" syntax, like \"<<EOT\".\n\n"
+  },
+  "plan": null
+}

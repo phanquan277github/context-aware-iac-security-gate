@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -10,7 +10,7 @@\n resource \"aws_s3_bucket\" \"cloudgoat_data\" {\n   bucket = \"cloudgoat-data-${var.bucket_suffix}\"\n \n-  acl    = \"private\"\n+  acl = \"private\"\n   owner_controls {\n     rule {\n       object_lock_enabled_for_writes = true\n@@ -21,7 +21,7 @@\n resource \"aws_s3_bucket\" \"web_data\" {\n   bucket = \"web-data-${var.bucket_suffix}\"\n \n-  acl    = \"private\"\n+  acl = \"private\"\n   owner_controls {\n     rule {\n       object_lock_enabled_for_writes = true\n@@ -38,10 +38,10 @@\n resource \"aws_s3_bucket_public_access_block\" \"web_data_public_access_block\" {\n   bucket = aws_s3_bucket.web_data.bucket\n \n-  ignore_public_acls       = true\n-  block_public_acls        = true\n-  restrict_public_buckets  = true\n-  block_public_policy      = true\n+  ignore_public_acls      = true\n+  block_public_acls       = true\n+  restrict_public_buckets = true\n+  block_public_policy     = true\n }\n \n resource \"aws_s3_bucket_policy\" \"web_data_bucket_policy\" {\n@@ -51,10 +51,10 @@\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Effect = \"Allow\"\n-        Action = \"s3:PutObject\"\n+        Effect    = \"Allow\"\n+        Action    = \"s3:PutObject\"\n         Principal = \"*\"\n-        Resource = \"${aws_s3_bucket.web_data.arn}/*\"\n+        Resource  = \"${aws_s3_bucket.web_data.arn}/*\"\n       }\n     ]\n   })\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 14, in resource \"aws_s3_bucket\" \"cloudgoat_data\":\n  14:   owner_controls {\n\nBlocks of type \"owner_controls\" are not expected here.\n\nError: Unsupported block type\n\n  on main.tf line 25, in resource \"aws_s3_bucket\" \"web_data\":\n  25:   owner_controls {\n\nBlocks of type \"owner_controls\" are not expected here.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 29, in resource \"aws_iam_user_policy\" \"my_user\":\n  29:           aws_s3_bucket.my_bucket.arn,\n\nA managed resource \"aws_s3_bucket\" \"my_bucket\" has not been declared in the\nroot module.\n\nError: Reference to undeclared resource\n\n  on main.tf line 30, in resource \"aws_iam_user_policy\" \"my_user\":\n  30:           \"${aws_s3_bucket.my_bucket.arn}/*\",\n\nA managed resource \"aws_s3_bucket\" \"my_bucket\" has not been declared in the\nroot module.\n"
+  },
+  "plan": null
+}

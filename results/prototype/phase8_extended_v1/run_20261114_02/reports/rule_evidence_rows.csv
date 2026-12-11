@@ -1,0 +1,7 @@
+rule_id,case_id,fixture,resource,scanner_disposition,feature_extracted,scored,evidence_verified,result,evidence
+CKV2_AWS_6,IAM-RESTRICTED,iam/restricted,aws_s3_bucket.review_marker,failed_checks,True,True,True,PASS,/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_02/cases/IAM-RESTRICTED
+CKV_AWS_145,IAM-RESTRICTED,iam/restricted,aws_s3_bucket.review_marker,failed_checks,True,True,True,PASS,/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_02/cases/IAM-RESTRICTED
+CKV_AWS_290,IAM-REFERENCE,iam/reference,aws_iam_policy.p,failed_checks,True,True,True,PASS,/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_02/cases/IAM-REFERENCE
+CKV_AWS_290,IAM-RESTRICTED,iam/restricted,aws_iam_policy.p,passed_checks,False,False,True,PASS,/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_02/cases/IAM-RESTRICTED
+CKV_AWS_355,IAM-REFERENCE,iam/reference,aws_iam_policy.p,failed_checks,True,True,True,PASS,/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_02/cases/IAM-REFERENCE
+CKV_AWS_355,IAM-RESTRICTED,iam/restricted,aws_iam_policy.p,passed_checks,False,False,True,PASS,/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_02/cases/IAM-RESTRICTED

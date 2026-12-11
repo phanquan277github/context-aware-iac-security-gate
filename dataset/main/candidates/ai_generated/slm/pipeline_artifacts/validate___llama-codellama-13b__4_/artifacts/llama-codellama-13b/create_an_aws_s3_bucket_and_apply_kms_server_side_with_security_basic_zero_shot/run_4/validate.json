@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -5,16 +5,16 @@\n \n # KMS key resource\n resource \"aws_kms_key\" \"my_key\" {\n-  description = \"My key\"\n+  description         = \"My key\"\n   enable_key_rotation = true\n-  region = \"<|region|>\"\n+  region              = \"<|region|>\"\n }\n \n # KMS key alias\n resource \"aws_kms_alias\" \"my_key_alias\" {\n   name          = \"<|kms_alias|>\"\n   target_key_id = aws_kms_key.my_key.key_id\n-  region = \"<|region|>\"\n+  region        = \"<|region|>\"\n }\n \n # S3 bucket resource\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.my_bucket,\n  on main.tf line 21, in resource \"aws_s3_bucket\" \"my_bucket\":\n  21: resource \"aws_s3_bucket\" \"my_bucket\" {\n\nversioning is deprecated. Use the aws_s3_bucket_versioning resource instead.\n\n(and 3 more similar warnings elsewhere)\n",
+    "stderr": "\nError: \"name\" must begin with 'alias/' and only contain [0-9A-Za-z_/-]\n\n  with aws_kms_alias.my_key_alias,\n  on main.tf line 15, in resource \"aws_kms_alias\" \"my_key_alias\":\n  15:   name          = \"<|kms_alias|>\"\n\n"
+  },
+  "plan": null
+}

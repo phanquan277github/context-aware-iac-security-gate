@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 32, in resource \"aws_vpc_peering_connection\" \"pike\":\n  32:   peer_owner_id = data.aws_caller_identity.current.account_id\n\nA data resource \"aws_caller_identity\" \"current\" has not been declared in the\nroot module.\n"
+  },
+  "plan": null
+}

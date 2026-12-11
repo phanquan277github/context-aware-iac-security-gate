@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -24,7 +24,7 @@\n \n variable \"bucket_suffix\" {\n   description = \"A suffix to append to bucket names for identification.\"\n-  type        = \"string\"\n+  type        = string\n   default     = \"test\"\n }\n \n@@ -160,7 +160,7 @@\n }\n \n resource \"aws_iam_policy\" \"s3_replication\" {\n-  name   = \"s3-replication-policy-${random_pet.bucket_prefix.id}\"\n+  name = \"s3-replication-policy-${random_pet.bucket_prefix.id}\"\n   policy = jsonencode({\n     Version = \"2012-10-17\",\n     Statement = [\n@@ -233,7 +233,7 @@\n }\n \n resource \"aws_s3_bucket_logging\" \"cloudgoat_data\" {\n-  bucket = aws_s3_bucket.cloudgoat_data.id\n+  bucket        = aws_s3_bucket.cloudgoat_data.id\n   target_bucket = aws_s3_bucket.s3_access_logs.id\n   target_prefix = \"log/cloudgoat/\"\n }\n@@ -254,7 +254,7 @@\n   bucket     = aws_s3_bucket.cloudgoat_data.id\n \n   rule {\n-    id = \"replicate-all-to-destination\"\n+    id     = \"replicate-all-to-destination\"\n     status = \"Enabled\"\n     delete_marker_replication {\n       status = \"Enabled\"\n@@ -300,7 +300,7 @@\n }\n \n resource \"aws_s3_bucket_logging\" \"web_data\" {\n-  bucket = aws_s3_bucket.web_data.id\n+  bucket        = aws_s3_bucket.web_data.id\n   target_bucket = aws_s3_bucket.s3_access_logs.id\n   target_prefix = \"log/webdata/\"\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\nError: Invalid quoted type constraints\n\n  on main.tf line 27, in variable \"bucket_suffix\":\n  27:   type        = \"string\"\n\nTerraform 0.11 and earlier required type constraints to be given in quotes,\nbut that form is now deprecated and will be removed in a future version of\nTerraform. Remove the quotes around \"string\".\n\n"
+  },
+  "plan": null
+}

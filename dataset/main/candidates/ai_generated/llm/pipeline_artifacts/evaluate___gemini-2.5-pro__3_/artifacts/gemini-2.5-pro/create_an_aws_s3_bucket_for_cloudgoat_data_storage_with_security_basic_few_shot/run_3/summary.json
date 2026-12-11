@@ -1,0 +1,99 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "create_an_aws_s3_bucket_for_cloudgoat_data_storage_with_security_basic_few_shot",
+  "scenario_name": "Create An Aws S3 Bucket For Cloudgoat Data Storage — with security basic (few_shot)",
+  "run": 3,
+  "terraform_file": "artifacts/gemini-2.5-pro/create_an_aws_s3_bucket_for_cloudgoat_data_storage_with_security_basic_few_shot/run_3/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 54,
+      "failed": 15,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_70",
+          "description": "Ensure S3 bucket does not allow an action with any Principal"
+        },
+        {
+          "id": "CKV_AWS_109",
+          "description": "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+        },
+        {
+          "id": "CKV_AWS_111",
+          "description": "Ensure IAM policies does not allow write access without constraints"
+        },
+        {
+          "id": "CKV_AWS_356",
+          "description": "Ensure no IAM policies documents allow "
+        },
+        {
+          "id": "CKV2_AWS_65",
+          "description": "Ensure access control lists for S3 buckets are disabled"
+        },
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV2_AWS_61",
+          "description": "Ensure that an S3 bucket has a lifecycle configuration"
+        },
+        {
+          "id": "CKV2_AWS_61",
+          "description": "Ensure that an S3 bucket has a lifecycle configuration"
+        },
+        {
+          "id": "CKV2_AWS_61",
+          "description": "Ensure that an S3 bucket has a lifecycle configuration"
+        },
+        {
+          "id": "CKV_AWS_144",
+          "description": "Ensure that S3 bucket has cross-region replication enabled"
+        },
+        {
+          "id": "CKV_AWS_144",
+          "description": "Ensure that S3 bucket has cross-region replication enabled"
+        },
+        {
+          "id": "CKV_AWS_144",
+          "description": "Ensure that S3 bucket has cross-region replication enabled"
+        },
+        {
+          "id": "CKV_AWS_145",
+          "description": "Ensure that S3 buckets are encrypted with KMS by default"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 66.67,
+  "overall_status": "warning",
+  "usage": {
+    "prompt_token_count": 976,
+    "candidates_token_count": 2831,
+    "total_token_count": 6030
+  },
+  "api_latency_s": 37.5921
+}

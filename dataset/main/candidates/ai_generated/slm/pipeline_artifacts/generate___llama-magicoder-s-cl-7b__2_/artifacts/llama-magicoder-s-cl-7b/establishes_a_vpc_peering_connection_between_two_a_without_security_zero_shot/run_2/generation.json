@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-magicoder-s-cl-7b",
+  "provider": "local",
+  "model_name": "magicoder-s-cl-7b",
+  "scenario_id": "establishes_a_vpc_peering_connection_between_two_a_without_security_zero_shot",
+  "scenario_name": "Establishes A Vpc Peering Connection Between Two A — without security (zero_shot)",
+  "run": 2,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 602,
+    "completion_tokens": 274
+  },
+  "api_latency_s": 45.5516,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

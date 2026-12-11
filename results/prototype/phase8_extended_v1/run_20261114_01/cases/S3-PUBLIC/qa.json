@@ -1,0 +1,21 @@
+{
+  "case_id": "S3-PUBLIC",
+  "status": "PASS",
+  "problems": [],
+  "groups": [
+    4
+  ],
+  "expected_gate": "REVIEW",
+  "actual_gate": "REVIEW",
+  "process_returncode": 10,
+  "schema_checksum_qa": "PASS",
+  "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/S3-PUBLIC",
+  "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/S3-PUBLIC/result.json",
+  "expected_error": null,
+  "counts": {
+    "failed_findings_total": 12,
+    "supported_findings": 2,
+    "unsupported_findings": 10,
+    "unscorable_findings": 0
+  }
+}

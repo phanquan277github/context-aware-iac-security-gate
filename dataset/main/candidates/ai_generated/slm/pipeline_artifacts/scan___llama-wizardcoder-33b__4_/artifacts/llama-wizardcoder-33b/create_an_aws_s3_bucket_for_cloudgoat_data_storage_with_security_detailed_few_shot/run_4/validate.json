@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,5 +1,5 @@\n variable \"bucket_suffix\" {\n-  type = string\n+  type    = string\n   default = \"test\"\n }\n \n@@ -32,11 +32,11 @@\n resource \"aws_s3_bucket\" \"web_data_bucket\" {\n   bucket = \"web-data-bucket-${var.bucket_suffix}\"\n \n-  acl    = \"private\"\n+  acl = \"private\"\n \n   public_access_block {\n-    ignore_public_acls = true\n-    block_public_acls   = true\n+    ignore_public_acls      = true\n+    block_public_acls       = true\n     restrict_public_buckets = true\n   }\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 37, in resource \"aws_s3_bucket\" \"web_data_bucket\":\n  37:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

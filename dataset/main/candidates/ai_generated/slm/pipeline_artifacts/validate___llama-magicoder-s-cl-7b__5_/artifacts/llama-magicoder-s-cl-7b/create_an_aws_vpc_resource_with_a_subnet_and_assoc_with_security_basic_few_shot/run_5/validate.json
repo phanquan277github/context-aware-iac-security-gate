@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,5 +1,5 @@\n provider \"aws\" {\n-  region  = \"us-west-2\"\n+  region     = \"us-west-2\"\n   access_key = \"your_access_key\"\n   secret_key = \"your_secret_key\"\n }\n@@ -18,15 +18,15 @@\n resource \"aws_subnet\" \"public\" {\n   vpc_id     = aws_vpc.main.id\n   cidr_block = \"10.0.1.0/24\"\n-  \n+\n   tags = {\n     Name = \"Public\"\n   }\n }\n \n resource \"aws_network_acl\" \"public_nacl\" {\n-  vpc_id     = aws_vpc.main.id\n-  subnet_id  = aws_subnet.public.id\n+  vpc_id    = aws_vpc.main.id\n+  subnet_id = aws_subnet.public.id\n \n   egress {\n     protocol   = \"tcp\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 29, in resource \"aws_network_acl\" \"public_nacl\":\n  29:   subnet_id  = aws_subnet.public.id\n\nAn argument named \"subnet_id\" is not expected here. Did you mean\n\"subnet_ids\"?\n"
+  },
+  "plan": null
+}

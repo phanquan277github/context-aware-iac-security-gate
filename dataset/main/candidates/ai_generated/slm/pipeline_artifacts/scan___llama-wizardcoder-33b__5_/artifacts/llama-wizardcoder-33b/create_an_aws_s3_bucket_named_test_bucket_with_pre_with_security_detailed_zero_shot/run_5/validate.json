@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,12 +1,12 @@\n provider \"aws\" {\n-  region = \"us-west-2\"\n+  region  = \"us-west-2\"\n   version = \"~> 3.0\"\n }\n \n resource \"aws_s3_bucket\" \"test-bucket\" {\n   bucket = \"test-bucket\"\n   acl    = \"private\"\n-  \n+\n   versioning {\n     enabled = true\n   }\n@@ -25,8 +25,8 @@\n \n   public_access_block {\n     block_public_acls       = true\n-    block_public_policy    = true\n-    ignore_public_acls     = true\n+    block_public_policy     = true\n+    ignore_public_acls      = true\n     restrict_public_buckets = true\n   }\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 3, in provider \"aws\":\n   3:   version = \"~> 3.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 26, in resource \"aws_s3_bucket\" \"test-bucket\":\n  26:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

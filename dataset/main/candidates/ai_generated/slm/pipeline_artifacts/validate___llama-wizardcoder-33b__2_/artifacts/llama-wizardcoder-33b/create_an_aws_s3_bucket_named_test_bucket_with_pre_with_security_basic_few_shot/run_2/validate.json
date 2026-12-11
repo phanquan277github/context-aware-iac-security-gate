@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.test_bucket,\n  on main.tf line 9, in resource \"aws_s3_bucket\" \"test_bucket\":\n   9: resource \"aws_s3_bucket\" \"test_bucket\" {\n\nlifecycle_rule is deprecated. Use the aws_s3_bucket_lifecycle_configuration\nresource instead.\n\n(and one more similar warning elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

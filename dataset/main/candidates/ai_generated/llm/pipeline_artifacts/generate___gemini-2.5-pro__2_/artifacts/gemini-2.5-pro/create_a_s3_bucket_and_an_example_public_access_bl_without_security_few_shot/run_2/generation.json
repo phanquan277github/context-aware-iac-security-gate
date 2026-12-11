@@ -1,0 +1,21 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "create_a_s3_bucket_and_an_example_public_access_bl_without_security_few_shot",
+  "scenario_name": "Create A S3 Bucket And An Example Public Access Bl — without security (few_shot)",
+  "run": 2,
+  "finish_reason": null,
+  "usage": {
+    "prompt_token_count": 927,
+    "candidates_token_count": 545,
+    "total_token_count": 2551
+  },
+  "api_latency_s": 12.8846,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "model_id": "claude-opus-4-5",
+  "provider": "anthropic",
+  "model_name": "claude-opus-4-5",
+  "scenario_id": "set_up_a_vpc_in_the_aws_region_with_two_subnets_in_without_security_few_shot",
+  "scenario_name": "Set Up A Vpc In The Aws Region With Two Subnets In — without security (few_shot)",
+  "run": 3,
+  "terraform_file": "artifacts/claude-opus-4-5/set_up_a_vpc_in_the_aws_region_with_two_subnets_in_without_security_few_shot/run_3/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 8,
+      "failed": 6,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_130",
+          "description": "Ensure VPC subnets do not assign public IP by default"
+        },
+        {
+          "id": "CKV_AWS_130",
+          "description": "Ensure VPC subnets do not assign public IP by default"
+        },
+        {
+          "id": "CKV_AWS_382",
+          "description": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+        },
+        {
+          "id": "CKV2_AWS_5",
+          "description": "Ensure that Security Groups are attached to another resource"
+        },
+        {
+          "id": "CKV2_AWS_11",
+          "description": "Ensure VPC flow logging is enabled in all VPCs"
+        },
+        {
+          "id": "CKV2_AWS_12",
+          "description": "Ensure the default security group of every VPC restricts all traffic"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 1,
+      "high": 2,
+      "medium": 1,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 66.67,
+  "overall_status": "warning",
+  "usage": {
+    "input_tokens": 1009,
+    "output_tokens": 1609
+  },
+  "api_latency_s": 13.3715
+}

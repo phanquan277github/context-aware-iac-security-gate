@@ -1,0 +1,50 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "configures_aws_as_the_cloud_provider_it_defines_an_with_security_basic_few_shot",
+  "scenario_name": "Configures Aws As The Cloud Provider It Defines An — with security basic (few_shot)",
+  "run": 5,
+  "terraform_file": "artifacts/llama-codellama-13b/configures_aws_as_the_cloud_provider_it_defines_an_with_security_basic_few_shot/run_5/main.tf",
+  "fmt_passed": false,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 4,
+      "failed": 3,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_130",
+          "description": "Ensure VPC subnets do not assign public IP by default"
+        },
+        {
+          "id": "CKV2_AWS_11",
+          "description": "Ensure VPC flow logging is enabled in all VPCs"
+        },
+        {
+          "id": "CKV2_AWS_12",
+          "description": "Ensure the default security group of every VPC restricts all traffic"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 1,
+      "medium": 1,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 46.67,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 1062,
+    "completion_tokens": 1242
+  },
+  "api_latency_s": 296.471
+}

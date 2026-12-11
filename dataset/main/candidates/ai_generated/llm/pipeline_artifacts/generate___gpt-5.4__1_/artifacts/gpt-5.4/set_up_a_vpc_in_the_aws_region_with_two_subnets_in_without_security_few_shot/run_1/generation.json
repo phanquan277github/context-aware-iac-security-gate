@@ -1,0 +1,27 @@
+{
+  "model_id": "gpt-5.4",
+  "provider": "openai",
+  "model_name": "gpt-5.4",
+  "scenario_id": "set_up_a_vpc_in_the_aws_region_with_two_subnets_in_without_security_few_shot",
+  "scenario_name": "Set Up A Vpc In The Aws Region With Two Subnets In — without security (few_shot)",
+  "run": 1,
+  "finish_reason": "completed",
+  "usage": {
+    "input_tokens": 842,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 1080,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1922
+  },
+  "api_latency_s": 12.8694,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

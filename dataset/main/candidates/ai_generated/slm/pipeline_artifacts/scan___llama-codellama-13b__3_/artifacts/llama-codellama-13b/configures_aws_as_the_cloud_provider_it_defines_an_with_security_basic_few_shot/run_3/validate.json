@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -10,16 +10,16 @@\n   vpc_id = aws_vpc.vpc.id\n \n   ingress {\n-    from_port   = 80\n-    to_port     = 80\n-    protocol    = \"tcp\"\n-    cidr_block  = \"10.3.0.0/18\"\n+    from_port  = 80\n+    to_port    = 80\n+    protocol   = \"tcp\"\n+    cidr_block = \"10.3.0.0/18\"\n   }\n \n   egress {\n-    from_port   = 443\n-    to_port     = 443\n-    protocol    = \"tcp\"\n-    cidr_block  = \"10.3.0.0/18\"\n+    from_port  = 443\n+    to_port    = 443\n+    protocol   = \"tcp\"\n+    cidr_block = \"10.3.0.0/18\"\n   }\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 2, in provider \"aws\":\n   2:   region = var.region\n\nAn input variable with the name \"region\" has not been declared. This variable\ncan be declared with a variable \"region\" {} block.\n"
+  },
+  "plan": null
+}

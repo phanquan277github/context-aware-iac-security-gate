@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -261,7 +261,7 @@\n # Resources for CloudTrail -> CloudWatch Logs integration\n resource \"aws_cloudwatch_log_group\" \"cloudtrail\" {\n   name              = \"aws-cloudtrail-logs-secure\"\n-  retention_in_days = 365 # Set a long retention period\n+  retention_in_days = 365                  # Set a long retention period\n   kms_key_id        = aws_kms_key.this.arn # CKV_AWS_158\n \n   tags = local.common_tags\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 65, in resource \"aws_kms_key\" \"this\":\n  65:             \"aws:SourceArn\" = \"arn:aws:cloudtrail:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:trail/secure-org-trail\"\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n\n(and 2 more similar warnings elsewhere)\n",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 591, in resource \"aws_flow_log\" \"base\":\n 591:   log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 605, in resource \"aws_flow_log\" \"peer\":\n 605:   log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n"
+  },
+  "plan": null
+}

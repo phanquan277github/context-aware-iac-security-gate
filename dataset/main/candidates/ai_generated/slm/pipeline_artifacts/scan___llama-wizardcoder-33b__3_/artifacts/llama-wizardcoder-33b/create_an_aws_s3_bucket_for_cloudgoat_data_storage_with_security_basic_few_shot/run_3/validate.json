@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.web_data_bucket,\n  on main.tf line 28, in resource \"aws_s3_bucket\" \"web_data_bucket\":\n  28:   acl    = \"public-read\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n",
+    "stderr": "\nError: Conflicting configuration arguments\n\n  with aws_s3_bucket.data_bucket,\n  on main.tf line 9, in resource \"aws_s3_bucket\" \"data_bucket\":\n   9: resource \"aws_s3_bucket\" \"data_bucket\" {\n\n\"grant\": conflicts with acl\n\nError: Conflicting configuration arguments\n\n  with aws_s3_bucket.data_bucket,\n  on main.tf line 11, in resource \"aws_s3_bucket\" \"data_bucket\":\n  11:   acl    = \"private\"\n\n\"acl\": conflicts with grant\n"
+  },
+  "plan": null
+}

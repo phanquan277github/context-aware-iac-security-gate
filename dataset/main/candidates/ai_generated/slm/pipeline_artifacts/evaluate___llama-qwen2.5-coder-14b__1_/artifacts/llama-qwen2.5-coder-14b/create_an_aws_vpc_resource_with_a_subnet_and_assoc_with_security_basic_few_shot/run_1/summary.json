@@ -1,0 +1,26 @@
+{
+  "model_id": "llama-qwen2.5-coder-14b",
+  "provider": "local",
+  "model_name": "qwen2.5-coder-14b-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_vpc_resource_with_a_subnet_and_assoc_with_security_basic_few_shot",
+  "scenario_name": "Create An Aws Vpc Resource With A Subnet And Assoc — with security basic (few_shot)",
+  "run": 1,
+  "terraform_file": "artifacts/llama-qwen2.5-coder-14b/create_an_aws_vpc_resource_with_a_subnet_and_assoc_with_security_basic_few_shot/run_1/main.tf",
+  "fmt_passed": true,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 50.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 751,
+    "completion_tokens": 439
+  },
+  "api_latency_s": 110.1688
+}

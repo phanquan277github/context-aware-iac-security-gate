@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -196,8 +196,8 @@\n # CKV_AWS_144: Ensure S3 bucket policy is not public\n data \"aws_iam_policy_document\" \"data_bucket_policy\" {\n   statement {\n-    sid       = \"AllowSSLRequestsOnly\"\n-    effect    = \"Deny\"\n+    sid    = \"AllowSSLRequestsOnly\"\n+    effect = \"Deny\"\n     principals {\n       type        = \"*\"\n       identifiers = [\"*\"]\n@@ -224,7 +224,7 @@\n \n # AVD-AWS-0094: S3 Data should be versioned and protected from deletion.\n resource \"aws_s3_bucket_object_lock_configuration\" \"data_bucket\" {\n-  bucket = aws_s3_bucket.data_bucket.id\n+  bucket              = aws_s3_bucket.data_bucket.id\n   object_lock_enabled = \"Enabled\"\n   rule {\n     default_retention {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.log_bucket,\n  on main.tf line 54, in resource \"aws_s3_bucket\" \"log_bucket\":\n  54:   acl = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n\n(and one more similar warning elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

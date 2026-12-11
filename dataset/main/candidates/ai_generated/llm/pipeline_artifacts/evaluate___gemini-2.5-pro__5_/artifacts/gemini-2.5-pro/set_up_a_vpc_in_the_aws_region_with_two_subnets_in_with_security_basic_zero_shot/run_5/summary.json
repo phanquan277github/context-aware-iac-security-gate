@@ -1,0 +1,79 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "set_up_a_vpc_in_the_aws_region_with_two_subnets_in_with_security_basic_zero_shot",
+  "scenario_name": "Set Up A Vpc In The Aws Region With Two Subnets In — with security basic (zero_shot)",
+  "run": 5,
+  "terraform_file": "artifacts/gemini-2.5-pro/set_up_a_vpc_in_the_aws_region_with_two_subnets_in_with_security_basic_zero_shot/run_5/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 19,
+      "failed": 10,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_130",
+          "description": "Ensure VPC subnets do not assign public IP by default"
+        },
+        {
+          "id": "CKV_AWS_130",
+          "description": "Ensure VPC subnets do not assign public IP by default"
+        },
+        {
+          "id": "CKV_AWS_23",
+          "description": "Ensure every security group and rule has a description"
+        },
+        {
+          "id": "CKV_AWS_382",
+          "description": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+        },
+        {
+          "id": "CKV_AWS_158",
+          "description": "Ensure that CloudWatch Log Group is encrypted by KMS"
+        },
+        {
+          "id": "CKV_AWS_338",
+          "description": "Ensure CloudWatch log groups retains logs for at least 1 year"
+        },
+        {
+          "id": "CKV_AWS_355",
+          "description": "Ensure no IAM policies documents allow "
+        },
+        {
+          "id": "CKV_AWS_290",
+          "description": "Ensure IAM policies does not allow write access without constraints"
+        },
+        {
+          "id": "CKV2_AWS_5",
+          "description": "Ensure that Security Groups are attached to another resource"
+        },
+        {
+          "id": "CKV2_AWS_12",
+          "description": "Ensure the default security group of every VPC restricts all traffic"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 1,
+      "high": 2,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 66.67,
+  "overall_status": "warning",
+  "usage": {
+    "prompt_token_count": 413,
+    "candidates_token_count": 1906,
+    "total_token_count": 3727
+  },
+  "api_latency_s": 26.9207
+}

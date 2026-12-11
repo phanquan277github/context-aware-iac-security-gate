@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -55,14 +55,14 @@\n # CKV_AWS_61/62/63, AVD-AWS-0058/59/60: No wildcard actions/resources in IAM policies\n #------------------------------------------------------------------------------\n resource \"aws_iam_role\" \"vpc_flow_logs\" {\n-  name               = \"${local.name_prefix}-flow-logs-role\"\n-  description        = \"IAM Role for VPC Flow Logs to publish to CloudWatch\"\n+  name        = \"${local.name_prefix}-flow-logs-role\"\n+  description = \"IAM Role for VPC Flow Logs to publish to CloudWatch\"\n   assume_role_policy = jsonencode({\n-    Version   = \"2012-10-17\"\n+    Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Effect    = \"Allow\"\n-        Action    = \"sts:AssumeRole\"\n+        Effect = \"Allow\"\n+        Action = \"sts:AssumeRole\"\n         Principal = {\n           Service = \"vpc-flow-logs.amazonaws.com\"\n         }\n@@ -76,7 +76,7 @@\n   name = \"${local.name_prefix}-flow-logs-policy\"\n   role = aws_iam_role.vpc_flow_logs.id\n   policy = jsonencode({\n-    Version   = \"2012-10-17\"\n+    Version = \"2012-10-17\"\n     Statement = [\n       {\n         Action = [\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 145, in resource \"aws_subnet\" \"private\":\n 145:   availability_zone = \"${data.aws_region.current.name}a\"\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

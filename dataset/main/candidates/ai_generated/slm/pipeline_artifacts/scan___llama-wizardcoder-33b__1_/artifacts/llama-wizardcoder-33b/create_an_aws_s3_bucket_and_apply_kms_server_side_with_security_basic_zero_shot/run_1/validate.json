@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -5,7 +5,7 @@\n resource \"aws_kms_key\" \"my_key\" {\n   description             = \"KMS key for encrypting S3 bucket\"\n   deletion_window_in_days = 10\n-  policy                 = <<POLICY\n+  policy                  = <<POLICY\n {\n   \"Version\": \"2012-10-17\",\n   \"Statement\": [\n@@ -34,7 +34,7 @@\n   server_side_encryption_configuration {\n     rule {\n       apply_server_side_encryption_by_default {\n-        kms_master_key_id = aws_kms_key.my_key.arn\n+        kms_master_key_id     = aws_kms_key.my_key.arn\n         s3_bucket_key_enabled = true\n       }\n     }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 16, in resource \"aws_kms_key\" \"my_key\":\n  16:         \"AWS\": \"arn:aws:iam::${var.account_id}:root\"\n\nAn input variable with the name \"account_id\" has not been declared. This\nvariable can be declared with a variable \"account_id\" {} block.\n"
+  },
+  "plan": null
+}

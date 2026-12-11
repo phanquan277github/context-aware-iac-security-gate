@@ -1,0 +1,2287 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_23",
+                "bc_check_id": null,
+                "check_name": "Ensure every security group and rule has a description",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "description"
+                    ]
+                },
+                "code_block": [
+                    [
+                        15,
+                        "resource \"aws_security_group\" \"demo\" {\n"
+                    ],
+                    [
+                        16,
+                        "  name        = \"d040a-synthetic-gate\"\n"
+                    ],
+                    [
+                        17,
+                        "  description = \"Static demonstration security group\"\n"
+                    ],
+                    [
+                        18,
+                        "  vpc_id      = aws_vpc.demo.id\n"
+                    ],
+                    [
+                        19,
+                        "\n"
+                    ],
+                    [
+                        20,
+                        "  tags = {\n"
+                    ],
+                    [
+                        21,
+                        "    Name = \"d040a-synthetic-gate\"\n"
+                    ],
+                    [
+                        22,
+                        "  }\n"
+                    ],
+                    [
+                        23,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    15,
+                    23
+                ],
+                "resource": "aws_security_group.demo",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupRuleDescription",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "d040a-synthetic-gate"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_25",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_ipv4",
+                        "cidr_ipv6"
+                    ]
+                },
+                "code_block": [
+                    [
+                        15,
+                        "resource \"aws_security_group\" \"demo\" {\n"
+                    ],
+                    [
+                        16,
+                        "  name        = \"d040a-synthetic-gate\"\n"
+                    ],
+                    [
+                        17,
+                        "  description = \"Static demonstration security group\"\n"
+                    ],
+                    [
+                        18,
+                        "  vpc_id      = aws_vpc.demo.id\n"
+                    ],
+                    [
+                        19,
+                        "\n"
+                    ],
+                    [
+                        20,
+                        "  tags = {\n"
+                    ],
+                    [
+                        21,
+                        "    Name = \"d040a-synthetic-gate\"\n"
+                    ],
+                    [
+                        22,
+                        "  }\n"
+                    ],
+                    [
+                        23,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    15,
+                    23
+                ],
+                "resource": "aws_security_group.demo",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress3389",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "d040a-synthetic-gate"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_24",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_ipv4",
+                        "cidr_ipv6"
+                    ]
+                },
+                "code_block": [
+                    [
+                        15,
+                        "resource \"aws_security_group\" \"demo\" {\n"
+                    ],
+                    [
+                        16,
+                        "  name        = \"d040a-synthetic-gate\"\n"
+                    ],
+                    [
+                        17,
+                        "  description = \"Static demonstration security group\"\n"
+                    ],
+                    [
+                        18,
+                        "  vpc_id      = aws_vpc.demo.id\n"
+                    ],
+                    [
+                        19,
+                        "\n"
+                    ],
+                    [
+                        20,
+                        "  tags = {\n"
+                    ],
+                    [
+                        21,
+                        "    Name = \"d040a-synthetic-gate\"\n"
+                    ],
+                    [
+                        22,
+                        "  }\n"
+                    ],
+                    [
+                        23,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    15,
+                    23
+                ],
+                "resource": "aws_security_group.demo",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress22",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "d040a-synthetic-gate"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_260",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_ipv4",
+                        "cidr_ipv6"
+                    ]
+                },
+                "code_block": [
+                    [
+                        15,
+                        "resource \"aws_security_group\" \"demo\" {\n"
+                    ],
+                    [
+                        16,
+                        "  name        = \"d040a-synthetic-gate\"\n"
+                    ],
+                    [
+                        17,
+                        "  description = \"Static demonstration security group\"\n"
+                    ],
+                    [
+                        18,
+                        "  vpc_id      = aws_vpc.demo.id\n"
+                    ],
+                    [
+                        19,
+                        "\n"
+                    ],
+                    [
+                        20,
+                        "  tags = {\n"
+                    ],
+                    [
+                        21,
+                        "    Name = \"d040a-synthetic-gate\"\n"
+                    ],
+                    [
+                        22,
+                        "  }\n"
+                    ],
+                    [
+                        23,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    15,
+                    23
+                ],
+                "resource": "aws_security_group.demo",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress80",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "d040a-synthetic-gate"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_382",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_ipv4",
+                        "cidr_ipv6"
+                    ]
+                },
+                "code_block": [
+                    [
+                        15,
+                        "resource \"aws_security_group\" \"demo\" {\n"
+                    ],
+                    [
+                        16,
+                        "  name        = \"d040a-synthetic-gate\"\n"
+                    ],
+                    [
+                        17,
+                        "  description = \"Static demonstration security group\"\n"
+                    ],
+                    [
+                        18,
+                        "  vpc_id      = aws_vpc.demo.id\n"
+                    ],
+                    [
+                        19,
+                        "\n"
+                    ],
+                    [
+                        20,
+                        "  tags = {\n"
+                    ],
+                    [
+                        21,
+                        "    Name = \"d040a-synthetic-gate\"\n"
+                    ],
+                    [
+                        22,
+                        "  }\n"
+                    ],
+                    [
+                        23,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    15,
+                    23
+                ],
+                "resource": "aws_security_group.demo",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedEgressAny",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "d040a-synthetic-gate"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_277",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_ipv4",
+                        "cidr_ipv6"
+                    ]
+                },
+                "code_block": [
+                    [
+                        15,
+                        "resource \"aws_security_group\" \"demo\" {\n"
+                    ],
+                    [
+                        16,
+                        "  name        = \"d040a-synthetic-gate\"\n"
+                    ],
+                    [
+                        17,
+                        "  description = \"Static demonstration security group\"\n"
+                    ],
+                    [
+                        18,
+                        "  vpc_id      = aws_vpc.demo.id\n"
+                    ],
+                    [
+                        19,
+                        "\n"
+                    ],
+                    [
+                        20,
+                        "  tags = {\n"
+                    ],
+                    [
+                        21,
+                        "    Name = \"d040a-synthetic-gate\"\n"
+                    ],
+                    [
+                        22,
+                        "  }\n"
+                    ],
+                    [
+                        23,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    15,
+                    23
+                ],
+                "resource": "aws_security_group.demo",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngressAny",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "d040a-synthetic-gate"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_23",
+                "bc_check_id": null,
+                "check_name": "Ensure every security group and rule has a description",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "description"
+                    ]
+                },
+                "code_block": [
+                    [
+                        26,
+                        "resource \"aws_security_group_rule\" \"http_ingress\" {\n"
+                    ],
+                    [
+                        27,
+                        "  type              = \"ingress\"\n"
+                    ],
+                    [
+                        28,
+                        "  description       = \"Synthetic public HTTP ingress\"\n"
+                    ],
+                    [
+                        29,
+                        "  from_port         = 80\n"
+                    ],
+                    [
+                        30,
+                        "  to_port           = 80\n"
+                    ],
+                    [
+                        31,
+                        "  protocol          = \"tcp\"\n"
+                    ],
+                    [
+                        32,
+                        "  cidr_blocks       = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        33,
+                        "  security_group_id = aws_security_group.demo.id\n"
+                    ],
+                    [
+                        34,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    26,
+                    34
+                ],
+                "resource": "aws_security_group_rule.http_ingress",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupRuleDescription",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_25",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_blocks",
+                        "ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": [
+                    [
+                        26,
+                        "resource \"aws_security_group_rule\" \"http_ingress\" {\n"
+                    ],
+                    [
+                        27,
+                        "  type              = \"ingress\"\n"
+                    ],
+                    [
+                        28,
+                        "  description       = \"Synthetic public HTTP ingress\"\n"
+                    ],
+                    [
+                        29,
+                        "  from_port         = 80\n"
+                    ],
+                    [
+                        30,
+                        "  to_port           = 80\n"
+                    ],
+                    [
+                        31,
+                        "  protocol          = \"tcp\"\n"
+                    ],
+                    [
+                        32,
+                        "  cidr_blocks       = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        33,
+                        "  security_group_id = aws_security_group.demo.id\n"
+                    ],
+                    [
+                        34,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    26,
+                    34
+                ],
+                "resource": "aws_security_group_rule.http_ingress",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress3389",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_24",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_blocks",
+                        "ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": [
+                    [
+                        26,
+                        "resource \"aws_security_group_rule\" \"http_ingress\" {\n"
+                    ],
+                    [
+                        27,
+                        "  type              = \"ingress\"\n"
+                    ],
+                    [
+                        28,
+                        "  description       = \"Synthetic public HTTP ingress\"\n"
+                    ],
+                    [
+                        29,
+                        "  from_port         = 80\n"
+                    ],
+                    [
+                        30,
+                        "  to_port           = 80\n"
+                    ],
+                    [
+                        31,
+                        "  protocol          = \"tcp\"\n"
+                    ],
+                    [
+                        32,
+                        "  cidr_blocks       = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        33,
+                        "  security_group_id = aws_security_group.demo.id\n"
+                    ],
+                    [
+                        34,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    26,
+                    34
+                ],
+                "resource": "aws_security_group_rule.http_ingress",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress22",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_277",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_blocks",
+                        "ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": [
+                    [
+                        26,
+                        "resource \"aws_security_group_rule\" \"http_ingress\" {\n"
+                    ],
+                    [
+                        27,
+                        "  type              = \"ingress\"\n"
+                    ],
+                    [
+                        28,
+                        "  description       = \"Synthetic public HTTP ingress\"\n"
+                    ],
+                    [
+                        29,
+                        "  from_port         = 80\n"
+                    ],
+                    [
+                        30,
+                        "  to_port           = 80\n"
+                    ],
+                    [
+                        31,
+                        "  protocol          = \"tcp\"\n"
+                    ],
+                    [
+                        32,
+                        "  cidr_blocks       = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        33,
+                        "  security_group_id = aws_security_group.demo.id\n"
+                    ],
+                    [
+                        34,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    26,
+                    34
+                ],
+                "resource": "aws_security_group_rule.http_ingress",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngressAny",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_23",
+                "bc_check_id": null,
+                "check_name": "Ensure every security group and rule has a description",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "description"
+                    ]
+                },
+                "code_block": [
+                    [
+                        37,
+                        "resource \"aws_security_group_rule\" \"open_egress\" {\n"
+                    ],
+                    [
+                        38,
+                        "  type              = \"egress\"\n"
+                    ],
+                    [
+                        39,
+                        "  description       = \"Synthetic unrestricted outbound traffic\"\n"
+                    ],
+                    [
+                        40,
+                        "  from_port         = 0\n"
+                    ],
+                    [
+                        41,
+                        "  to_port           = 0\n"
+                    ],
+                    [
+                        42,
+                        "  protocol          = \"-1\"\n"
+                    ],
+                    [
+                        43,
+                        "  cidr_blocks       = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        44,
+                        "  security_group_id = aws_security_group.demo.id\n"
+                    ],
+                    [
+                        45,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    37,
+                    45
+                ],
+                "resource": "aws_security_group_rule.open_egress",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupRuleDescription",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_63",
+                "bc_check_id": null,
+                "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's actions",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy",
+                        "inline_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        48,
+                        "resource \"aws_iam_policy\" \"demo_pass_role\" {\n"
+                    ],
+                    [
+                        49,
+                        "  name        = \"d040a_synthetic_pass_role\"\n"
+                    ],
+                    [
+                        50,
+                        "  description = \"Static demonstration of unconstrained PassRole resource scope\"\n"
+                    ],
+                    [
+                        51,
+                        "\n"
+                    ],
+                    [
+                        52,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        53,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        54,
+                        "    Statement = [{\n"
+                    ],
+                    [
+                        55,
+                        "      Sid      = \"DemoUnconstrainedPassRole\"\n"
+                    ],
+                    [
+                        56,
+                        "      Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        57,
+                        "      Action   = \"iam:PassRole\"\n"
+                    ],
+                    [
+                        58,
+                        "      Resource = \"*\"\n"
+                    ],
+                    [
+                        59,
+                        "    }]\n"
+                    ],
+                    [
+                        60,
+                        "  })\n"
+                    ],
+                    [
+                        61,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    48,
+                    61
+                ],
+                "resource": "aws_iam_policy.demo_pass_role",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMStarActionPolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_290",
+                "bc_check_id": null,
+                "check_name": "Ensure IAM policies does not allow write access without constraints",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        48,
+                        "resource \"aws_iam_policy\" \"demo_pass_role\" {\n"
+                    ],
+                    [
+                        49,
+                        "  name        = \"d040a_synthetic_pass_role\"\n"
+                    ],
+                    [
+                        50,
+                        "  description = \"Static demonstration of unconstrained PassRole resource scope\"\n"
+                    ],
+                    [
+                        51,
+                        "\n"
+                    ],
+                    [
+                        52,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        53,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        54,
+                        "    Statement = [{\n"
+                    ],
+                    [
+                        55,
+                        "      Sid      = \"DemoUnconstrainedPassRole\"\n"
+                    ],
+                    [
+                        56,
+                        "      Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        57,
+                        "      Action   = \"iam:PassRole\"\n"
+                    ],
+                    [
+                        58,
+                        "      Resource = \"*\"\n"
+                    ],
+                    [
+                        59,
+                        "    }]\n"
+                    ],
+                    [
+                        60,
+                        "  })\n"
+                    ],
+                    [
+                        61,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    48,
+                    61
+                ],
+                "resource": "aws_iam_policy.demo_pass_role",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMWriteAccess",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_288",
+                "bc_check_id": null,
+                "check_name": "Ensure IAM policies does not allow data exfiltration",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        48,
+                        "resource \"aws_iam_policy\" \"demo_pass_role\" {\n"
+                    ],
+                    [
+                        49,
+                        "  name        = \"d040a_synthetic_pass_role\"\n"
+                    ],
+                    [
+                        50,
+                        "  description = \"Static demonstration of unconstrained PassRole resource scope\"\n"
+                    ],
+                    [
+                        51,
+                        "\n"
+                    ],
+                    [
+                        52,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        53,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        54,
+                        "    Statement = [{\n"
+                    ],
+                    [
+                        55,
+                        "      Sid      = \"DemoUnconstrainedPassRole\"\n"
+                    ],
+                    [
+                        56,
+                        "      Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        57,
+                        "      Action   = \"iam:PassRole\"\n"
+                    ],
+                    [
+                        58,
+                        "      Resource = \"*\"\n"
+                    ],
+                    [
+                        59,
+                        "    }]\n"
+                    ],
+                    [
+                        60,
+                        "  })\n"
+                    ],
+                    [
+                        61,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    48,
+                    61
+                ],
+                "resource": "aws_iam_policy.demo_pass_role",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMDataExfiltration",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_287",
+                "bc_check_id": null,
+                "check_name": "Ensure IAM policies does not allow credentials exposure",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        48,
+                        "resource \"aws_iam_policy\" \"demo_pass_role\" {\n"
+                    ],
+                    [
+                        49,
+                        "  name        = \"d040a_synthetic_pass_role\"\n"
+                    ],
+                    [
+                        50,
+                        "  description = \"Static demonstration of unconstrained PassRole resource scope\"\n"
+                    ],
+                    [
+                        51,
+                        "\n"
+                    ],
+                    [
+                        52,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        53,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        54,
+                        "    Statement = [{\n"
+                    ],
+                    [
+                        55,
+                        "      Sid      = \"DemoUnconstrainedPassRole\"\n"
+                    ],
+                    [
+                        56,
+                        "      Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        57,
+                        "      Action   = \"iam:PassRole\"\n"
+                    ],
+                    [
+                        58,
+                        "      Resource = \"*\"\n"
+                    ],
+                    [
+                        59,
+                        "    }]\n"
+                    ],
+                    [
+                        60,
+                        "  })\n"
+                    ],
+                    [
+                        61,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    48,
+                    61
+                ],
+                "resource": "aws_iam_policy.demo_pass_role",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMCredentialsExposure",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_286",
+                "bc_check_id": null,
+                "check_name": "Ensure IAM policies does not allow privilege escalation",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        48,
+                        "resource \"aws_iam_policy\" \"demo_pass_role\" {\n"
+                    ],
+                    [
+                        49,
+                        "  name        = \"d040a_synthetic_pass_role\"\n"
+                    ],
+                    [
+                        50,
+                        "  description = \"Static demonstration of unconstrained PassRole resource scope\"\n"
+                    ],
+                    [
+                        51,
+                        "\n"
+                    ],
+                    [
+                        52,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        53,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        54,
+                        "    Statement = [{\n"
+                    ],
+                    [
+                        55,
+                        "      Sid      = \"DemoUnconstrainedPassRole\"\n"
+                    ],
+                    [
+                        56,
+                        "      Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        57,
+                        "      Action   = \"iam:PassRole\"\n"
+                    ],
+                    [
+                        58,
+                        "      Resource = \"*\"\n"
+                    ],
+                    [
+                        59,
+                        "    }]\n"
+                    ],
+                    [
+                        60,
+                        "  })\n"
+                    ],
+                    [
+                        61,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    48,
+                    61
+                ],
+                "resource": "aws_iam_policy.demo_pass_role",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMPrivilegeEscalation",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_62",
+                "bc_check_id": null,
+                "check_name": "Ensure IAM policies that allow full \"*-*\" administrative privileges are not created",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy",
+                        "inline_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        48,
+                        "resource \"aws_iam_policy\" \"demo_pass_role\" {\n"
+                    ],
+                    [
+                        49,
+                        "  name        = \"d040a_synthetic_pass_role\"\n"
+                    ],
+                    [
+                        50,
+                        "  description = \"Static demonstration of unconstrained PassRole resource scope\"\n"
+                    ],
+                    [
+                        51,
+                        "\n"
+                    ],
+                    [
+                        52,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        53,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        54,
+                        "    Statement = [{\n"
+                    ],
+                    [
+                        55,
+                        "      Sid      = \"DemoUnconstrainedPassRole\"\n"
+                    ],
+                    [
+                        56,
+                        "      Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        57,
+                        "      Action   = \"iam:PassRole\"\n"
+                    ],
+                    [
+                        58,
+                        "      Resource = \"*\"\n"
+                    ],
+                    [
+                        59,
+                        "    }]\n"
+                    ],
+                    [
+                        60,
+                        "  })\n"
+                    ],
+                    [
+                        61,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    48,
+                    61
+                ],
+                "resource": "aws_iam_policy.demo_pass_role",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMAdminPolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": null,
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        14,
+                        "provider \"aws\" {\n"
+                    ],
+                    [
+                        15,
+                        "  region                      = \"us-east-1\"\n"
+                    ],
+                    [
+                        16,
+                        "  skip_credentials_validation = true\n"
+                    ],
+                    [
+                        17,
+                        "  skip_metadata_api_check     = true\n"
+                    ],
+                    [
+                        18,
+                        "  skip_requesting_account_id  = true\n"
+                    ],
+                    [
+                        19,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/versions.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/versions.tf",
+                "repo_file_path": "/versions.tf",
+                "file_line_range": [
+                    14,
+                    19
+                ],
+                "resource": "aws.default",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/versions.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_40",
+                "bc_check_id": null,
+                "check_name": "Ensure AWS IAM policy does not allow full IAM privileges",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_iam_policy": {
+                            "demo_pass_role": {
+                                "__end_line__": 61,
+                                "__start_line__": 48,
+                                "description": [
+                                    "Static demonstration of unconstrained PassRole resource scope"
+                                ],
+                                "name": [
+                                    "d040a_synthetic_pass_role"
+                                ],
+                                "policy": [
+                                    {
+                                        "Version": "2012-10-17",
+                                        "Statement": [
+                                            {
+                                                "Sid": "DemoUnconstrainedPassRole",
+                                                "Effect": "Allow",
+                                                "Action": "iam:PassRole",
+                                                "Resource": "*"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "__address__": "aws_iam_policy.demo_pass_role"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "inline_policy/Statement[?(@/Effect == Allow)]/Action[*]",
+                        "statement[?(@/effect == Allow)]/actions[*]",
+                        "policy/Statement[?(@/Effect == Allow)]/Action[*]"
+                    ]
+                },
+                "code_block": [
+                    [
+                        48,
+                        "resource \"aws_iam_policy\" \"demo_pass_role\" {\n"
+                    ],
+                    [
+                        49,
+                        "  name        = \"d040a_synthetic_pass_role\"\n"
+                    ],
+                    [
+                        50,
+                        "  description = \"Static demonstration of unconstrained PassRole resource scope\"\n"
+                    ],
+                    [
+                        51,
+                        "\n"
+                    ],
+                    [
+                        52,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        53,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        54,
+                        "    Statement = [{\n"
+                    ],
+                    [
+                        55,
+                        "      Sid      = \"DemoUnconstrainedPassRole\"\n"
+                    ],
+                    [
+                        56,
+                        "      Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        57,
+                        "      Action   = \"iam:PassRole\"\n"
+                    ],
+                    [
+                        58,
+                        "      Resource = \"*\"\n"
+                    ],
+                    [
+                        59,
+                        "    }]\n"
+                    ],
+                    [
+                        60,
+                        "  })\n"
+                    ],
+                    [
+                        61,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    48,
+                    61
+                ],
+                "resource": "aws_iam_policy.demo_pass_role",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AWS_260",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_blocks",
+                        "ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": [
+                    [
+                        26,
+                        "resource \"aws_security_group_rule\" \"http_ingress\" {\n"
+                    ],
+                    [
+                        27,
+                        "  type              = \"ingress\"\n"
+                    ],
+                    [
+                        28,
+                        "  description       = \"Synthetic public HTTP ingress\"\n"
+                    ],
+                    [
+                        29,
+                        "  from_port         = 80\n"
+                    ],
+                    [
+                        30,
+                        "  to_port           = 80\n"
+                    ],
+                    [
+                        31,
+                        "  protocol          = \"tcp\"\n"
+                    ],
+                    [
+                        32,
+                        "  cidr_blocks       = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        33,
+                        "  security_group_id = aws_security_group.demo.id\n"
+                    ],
+                    [
+                        34,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    26,
+                    34
+                ],
+                "resource": "aws_security_group_rule.http_ingress",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress80",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_382",
+                "bc_check_id": null,
+                "check_name": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "from_port",
+                        "to_port",
+                        "cidr_blocks",
+                        "ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": [
+                    [
+                        37,
+                        "resource \"aws_security_group_rule\" \"open_egress\" {\n"
+                    ],
+                    [
+                        38,
+                        "  type              = \"egress\"\n"
+                    ],
+                    [
+                        39,
+                        "  description       = \"Synthetic unrestricted outbound traffic\"\n"
+                    ],
+                    [
+                        40,
+                        "  from_port         = 0\n"
+                    ],
+                    [
+                        41,
+                        "  to_port           = 0\n"
+                    ],
+                    [
+                        42,
+                        "  protocol          = \"-1\"\n"
+                    ],
+                    [
+                        43,
+                        "  cidr_blocks       = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        44,
+                        "  security_group_id = aws_security_group.demo.id\n"
+                    ],
+                    [
+                        45,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    37,
+                    45
+                ],
+                "resource": "aws_security_group_rule.open_egress",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedEgressAny",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_355",
+                "bc_check_id": null,
+                "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": [
+                    [
+                        48,
+                        "resource \"aws_iam_policy\" \"demo_pass_role\" {\n"
+                    ],
+                    [
+                        49,
+                        "  name        = \"d040a_synthetic_pass_role\"\n"
+                    ],
+                    [
+                        50,
+                        "  description = \"Static demonstration of unconstrained PassRole resource scope\"\n"
+                    ],
+                    [
+                        51,
+                        "\n"
+                    ],
+                    [
+                        52,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        53,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        54,
+                        "    Statement = [{\n"
+                    ],
+                    [
+                        55,
+                        "      Sid      = \"DemoUnconstrainedPassRole\"\n"
+                    ],
+                    [
+                        56,
+                        "      Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        57,
+                        "      Action   = \"iam:PassRole\"\n"
+                    ],
+                    [
+                        58,
+                        "      Resource = \"*\"\n"
+                    ],
+                    [
+                        59,
+                        "    }]\n"
+                    ],
+                    [
+                        60,
+                        "  })\n"
+                    ],
+                    [
+                        61,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    48,
+                    61
+                ],
+                "resource": "aws_iam_policy.demo_pass_role",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_289",
+                "bc_check_id": null,
+                "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": [
+                    [
+                        48,
+                        "resource \"aws_iam_policy\" \"demo_pass_role\" {\n"
+                    ],
+                    [
+                        49,
+                        "  name        = \"d040a_synthetic_pass_role\"\n"
+                    ],
+                    [
+                        50,
+                        "  description = \"Static demonstration of unconstrained PassRole resource scope\"\n"
+                    ],
+                    [
+                        51,
+                        "\n"
+                    ],
+                    [
+                        52,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        53,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        54,
+                        "    Statement = [{\n"
+                    ],
+                    [
+                        55,
+                        "      Sid      = \"DemoUnconstrainedPassRole\"\n"
+                    ],
+                    [
+                        56,
+                        "      Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        57,
+                        "      Action   = \"iam:PassRole\"\n"
+                    ],
+                    [
+                        58,
+                        "      Resource = \"*\"\n"
+                    ],
+                    [
+                        59,
+                        "    }]\n"
+                    ],
+                    [
+                        60,
+                        "  })\n"
+                    ],
+                    [
+                        61,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    48,
+                    61
+                ],
+                "resource": "aws_iam_policy.demo_pass_role",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMPermissionsManagement",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_12",
+                "bc_check_id": null,
+                "check_name": "Ensure the default security group of every VPC restricts all traffic",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_vpc": {
+                            "demo": {
+                                "__end_line__": 12,
+                                "__start_line__": 4,
+                                "cidr_block": [
+                                    "10.42.0.0/16"
+                                ],
+                                "enable_dns_hostnames": [
+                                    true
+                                ],
+                                "enable_dns_support": [
+                                    true
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "d040a-synthetic-vpc"
+                                    }
+                                ],
+                                "__address__": "aws_vpc.demo"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "egress/from_port",
+                        "egress/cidr_blocks",
+                        "ingress/from_port",
+                        "ingress/self",
+                        "ingress/protocol",
+                        "egress/protocol",
+                        "resource_type",
+                        "ingress/to_port",
+                        "egress/to_port"
+                    ]
+                },
+                "code_block": [
+                    [
+                        4,
+                        "resource \"aws_vpc\" \"demo\" {\n"
+                    ],
+                    [
+                        5,
+                        "  cidr_block           = \"10.42.0.0/16\"\n"
+                    ],
+                    [
+                        6,
+                        "  enable_dns_support   = true\n"
+                    ],
+                    [
+                        7,
+                        "  enable_dns_hostnames = true\n"
+                    ],
+                    [
+                        8,
+                        "\n"
+                    ],
+                    [
+                        9,
+                        "  tags = {\n"
+                    ],
+                    [
+                        10,
+                        "    Name = \"d040a-synthetic-vpc\"\n"
+                    ],
+                    [
+                        11,
+                        "  }\n"
+                    ],
+                    [
+                        12,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    4,
+                    12
+                ],
+                "resource": "aws_vpc.demo",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "d040a-synthetic-vpc"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_5",
+                "bc_check_id": null,
+                "check_name": "Ensure that Security Groups are attached to another resource",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_security_group": {
+                            "demo": {
+                                "__end_line__": 23,
+                                "__start_line__": 15,
+                                "description": [
+                                    "Static demonstration security group"
+                                ],
+                                "name": [
+                                    "d040a-synthetic-gate"
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "d040a-synthetic-gate"
+                                    }
+                                ],
+                                "vpc_id": [
+                                    "aws_vpc.demo.id"
+                                ],
+                                "__address__": "aws_security_group.demo"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "networking",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        15,
+                        "resource \"aws_security_group\" \"demo\" {\n"
+                    ],
+                    [
+                        16,
+                        "  name        = \"d040a-synthetic-gate\"\n"
+                    ],
+                    [
+                        17,
+                        "  description = \"Static demonstration security group\"\n"
+                    ],
+                    [
+                        18,
+                        "  vpc_id      = aws_vpc.demo.id\n"
+                    ],
+                    [
+                        19,
+                        "\n"
+                    ],
+                    [
+                        20,
+                        "  tags = {\n"
+                    ],
+                    [
+                        21,
+                        "    Name = \"d040a-synthetic-gate\"\n"
+                    ],
+                    [
+                        22,
+                        "  }\n"
+                    ],
+                    [
+                        23,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    15,
+                    23
+                ],
+                "resource": "aws_security_group.demo",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "d040a-synthetic-gate"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_11",
+                "bc_check_id": null,
+                "check_name": "Ensure VPC flow logging is enabled in all VPCs",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_vpc": {
+                            "demo": {
+                                "__end_line__": 12,
+                                "__start_line__": 4,
+                                "cidr_block": [
+                                    "10.42.0.0/16"
+                                ],
+                                "enable_dns_hostnames": [
+                                    true
+                                ],
+                                "enable_dns_support": [
+                                    true
+                                ],
+                                "tags": [
+                                    {
+                                        "Name": "d040a-synthetic-vpc"
+                                    }
+                                ],
+                                "__address__": "aws_vpc.demo"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "networking"
+                    ]
+                },
+                "code_block": [
+                    [
+                        4,
+                        "resource \"aws_vpc\" \"demo\" {\n"
+                    ],
+                    [
+                        5,
+                        "  cidr_block           = \"10.42.0.0/16\"\n"
+                    ],
+                    [
+                        6,
+                        "  enable_dns_support   = true\n"
+                    ],
+                    [
+                        7,
+                        "  enable_dns_hostnames = true\n"
+                    ],
+                    [
+                        8,
+                        "\n"
+                    ],
+                    [
+                        9,
+                        "  tags = {\n"
+                    ],
+                    [
+                        10,
+                        "    Name = \"d040a-synthetic-vpc\"\n"
+                    ],
+                    [
+                        11,
+                        "  }\n"
+                    ],
+                    [
+                        12,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf",
+                "repo_file_path": "/main.tf",
+                "file_line_range": [
+                    4,
+                    12
+                ],
+                "resource": "aws_vpc.demo",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "Name": "d040a-synthetic-vpc"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/tmp/phase8-gate-b1due4v_/terraform/main.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 19,
+        "failed": 7,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 5,
+        "checkov_version": "3.3.17"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

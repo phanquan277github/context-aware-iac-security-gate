@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -18,7 +18,7 @@\n data \"aws_region\" \"current\" {}\n \n locals {\n-  primary_bucket_name = \"example-primary-logs-source-${data.aws_caller_identity.current.account_id}-${data.aws_region.current.name}\"\n+  primary_bucket_name   = \"example-primary-logs-source-${data.aws_caller_identity.current.account_id}-${data.aws_region.current.name}\"\n   accesslog_bucket_name = \"example-primary-logs-target-${data.aws_caller_identity.current.account_id}-${data.aws_region.current.name}\"\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 21, in locals:\n  21:   primary_bucket_name = \"example-primary-logs-source-${data.aws_caller_identity.current.account_id}-${data.aws_region.current.name}\"\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n\n(and one more similar warning elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 44, in resource \"aws_cloudfront_origin_access_identity\" \"this\":\n  44:   comment = \"Access to the S3 bucket for ${var.origin_domain_name}\"\n\nAn input variable with the name \"origin_domain_name\" has not been declared.\nThis variable can be declared with a variable \"origin_domain_name\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 68, in resource \"aws_s3_bucket\" \"this\":\n  68:   bucket = var.origin_domain_name\n\nAn input variable with the name \"origin_domain_name\" has not been declared.\nThis variable can be declared with a variable \"origin_domain_name\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 74, in locals:\n  74:   origin_id = \"S3-${var.origin_domain_name}\"\n\nAn input variable with the name \"origin_domain_name\" has not been declared.\nThis variable can be declared with a variable \"origin_domain_name\" {} block.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -47,11 +47,11 @@\n }\n \n resource \"aws_kms_key\" \"main\" {\n-  description               = var.kms_key_description\n-  deletion_window_in_days  = var.kms_key_deletion_window_in_days\n-  is_enabled                = true\n-  enable_key_rotation       = true\n-  key_usage                 = var.kms_key_usage\n+  description             = var.kms_key_description\n+  deletion_window_in_days = var.kms_key_deletion_window_in_days\n+  is_enabled              = true\n+  enable_key_rotation     = true\n+  key_usage               = var.kms_key_usage\n }\n \n resource \"aws_s3_bucket\" \"main\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

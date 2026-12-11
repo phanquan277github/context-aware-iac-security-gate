@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -76,14 +76,14 @@\n }\n \n resource \"aws_db_instance\" \"example\" {\n-  allocated_storage    = 20\n-  storage_type         = \"gp2\"\n-  engine               = \"mysql\"\n-  engine_version       = \"5.7\"\n-  instance_class       = \"db.t3.micro\"\n-  name                 = \"example\"\n-  username             = \"admin\"\n-  password             = \"password\"\n-  db_subnet_group_name = aws_db_subnet_group.example.name\n+  allocated_storage      = 20\n+  storage_type           = \"gp2\"\n+  engine                 = \"mysql\"\n+  engine_version         = \"5.7\"\n+  instance_class         = \"db.t3.micro\"\n+  name                   = \"example\"\n+  username               = \"admin\"\n+  password               = \"password\"\n+  db_subnet_group_name   = aws_db_subnet_group.example.name\n   vpc_security_group_ids = [aws_security_group.example.id]\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 84, in resource \"aws_db_instance\" \"example\":\n  84:   name                 = \"example\"\n\nAn argument named \"name\" is not expected here.\n"
+  },
+  "plan": null
+}

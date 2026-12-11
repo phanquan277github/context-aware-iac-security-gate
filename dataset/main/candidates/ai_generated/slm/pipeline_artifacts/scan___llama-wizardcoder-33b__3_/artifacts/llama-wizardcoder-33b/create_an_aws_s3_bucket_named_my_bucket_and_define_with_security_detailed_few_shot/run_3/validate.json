@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -22,7 +22,7 @@\n         \"Action\" : \"s3:*\",\n         \"Resource\" : [\"arn:aws:s3:::my_bucket\", \"arn:aws:s3:::my_bucket/*\"],\n         \"Condition\" : {\n-          \"IpAddress\" : {\"aws:SourceIp\": \"123.123.123.123/32\"}\n+          \"IpAddress\" : { \"aws:SourceIp\" : \"123.123.123.123/32\" }\n         }\n       }\n     ]\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

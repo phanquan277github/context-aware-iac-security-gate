@@ -1,0 +1,1527 @@
+{
+  "analysis_role": "descriptive_diagnostic_robustness_only",
+  "baselines_rerun": false,
+  "case_selection": {
+    "group_counts": {
+      "CASE-A": 5,
+      "CASE-B": 6,
+      "CASE-C": 5
+    },
+    "memberships": {
+      "P4V1-S001": [
+        "CASE-C"
+      ],
+      "P4V1-S002": [
+        "CASE-C"
+      ],
+      "P4V1-S005": [
+        "CASE-C"
+      ],
+      "P4V1-S009": [
+        "CASE-A",
+        "CASE-B"
+      ],
+      "P4V1-S012": [
+        "CASE-C"
+      ],
+      "P4V1-S016": [
+        "CASE-C"
+      ],
+      "P4V1-S019": [
+        "CASE-A"
+      ],
+      "P4V1-S030": [
+        "CASE-A",
+        "CASE-B"
+      ],
+      "P4V1-S032": [
+        "CASE-A",
+        "CASE-B"
+      ],
+      "P4V1-S035": [
+        "CASE-B"
+      ],
+      "P4V1-S036": [
+        "CASE-B"
+      ],
+      "P4V1-S037": [
+        "CASE-A",
+        "CASE-B"
+      ]
+    },
+    "rules": {
+      "CASE-A": "all M3 NDCG@3 <= fifth-smallest frozen M3 scenario NDCG@3",
+      "CASE-B": "all accepted CORE-03 NDCG@3 differences <= fifth-smallest",
+      "CASE-C": "all accepted CORE-03 NDCG@3 differences >= fifth-largest",
+      "boundary_ties": "include all exact ties",
+      "expected_union_from_design_audit": 12,
+      "membership": "retain all tags; deduplicate physical scenario rows only",
+      "presentation_order": "scenario_id after membership selection"
+    },
+    "union_count": 12
+  },
+  "context_slices": {
+    "asset_criticality": {
+      "high": {
+        "core_paired_difference_means": {
+          "contextual_minus_severity": -0.10734554093457878,
+          "rf_primary_minus_contextual": 0.1451976433241215,
+          "rf_primary_minus_severity": 0.037852102389542716
+        },
+        "family_count": 9,
+        "finding_count": 136,
+        "ndcg_at_3": {
+          "contextual_rule": {
+            "mean": 0.5665035327928338,
+            "median": 0.7084848369472696
+          },
+          "rf_context_only": {
+            "mean": 0.7476237376461523,
+            "median": 0.8472727234268675
+          },
+          "rf_primary": {
+            "mean": 0.7117011761169553,
+            "median": 0.7325757623830821
+          },
+          "severity_only": {
+            "mean": 0.6738490737274125,
+            "median": 0.6900589186596482
+          }
+        },
+        "scenario_count": 20,
+        "sparse_group": false
+      },
+      "low": {
+        "core_paired_difference_means": {
+          "contextual_minus_severity": -0.13129805496201555,
+          "rf_primary_minus_contextual": 0.1719388937186476,
+          "rf_primary_minus_severity": 0.04064083875663205
+        },
+        "family_count": 9,
+        "finding_count": 164,
+        "ndcg_at_3": {
+          "contextual_rule": {
+            "mean": 0.5684819825568632,
+            "median": 0.6661868611553936
+          },
+          "rf_context_only": {
+            "mean": 0.7661481465029748,
+            "median": 0.8555050367240534
+          },
+          "rf_primary": {
+            "mean": 0.7404208762755109,
+            "median": 0.8428282648809379
+          },
+          "severity_only": {
+            "mean": 0.6997800375188789,
+            "median": 0.819788367174852
+          }
+        },
+        "scenario_count": 20,
+        "sparse_group": false
+      }
+    },
+    "context_profile_id": {
+      "CTX01": {
+        "core_paired_difference_means": {
+          "contextual_minus_severity": -0.07509629836451419,
+          "rf_primary_minus_contextual": 0.10074411571358355,
+          "rf_primary_minus_severity": 0.025647817349069357
+        },
+        "family_count": 5,
+        "finding_count": 27,
+        "ndcg_at_3": {
+          "contextual_rule": {
+            "mean": 0.6881043722115889,
+            "median": 0.7084848369472696
+          },
+          "rf_context_only": {
+            "mean": 0.8301616109056079,
+            "median": 0.8428282648809379
+          },
+          "rf_primary": {
+            "mean": 0.7888484879251726,
+            "median": 0.7452525342261976
+          },
+          "severity_only": {
+            "mean": 0.7632006705761032,
+            "median": 0.8318518471513568
+          }
+        },
+        "scenario_count": 5,
+        "sparse_group": false
+      },
+      "CTX02": {
+        "core_paired_difference_means": {
+          "contextual_minus_severity": -0.1121126568097113,
+          "rf_primary_minus_contextual": 0.2327676845875913,
+          "rf_primary_minus_severity": 0.12065502777788002
+        },
+        "family_count": 5,
+        "finding_count": 53,
+        "ndcg_at_3": {
+          "contextual_rule": {
+            "mean": 0.5165353459077319,
+            "median": 0.47020199776783905
+          },
+          "rf_context_only": {
+            "mean": 0.7576666645514438,
+            "median": 0.9258585909863987
+          },
+          "rf_primary": {
+            "mean": 0.7493030304953232,
+            "median": 0.9049495058460971
+          },
+          "severity_only": {
+            "mean": 0.6286480027174433,
+            "median": 0.6238888853635176
+          }
+        },
+        "scenario_count": 5,
+        "sparse_group": false
+      },
+      "CTX03": {
+        "core_paired_difference_means": {
+          "contextual_minus_severity": -0.06889292898526052,
+          "rf_primary_minus_contextual": 0.036542084102179774,
+          "rf_primary_minus_severity": -0.032350844883080744
+        },
+        "family_count": 5,
+        "finding_count": 30,
+        "ndcg_at_3": {
+          "contextual_rule": {
+            "mean": 0.5353198668154774,
+            "median": 0.5671717139668342
+          },
+          "rf_context_only": {
+            "mean": 0.6588114525333088,
+            "median": 0.8517171819727973
+          },
+          "rf_primary": {
+            "mean": 0.5718619509176571,
+            "median": 0.7198989905399665
+          },
+          "severity_only": {
+            "mean": 0.604212795800738,
+            "median": 0.6238888853635176
+          }
+        },
+        "scenario_count": 5,
+        "sparse_group": false
+      },
+      "CTX04": {
+        "core_paired_difference_means": {
+          "contextual_minus_severity": -0.009680136709893938,
+          "rf_primary_minus_contextual": -0.0005562265547033318,
+          "rf_primary_minus_severity": -0.01023636326459727
+        },
+        "family_count": 5,
+        "finding_count": 40,
+        "ndcg_at_3": {
+          "contextual_rule": {
+            "mean": 0.7114989885657585,
+            "median": 0.7878383933248375
+          },
+          "rf_context_only": {
+            "mean": 0.7390370375070865,
+            "median": 0.8428282648809379
+          },
+          "rf_primary": {
+            "mean": 0.7109427620110552,
+            "median": 0.7853872135062423
+          },
+          "severity_only": {
+            "mean": 0.7211791252756525,
+            "median": 0.825521892786287
+          }
+        },
+        "scenario_count": 5,
+        "sparse_group": false
+      },
+      "CTX05": {
+        "core_paired_difference_means": {
+          "contextual_minus_severity": -0.0977273684011577,
+          "rf_primary_minus_contextual": 0.07190572450396875,
+          "rf_primary_minus_severity": -0.025821643897188957
+        },
+        "family_count": 5,
+        "finding_count": 37,
+        "ndcg_at_3": {
+          "contextual_rule": {
+            "mean": 0.6222222222222221,
+            "median": 0.7984848580994974
+          },
+          "rf_context_only": {
+            "mean": 0.7473602705994907,
+            "median": 0.868181808567169
+          },
+          "rf_primary": {
+            "mean": 0.6941279467261909,
+            "median": 0.7452525342261976
+          },
+          "severity_only": {
+            "mean": 0.7199495906233799,
+            "median": 0.8415757644983048
+          }
+        },
+        "scenario_count": 5,
+        "sparse_group": false
+      },
+      "CTX06": {
+        "core_paired_difference_means": {
+          "contextual_minus_severity": -0.240255896272679,
+          "rf_primary_minus_contextual": 0.2823380500694468,
+          "rf_primary_minus_severity": 0.04208215379676778
+        },
+        "family_count": 5,
+        "finding_count": 47,
+        "ndcg_at_3": {
+          "contextual_rule": {
+            "mean": 0.44706598988590995,
+            "median": 0.44148147208049127
+          },
+          "rf_context_only": {
+            "mean": 0.7294040399553567,
+            "median": 0.8428282648809379
+          },
+          "rf_primary": {
+            "mean": 0.7294040399553567,
+            "median": 0.8428282648809379
+          },
+          "severity_only": {
+            "mean": 0.6873218861585889,
+            "median": 0.825521892786287
+          }
+        },
+        "scenario_count": 5,
+        "sparse_group": false
+      },
+      "CTX07": {
+        "core_paired_difference_means": {
+          "contextual_minus_severity": -0.071959935593469,
+          "rf_primary_minus_contextual": 0.2017542103139185,
+          "rf_primary_minus_severity": 0.12979427472044952
+        },
+        "family_count": 5,
+        "finding_count": 38,
+        "ndcg_at_3": {
+          "contextual_rule": {
+            "mean": 0.5746700294182221,
+            "median": 0.7084848369472696
+          },
+          "rf_context_only": {
+            "mean": 0.7814949484693868,
+            "median": 0.868181808567169
+          },
+          "rf_primary": {
+            "mean": 0.7764242397321406,
+            "median": 0.868181808567169
+          },
+          "severity_only": {
+            "mean": 0.6466299650116911,
+            "median": 0.6238888853635176
+          }
+        },
+        "scenario_count": 5,
+        "sparse_group": false
+      },
+      "CTX08": {
+        "core_paired_difference_means": {
+          "contextual_minus_severity": -0.2788491624496916,
+          "rf_primary_minus_contextual": 0.343050505435091,
+          "rf_primary_minus_severity": 0.0642013429853994
+        },
+        "family_count": 5,
+        "finding_count": 28,
+        "ndcg_at_3": {
+          "contextual_rule": {
+            "mean": 0.44452524637187707,
+            "median": 0.44148147208049127
+          },
+          "rf_context_only": {
+            "mean": 0.8111515120748274,
+            "median": 0.8428282648809379
+          },
+          "rf_primary": {
+            "mean": 0.7875757518069681,
+            "median": 0.7198989905399665
+          },
+          "severity_only": {
+            "mean": 0.7233744088215687,
+            "median": 0.7562289519557789
+          }
+        },
+        "scenario_count": 5,
+        "sparse_group": false
+      }
+    },
+    "data_sensitivity": {
+      "high": {
+        "core_paired_difference_means": {
+          "contextual_minus_severity": -0.16022446306049395,
+          "rf_primary_minus_contextual": 0.21440000338435644,
+          "rf_primary_minus_severity": 0.05417554032386248
+        },
+        "family_count": 7,
+        "finding_count": 168,
+        "ndcg_at_3": {
+          "contextual_rule": {
+            "mean": 0.5299063926828194,
+            "median": 0.5893434173575544
+          },
+          "rf_context_only": {
+            "mean": 0.7593148135221786,
+            "median": 0.8428282648809379
+          },
+          "rf_primary": {
+            "mean": 0.7443063960671759,
+            "median": 0.8428282648809379
+          },
+          "severity_only": {
+            "mean": 0.6901308557433133,
+            "median": 0.785141896759598
+          }
+        },
+        "scenario_count": 20,
+        "sparse_group": false
+      },
+      "low": {
+        "core_paired_difference_means": {
+          "contextual_minus_severity": -0.07841913283610036,
+          "rf_primary_minus_contextual": 0.10273653365841265,
+          "rf_primary_minus_severity": 0.02431740082231229
+        },
+        "family_count": 10,
+        "finding_count": 132,
+        "ndcg_at_3": {
+          "contextual_rule": {
+            "mean": 0.6050791226668777,
+            "median": 0.7084848369472696
+          },
+          "rf_context_only": {
+            "mean": 0.7544570706269486,
+            "median": 0.8599494952699831
+          },
+          "rf_primary": {
+            "mean": 0.7078156563252903,
+            "median": 0.7325757623830821
+          },
+          "severity_only": {
+            "mean": 0.683498255502978,
+            "median": 0.7278703662574373
+          }
+        },
+        "scenario_count": 20,
+        "sparse_group": false
+      }
+    },
+    "environment": {
+      "dev": {
+        "core_paired_difference_means": {
+          "contextual_minus_severity": -0.06644550521734499,
+          "rf_primary_minus_contextual": 0.09237441446216282,
+          "rf_primary_minus_severity": 0.02592890924481784
+        },
+        "family_count": 9,
+        "finding_count": 150,
+        "ndcg_at_3": {
+          "contextual_rule": {
+            "mean": 0.6128646433751392,
+            "median": 0.7084848369472696
+          },
+          "rf_context_only": {
+            "mean": 0.7464191913743617,
+            "median": 0.8472727234268675
+          },
+          "rf_primary": {
+            "mean": 0.705239057837302,
+            "median": 0.7653198738662199
+          },
+          "severity_only": {
+            "mean": 0.6793101485924842,
+            "median": 0.7189718634634673
+          }
+        },
+        "scenario_count": 20,
+        "sparse_group": false
+      },
+      "prod": {
+        "core_paired_difference_means": {
+          "contextual_minus_severity": -0.17219809067924935,
+          "rf_primary_minus_contextual": 0.22476212258060624,
+          "rf_primary_minus_severity": 0.052564031901356924
+        },
+        "family_count": 8,
+        "finding_count": 150,
+        "ndcg_at_3": {
+          "contextual_rule": {
+            "mean": 0.5221208719745578,
+            "median": 0.5749831545138804
+          },
+          "rf_context_only": {
+            "mean": 0.7673526927747655,
+            "median": 0.8555050367240534
+          },
+          "rf_primary": {
+            "mean": 0.746882994555164,
+            "median": 0.7940403995535678
+          },
+          "severity_only": {
+            "mean": 0.6943189626538071,
+            "median": 0.7908754223710329
+          }
+        },
+        "scenario_count": 20,
+        "sparse_group": false
+      }
+    }
+  },
+  "contextual_sensitivity": {
+    "sensitivity_a": {
+      "ordering_changed_scenarios": 1,
+      "ordering_unchanged_scenarios": 39,
+      "role": "secondary_robustness_only",
+      "scenario_ndcg_at_3_difference_from_primary": {
+        "P4V1-S001": 0.0,
+        "P4V1-S002": 0.0,
+        "P4V1-S003": 0.0,
+        "P4V1-S004": 0.0,
+        "P4V1-S005": 0.0,
+        "P4V1-S006": 0.0,
+        "P4V1-S007": 0.0,
+        "P4V1-S008": 0.0,
+        "P4V1-S009": 0.0,
+        "P4V1-S010": 0.0,
+        "P4V1-S011": 0.0,
+        "P4V1-S012": 0.0,
+        "P4V1-S013": 0.0,
+        "P4V1-S014": 0.0,
+        "P4V1-S015": 0.0,
+        "P4V1-S016": 0.0,
+        "P4V1-S017": 0.0,
+        "P4V1-S018": 0.0,
+        "P4V1-S019": 0.0,
+        "P4V1-S020": 0.0,
+        "P4V1-S021": 0.0,
+        "P4V1-S022": 0.0,
+        "P4V1-S023": 0.0,
+        "P4V1-S024": 0.0,
+        "P4V1-S025": 0.0,
+        "P4V1-S026": 0.0,
+        "P4V1-S027": 0.0,
+        "P4V1-S028": 0.0,
+        "P4V1-S029": 0.0,
+        "P4V1-S030": 0.0,
+        "P4V1-S031": 0.0,
+        "P4V1-S032": 0.0,
+        "P4V1-S033": 0.0,
+        "P4V1-S034": 0.0,
+        "P4V1-S035": 0.0,
+        "P4V1-S036": 0.0,
+        "P4V1-S037": 0.0,
+        "P4V1-S038": 0.0,
+        "P4V1-S039": 0.0,
+        "P4V1-S040": 0.0
+      },
+      "scenarios_with_score_ties": 40
+    },
+    "sensitivity_b": {
+      "ordering_changed_scenarios": 3,
+      "ordering_unchanged_scenarios": 37,
+      "role": "secondary_robustness_only",
+      "scenario_ndcg_at_3_difference_from_primary": {
+        "P4V1-S001": 0.0,
+        "P4V1-S002": 0.0,
+        "P4V1-S003": 0.0,
+        "P4V1-S004": 0.0,
+        "P4V1-S005": 0.0,
+        "P4V1-S006": 0.0,
+        "P4V1-S007": 0.0,
+        "P4V1-S008": -0.1375252682291792,
+        "P4V1-S009": 0.0,
+        "P4V1-S010": 0.0,
+        "P4V1-S011": 0.0,
+        "P4V1-S012": 0.0,
+        "P4V1-S013": 0.0,
+        "P4V1-S014": 0.0,
+        "P4V1-S015": 0.0,
+        "P4V1-S016": 0.0,
+        "P4V1-S017": 0.0,
+        "P4V1-S018": 0.0,
+        "P4V1-S019": 0.0,
+        "P4V1-S020": 0.0,
+        "P4V1-S021": 0.0,
+        "P4V1-S022": 0.0,
+        "P4V1-S023": 0.0,
+        "P4V1-S024": 0.0,
+        "P4V1-S025": 0.0,
+        "P4V1-S026": 0.0,
+        "P4V1-S027": 0.0,
+        "P4V1-S028": 0.0,
+        "P4V1-S029": 0.0,
+        "P4V1-S030": 0.0,
+        "P4V1-S031": 0.0,
+        "P4V1-S032": 0.0,
+        "P4V1-S033": 0.0,
+        "P4V1-S034": 0.0,
+        "P4V1-S035": 0.0,
+        "P4V1-S036": 0.0,
+        "P4V1-S037": -0.4159259235756784,
+        "P4V1-S038": 0.0,
+        "P4V1-S039": 0.0,
+        "P4V1-S040": 0.0
+      },
+      "scenarios_with_score_ties": 40
+    }
+  },
+  "cutoff_sensitivity": {
+    "cutoff_sensitivity": {
+      "ndcg_at_3_scenario_macro": {
+        "contextual_rule": 0.6042945544354805,
+        "rf_context_only": 0.8271793186489637,
+        "rf_primary": 0.7919365684020907,
+        "severity_only": 0.7224452576949486
+      },
+      "paired_difference_scenario_macro": {
+        "contextual_minus_severity": -0.11815070325946797,
+        "rf_context_only_minus_severity": 0.1047340609540152,
+        "rf_primary_minus_context_only": -0.03524275024687306,
+        "rf_primary_minus_contextual": 0.18764201396661012,
+        "rf_primary_minus_severity": 0.06949131070714214
+      },
+      "scenario_count": 31
+    },
+    "main": {
+      "ndcg_at_3_scenario_macro": {
+        "contextual_rule": 0.5674927576748485,
+        "rf_context_only": 0.7568859420745636,
+        "rf_primary": 0.726061026196233,
+        "severity_only": 0.6868145556231456
+      },
+      "paired_difference_scenario_macro": {
+        "contextual_minus_severity": -0.11932179794829716,
+        "rf_context_only_minus_severity": 0.07007138645141792,
+        "rf_primary_minus_context_only": -0.030824915878330528,
+        "rf_primary_minus_contextual": 0.15856826852138456,
+        "rf_primary_minus_severity": 0.03924647057308738
+      },
+      "scenario_count": 40
+    }
+  },
+  "d025_reconstruction": {
+    "absolute_tolerance": 1e-12,
+    "checked_findings": 300,
+    "mismatch_count": 0
+  },
+  "family_heterogeneity": [
+    {
+      "ABLATION-01_losses": "0",
+      "ABLATION-01_mean_paired_difference": "0.037171706916091375",
+      "ABLATION-01_median_paired_difference": "0.010976417729581023",
+      "ABLATION-01_ties": "0",
+      "ABLATION-01_wins": "6",
+      "ABLATION-02_losses": "0",
+      "ABLATION-02_mean_paired_difference": "0.05239057837302071",
+      "ABLATION-02_median_paired_difference": "0.0",
+      "ABLATION-02_ties": "4",
+      "ABLATION-02_wins": "2",
+      "CORE-01_losses": "6",
+      "CORE-01_mean_paired_difference": "-0.12336701020408725",
+      "CORE-01_median_paired_difference": "-0.12336701020408725",
+      "CORE-01_ties": "0",
+      "CORE-01_wins": "0",
+      "CORE-02_losses": "0",
+      "CORE-02_mean_paired_difference": "0.2129292954931993",
+      "CORE-02_median_paired_difference": "0.21292929549319933",
+      "CORE-02_ties": "0",
+      "CORE-02_wins": "6",
+      "CORE-03_losses": "0",
+      "CORE-03_mean_paired_difference": "0.08956228528911209",
+      "CORE-03_median_paired_difference": "0.08956228528911209",
+      "CORE-03_ties": "0",
+      "CORE-03_wins": "6",
+      "contextual_rule_mean_ndcg_at_3": 0.7084848369472696,
+      "contextual_rule_median_ndcg_at_3": 0.7084848369472696,
+      "contextual_rule_scenario_ndcg_at_3_max": 0.7084848369472696,
+      "contextual_rule_scenario_ndcg_at_3_min": 0.7084848369472696,
+      "evaluation_fold": "4",
+      "family_id": "aws-tf-003",
+      "finding_count": 18,
+      "rf_context_only_mean_ndcg_at_3": 0.8690235540674482,
+      "rf_context_only_median_ndcg_at_3": 0.8428282648809379,
+      "rf_context_only_scenario_ndcg_at_3_max": 1.0,
+      "rf_context_only_scenario_ndcg_at_3_min": 0.8428282648809379,
+      "rf_primary_mean_ndcg_at_3": 0.9214141324404689,
+      "rf_primary_median_ndcg_at_3": 0.921414132440469,
+      "rf_primary_scenario_ndcg_at_3_max": 1.0,
+      "rf_primary_scenario_ndcg_at_3_min": 0.8428282648809379,
+      "scenario_count": 6,
+      "severity_only_mean_ndcg_at_3": 0.8318518471513568,
+      "severity_only_median_ndcg_at_3": 0.8318518471513568,
+      "severity_only_scenario_ndcg_at_3_max": 0.8318518471513568,
+      "severity_only_scenario_ndcg_at_3_min": 0.8318518471513568
+    },
+    {
+      "ABLATION-01_losses": "4",
+      "ABLATION-01_mean_paired_difference": "-0.01097560617046118",
+      "ABLATION-01_median_paired_difference": "-0.08026935856008932",
+      "ABLATION-01_ties": "0",
+      "ABLATION-01_wins": "3",
+      "ABLATION-02_losses": "3",
+      "ABLATION-02_mean_paired_difference": "-0.0617123629332695",
+      "ABLATION-02_median_paired_difference": "0.0",
+      "ABLATION-02_ties": "4",
+      "ABLATION-02_wins": "0",
+      "CORE-01_losses": "7",
+      "CORE-01_mean_paired_difference": "-0.08608094732692544",
+      "CORE-01_median_paired_difference": "-0.043090906398807416",
+      "CORE-01_ties": "0",
+      "CORE-01_wins": "0",
+      "CORE-02_losses": "6",
+      "CORE-02_mean_paired_difference": "0.013392978223194749",
+      "CORE-02_median_paired_difference": "-0.05323232387329979",
+      "CORE-02_ties": "0",
+      "CORE-02_wins": "1",
+      "CORE-03_losses": "6",
+      "CORE-03_mean_paired_difference": "-0.07268796910373068",
+      "CORE-03_median_paired_difference": "-0.09632323027210721",
+      "CORE-03_ties": "0",
+      "CORE-03_wins": "1",
+      "contextual_rule_mean_ndcg_at_3": 0.7561500772412577,
+      "contextual_rule_median_ndcg_at_3": 0.7984848580994974,
+      "contextual_rule_scenario_ndcg_at_3_max": 0.8517171819727973,
+      "contextual_rule_scenario_ndcg_at_3_min": 0.47020199776783905,
+      "evaluation_fold": "3",
+      "family_id": "aws-tf-004",
+      "finding_count": 44,
+      "rf_context_only_mean_ndcg_at_3": 0.831255418397722,
+      "rf_context_only_median_ndcg_at_3": 0.7452525342261976,
+      "rf_context_only_scenario_ndcg_at_3_max": 0.9860606099064656,
+      "rf_context_only_scenario_ndcg_at_3_min": 0.7452525342261976,
+      "rf_primary_mean_ndcg_at_3": 0.7695430554644523,
+      "rf_primary_median_ndcg_at_3": 0.7452525342261976,
+      "rf_primary_scenario_ndcg_at_3_max": 0.9258585909863987,
+      "rf_primary_scenario_ndcg_at_3_min": 0.7198989905399665,
+      "scenario_count": 7,
+      "severity_only_mean_ndcg_at_3": 0.8422310245681831,
+      "severity_only_median_ndcg_at_3": 0.8415757644983048,
+      "severity_only_scenario_ndcg_at_3_max": 0.9057912513463763,
+      "severity_only_scenario_ndcg_at_3_min": 0.814054841563417
+    },
+    {
+      "ABLATION-01_losses": "0",
+      "ABLATION-01_mean_paired_difference": "0.3540909148596984",
+      "ABLATION-01_median_paired_difference": "0.362171724542948",
+      "ABLATION-01_ties": "0",
+      "ABLATION-01_wins": "8",
+      "ABLATION-02_losses": "4",
+      "ABLATION-02_mean_paired_difference": "-0.13308080968324953",
+      "ABLATION-02_median_paired_difference": "-0.13308080968324953",
+      "ABLATION-02_ties": "4",
+      "ABLATION-02_wins": "0",
+      "CORE-01_losses": "8",
+      "CORE-01_mean_paired_difference": "-0.18240741328302634",
+      "CORE-01_median_paired_difference": "-0.18240741328302634",
+      "CORE-01_ties": "0",
+      "CORE-01_wins": "0",
+      "CORE-02_losses": "0",
+      "CORE-02_mean_paired_difference": "0.4034175184594752",
+      "CORE-02_median_paired_difference": "0.37917508940972644",
+      "CORE-02_ties": "0",
+      "CORE-02_wins": "8",
+      "CORE-03_losses": "0",
+      "CORE-03_mean_paired_difference": "0.22101010517644887",
+      "CORE-03_median_paired_difference": "0.1967676761267001",
+      "CORE-03_ties": "0",
+      "CORE-03_wins": "8",
+      "contextual_rule_mean_ndcg_at_3": 0.44148147208049127,
+      "contextual_rule_median_ndcg_at_3": 0.44148147208049127,
+      "contextual_rule_scenario_ndcg_at_3_max": 0.44148147208049127,
+      "contextual_rule_scenario_ndcg_at_3_min": 0.44148147208049127,
+      "evaluation_fold": "4",
+      "family_id": "aws-tf-005",
+      "finding_count": 32,
+      "rf_context_only_mean_ndcg_at_3": 0.9779798002232161,
+      "rf_context_only_median_ndcg_at_3": 0.9860606099064656,
+      "rf_context_only_scenario_ndcg_at_3_max": 0.9860606099064656,
+      "rf_context_only_scenario_ndcg_at_3_min": 0.9214141324404689,
+      "rf_primary_mean_ndcg_at_3": 0.8448989905399664,
+      "rf_primary_median_ndcg_at_3": 0.8206565614902177,
+      "rf_primary_scenario_ndcg_at_3_max": 0.9860606099064656,
+      "rf_primary_scenario_ndcg_at_3_min": 0.7198989905399665,
+      "scenario_count": 8,
+      "severity_only_mean_ndcg_at_3": 0.6238888853635176,
+      "severity_only_median_ndcg_at_3": 0.6238888853635176,
+      "severity_only_scenario_ndcg_at_3_max": 0.6238888853635176,
+      "severity_only_scenario_ndcg_at_3_min": 0.6238888853635176
+    },
+    {
+      "ABLATION-01_losses": "3",
+      "ABLATION-01_mean_paired_difference": "-0.023912458467970944",
+      "ABLATION-01_median_paired_difference": "-0.013939390093534287",
+      "ABLATION-01_ties": "0",
+      "ABLATION-01_wins": "2",
+      "ABLATION-02_losses": "0",
+      "ABLATION-02_mean_paired_difference": "0.05323232387329981",
+      "ABLATION-02_median_paired_difference": "0.0",
+      "ABLATION-02_ties": "4",
+      "ABLATION-02_wins": "1",
+      "CORE-01_losses": "5",
+      "CORE-01_mean_paired_difference": "-0.2942303052352625",
+      "CORE-01_median_paired_difference": "-0.05407406937357895",
+      "CORE-01_ties": "0",
+      "CORE-01_wins": "0",
+      "CORE-02_losses": "1",
+      "CORE-02_mean_paired_difference": "0.32355017064059133",
+      "CORE-02_median_paired_difference": "0.13434342793366827",
+      "CORE-02_ties": "0",
+      "CORE-02_wins": "4",
+      "CORE-03_losses": "2",
+      "CORE-03_mean_paired_difference": "0.02931986540532887",
+      "CORE-03_median_paired_difference": "0.08026935856008932",
+      "CORE-03_ties": "0",
+      "CORE-03_wins": "3",
+      "contextual_rule_mean_ndcg_at_3": 0.587480138543087,
+      "contextual_rule_median_ndcg_at_3": 0.7878383933248375,
+      "contextual_rule_scenario_ndcg_at_3_max": 0.8517171819727973,
+      "contextual_rule_scenario_ndcg_at_3_min": 0.24080807568026796,
+      "evaluation_fold": "5",
+      "family_id": "aws-tf-010",
+      "finding_count": 24,
+      "rf_context_only_mean_ndcg_at_3": 0.8577979853103785,
+      "rf_context_only_median_ndcg_at_3": 0.8517171819727973,
+      "rf_context_only_scenario_ndcg_at_3_max": 0.9860606099064656,
+      "rf_context_only_scenario_ndcg_at_3_min": 0.7198989905399665,
+      "rf_primary_mean_ndcg_at_3": 0.9110303091836783,
+      "rf_primary_median_ndcg_at_3": 0.9860606099064656,
+      "rf_primary_scenario_ndcg_at_3_max": 0.9860606099064656,
+      "rf_primary_scenario_ndcg_at_3_min": 0.7452525342261976,
+      "scenario_count": 5,
+      "severity_only_mean_ndcg_at_3": 0.8817104437783495,
+      "severity_only_median_ndcg_at_3": 0.9057912513463763,
+      "severity_only_scenario_ndcg_at_3_max": 0.9057912513463763,
+      "severity_only_scenario_ndcg_at_3_min": 0.825521892786287
+    },
+    {
+      "ABLATION-01_losses": "2",
+      "ABLATION-01_mean_paired_difference": "-0.22826238117635084",
+      "ABLATION-01_median_paired_difference": "-0.22826238117635084",
+      "ABLATION-01_ties": "0",
+      "ABLATION-01_wins": "0",
+      "ABLATION-02_losses": "0",
+      "ABLATION-02_mean_paired_difference": "0.0",
+      "ABLATION-02_median_paired_difference": "0.0",
+      "ABLATION-02_ties": "2",
+      "ABLATION-02_wins": "0",
+      "CORE-01_losses": "1",
+      "CORE-01_mean_paired_difference": "0.019515389550684256",
+      "CORE-01_median_paired_difference": "0.019515389550684256",
+      "CORE-01_ties": "0",
+      "CORE-01_wins": "1",
+      "CORE-02_losses": "1",
+      "CORE-02_mean_paired_difference": "-0.24777777072703508",
+      "CORE-02_median_paired_difference": "-0.24777777072703508",
+      "CORE-02_ties": "1",
+      "CORE-02_wins": "0",
+      "CORE-03_losses": "2",
+      "CORE-03_mean_paired_difference": "-0.22826238117635084",
+      "CORE-03_median_paired_difference": "-0.22826238117635084",
+      "CORE-03_ties": "0",
+      "CORE-03_wins": "0",
+      "contextual_rule_mean_ndcg_at_3": 0.5097137994791624,
+      "contextual_rule_median_ndcg_at_3": 0.5097137994791624,
+      "contextual_rule_scenario_ndcg_at_3_max": 0.868181808567169,
+      "contextual_rule_scenario_ndcg_at_3_min": 0.1512457903911558,
+      "evaluation_fold": "3",
+      "family_id": "complex-aws-tf-001",
+      "finding_count": 11,
+      "rf_context_only_mean_ndcg_at_3": 0.2619360287521273,
+      "rf_context_only_median_ndcg_at_3": 0.2619360287521273,
+      "rf_context_only_scenario_ndcg_at_3_max": 0.3726262671130988,
+      "rf_context_only_scenario_ndcg_at_3_min": 0.1512457903911558,
+      "rf_primary_mean_ndcg_at_3": 0.2619360287521273,
+      "rf_primary_median_ndcg_at_3": 0.2619360287521273,
+      "rf_primary_scenario_ndcg_at_3_max": 0.3726262671130988,
+      "rf_primary_scenario_ndcg_at_3_min": 0.1512457903911558,
+      "scenario_count": 2,
+      "severity_only_mean_ndcg_at_3": 0.49019840992847813,
+      "severity_only_median_ndcg_at_3": 0.49019840992847813,
+      "severity_only_scenario_ndcg_at_3_max": 0.6238888853635176,
+      "severity_only_scenario_ndcg_at_3_min": 0.35650793449343865
+    },
+    {
+      "ABLATION-01_losses": "1",
+      "ABLATION-01_mean_paired_difference": "0.1414590349348073",
+      "ABLATION-01_median_paired_difference": "0.14872055389031824",
+      "ABLATION-01_ties": "0",
+      "ABLATION-01_wins": "2",
+      "ABLATION-02_losses": "3",
+      "ABLATION-02_mean_paired_difference": "-0.1381481457979006",
+      "ABLATION-02_median_paired_difference": "-0.09757573065474023",
+      "ABLATION-02_ties": "0",
+      "ABLATION-02_wins": "0",
+      "CORE-01_losses": "0",
+      "CORE-01_mean_paired_difference": "0.09396745532761956",
+      "CORE-01_median_paired_difference": "0.0",
+      "CORE-01_ties": "2",
+      "CORE-01_wins": "1",
+      "CORE-02_losses": "3",
+      "CORE-02_mean_paired_difference": "-0.09065656619071287",
+      "CORE-02_median_paired_difference": "-0.1263299825680403",
+      "CORE-02_ties": "0",
+      "CORE-02_wins": "0",
+      "CORE-03_losses": "2",
+      "CORE-03_mean_paired_difference": "0.0033108891369066917",
+      "CORE-03_median_paired_difference": "-0.1263299825680403",
+      "CORE-03_ties": "0",
+      "CORE-03_wins": "1",
+      "contextual_rule_mean_ndcg_at_3": 0.7619696962218909,
+      "contextual_rule_median_ndcg_at_3": 0.7562289519557789,
+      "contextual_rule_scenario_ndcg_at_3_max": 0.9057912513463763,
+      "contextual_rule_scenario_ndcg_at_3_min": 0.6238888853635176,
+      "evaluation_fold": "5",
+      "family_id": "complex-aws-tf-002",
+      "finding_count": 25,
+      "rf_context_only_mean_ndcg_at_3": 0.8094612758290788,
+      "rf_context_only_median_ndcg_at_3": 0.9049495058460971,
+      "rf_context_only_scenario_ndcg_at_3_max": 0.9467676761267002,
+      "rf_context_only_scenario_ndcg_at_3_min": 0.5766666455144387,
+      "rf_primary_mean_ndcg_at_3": 0.671313130031178,
+      "rf_primary_median_ndcg_at_3": 0.6298989693877386,
+      "rf_primary_scenario_ndcg_at_3_max": 0.9049495058460971,
+      "rf_primary_scenario_ndcg_at_3_min": 0.47909091485969846,
+      "scenario_count": 3,
+      "severity_only_mean_ndcg_at_3": 0.6680022408942713,
+      "severity_only_median_ndcg_at_3": 0.6238888853635176,
+      "severity_only_scenario_ndcg_at_3_max": 0.7562289519557789,
+      "severity_only_scenario_ndcg_at_3_min": 0.6238888853635176
+    },
+    {
+      "ABLATION-01_losses": "2",
+      "ABLATION-01_mean_paired_difference": "-0.08956373069879593",
+      "ABLATION-01_median_paired_difference": "-0.003802308848092961",
+      "ABLATION-01_ties": "0",
+      "ABLATION-01_wins": "1",
+      "ABLATION-02_losses": "0",
+      "ABLATION-02_mean_paired_difference": "0.0",
+      "ABLATION-02_median_paired_difference": "0.0",
+      "ABLATION-02_ties": "3",
+      "ABLATION-02_wins": "0",
+      "CORE-01_losses": "2",
+      "CORE-01_mean_paired_difference": "0.09012762458394001",
+      "CORE-01_median_paired_difference": "-0.003802308848092961",
+      "CORE-01_ties": "0",
+      "CORE-01_wins": "1",
+      "CORE-02_losses": "1",
+      "CORE-02_mean_paired_difference": "-0.17969135528273594",
+      "CORE-02_median_paired_difference": "0.0",
+      "CORE-02_ties": "1",
+      "CORE-02_wins": "1",
+      "CORE-03_losses": "2",
+      "CORE-03_mean_paired_difference": "-0.08956373069879593",
+      "CORE-03_median_paired_difference": "-0.003802308848092961",
+      "CORE-03_ties": "0",
+      "CORE-03_wins": "1",
+      "contextual_rule_mean_ndcg_at_3": 0.5666778852395086,
+      "contextual_rule_median_ndcg_at_3": 0.8318518471513568,
+      "contextual_rule_scenario_ndcg_at_3_max": 0.868181808567169,
+      "contextual_rule_scenario_ndcg_at_3_min": 0.0,
+      "evaluation_fold": "2",
+      "family_id": "complex-aws-tf-006",
+      "finding_count": 47,
+      "rf_context_only_mean_ndcg_at_3": 0.3869865299567727,
+      "rf_context_only_median_ndcg_at_3": 0.1951851875354327,
+      "rf_context_only_scenario_ndcg_at_3_max": 0.868181808567169,
+      "rf_context_only_scenario_ndcg_at_3_min": 0.09759259376771635,
+      "rf_primary_mean_ndcg_at_3": 0.3869865299567727,
+      "rf_primary_median_ndcg_at_3": 0.1951851875354327,
+      "rf_primary_scenario_ndcg_at_3_max": 0.868181808567169,
+      "rf_primary_scenario_ndcg_at_3_min": 0.09759259376771635,
+      "scenario_count": 3,
+      "severity_only_mean_ndcg_at_3": 0.47655026065556866,
+      "severity_only_median_ndcg_at_3": 0.49911110829081407,
+      "severity_only_scenario_ndcg_at_3_max": 0.8719841174152619,
+      "severity_only_scenario_ndcg_at_3_min": 0.05855555626062982
+    },
+    {
+      "ABLATION-01_losses": "0",
+      "ABLATION-01_mean_paired_difference": "0.10520202949618107",
+      "ABLATION-01_median_paired_difference": "0.10520202949618107",
+      "ABLATION-01_ties": "0",
+      "ABLATION-01_wins": "1",
+      "ABLATION-02_losses": "0",
+      "ABLATION-02_mean_paired_difference": "0.0",
+      "ABLATION-02_median_paired_difference": "0.0",
+      "ABLATION-02_ties": "1",
+      "ABLATION-02_wins": "0",
+      "CORE-01_losses": "1",
+      "CORE-01_mean_paired_difference": "-0.02661616193664995",
+      "CORE-01_median_paired_difference": "-0.02661616193664995",
+      "CORE-01_ties": "0",
+      "CORE-01_wins": "0",
+      "CORE-02_losses": "0",
+      "CORE-02_mean_paired_difference": "0.13181819143283102",
+      "CORE-02_median_paired_difference": "0.13181819143283102",
+      "CORE-02_ties": "0",
+      "CORE-02_wins": "1",
+      "CORE-03_losses": "0",
+      "CORE-03_mean_paired_difference": "0.10520202949618107",
+      "CORE-03_median_paired_difference": "0.10520202949618107",
+      "CORE-03_ties": "0",
+      "CORE-03_wins": "1",
+      "contextual_rule_mean_ndcg_at_3": 0.868181808567169,
+      "contextual_rule_median_ndcg_at_3": 0.868181808567169,
+      "contextual_rule_scenario_ndcg_at_3_max": 0.868181808567169,
+      "contextual_rule_scenario_ndcg_at_3_min": 0.868181808567169,
+      "evaluation_fold": "5",
+      "family_id": "complex-aws-tf-007",
+      "finding_count": 4,
+      "rf_context_only_mean_ndcg_at_3": 1.0,
+      "rf_context_only_median_ndcg_at_3": 1.0,
+      "rf_context_only_scenario_ndcg_at_3_max": 1.0,
+      "rf_context_only_scenario_ndcg_at_3_min": 1.0,
+      "rf_primary_mean_ndcg_at_3": 1.0,
+      "rf_primary_median_ndcg_at_3": 1.0,
+      "rf_primary_scenario_ndcg_at_3_max": 1.0,
+      "rf_primary_scenario_ndcg_at_3_min": 1.0,
+      "scenario_count": 1,
+      "severity_only_mean_ndcg_at_3": 0.8947979705038189,
+      "severity_only_median_ndcg_at_3": 0.8947979705038189,
+      "severity_only_scenario_ndcg_at_3_max": 0.8947979705038189,
+      "severity_only_scenario_ndcg_at_3_min": 0.8947979705038189
+    },
+    {
+      "ABLATION-01_losses": "1",
+      "ABLATION-01_mean_paired_difference": "-0.19454544685373537",
+      "ABLATION-01_median_paired_difference": "-0.19454544685373537",
+      "ABLATION-01_ties": "0",
+      "ABLATION-01_wins": "0",
+      "ABLATION-02_losses": "0",
+      "ABLATION-02_mean_paired_difference": "0.09757573065474023",
+      "ABLATION-02_median_paired_difference": "0.09757573065474023",
+      "ABLATION-02_ties": "0",
+      "ABLATION-02_wins": "1",
+      "CORE-01_losses": "0",
+      "CORE-01_mean_paired_difference": "0.0",
+      "CORE-01_median_paired_difference": "0.0",
+      "CORE-01_ties": "1",
+      "CORE-01_wins": "0",
+      "CORE-02_losses": "1",
+      "CORE-02_mean_paired_difference": "-0.09696971619899514",
+      "CORE-02_median_paired_difference": "-0.09696971619899514",
+      "CORE-02_ties": "0",
+      "CORE-02_wins": "0",
+      "CORE-03_losses": "1",
+      "CORE-03_mean_paired_difference": "-0.09696971619899514",
+      "CORE-03_median_paired_difference": "-0.09696971619899514",
+      "CORE-03_ties": "0",
+      "CORE-03_wins": "0",
+      "contextual_rule_mean_ndcg_at_3": 0.5671717139668342,
+      "contextual_rule_median_ndcg_at_3": 0.5671717139668342,
+      "contextual_rule_scenario_ndcg_at_3_max": 0.5671717139668342,
+      "contextual_rule_scenario_ndcg_at_3_min": 0.5671717139668342,
+      "evaluation_fold": "2",
+      "family_id": "complex-aws-tf-008",
+      "finding_count": 5,
+      "rf_context_only_mean_ndcg_at_3": 0.3726262671130988,
+      "rf_context_only_median_ndcg_at_3": 0.3726262671130988,
+      "rf_context_only_scenario_ndcg_at_3_max": 0.3726262671130988,
+      "rf_context_only_scenario_ndcg_at_3_min": 0.3726262671130988,
+      "rf_primary_mean_ndcg_at_3": 0.47020199776783905,
+      "rf_primary_median_ndcg_at_3": 0.47020199776783905,
+      "rf_primary_scenario_ndcg_at_3_max": 0.47020199776783905,
+      "rf_primary_scenario_ndcg_at_3_min": 0.47020199776783905,
+      "scenario_count": 1,
+      "severity_only_mean_ndcg_at_3": 0.5671717139668342,
+      "severity_only_median_ndcg_at_3": 0.5671717139668342,
+      "severity_only_scenario_ndcg_at_3_max": 0.5671717139668342,
+      "severity_only_scenario_ndcg_at_3_min": 0.5671717139668342
+    },
+    {
+      "ABLATION-01_losses": "2",
+      "ABLATION-01_mean_paired_difference": "0.08341792505447145",
+      "ABLATION-01_median_paired_difference": "-0.029914146189417137",
+      "ABLATION-01_ties": "0",
+      "ABLATION-01_wins": "2",
+      "ABLATION-02_losses": "0",
+      "ABLATION-02_mean_paired_difference": "0.0",
+      "ABLATION-02_median_paired_difference": "0.0",
+      "ABLATION-02_ties": "4",
+      "ABLATION-02_wins": "0",
+      "CORE-01_losses": "4",
+      "CORE-01_mean_paired_difference": "-0.2660980624694397",
+      "CORE-01_median_paired_difference": "-0.2240328270168995",
+      "CORE-01_ties": "0",
+      "CORE-01_wins": "0",
+      "CORE-02_losses": "0",
+      "CORE-02_mean_paired_difference": "0.34951598752391116",
+      "CORE-02_median_paired_difference": "0.27824915173256276",
+      "CORE-02_ties": "0",
+      "CORE-02_wins": "4",
+      "CORE-03_losses": "2",
+      "CORE-03_mean_paired_difference": "0.08341792505447145",
+      "CORE-03_median_paired_difference": "-0.029914146189417137",
+      "CORE-03_ties": "0",
+      "CORE-03_wins": "2",
+      "contextual_rule_mean_ndcg_at_3": 0.06144360234640704,
+      "contextual_rule_median_ndcg_at_3": 0.05671717139668342,
+      "contextual_rule_scenario_ndcg_at_3_max": 0.0756228951955779,
+      "contextual_rule_scenario_ndcg_at_3_min": 0.05671717139668342,
+      "evaluation_fold": "1",
+      "family_id": "complex-aws-tf-010",
+      "finding_count": 90,
+      "rf_context_only_mean_ndcg_at_3": 0.41095958987031816,
+      "rf_context_only_median_ndcg_at_3": 0.3444191850286934,
+      "rf_context_only_scenario_ndcg_at_3_max": 0.868181808567169,
+      "rf_context_only_scenario_ndcg_at_3_min": 0.08681818085671691,
+      "rf_primary_mean_ndcg_at_3": 0.41095958987031816,
+      "rf_primary_median_ndcg_at_3": 0.3444191850286934,
+      "rf_primary_scenario_ndcg_at_3_max": 0.868181808567169,
+      "rf_primary_scenario_ndcg_at_3_min": 0.08681818085671691,
+      "scenario_count": 4,
+      "severity_only_mean_ndcg_at_3": 0.32754166481584673,
+      "severity_only_median_ndcg_at_3": 0.28074999841358295,
+      "severity_only_scenario_ndcg_at_3_max": 0.49911110829081407,
+      "severity_only_scenario_ndcg_at_3_min": 0.24955555414540703
+    }
+  ],
+  "finding_groups": {
+    "check_id": {
+      "CKV2_AWS_11": {
+        "family_count": 8,
+        "finding_count": 43,
+        "mean_rank_displacement": {
+          "contextual_rule": -5.558139534883721,
+          "rf_context_only": 0.11627906976744186,
+          "rf_primary": 0.11627906976744186,
+          "severity_only": -2.7790697674418605
+        },
+        "scenario_count": 36,
+        "sparse_group": false
+      },
+      "CKV2_AWS_6": {
+        "family_count": 3,
+        "finding_count": 12,
+        "mean_rank_displacement": {
+          "contextual_rule": 10.416666666666666,
+          "rf_context_only": 7.666666666666667,
+          "rf_primary": 7.5,
+          "severity_only": 5.791666666666667
+        },
+        "scenario_count": 7,
+        "sparse_group": false
+      },
+      "CKV_AWS_117": {
+        "family_count": 2,
+        "finding_count": 5,
+        "mean_rank_displacement": {
+          "contextual_rule": 0.0,
+          "rf_context_only": -2.0,
+          "rf_primary": -1.6,
+          "severity_only": -4.0
+        },
+        "scenario_count": 5,
+        "sparse_group": false
+      },
+      "CKV_AWS_130": {
+        "family_count": 7,
+        "finding_count": 76,
+        "mean_rank_displacement": {
+          "contextual_rule": 0.2565789473684211,
+          "rf_context_only": -1.1842105263157894,
+          "rf_primary": -1.4736842105263157,
+          "severity_only": -0.10526315789473684
+        },
+        "scenario_count": 31,
+        "sparse_group": false
+      },
+      "CKV_AWS_145": {
+        "family_count": 5,
+        "finding_count": 12,
+        "mean_rank_displacement": {
+          "contextual_rule": -5.166666666666667,
+          "rf_context_only": 0.3333333333333333,
+          "rf_primary": 0.3333333333333333,
+          "severity_only": -2.0416666666666665
+        },
+        "scenario_count": 7,
+        "sparse_group": false
+      },
+      "CKV_AWS_260": {
+        "family_count": 3,
+        "finding_count": 21,
+        "mean_rank_displacement": {
+          "contextual_rule": -4.0,
+          "rf_context_only": -3.9047619047619047,
+          "rf_primary": -3.7142857142857144,
+          "severity_only": -3.4761904761904763
+        },
+        "scenario_count": 14,
+        "sparse_group": false
+      },
+      "CKV_AWS_290": {
+        "family_count": 5,
+        "finding_count": 16,
+        "mean_rank_displacement": {
+          "contextual_rule": 0.59375,
+          "rf_context_only": -0.125,
+          "rf_primary": 0.5,
+          "severity_only": -0.15625
+        },
+        "scenario_count": 10,
+        "sparse_group": false
+      },
+      "CKV_AWS_355": {
+        "family_count": 5,
+        "finding_count": 19,
+        "mean_rank_displacement": {
+          "contextual_rule": -1.0,
+          "rf_context_only": 3.5789473684210527,
+          "rf_primary": 3.1578947368421053,
+          "severity_only": -1.6578947368421053
+        },
+        "scenario_count": 10,
+        "sparse_group": false
+      },
+      "CKV_AWS_38": {
+        "family_count": 3,
+        "finding_count": 15,
+        "mean_rank_displacement": {
+          "contextual_rule": 1.3,
+          "rf_context_only": -0.4,
+          "rf_primary": -0.5333333333333333,
+          "severity_only": 1.2
+        },
+        "scenario_count": 11,
+        "sparse_group": false
+      },
+      "CKV_AWS_382": {
+        "family_count": 8,
+        "finding_count": 81,
+        "mean_rank_displacement": {
+          "contextual_rule": 2.845679012345679,
+          "rf_context_only": 0.25925925925925924,
+          "rf_primary": 0.48148148148148145,
+          "severity_only": 2.3641975308641974
+        },
+        "scenario_count": 34,
+        "sparse_group": false
+      }
+    },
+    "check_id_interpretation": "POST-HOC RULE DIAGNOSTIC; NOT UNSEEN-RULE GENERALIZATION",
+    "resource_role": {
+      "compute": {
+        "family_count": 4,
+        "finding_count": 20,
+        "mean_rank_displacement": {
+          "contextual_rule": 0.975,
+          "rf_context_only": -0.8,
+          "rf_primary": -0.8,
+          "severity_only": -0.1
+        },
+        "scenario_count": 12,
+        "sparse_group": false
+      },
+      "identity": {
+        "family_count": 5,
+        "finding_count": 35,
+        "mean_rank_displacement": {
+          "contextual_rule": -0.2714285714285714,
+          "rf_context_only": 1.8857142857142857,
+          "rf_primary": 1.9428571428571428,
+          "severity_only": -0.9714285714285714
+        },
+        "scenario_count": 10,
+        "sparse_group": false
+      },
+      "network": {
+        "family_count": 9,
+        "finding_count": 221,
+        "mean_rank_displacement": {
+          "contextual_rule": -0.33031674208144796,
+          "rf_context_only": -0.6606334841628959,
+          "rf_primary": -0.6606334841628959,
+          "severity_only": -0.04072398190045249
+        },
+        "scenario_count": 39,
+        "sparse_group": false
+      },
+      "primary_data": {
+        "family_count": 5,
+        "finding_count": 24,
+        "mean_rank_displacement": {
+          "contextual_rule": 2.625,
+          "rf_context_only": 4.0,
+          "rf_primary": 3.9166666666666665,
+          "severity_only": 1.875
+        },
+        "scenario_count": 11,
+        "sparse_group": false
+      }
+    },
+    "technical_channels": {
+      "direct_public": {
+        "family_count": 5,
+        "finding_count": 32,
+        "mean_rank_displacement": {
+          "contextual_rule": -2.453125,
+          "rf_context_only": -2.875,
+          "rf_primary": -2.75,
+          "severity_only": -1.8125
+        },
+        "scenario_count": 19,
+        "sparse_group": false
+      },
+      "encryption_gap": {
+        "family_count": 4,
+        "finding_count": 10,
+        "mean_rank_displacement": {
+          "contextual_rule": -6.5,
+          "rf_context_only": -0.2,
+          "rf_primary": -0.2,
+          "severity_only": -2.65
+        },
+        "scenario_count": 6,
+        "sparse_group": false
+      },
+      "iam_strength": {
+        "family_count": 5,
+        "finding_count": 35,
+        "mean_rank_displacement": {
+          "contextual_rule": -0.2714285714285714,
+          "rf_context_only": 1.8857142857142857,
+          "rf_primary": 1.9428571428571428,
+          "severity_only": -0.9714285714285714
+        },
+        "scenario_count": 10,
+        "sparse_group": false
+      },
+      "internet_path": {
+        "family_count": 9,
+        "finding_count": 153,
+        "mean_rank_displacement": {
+          "contextual_rule": 1.5947712418300655,
+          "rf_context_only": -0.24183006535947713,
+          "rf_primary": -0.21568627450980393,
+          "severity_only": 1.238562091503268
+        },
+        "scenario_count": 38,
+        "sparse_group": false
+      },
+      "logging_gap": {
+        "family_count": 8,
+        "finding_count": 43,
+        "mean_rank_displacement": {
+          "contextual_rule": -5.558139534883721,
+          "rf_context_only": 0.11627906976744186,
+          "rf_primary": 0.11627906976744186,
+          "severity_only": -2.7790697674418605
+        },
+        "scenario_count": 36,
+        "sparse_group": false
+      }
+    }
+  },
+  "frozen_source_sha256": {
+    "dataset/main/context/phase4_scenario_context_v1.csv": "e6cbc4b847b82a6eba09b06deab7375bb8a63ae215029c8354465fdadb7ce95a",
+    "docs/phase4_contextual_baseline_v1.md": "b78bb2fc8e4f28a3ab51c398c5f2d4b165b41355880b73aa5ce3060c3a0ca050",
+    "results/main_analysis/cross_method_comparison_v1.sha256": "1823d7f8da56dab0601db8da9ef18699b65d37ae10375207f967a1aa7c1c332f",
+    "results/main_analysis/cross_method_comparison_v1_acceptance.json": "c2a027b2a3332677a83278ba49d2e79503a0a36cf792ac24e0523705525ae9e3",
+    "results/main_analysis/cross_method_comparison_v1_acceptance.sha256": "45962fc11053840da45f50f5a307c13d5629ccd6d3baee789f63582869365fed",
+    "results/main_analysis/cross_method_comparison_v1_family.csv": "6e55e5c275a8cf14ec6290ef076e4a4c9e474a659af96afdf52465e95b12c9bd",
+    "results/main_analysis/cross_method_comparison_v1_paired.csv": "98dd0fb2d280e40349f3f7876f88fd26abb726ab1e39c99dbf3b147b490c54f8",
+    "results/main_analysis/cross_method_comparison_v1_summary.json": "5f29744bb5cca6b9dc998650deb061ae5757affedb1d9bf2ec9177f10022178f",
+    "results/main_annotation/annotation_packet_v1.csv": "3894be3e5817cef31da5cb7034048f9070dd4cd7c093b4249c8afcf6359d77b8",
+    "results/main_annotation/annotation_v1.csv": "ef9fcd3de2d1c639bf3622f0f385887a86351e86680298672c27b30dc3f9fd4d",
+    "results/main_annotation/phase4_annotation_freeze_v1.json": "a1dcb687ed42700051ef7c964b2fbae636513cf1aaba5cf1c03a03b7e0aa4f1f",
+    "results/main_annotation/phase4_derived_targets_v1.csv": "74204c64b2cf4fbda2c130d6afa5ae76248cc6740b075c1ba51f658374c9fbde",
+    "results/main_baselines/contextual_baseline_v1.sha256": "a4bc408843237e209a88608a8112d4e6e3502a2b3728f58df3ab343f01835992",
+    "results/main_baselines/contextual_baseline_v1_acceptance.json": "c37c6ad6edec02ebaa6ef0d21cb608b119b4d56fdc288cdc05a1ea3a2817ab51",
+    "results/main_baselines/contextual_baseline_v1_scenario_metrics.csv": "9b36dee0b36173b85323a2088bc4ae7ec3d238351c5abc1e8629a84668006d5e",
+    "results/main_baselines/contextual_baseline_v1_scores.csv": "e56bbee3d0c62a18948a515289f1b881f1e95d57731a3e916782f8f501dcd37d",
+    "results/main_baselines/contextual_baseline_v1_summary.json": "d2ea2f56179889959d19ad90b242c4013faa728664c4f3c6e2801982ceda98e0",
+    "results/main_baselines/severity_baseline_v1.sha256": "45e031adb8e707121b3a04ff4538c2a061bdea473ac6de3dd2805b632aadd955",
+    "results/main_baselines/severity_baseline_v1_acceptance.json": "1c1571c4f107ed08f01b3417620c2b95f2235d56fedce14ef955fd8a7af0eb00",
+    "results/main_baselines/severity_baseline_v1_scenario_metrics.csv": "939f9bf79741ea4b65ff954e2ea925c7ad2a76a62df52f84591c6208b33d5db7",
+    "results/main_baselines/severity_baseline_v1_scores.csv": "46accf0cba87af9b352c00d03581ba38659ddb2c6b27128b18523e91432cb2f1",
+    "results/main_baselines/severity_baseline_v1_summary.json": "bfe825b903cb0531679f04735f3abd98a4fc548b865f508b52213f80d4139586",
+    "results/main_benchmark/benchmark_v1.csv": "17dbbc2ac1b909f580b2b1a8a9f5bbf258f1b3ae5cb241227738a110aedcc29a",
+    "results/main_benchmark/contextual_baseline_policy_v1.json": "b604f4d7dd2293b99adf4a903aec0f21968b54ded8ac03f074eea8757d137091",
+    "results/main_benchmark/family_fold_manifest_v1.csv": "b426135b519add4ec80b339cab77ce191c5506d39e7932b043b9dddaf1b9788a",
+    "results/main_benchmark/severity_mapping_v1.csv": "6d765ab79b58c11ea1d65eef85f3429d74fef5f7a2ebcec3ff3fcaca160e4b9f",
+    "results/main_context_features/features_v1.csv": "67295a1742a01a77dd35a3a817e591a6206356a963f5fe46edae6481b6ac9164",
+    "results/main_ml/random_forest_v1.sha256": "463c06e55b6487e3eec949c90f3ca70d422c18a95714b7182f71c42bfdeb02dd",
+    "results/main_ml/random_forest_v1_acceptance.json": "00b8fafba330d67105302fd6c19fe0585e980bd7a32289b6cb571d6dfa8b73da",
+    "results/main_ml/random_forest_v1_oof_scores.csv": "cf858d6c44a391805da7fbbd47f8ab1fb37c0d64daa9cf7c3bdf5608db69226c",
+    "results/main_ml/random_forest_v1_scenario_metrics.csv": "38c1b9a6596c5f58cae7444356190a88f2a085a1d4fd0abc7b4be2f3d0b8ff24",
+    "results/main_ml/random_forest_v1_summary.json": "622a6cc3ea025960a7edd70c6f236b43d21c3b43a0142b335fd9ae8414e44e6c"
+  },
+  "labels_modified": false,
+  "limitations": [
+    "10 source families; unequal family sizes",
+    "controlled business context",
+    "AI-assisted researcher-adjudicated labels",
+    "D-018 rank-3/rank-4 relevance cutoff",
+    "study-defined severity, not native Checkov severity",
+    "post-hoc descriptive slices are not causal or confirmatory"
+  ],
+  "method_identities": {
+    "contextual_rule": {
+      "id": "contextual_rule",
+      "role": "comparator",
+      "selector": "variant=primary",
+      "source": "D-027"
+    },
+    "rf_context_only": {
+      "id": "rf_context_only_v1",
+      "role": "controlled_ablation",
+      "source": "D-030"
+    },
+    "rf_primary": {
+      "id": "rf_severity_context_v1",
+      "role": "primary",
+      "source": "D-030"
+    },
+    "severity_only": {
+      "id": "severity_only",
+      "role": "comparator",
+      "source": "D-024"
+    }
+  },
+  "models_refit": false,
+  "new_confirmatory_tests_run": false,
+  "population": {
+    "families": 10,
+    "findings": 300,
+    "scenarios": 40
+  },
+  "primary_vs_ablation": {
+    "ordering_changed_scenarios": 16,
+    "ordering_identical_scenarios": 24,
+    "score_changed_order_identical_scenarios": 24
+  },
+  "protocol_id": "phase7-error-analysis-v1",
+  "rf_rerun": false,
+  "scenario_size_strata": {
+    "large": ">=10",
+    "medium": "5..9",
+    "small": "3..4"
+  },
+  "scenario_size_strata_summaries": {
+    "large": {
+      "core_paired_difference_means": {
+        "contextual_minus_severity": -0.09925117201574235,
+        "rf_primary_minus_contextual": 0.08927398921795221,
+        "rf_primary_minus_severity": -0.009977182797790148
+      },
+      "family_count": 3,
+      "finding_count": 147,
+      "ndcg_at_3": {
+        "contextual_rule": {
+          "mean": 0.32121211880845896,
+          "median": 0.06617003329613066
+        },
+        "rf_context_only": {
+          "mean": 0.4226830743582537,
+          "median": 0.3859259165249357
+        },
+        "rf_primary": {
+          "mean": 0.41048610802641117,
+          "median": 0.33713805119756557
+        },
+        "severity_only": {
+          "mean": 0.4204632908242013,
+          "median": 0.40552777548628643
+        }
+      },
+      "scenario_count": 8,
+      "sparse_group": false
+    },
+    "medium": {
+      "core_paired_difference_means": {
+        "contextual_minus_severity": -0.04658028712540335,
+        "rf_primary_minus_contextual": -0.0004725040379356023,
+        "rf_primary_minus_severity": -0.04705279116333896
+      },
+      "family_count": 5,
+      "finding_count": 79,
+      "ndcg_at_3": {
+        "contextual_rule": {
+          "mean": 0.702153202146521,
+          "median": 0.7878383933248375
+        },
+        "rf_context_only": {
+          "mean": 0.733773856212803,
+          "median": 0.7452525342261976
+        },
+        "rf_primary": {
+          "mean": 0.7016806981085856,
+          "median": 0.7452525342261976
+        },
+        "severity_only": {
+          "mean": 0.7487334892719244,
+          "median": 0.825521892786287
+        }
+      },
+      "scenario_count": 12,
+      "sparse_group": false
+    },
+    "small": {
+      "core_paired_difference_means": {
+        "contextual_minus_severity": -0.1709949548150554,
+        "rf_primary_minus_contextual": 0.2817104437783496,
+        "rf_primary_minus_severity": 0.1107154889632942
+      },
+      "family_count": 6,
+      "finding_count": 74,
+      "ndcg_at_3": {
+        "contextual_rule": {
+          "mean": 0.5852087465384008,
+          "median": 0.5749831545138804
+        },
+        "rf_context_only": {
+          "mean": 0.904434340678144,
+          "median": 0.9860606099064656
+        },
+        "rf_primary": {
+          "mean": 0.8669191903167504,
+          "median": 0.9537373711734672
+        },
+        "severity_only": {
+          "mean": 0.7562037013534562,
+          "median": 0.8318518471513568
+        }
+      },
+      "scenario_count": 20,
+      "sparse_group": false
+    }
+  },
+  "sparse_thresholds": {
+    "finding": {
+      "family_count_min": 2,
+      "finding_count_min": 5,
+      "scenario_count_min": 3
+    },
+    "scenario": {
+      "family_count_min": 2,
+      "scenario_count_min": 3
+    },
+    "sparse_groups_retained": true
+  },
+  "tie_policy": {
+    "expected_rank": "1 + G_i + (M_i-1)/2",
+    "expected_topk_inclusion": "0 if G_i>=k; 1 if G_i+M_i<=k; otherwise (k-G_i)/M_i",
+    "higher_score": "higher_priority",
+    "identifier_tiebreak": false,
+    "pairwise_states": [
+      "CONCORDANT",
+      "INVERSION",
+      "PREDICTED_TIE"
+    ],
+    "rank_displacement": "expected_predicted_rank_i - human_rank_i",
+    "top_k": [
+      1,
+      3
+    ]
+  }
+}

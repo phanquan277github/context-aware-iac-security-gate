@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -56,9 +56,9 @@\n }\n \n resource \"aws_instance\" \"my_instance\" {\n-  ami           = \"ami-0c55b159cbfafe1f0\"\n-  instance_type = \"t2.micro\"\n-  subnet_id     = aws_subnet.my_subnet_public.id\n+  ami             = \"ami-0c55b159cbfafe1f0\"\n+  instance_type   = \"t2.micro\"\n+  subnet_id       = aws_subnet.my_subnet_public.id\n   security_groups = [aws_security_group.my_security_group.name]\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

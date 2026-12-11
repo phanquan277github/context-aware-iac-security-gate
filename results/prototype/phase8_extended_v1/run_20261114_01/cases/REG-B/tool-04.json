@@ -1,0 +1,10 @@
+{
+  "returncode": 0,
+  "stdout": "Success! The configuration is valid.\n\n",
+  "stderr": "",
+  "command": [
+    "terraform",
+    "validate",
+    "-no-color"
+  ]
+}

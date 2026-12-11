@@ -1,0 +1,15 @@
+resource "aws_vpc" "v" {
+ cidr_block = "10.60.0.0/16"
+}
+resource "aws_subnet" "s" {
+ vpc_id = aws_vpc.v.id
+ cidr_block = "10.60.1.0/24"
+ map_public_ip_on_launch = true
+}
+resource "aws_eks_cluster" "e" {
+ name = "p8-fixture"
+ role_arn = "arn:aws:iam::123456789012:role/p8-fixture"
+ vpc_config {
+  subnet_ids = ["subnet-11111111", "subnet-22222222"]
+ }
+}

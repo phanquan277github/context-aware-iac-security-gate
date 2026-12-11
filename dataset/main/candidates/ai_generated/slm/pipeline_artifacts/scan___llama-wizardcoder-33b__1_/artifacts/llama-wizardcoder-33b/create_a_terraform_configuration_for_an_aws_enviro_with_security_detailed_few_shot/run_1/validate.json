@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -4,9 +4,9 @@\n }\n \n resource \"aws_kms_key\" \"example\" {\n-  description         = \"KMS key for S3 encryption\"\n+  description             = \"KMS key for S3 encryption\"\n   deletion_window_in_days = 7\n-  enable_key_rotation = true\n+  enable_key_rotation     = true\n }\n \n resource \"aws_s3_bucket\" \"example\" {\n@@ -18,8 +18,8 @@\n \n   rule {\n     apply_server_side_encryption_by_default {\n-      kms_master_key_id = aws_kms_key.example.arn\n-      s3_bucket_name     = aws_s3_bucket.example.bucket\n+      kms_master_key_id            = aws_kms_key.example.arn\n+      s3_bucket_name               = aws_s3_bucket.example.bucket\n       kms_data_key_rotation_period = \"AUTOMATIC\"\n     }\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 3, in provider \"aws\":\n   3:   version = \"~> 2.45\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n",
+    "stderr": "\nError: Invalid resource type\n\n  on main.tf line 16, in resource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\":\n  16: resource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_s3_bucket_server_side_encryption_configuration\".\n"
+  },
+  "plan": null
+}

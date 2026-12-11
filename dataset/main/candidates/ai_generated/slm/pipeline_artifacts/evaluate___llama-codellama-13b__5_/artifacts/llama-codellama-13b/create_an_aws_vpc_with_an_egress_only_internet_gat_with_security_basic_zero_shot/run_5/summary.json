@@ -1,0 +1,26 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_vpc_with_an_egress_only_internet_gat_with_security_basic_zero_shot",
+  "scenario_name": "Create An Aws Vpc With An Egress Only Internet Gat — with security basic (zero_shot)",
+  "run": 5,
+  "terraform_file": "artifacts/llama-codellama-13b/create_an_aws_vpc_with_an_egress_only_internet_gat_with_security_basic_zero_shot/run_5/main.tf",
+  "fmt_passed": false,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 20.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 486,
+    "completion_tokens": 3610
+  },
+  "api_latency_s": 1424.9756
+}

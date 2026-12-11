@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 42, in resource \"aws_s3_bucket_logging\" \"logging\":\n  42: resource \"aws_s3_bucket_logging\" \"logging\" {\n\nThe argument \"target_bucket\" is required, but no definition was found.\n\nError: Missing required argument\n\n  on main.tf line 42, in resource \"aws_s3_bucket_logging\" \"logging\":\n  42: resource \"aws_s3_bucket_logging\" \"logging\" {\n\nThe argument \"target_prefix\" is required, but no definition was found.\n\nError: Unsupported block type\n\n  on main.tf line 45, in resource \"aws_s3_bucket_logging\" \"logging\":\n  45:   logging {\n\nBlocks of type \"logging\" are not expected here.\n"
+  },
+  "plan": null
+}

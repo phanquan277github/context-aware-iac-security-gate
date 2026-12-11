@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -59,23 +59,23 @@\n   vpc_id = aws_vpc.main_vpc.id\n \n   ingress {\n-    rule_no               = 100\n-    protocol              = \"tcp\"\n-    from_port             = var.network_acl_ingress_port\n-    to_port               = var.network_acl_ingress_port\n-    action                = \"allow\"\n-    cidr_block            = var.network_acl_ingress_cidr_block\n-    egress                = false\n+    rule_no    = 100\n+    protocol   = \"tcp\"\n+    from_port  = var.network_acl_ingress_port\n+    to_port    = var.network_acl_ingress_port\n+    action     = \"allow\"\n+    cidr_block = var.network_acl_ingress_cidr_block\n+    egress     = false\n   }\n \n   egress {\n-    rule_no               = 100\n-    protocol              = \"tcp\"\n-    from_port             = var.network_acl_egress_port\n-    to_port               = var.network_acl_egress_port\n-    action                = \"allow\"\n-    cidr_block            = var.network_acl_egress_cidr_block\n-    egress                = true\n+    rule_no    = 100\n+    protocol   = \"tcp\"\n+    from_port  = var.network_acl_egress_port\n+    to_port    = var.network_acl_egress_port\n+    action     = \"allow\"\n+    cidr_block = var.network_acl_egress_cidr_block\n+    egress     = true\n   }\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 68, in resource \"aws_network_acl\" \"main_network_acl\":\n  68:     egress                = false\n\nAn argument named \"egress\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 78, in resource \"aws_network_acl\" \"main_network_acl\":\n  78:     egress                = true\n\nAn argument named \"egress\" is not expected here.\n"
+  },
+  "plan": null
+}

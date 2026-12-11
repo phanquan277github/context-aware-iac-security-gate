@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -3,8 +3,8 @@\n }\n \n resource \"aws_s3_bucket\" \"mybucket\" {\n-  bucket        = \"mybucket\"\n-  acl           = \"private\"\n+  bucket              = \"mybucket\"\n+  acl                 = \"private\"\n   object_lock_enabled = true\n \n   versioning {\n@@ -19,7 +19,7 @@\n   server_side_encryption_configuration {\n     rule {\n       apply_server_side_encryption_by_default {\n-        sse_algorithm = \"aws:kms\"\n+        sse_algorithm     = \"aws:kms\"\n         kms_master_key_id = aws_kms_key.mybucket_kms.key_id\n       }\n     }\n@@ -50,20 +50,20 @@\n }\n \n resource \"aws_kms_key\" \"mybucket_kms\" {\n-  description = \"KMS key for mybucket\"\n+  description         = \"KMS key for mybucket\"\n   enable_key_rotation = true\n \n   policy = jsonencode({\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Sid       = \"AllowRootAndServicePrincipal\"\n-        Effect    = \"Allow\"\n+        Sid    = \"AllowRootAndServicePrincipal\"\n+        Effect = \"Allow\"\n         Principal = {\n           AWS = \"*\"\n         }\n-        Action    = \"kms:*\"\n-        Resource  = \"*\"\n+        Action   = \"kms:*\"\n+        Resource = \"*\"\n       }\n     ]\n   })\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 28, in resource \"aws_s3_bucket\" \"mybucket\":\n  28:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -30,9 +30,9 @@\n }\n \n resource \"aws_s3_bucket_logging\" \"example_bucket_logging\" {\n-  bucket                     = aws_s3_bucket.example_bucket.bucket\n-  target_bucket              = aws_s3_bucket.example_bucket.bucket\n-  target_prefix              = \"log/\"\n+  bucket        = aws_s3_bucket.example_bucket.bucket\n+  target_bucket = aws_s3_bucket.example_bucket.bucket\n+  target_prefix = \"log/\"\n }\n \n resource \"aws_s3_bucket_versioning\" \"example_bucket_versioning\" {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Insufficient versioning_configuration blocks\n\n  on main.tf line 38, in resource \"aws_s3_bucket_versioning\" \"example_bucket_versioning\":\n  38: resource \"aws_s3_bucket_versioning\" \"example_bucket_versioning\" {\n\nAt least 1 \"versioning_configuration\" blocks are required.\n\nError: Unsupported block type\n\n  on main.tf line 40, in resource \"aws_s3_bucket_versioning\" \"example_bucket_versioning\":\n  40:   versioning {\n\nBlocks of type \"versioning\" are not expected here.\n"
+  },
+  "plan": null
+}

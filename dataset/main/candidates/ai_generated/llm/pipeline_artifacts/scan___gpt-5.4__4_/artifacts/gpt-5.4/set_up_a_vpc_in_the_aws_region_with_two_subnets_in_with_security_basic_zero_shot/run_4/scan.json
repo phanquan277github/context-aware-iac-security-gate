@@ -1,0 +1,17 @@
+{
+  "skipped": false,
+  "checkov": {
+    "passed": false,
+    "command": "checkov -d /builds/security-iac/security-first-evaluation-of-text-to-terraform/artifacts/gpt-5.4/set_up_a_vpc_in_the_aws_region_with_two_subnets_in_with_security_basic_zero_shot/run_4 --config-file /builds/security-iac/security-first-evaluation-of-text-to-terraform/policies/.checkov.yml --quiet",
+    "exit_code": 1,
+    "stdout": "terraform scan results:\n\nPassed checks: 11, Failed checks: 3, Skipped checks: 0\n\nCheck: CKV2_AWS_5: \"Ensure that Security Groups are attached to another resource\"\n\tFAILED for resource: aws_security_group.database\n\tFile: /main.tf:97-130\n\tGuide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-security-groups-are-attached-to-ec2-instances-or-elastic-network-interfaces-enis\nCheck: CKV2_AWS_11: \"Ensure VPC flow logging is enabled in all VPCs\"\n\tFAILED for resource: aws_vpc.main\n\tFile: /main.tf:40-48\n\tGuide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-9-enable-vpc-flow-logging\nCheck: CKV2_AWS_12: \"Ensure the default security group of every VPC restricts all traffic\"\n\tFAILED for resource: aws_vpc.main\n\tFile: /main.tf:40-48\n\tGuide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-4\n\n",
+    "stderr": ""
+  },
+  "trivy": {
+    "passed": false,
+    "command": "trivy config . --exit-code 1 --severity CRITICAL,HIGH,MEDIUM --format table",
+    "exit_code": 1,
+    "stdout": "\nReport Summary\n\n┌─────────┬───────────┬───────────────────┐\n│ Target  │   Type    │ Misconfigurations │\n├─────────┼───────────┼───────────────────┤\n│ .       │ terraform │         0         │\n├─────────┼───────────┼───────────────────┤\n│ main.tf │ terraform │         1         │\n└─────────┴───────────┴───────────────────┘\nLegend:\n- '-': Not scanned\n- '0': Clean (no security findings detected)\n\n\nmain.tf (terraform)\n===================\nTests: 1 (SUCCESSES: 0, FAILURES: 1)\nFailures: 1 (MEDIUM: 1, HIGH: 0, CRITICAL: 0)\n\nAWS-0178 (MEDIUM): VPC does not have VPC Flow Logs enabled.\n════════════════════════════════════════\nVPC Flow Logs provide visibility into network traffic that traverses the VPC and can be used to detect anomalous traffic or insight during security workflows.\n\n\nSee https://avd.aquasec.com/misconfig/aws-0178\n────────────────────────────────────────\n main.tf:40-48\n────────────────────────────────────────\n  40 ┌ resource \"aws_vpc\" \"main\" {\n  41 │   cidr_block           = \"10.0.0.0/16\"\n  42 │   enable_dns_hostnames = true\n  43 │   enable_dns_support   = true\n  44 │ \n  45 │   tags = {\n  46 │     Name = \"main-vpc\"\n  47 │   }\n  48 └ }\n────────────────────────────────────────\n\n\n",
+    "stderr": "2026-05-08T22:02:51Z\tINFO\t[misconfig] Misconfiguration scanning is enabled\n2026-05-08T22:02:51Z\tINFO\t[checks-client] Using existing checks from cache\tpath=\"/root/.cache/trivy/policy/content\"\n2026-05-08T22:02:51Z\tINFO\t[terraform scanner] Scanning root module\tfile_path=\".\"\n2026-05-08T22:02:51Z\tINFO\tDetected config files\tnum=2\n\n📣 \u001b[34mNotices:\u001b[0m\n  - Version 0.70.0 of Trivy is now available, current version is 0.69.3\n\nTo suppress version checks, run Trivy scans with the --skip-version-check flag\n\n"
+  }
+}

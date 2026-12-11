@@ -1,0 +1,14 @@
+logical_feature,total_gain_sum,split_count_sum,folds_with_split,mean_fold_total_gain_fraction,interpretation
+environment,16.367580771446228,790,5,0.019059875204795122,training diagnostic only; correlated features; no causal contribution
+asset_criticality,32.561588287353516,930,5,0.03781417531937679,training diagnostic only; correlated features; no causal contribution
+data_sensitivity,16.018404483795166,726,5,0.018438151820983815,training diagnostic only; correlated features; no causal contribution
+internet_exposure,31.615025136619806,535,5,0.038587752561176476,training diagnostic only; correlated features; no causal contribution
+reachability,38.593645960092545,725,5,0.04494946078497945,training diagnostic only; correlated features; no causal contribution
+privilege_impact,30.21342372894287,926,5,0.035244762858877406,training diagnostic only; correlated features; no causal contribution
+resource_role,50.30540671385825,893,5,0.05786411235012364,training diagnostic only; correlated features; no causal contribution
+public_access,15.845617513172328,221,5,0.018626402500771737,training diagnostic only; correlated features; no causal contribution
+wildcard_action,12.84314171038568,487,5,0.015054694447209051,training diagnostic only; correlated features; no causal contribution
+wildcard_resource,0.0,0,0,0.0,training diagnostic only; correlated features; no causal contribution
+encryption_missing,47.291345953941345,283,5,0.05659712022594131,training diagnostic only; correlated features; no causal contribution
+logging_missing,375.30244064331055,318,5,0.4425074559052037,training diagnostic only; correlated features; no causal contribution
+severity_numeric,185.29653978347778,435,5,0.21525603602056145,training diagnostic only; correlated features; no causal contribution

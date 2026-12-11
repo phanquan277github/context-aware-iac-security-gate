@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 28, in resource \"aws_internet_gateway\" \"main\":\n  28:   vpc_id = aws_vpc_main.id\n\nA managed resource \"aws_vpc_main\" \"id\" has not been declared in the root\nmodule.\n"
+  },
+  "plan": null
+}

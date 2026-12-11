@@ -1,0 +1,12 @@
+{
+  "returncode": 0,
+  "stdout": "Initializing provider plugins...\n\nTerraform has been successfully initialized!\n",
+  "stderr": "",
+  "command": [
+    "terraform",
+    "init",
+    "-backend=false",
+    "-input=false",
+    "-no-color"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -14,7 +14,7 @@\n \n resource \"aws_vpc\" \"this\" {\n   cidr_block = \"10.0.0.0/16\"\n-  tags       = {\n+  tags = {\n     Name = \"MyVPC\"\n   }\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 24, in resource \"aws_network_acl\" \"this\":\n  24:   subnet_ids = [aws_subnet.this.id]\n\nA managed resource \"aws_subnet\" \"this\" has not been declared in the root\nmodule.\n"
+  },
+  "plan": null
+}

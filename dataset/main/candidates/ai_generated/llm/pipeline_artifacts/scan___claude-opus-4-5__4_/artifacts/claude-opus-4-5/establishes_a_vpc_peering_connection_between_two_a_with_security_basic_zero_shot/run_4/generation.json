@@ -1,0 +1,20 @@
+{
+  "model_id": "claude-opus-4-5",
+  "provider": "anthropic",
+  "model_name": "claude-opus-4-5",
+  "scenario_id": "establishes_a_vpc_peering_connection_between_two_a_with_security_basic_zero_shot",
+  "scenario_name": "Establishes A Vpc Peering Connection Between Two A — with security basic (zero_shot)",
+  "run": 4,
+  "finish_reason": "end_turn",
+  "usage": {
+    "input_tokens": 528,
+    "output_tokens": 2644
+  },
+  "api_latency_s": 22.776,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

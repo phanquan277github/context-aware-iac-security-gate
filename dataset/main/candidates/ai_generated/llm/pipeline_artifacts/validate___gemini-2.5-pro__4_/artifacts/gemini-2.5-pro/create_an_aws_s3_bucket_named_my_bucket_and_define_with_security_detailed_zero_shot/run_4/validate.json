@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -113,7 +113,7 @@\n   bucket = aws_s3_bucket.log_archive_bucket.id\n   rule {\n     apply_server_side_encryption_by_default {\n-      sse_algorithm     = \"aws:kms\" # CKV_AWS_19, AVD-AWS-0087\n+      sse_algorithm     = \"aws:kms\"                  # CKV_AWS_19, AVD-AWS-0087\n       kms_master_key_id = aws_kms_key.shared_key.arn # CKV_AWS_145, AVD-AWS-0094\n     }\n     bucket_key_enabled = true\n@@ -209,7 +209,7 @@\n       equals = [\"AWS::S3::Object\"]\n     }\n     field_selector {\n-      field    = \"resources.ARN\"\n+      field       = \"resources.ARN\"\n       starts_with = [\"${aws_s3_bucket.main_bucket.arn}/\"]\n     }\n   }\n@@ -402,7 +402,7 @@\n }\n \n resource \"aws_iam_policy\" \"replication_policy\" {\n-  name   = \"s3-replication-policy-${random_string.suffix.result}\"\n+  name = \"s3-replication-policy-${random_string.suffix.result}\"\n   policy = jsonencode({\n     Version = \"2012-10-17\",\n     Statement = [\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Cycle: aws_cloudwatch_log_group.compliant_trail_log_group, aws_cloudtrail.compliant_trail, aws_kms_key.shared_key\n\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -79,6 +79,6 @@\n \n # Associate Security Group with Public Subnet\n resource \"aws_network_interface\" \"public\" {\n-  subnet_id         = aws_subnet.public.id\n+  subnet_id          = aws_subnet.public.id\n   security_group_ids = [aws_security_group.public.id]\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 83, in resource \"aws_network_interface\" \"public\":\n  83:   security_group_ids = [aws_security_group.public.id]\n\nAn argument named \"security_group_ids\" is not expected here.\n"
+  },
+  "plan": null
+}

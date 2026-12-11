@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 4, in data \"aws_iam_policy_document\" \"web_bucket_policy\":\n   4:     resources = [\"arn:aws:s3:::${aws_s3_bucket.web_bucket.id}/*\"]\n\nA managed resource \"aws_s3_bucket\" \"web_bucket\" has not been declared in the\nroot module.\n"
+  },
+  "plan": null
+}

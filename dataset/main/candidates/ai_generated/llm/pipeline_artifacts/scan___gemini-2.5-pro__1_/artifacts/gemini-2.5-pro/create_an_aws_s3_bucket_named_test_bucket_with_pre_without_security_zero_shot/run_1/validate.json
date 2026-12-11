@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -77,9 +77,9 @@\n resource \"aws_s3_bucket_public_access_block\" \"main\" {\n   bucket = aws_s3_bucket.main.id\n \n-  block_public_acls       = true\n-  block_public_policy     = true\n-  ignore_public_acls      = true\n+  block_public_acls        = true\n+  block_public_policy      = true\n+  ignore_public_acls       = true\n   restrict_public_policies = true\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 83, in resource \"aws_s3_bucket_public_access_block\" \"main\":\n  83:   restrict_public_policies = true\n\nAn argument named \"restrict_public_policies\" is not expected here.\n\nError: Invalid resource type\n\n  on main.tf line 86, in resource \"aws_s3_bucket_termination_protection\" \"main\":\n  86: resource \"aws_s3_bucket_termination_protection\" \"main\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_s3_bucket_termination_protection\".\n"
+  },
+  "plan": null
+}

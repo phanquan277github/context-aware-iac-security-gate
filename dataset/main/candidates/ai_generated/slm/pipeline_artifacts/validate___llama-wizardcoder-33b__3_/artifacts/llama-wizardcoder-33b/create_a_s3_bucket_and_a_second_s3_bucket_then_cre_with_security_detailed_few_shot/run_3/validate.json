@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.example_bucket,\n  on main.tf line 5, in resource \"aws_s3_bucket\" \"example_bucket\":\n   5: resource \"aws_s3_bucket\" \"example_bucket\" {\n\nversioning is deprecated. Use the aws_s3_bucket_versioning resource instead.\n\n(and 5 more similar warnings elsewhere)\n",
+    "stderr": "\nError: expected acl to be one of [\"private\" \"public-read\" \"public-read-write\" \"authenticated-read\" \"aws-exec-read\" \"log-delivery-write\"], got log-write\n\n  with aws_s3_bucket.log_bucket,\n  on main.tf line 24, in resource \"aws_s3_bucket\" \"log_bucket\":\n  24:   acl    = \"log-write\"\n\n"
+  },
+  "plan": null
+}

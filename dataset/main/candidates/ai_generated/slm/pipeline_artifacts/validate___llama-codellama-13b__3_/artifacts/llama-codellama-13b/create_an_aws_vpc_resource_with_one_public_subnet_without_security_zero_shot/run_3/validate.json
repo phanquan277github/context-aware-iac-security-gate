@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -2,7 +2,7 @@\n   required_version = \">= 1.5.0\"\n   required_providers {\n     aws = {\n-      source = \"hashicorp/aws\"\n+      source  = \"hashicorp/aws\"\n       version = \">= 5.0\"\n     }\n   }\n@@ -13,20 +13,20 @@\n }\n \n variable \"vpc_cidr_block\" {\n-  type = string\n-  default = \"10.0.0.0/16\"\n+  type        = string\n+  default     = \"10.0.0.0/16\"\n   description = \"The CIDR block to use for the VPC\"\n }\n \n variable \"public_subnet_cidr_blocks\" {\n-  type = list(string)\n-  default = [\"10.0.0.0/24\", \"10.0.1.0/24\"]\n+  type        = list(string)\n+  default     = [\"10.0.0.0/24\", \"10.0.1.0/24\"]\n   description = \"The CIDR blocks to use for the public subnets\"\n }\n \n variable \"private_subnet_cidr_blocks\" {\n-  type = list(string)\n-  default = [\"10.0.2.0/24\", \"10.0.3.0/24\"]\n+  type        = list(string)\n+  default     = [\"10.0.2.0/24\", \"10.0.3.0/24\"]\n   description = \"The CIDR blocks to use for the private subnets\"\n }\n \n@@ -35,14 +35,14 @@\n }\n \n resource \"aws_subnet\" \"public\" {\n-  count = 2\n-  vpc_id = aws_vpc.main.id\n+  count      = 2\n+  vpc_id     = aws_vpc.main.id\n   cidr_block = element(var.public_subnet_cidr_blocks, count.index)\n }\n \n resource \"aws_subnet\" \"private\" {\n-  count = 2\n-  vpc_id = aws_vpc.main.id\n+  count      = 2\n+  vpc_id     = aws_vpc.main.id\n   cidr_block = element(var.private_subnet_cidr_blocks, count.index)\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing resource instance key\n\n  on main.tf line 50, in locals:\n  50:   private_subnet_id = aws_subnet.private.id\n\nBecause aws_subnet.private has \"count\" set, its attributes must be accessed\non specific instances.\n\nFor example, to correlate with indices of a referring resource, use:\n    aws_subnet.private[count.index]\n"
+  },
+  "plan": null
+}

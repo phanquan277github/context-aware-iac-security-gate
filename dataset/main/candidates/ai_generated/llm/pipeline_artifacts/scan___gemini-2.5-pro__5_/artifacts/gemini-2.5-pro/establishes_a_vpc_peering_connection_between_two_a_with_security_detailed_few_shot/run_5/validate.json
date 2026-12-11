@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -167,7 +167,7 @@\n resource \"aws_default_network_acl\" \"peer_default_nacl\" {\n   default_network_acl_id = aws_vpc.peer.default_network_acl_id\n \n-  egress = []\n+  egress  = []\n   ingress = []\n \n   tags = {\n@@ -189,7 +189,7 @@\n resource \"aws_default_network_acl\" \"base_default_nacl\" {\n   default_network_acl_id = aws_vpc.base.default_network_acl_id\n \n-  egress = []\n+  egress  = []\n   ingress = []\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 38, in resource \"aws_kms_key\" \"flow_logs_key\":\n  38:           Service = \"logs.${data.aws_region.current.name}.amazonaws.com\"\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n\n(and one more similar warning elsewhere)\n",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 170, in resource \"aws_default_network_acl\" \"peer_default_nacl\":\n 170:   egress = []\n\nAn argument named \"egress\" is not expected here. Did you mean to define a\nblock of type \"egress\"?\n\nError: Unsupported argument\n\n  on main.tf line 171, in resource \"aws_default_network_acl\" \"peer_default_nacl\":\n 171:   ingress = []\n\nAn argument named \"ingress\" is not expected here. Did you mean to define a\nblock of type \"ingress\"?\n\nError: Unsupported argument\n\n  on main.tf line 192, in resource \"aws_default_network_acl\" \"base_default_nacl\":\n 192:   egress = []\n\nAn argument named \"egress\" is not expected here. Did you mean to define a\nblock of type \"egress\"?\n\nError: Unsupported argument\n\n  on main.tf line 193, in resource \"aws_default_network_acl\" \"base_default_nacl\":\n 193:   ingress = []\n\nAn argument named \"ingress\" is not expected here. Did you mean to define a\nblock of type \"ingress\"?\n\nError: Unsupported argument\n\n  on main.tf line 204, in resource \"aws_flow_log\" \"peer_vpc_flow_log\":\n 204:   log_group_name       = aws_cloudwatch_log_group.peer_vpc_flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 217, in resource \"aws_flow_log\" \"base_vpc_flow_log\":\n 217:   log_group_name       = aws_cloudwatch_log_group.base_vpc_flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n"
+  },
+  "plan": null
+}

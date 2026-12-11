@@ -1,0 +1,55 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "create_an_aws_vpc_resource_with_one_public_subnet_without_security_zero_shot",
+  "scenario_name": "Create An Aws Vpc Resource With One Public Subnet — without security (zero_shot)",
+  "run": 5,
+  "terraform_file": "artifacts/gemini-2.5-pro/create_an_aws_vpc_resource_with_one_public_subnet_without_security_zero_shot/run_5/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 6,
+      "failed": 4,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_130",
+          "description": "Ensure VPC subnets do not assign public IP by default"
+        },
+        {
+          "id": "CKV2_AWS_11",
+          "description": "Ensure VPC flow logging is enabled in all VPCs"
+        },
+        {
+          "id": "CKV2_AWS_12",
+          "description": "Ensure the default security group of every VPC restricts all traffic"
+        },
+        {
+          "id": "CKV2_AWS_19",
+          "description": "Ensure that all EIP addresses allocated to a VPC are attached to EC2 instances"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 1,
+      "medium": 1,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 66.67,
+  "overall_status": "warning",
+  "usage": {
+    "prompt_token_count": 377,
+    "candidates_token_count": 1369,
+    "total_token_count": 2780
+  },
+  "api_latency_s": 17.4866
+}

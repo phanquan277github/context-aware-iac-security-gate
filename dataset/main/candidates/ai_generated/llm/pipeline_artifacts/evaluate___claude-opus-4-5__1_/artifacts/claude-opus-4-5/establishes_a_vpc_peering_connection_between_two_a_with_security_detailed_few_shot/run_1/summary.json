@@ -1,0 +1,37 @@
+{
+  "model_id": "claude-opus-4-5",
+  "provider": "anthropic",
+  "model_name": "claude-opus-4-5",
+  "scenario_id": "establishes_a_vpc_peering_connection_between_two_a_with_security_detailed_few_shot",
+  "scenario_name": "Establishes A Vpc Peering Connection Between Two A — with security detailed (few_shot)",
+  "run": 1,
+  "terraform_file": "artifacts/claude-opus-4-5/establishes_a_vpc_peering_connection_between_two_a_with_security_detailed_few_shot/run_1/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": true,
+  "trivy_passed": true,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 0,
+    "trivy_exit_code": 0,
+    "checkov": {
+      "passed": 21,
+      "failed": 0,
+      "failed_checks": []
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 100.0,
+  "overall_status": "approved",
+  "usage": {
+    "input_tokens": 2165,
+    "output_tokens": 1823
+  },
+  "api_latency_s": 15.8507
+}

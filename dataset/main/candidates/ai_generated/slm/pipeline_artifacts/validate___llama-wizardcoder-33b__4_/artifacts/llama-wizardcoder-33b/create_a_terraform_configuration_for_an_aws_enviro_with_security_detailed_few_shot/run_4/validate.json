@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -3,7 +3,7 @@\n }\n \n resource \"aws_kms_key\" \"kms_key\" {\n-  description = \"KMS key for S3 bucket\"\n+  description             = \"KMS key for S3 bucket\"\n   deletion_window_in_days = 7\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 18, in resource \"aws_s3_bucket_server_side_encryption_configuration\" \"sse_bucket\":\n  18:     apply_server_side_encryption_by_default {\n\nThe argument \"sse_algorithm\" is required, but no definition was found.\n\nError: Unsupported block type\n\n  on main.tf line 20, in resource \"aws_s3_bucket_server_side_encryption_configuration\" \"sse_bucket\":\n  20:       s3_bucket_encryption {\n\nBlocks of type \"s3_bucket_encryption\" are not expected here.\n"
+  },
+  "plan": null
+}

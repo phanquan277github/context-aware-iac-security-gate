@@ -1,0 +1,11 @@
+rule_id,terraform_resources,fixtures,detected_failed_cases,passed_control_cases,feature_scored_qa_pass_cases,unknown_cases,not_applicable_cases,unscorable_cases,status,evidence_cases,limitation
+CKV2_AWS_11,,,0,0,0,0,0,0,NOT_COVERED,,Passed rule has no failed-finding feature/score; no claim of exhaustive resource/pattern coverage
+CKV2_AWS_6,aws_s3_bucket.review_marker,iam/restricted,1,0,1,1,1,0,COVERED_END_TO_END,IAM-RESTRICTED,Passed rule has no failed-finding feature/score; no claim of exhaustive resource/pattern coverage
+CKV_AWS_117,,,0,0,0,0,0,0,NOT_COVERED,,Passed rule has no failed-finding feature/score; no claim of exhaustive resource/pattern coverage
+CKV_AWS_130,,,0,0,0,0,0,0,NOT_COVERED,,Passed rule has no failed-finding feature/score; no claim of exhaustive resource/pattern coverage
+CKV_AWS_145,aws_s3_bucket.review_marker,iam/restricted,1,0,1,0,1,0,COVERED_END_TO_END,IAM-RESTRICTED,Passed rule has no failed-finding feature/score; no claim of exhaustive resource/pattern coverage
+CKV_AWS_260,,,0,0,0,0,0,0,NOT_COVERED,,Passed rule has no failed-finding feature/score; no claim of exhaustive resource/pattern coverage
+CKV_AWS_290,aws_iam_policy.p,iam/reference;iam/restricted,1,1,1,1,1,0,COVERED_END_TO_END,IAM-REFERENCE,Passed rule has no failed-finding feature/score; no claim of exhaustive resource/pattern coverage
+CKV_AWS_355,aws_iam_policy.p,iam/reference;iam/restricted,1,1,1,1,1,0,COVERED_END_TO_END,IAM-REFERENCE,Passed rule has no failed-finding feature/score; no claim of exhaustive resource/pattern coverage
+CKV_AWS_38,,,0,0,0,0,0,0,NOT_COVERED,,Passed rule has no failed-finding feature/score; no claim of exhaustive resource/pattern coverage
+CKV_AWS_382,,,0,0,0,0,0,0,NOT_COVERED,,Passed rule has no failed-finding feature/score; no claim of exhaustive resource/pattern coverage

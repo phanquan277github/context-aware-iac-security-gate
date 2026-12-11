@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -122,10 +122,10 @@\n \n # Private subnet for resources. No public IP addresses will be assigned.\n resource \"aws_subnet\" \"private_egress\" {\n-  vpc_id                  = aws_vpc.main.id\n-  cidr_block              = \"10.0.1.0/24\"\n-  ipv6_cidr_block         = cidrsubnet(aws_vpc.main.ipv6_cidr_block, 8, 1)\n-  map_public_ip_on_launch = false # Security: Never auto-assign public IPs in private subnets.\n+  vpc_id                          = aws_vpc.main.id\n+  cidr_block                      = \"10.0.1.0/24\"\n+  ipv6_cidr_block                 = cidrsubnet(aws_vpc.main.ipv6_cidr_block, 8, 1)\n+  map_public_ip_on_launch         = false # Security: Never auto-assign public IPs in private subnets.\n   assign_ipv6_address_on_creation = true\n \n   tags = merge(local.tags, {\n@@ -228,9 +228,9 @@\n   }\n \n   egress {\n-    from_port       = 0\n-    to_port         = 0\n-    protocol        = \"-1\"\n+    from_port        = 0\n+    to_port          = 0\n+    protocol         = \"-1\"\n     ipv6_cidr_blocks = [\"::/0\"]\n   }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 110, in resource \"aws_flow_log\" \"main_vpc_flow_log\":\n 110:   log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n"
+  },
+  "plan": null
+}

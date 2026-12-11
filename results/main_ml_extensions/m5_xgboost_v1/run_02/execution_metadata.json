@@ -1,0 +1,24 @@
+{
+  "started_at_utc": "2026-11-17T14:58:55.834392+00:00",
+  "ended_at_utc": "2026-11-17T14:58:56.619857+00:00",
+  "elapsed_seconds": 0.7854806059986004,
+  "fits": 5,
+  "full_data_fits": 0,
+  "rf_fits": 0,
+  "seed": 20261006,
+  "runtime_versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0"
+  },
+  "config_sha256": "39208887387e57f24d012f25a3184596e42c4eb5c812addaf48e738553387113",
+  "protocol_manifest_sha256": "cc0ed722b89a471808dac59416600693b261618c80ba2393a2560151c01b6395",
+  "git_revision": "525ac03cf3692fe386bf740c7cb41e2644909c43",
+  "git_status_short": " M docs/CURRENT_STATE.md\n M docs/DECISIONS.md\n M docs/THESIS_CONTEXT.md\n?? dataset/main/candidates/ai_generated/\n?? dataset/main/candidates/external/\n?? dataset/main/context/phase4_scenario_context_v1.csv\n?? dataset/main/sources/\n?? demo/\n?? docs/annotation_protocol_v1.md\n?? docs/annotation_workflow_v1.md\n?? docs/benchmark_statistics_v1.md\n?? docs/phase4_context_assignment_v1.md\n?? docs/phase4_contextual_baseline_v1.md\n?? docs/phase4_contextual_evaluation_v1.md\n?? docs/phase4_cross_method_comparison_v1.md\n?? docs/phase4_random_forest_protocol_v1.md\n?? docs/phase4_severity_baseline_v1.md\n?? docs/phase4_severity_evaluation_v1.md\n?? docs/phase4_target_derivation_v1.md\n?? docs/phase4_validation_split_v1.md\n?? docs/phase7_error_analysis_v1.md\n?? docs/phase8_d040_demo_plan_v1.md\n?? docs/phase8_d040_provider_readiness_v1.md\n?? docs/phase8_prototype_architecture_v1.md\n?? docs/phase8_prototype_corrections_d039b.md\n?? docs/phase8_thesis_evidence_matrix_v1.md\n?? docs/phase8_thesis_outline_v1.md\n?? docs/project_guide/\n?? experiments/\n?? results/context_feature_pilot/manual_review.csv\n?? results/main_analysis/\n?? results/main_annotation/\n?? results/main_baselines/\n?? results/main_benchmark/\n?? results/main_ml/\n?? results/main_ml_extensions/\n?? results/prototype/\n?? results/seed_inventory.csv\n?? scripts/analyze_phase7_errors_v1.py\n?? scripts/build_phase4_annotation_packet.py\n?? scripts/build_phase4_annotation_template.py\n?? scripts/build_phase4_scenario_context.py\n?? scripts/compare_phase4_methods_v1.py\n?? scripts/evaluate_contextual_baseline_v1.py\n?? scripts/evaluate_random_forest_v1.py\n?? scripts/evaluate_severity_baseline_v1.py\n?? scripts/evaluate_xgboost_v1.py\n?? scripts/prototype_v1/\n?? scripts/run_prototype_gate_v1.py\n?? scripts/test_analyze_phase7_errors_v1.py\n?? scripts/test_compare_phase4_methods_v1.py\n?? scripts/test_contextual_baseline_policy_v1.py\n?? scripts/test_evaluate_contextual_baseline_v1.py\n?? scripts/test_evaluate_random_forest_v1.py\n?? scripts/test_evaluate_severity_baseline_v1.py\n?? scripts/test_evaluate_xgboost_v1.py\n?? scripts/test_phase4_annotation.py\n?? scripts/test_phase4_annotation_packet.py\n?? scripts/test_phase4_scenario_context.py\n?? scripts/test_prototype_gate_v1.py\n?? scripts/test_train_deployment_model_v1.py\n?? scripts/train_deployment_model_v1.py\n?? scripts/validate_phase4_annotation.py\n?? scripts/validate_phase4_annotation_packet.py\n?? scripts/validate_phase4_scenario_context.py\n?? tests/\n",
+  "git_status_sha256": "aa6663eee32e13f27399e1a5e9f98058cd7f665d7db9c70080612d6377a580d6",
+  "training_order": "unchanged benchmark CSV order; ascending evaluation folds",
+  "model_files_role": "outer-fold XGB diagnostic models; no deployment package change"
+}

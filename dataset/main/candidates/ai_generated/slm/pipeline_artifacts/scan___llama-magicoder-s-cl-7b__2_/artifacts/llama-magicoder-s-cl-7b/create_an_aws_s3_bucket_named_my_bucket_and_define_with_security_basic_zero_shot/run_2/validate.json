@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,5 +1,5 @@\n provider \"aws\" {\n-  region = \"us-east-1\"\n+  region     = \"us-east-1\"\n   access_key = \"access_key\"\n   secret_key = \"secret_key\"\n }\n@@ -12,11 +12,11 @@\n   bucket = aws_s3_bucket.my_bucket.id\n   policy = jsonencode({\n     Version = \"2012-10-17\"\n-    Id = \"DenyAccessFromSpecificIP\"\n+    Id      = \"DenyAccessFromSpecificIP\"\n     Statement = [\n       {\n-        Action = \"s3:*\"\n-        Effect = \"Deny\"\n+        Action   = \"s3:*\"\n+        Effect   = \"Deny\"\n         Resource = [aws_s3_bucket.my_bucket.arn]\n         Principal = {\n           AWS = \"1.2.3.4/32\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

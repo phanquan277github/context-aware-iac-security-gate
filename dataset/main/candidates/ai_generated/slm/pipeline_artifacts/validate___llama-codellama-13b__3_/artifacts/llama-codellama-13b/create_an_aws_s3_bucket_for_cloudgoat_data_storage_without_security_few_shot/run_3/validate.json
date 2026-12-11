@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 26, in resource \"aws_s3_bucket\" \"cloudgoat_data\":\n  26:   owner  = \"ObjectWriter\"\n\nAn argument named \"owner\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 37, in resource \"aws_s3_bucket\" \"cloudgoat_web\":\n  37:   owner  = \"ObjectWriter\"\n\nAn argument named \"owner\" is not expected here.\n"
+  },
+  "plan": null
+}

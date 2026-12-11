@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -21,7 +21,7 @@\n }\n \n resource \"aws_s3_bucket_logging\" \"example\" {\n-  bucket = aws_s3_bucket.example_bucket.id\n+  bucket        = aws_s3_bucket.example_bucket.id\n   target_bucket = aws_s3_bucket.example_bucket_log.id\n   target_prefix = \"log/\"\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

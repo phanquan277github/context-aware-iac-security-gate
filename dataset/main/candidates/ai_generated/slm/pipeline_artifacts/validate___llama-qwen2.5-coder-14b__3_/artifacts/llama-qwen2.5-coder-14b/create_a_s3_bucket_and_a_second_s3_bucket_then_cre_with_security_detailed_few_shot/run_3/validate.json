@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -9,7 +9,7 @@\n   server_side_encryption_configuration {\n     rule {\n       apply_server_side_encryption_by_default {\n-        sse_algorithm = \"aws:kms\"\n+        sse_algorithm     = \"aws:kms\"\n         kms_master_key_id = aws_kms_key.data_bucket_kms.arn\n       }\n     }\n@@ -29,9 +29,9 @@\n \n   public_access_block {\n     block_public_acls       = true\n-    block_public_policy      = true\n-    ignore_public_acls     = true\n-    restrict_public_buckets  = true\n+    block_public_policy     = true\n+    ignore_public_acls      = true\n+    restrict_public_buckets = true\n   }\n }\n \n@@ -42,7 +42,7 @@\n   server_side_encryption_configuration {\n     rule {\n       apply_server_side_encryption_by_default {\n-        sse_algorithm = \"aws:kms\"\n+        sse_algorithm     = \"aws:kms\"\n         kms_master_key_id = aws_kms_key.log_bucket_kms.arn\n       }\n     }\n@@ -54,18 +54,18 @@\n \n   public_access_block {\n     block_public_acls       = true\n-    block_public_policy      = true\n-    ignore_public_acls     = true\n-    restrict_public_buckets  = true\n+    block_public_policy     = true\n+    ignore_public_acls      = true\n+    restrict_public_buckets = true\n   }\n }\n \n resource \"aws_kms_key\" \"data_bucket_kms\" {\n-  description = \"KMS key for data bucket\"\n+  description         = \"KMS key for data bucket\"\n   enable_key_rotation = true\n }\n \n resource \"aws_kms_key\" \"log_bucket_kms\" {\n-  description = \"KMS key for log bucket\"\n+  description         = \"KMS key for log bucket\"\n   enable_key_rotation = true\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 55, in resource \"aws_s3_bucket\" \"log_bucket\":\n  55:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

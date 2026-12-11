@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -148,12 +148,12 @@\n   }\n \n   ingress {\n-    protocol   = \"-1\"\n-    rule_no    = 101\n-    action     = \"deny\"\n+    protocol        = \"-1\"\n+    rule_no         = 101\n+    action          = \"deny\"\n     ipv6_cidr_block = \"::/0\"\n-    from_port  = 0\n-    to_port    = 0\n+    from_port       = 0\n+    to_port         = 0\n   }\n \n   # Deny all egress traffic by default\n@@ -167,12 +167,12 @@\n   }\n \n   egress {\n-    protocol   = \"-1\"\n-    rule_no    = 101\n-    action     = \"deny\"\n+    protocol        = \"-1\"\n+    rule_no         = 101\n+    action          = \"deny\"\n     ipv6_cidr_block = \"::/0\"\n-    from_port  = 0\n-    to_port    = 0\n+    from_port       = 0\n+    to_port         = 0\n   }\n \n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 46, in resource \"aws_kms_key_policy\" \"log_encryption_key_policy\":\n  46:           Service = \"logs.${data.aws_region.current.name}.amazonaws.com\"\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n\n(and one more similar warning elsewhere)\n",
+    "stderr": "\nError: Invalid resource type\n\n  on main.tf line 125, in resource \"aws_vpc_flow_log\" \"main\":\n 125: resource \"aws_vpc_flow_log\" \"main\" {\n\nThe provider hashicorp/aws does not support resource type \"aws_vpc_flow_log\".\n"
+  },
+  "plan": null
+}

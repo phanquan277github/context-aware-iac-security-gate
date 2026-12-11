@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đánh giá xếp hạng rủi ro IaC</title>
+<style>
+:root{color-scheme:light;--ink:#142b35;--muted:#47616a;--paper:#f4f4ed;--card:#fffefa;--line:#dbe2da;--accent:#006a5e;--navy:#122d36;--mint:#bfe7d8;--warn:#8f411a;--split:#c7d1c9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif}button,select,input{font:inherit;color:inherit}a{color:var(--accent);text-underline-offset:.16em}button{cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #258e93;outline-offset:3px}
+header{background:var(--navy);color:white}.shell{max-width:1440px;margin:auto;padding-inline:clamp(1rem,3vw,3rem)}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:1.4rem;padding-block:2rem 1.8rem}
+h1,h2,h3,p{margin:0 0 .72rem}h1{font-size:clamp(1.65rem,4vw,2.8rem);line-height:1.1;letter-spacing:-.035em;font-weight:720}h2{font-size:1.45rem;letter-spacing:-.018em}h3{font-size:1.04rem}header p{margin:0;color:#d1e7e4}
+.badge{display:inline-flex;width:max-content;max-width:100%;align-items:center;gap:.4rem;border-radius:.35rem;padding:.34rem .56rem;font-size:.82rem;font-weight:650;background:#e1f1e9;color:#175047}.badge.bad{background:#fae4d7;color:#8b3114}header .badge{background:var(--mint);color:#143d34;flex-shrink:0}
+.navwrap{background:#fffefa;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}.tabs{display:flex;gap:.3rem;overflow:auto;white-space:nowrap}.tabs button{padding:.85rem .68rem;border:0;border-bottom:3px solid transparent;background:none;text-align:left}.tabs button[aria-selected=true]{border-color:var(--accent);font-weight:700;color:var(--accent)}
+main{padding-block:1.4rem 2.5rem}section,.card{min-width:0}.stack{display:grid;gap:1rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card{padding:1.12rem;background:var(--card);border:1px solid var(--line);border-radius:.75rem}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin-bottom:1rem}.kpi{background:#e8f1ec;border-radius:.65rem;padding:.9rem 1rem}.kpi strong{display:block;font-size:1.75rem;line-height:1.15}.kpi span{color:var(--muted);font-size:.92rem}
+.controls{display:flex;align-items:end;flex-wrap:wrap;gap:.65rem 1rem;margin:0 0 .95rem}.controls label{display:grid;gap:.32rem;font-weight:630;min-width:140px}.controls select,.controls input{width:100%;max-width:100%;border-radius:.35rem;border:1px solid #a7b8b1;padding:.46rem .6rem;background:white}.controls .wide{flex:1}
+.action{border:1px solid #a8c4b8;border-radius:.38rem;padding:.42rem .65rem;background:#edf5f0;color:#144638}.micro,.muted{color:var(--muted);font-size:.88rem}.notice{border-left:4px solid #4a9688;background:#e9f4ef;border-radius:0 .35rem .35rem 0;padding:.65rem .85rem;margin:0 0 .9rem}.notice.warn{border-color:#bd6234;background:#fff0e4}
+.tablebox{overflow:auto;width:100%}table{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem}th,td{padding:.55rem .58rem;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef2ec;color:#2d4a4e;font-weight:670;white-space:nowrap}th:first-child{border-radius:.28rem 0 0 0}tbody tr:nth-child(even){background:#f8faf6}tr.focus{background:#dff2e7!important}td.num{font-variant-numeric:tabular-nums;white-space:nowrap}td.wrap{min-width:12rem}code{font-family:"Cascadia Mono",Consolas,monospace;font-size:.84em;overflow-wrap:anywhere}details{margin-top:.75rem}summary{cursor:pointer;color:var(--accent);font-weight:650;margin-bottom:.5rem}.source-list{margin:.2rem 0 0;padding-left:1.2rem}.source-list li{margin:.3rem 0;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.9rem;margin:.2rem 0}.facts div{border-bottom:1px solid var(--line);padding:.48rem 0}.facts dt{color:var(--muted);font-size:.85rem}.facts dd{margin:0;font-weight:630;overflow-wrap:anywhere}.rationale{white-space:pre-wrap;max-width:80ch}
+.chart{display:grid;gap:.5rem}.barrow{display:grid;grid-template-columns:2.4rem minmax(30px,1fr) 5.6rem;gap:.55rem;align-items:center}.bartrack{height:1rem;background:#ecf1eb;position:relative;border-radius:.26rem}.bartrack i{position:absolute;top:.12rem;bottom:.12rem;border-radius:.21rem;background:#337e74}.bartrack i.neg{background:#ab6943}.bartrack b{position:absolute;top:-.14rem;bottom:-.14rem;width:1px;background:#7e928b}.barvalue{text-align:right;font-variant-numeric:tabular-nums}.barlabels{display:flex;justify-content:space-between;gap:.5rem;margin:.45rem 6.2rem 0 2.95rem;font-size:.8rem;color:var(--muted)}
+.contextarrow{font-size:1.02rem;font-weight:650;color:var(--accent)}.nowrap{white-space:nowrap}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.masthead{align-items:flex-start;flex-direction:column;gap:.65rem}}
+@media(max-width:480px){.kpis,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:.78rem}.masthead{padding-block:1.25rem}.controls label{min-width:0;width:100%}.tabs button{padding:.73rem .55rem}}
+@media(prefers-reduced-motion:no-preference){.bartrack i{transition:width .2s ease,left .2s ease}}
+</style>
+</head>
+<body>
+<header><div class="shell masthead">
+<div><h1>Đánh giá xếp hạng rủi ro IaC</h1><p>Kết quả thực nghiệm và bằng chứng tái lập cho buổi bảo vệ</p></div>
+<span id="integrity-badge" class="badge" aria-live="polite"></span>
+</div></header>
+<div class="navwrap"><nav class="shell tabs" id="tabs" aria-label="Nội dung đánh giá" role="tablist"></nav></div>
+<main class="shell" id="content" role="tabpanel" aria-live="polite"></main>
+<noscript><p class="shell">Bật JavaScript cục bộ để sử dụng viewer ngoại tuyến.</p></noscript>
+<script type="application/json" id="research-data">__VIEWER_DATA__</script>
+<script>__VIEWER_SCRIPT__</script>
+</body>
+</html>

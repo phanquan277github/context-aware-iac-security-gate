@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -20,7 +20,7 @@\n }\n \n resource \"aws_s3_bucket\" \"example\" {\n-  bucket = var.bucket_name\n+  bucket        = var.bucket_name\n   acl           = \"private\"\n   force_destroy = false\n   versioning {\n@@ -34,9 +34,9 @@\n     }\n   }\n   public_access_block {\n-    block_public_acls = true\n-    ignore_public_acls = true\n-    block_public_policy = true\n+    block_public_acls       = true\n+    ignore_public_acls      = true\n+    block_public_policy     = true\n     restrict_public_buckets = true\n   }\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 36, in resource \"aws_s3_bucket\" \"example\":\n  36:   public_access_block {\n\nBlocks of type \"public_access_block\" are not expected here.\n"
+  },
+  "plan": null
+}

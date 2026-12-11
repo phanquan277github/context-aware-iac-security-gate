@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -38,13 +38,13 @@\n \n   bucket_policy = jsonencode(\n     {\n-      \"Version\": \"2012-10-17\",\n-      \"Statement\": [\n+      \"Version\" : \"2012-10-17\",\n+      \"Statement\" : [\n         {\n-          \"Effect\": \"Allow\",\n-          \"Action\": [\"s3:PutObject\"],\n-          \"Resource\": \"${aws_s3_bucket.web_data_bucket.arn}/*\",\n-          \"Principal\": \"*\"\n+          \"Effect\" : \"Allow\",\n+          \"Action\" : [\"s3:PutObject\"],\n+          \"Resource\" : \"${aws_s3_bucket.web_data_bucket.arn}/*\",\n+          \"Principal\" : \"*\"\n         }\n       ]\n     }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 22, in resource \"aws_s3_bucket\" \"data_bucket\":\n  22:   bucket = var.bucket_suffix\n\nAn input variable with the name \"bucket_suffix\" has not been declared. This\nvariable can be declared with a variable \"bucket_suffix\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 36, in resource \"aws_s3_bucket\" \"web_data_bucket\":\n  36:   bucket = var.bucket_suffix\n\nAn input variable with the name \"bucket_suffix\" has not been declared. This\nvariable can be declared with a variable \"bucket_suffix\" {} block.\n"
+  },
+  "plan": null
+}

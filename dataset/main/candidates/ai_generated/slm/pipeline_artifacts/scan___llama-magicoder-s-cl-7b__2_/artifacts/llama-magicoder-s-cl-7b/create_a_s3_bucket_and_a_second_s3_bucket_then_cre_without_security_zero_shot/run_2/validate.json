@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.example,\n  on main.tf line 17, in resource \"aws_s3_bucket\" \"example\":\n  17:   acl    = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n\n(and one more similar warning elsewhere)\n",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 57, in resource \"aws_s3_bucket_logging\" \"example\":\n  57: resource \"aws_s3_bucket_logging\" \"example\" {\n\nThe argument \"target_bucket\" is required, but no definition was found.\n\nError: Missing required argument\n\n  on main.tf line 57, in resource \"aws_s3_bucket_logging\" \"example\":\n  57: resource \"aws_s3_bucket_logging\" \"example\" {\n\nThe argument \"target_prefix\" is required, but no definition was found.\n\nError: Unsupported block type\n\n  on main.tf line 60, in resource \"aws_s3_bucket_logging\" \"example\":\n  60:   logging {\n\nBlocks of type \"logging\" are not expected here.\n"
+  },
+  "plan": null
+}

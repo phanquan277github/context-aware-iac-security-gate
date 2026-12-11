@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -135,11 +135,11 @@\n resource \"aws_iam_role\" \"flow_logs_role\" {\n   name = \"${var.environment}-vpc-flow-logs-role\"\n   assume_role_policy = jsonencode({\n-    Version   = \"2012-10-17\",\n+    Version = \"2012-10-17\",\n     Statement = [\n       {\n-        Action    = \"sts:AssumeRole\",\n-        Effect    = \"Allow\",\n+        Action = \"sts:AssumeRole\",\n+        Effect = \"Allow\",\n         Principal = {\n           Service = \"vpc-flow-logs.amazonaws.com\"\n         }\n@@ -155,7 +155,7 @@\n   name        = \"${var.environment}-vpc-flow-logs-policy\"\n   description = \"Allows VPC Flow Logs to publish to a specific CloudWatch Log Group\"\n   policy = jsonencode({\n-    Version   = \"2012-10-17\",\n+    Version = \"2012-10-17\",\n     Statement = [\n       {\n         Action = [\n@@ -163,7 +163,7 @@\n           \"logs:PutLogEvents\",\n           \"logs:DescribeLogStreams\"\n         ],\n-        Effect   = \"Allow\",\n+        Effect = \"Allow\",\n         # Resource is scoped to the specific log group ARN, avoiding wildcards\n         Resource = aws_cloudwatch_log_group.vpc_flow_logs.arn\n       }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 108, in data \"aws_iam_policy_document\" \"flow_logs_key_policy\":\n 108:       identifiers = [\"logs.${data.aws_region.current.name}.amazonaws.com\"]\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 184, in resource \"aws_flow_log\" \"main\":\n 184:   log_group_name       = aws_cloudwatch_log_group.vpc_flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -48,7 +48,7 @@\n \n # CKV_AWS_144: Ensure S3 bucket has Object Lock enabled\n resource \"aws_s3_bucket_object_lock_configuration\" \"log_bucket\" {\n-  bucket = aws_s3_bucket.log_bucket.id\n+  bucket              = aws_s3_bucket.log_bucket.id\n   object_lock_enabled = \"Enabled\"\n }\n \n@@ -103,7 +103,7 @@\n         Action    = \"s3:PutObject\"\n         Resource  = \"${aws_s3_bucket.log_bucket.arn}/*\"\n         Condition = {\n-          ArnLike = { \"aws:SourceArn\" = \"arn:aws:s3:::my-bucket-${random_id.this.hex}\" }\n+          ArnLike      = { \"aws:SourceArn\" = \"arn:aws:s3:::my-bucket-${random_id.this.hex}\" }\n           StringEquals = { \"aws:SourceAccount\" = data.aws_caller_identity.current.account_id }\n         }\n       },\n@@ -114,7 +114,7 @@\n         Principal = {\n           \"AWS\" : \"*\"\n         }\n-        Action   = \"s3:*\"\n+        Action = \"s3:*\"\n         Resource = [\n           aws_s3_bucket.log_bucket.arn,\n           \"${aws_s3_bucket.log_bucket.arn}/*\",\n@@ -148,7 +148,7 @@\n \n # CKV_AWS_144: Ensure S3 bucket has Object Lock enabled\n resource \"aws_s3_bucket_object_lock_configuration\" \"my_bucket\" {\n-  bucket = aws_s3_bucket.my_bucket.id\n+  bucket              = aws_s3_bucket.my_bucket.id\n   object_lock_enabled = \"Enabled\"\n }\n \n@@ -253,7 +253,7 @@\n         Principal = {\n           \"AWS\" : \"*\"\n         }\n-        Action   = \"s3:*\"\n+        Action = \"s3:*\"\n         Resource = [\n           aws_s3_bucket.my_bucket.arn,\n           \"${aws_s3_bucket.my_bucket.arn}/*\",\n@@ -271,7 +271,7 @@\n         Principal = {\n           \"AWS\" : \"*\"\n         }\n-        Action   = \"s3:*\"\n+        Action = \"s3:*\"\n         Resource = [\n           aws_s3_bucket.my_bucket.arn,\n           \"${aws_s3_bucket.my_bucket.arn}/*\",\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

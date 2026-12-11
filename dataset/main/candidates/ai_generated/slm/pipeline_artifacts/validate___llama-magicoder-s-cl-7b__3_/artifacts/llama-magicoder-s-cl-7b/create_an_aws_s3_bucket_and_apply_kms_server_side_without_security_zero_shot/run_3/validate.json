@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 2, in resource \"aws_s3_bucket\" \"example_bucket\":\n   2:   bucket        = var.bucket_name\n\nAn input variable with the name \"bucket_name\" has not been declared. This\nvariable can be declared with a variable \"bucket_name\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 4, in resource \"aws_s3_bucket\" \"example_bucket\":\n   4:   region        = var.aws_region\n\nAn input variable with the name \"aws_region\" has not been declared. This\nvariable can be declared with a variable \"aws_region\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 10, in resource \"aws_s3_bucket\" \"example_bucket\":\n  10:         kms_master_key_id = var.kms_key_id\n\nAn input variable with the name \"kms_key_id\" has not been declared. This\nvariable can be declared with a variable \"kms_key_id\" {} block.\n"
+  },
+  "plan": null
+}

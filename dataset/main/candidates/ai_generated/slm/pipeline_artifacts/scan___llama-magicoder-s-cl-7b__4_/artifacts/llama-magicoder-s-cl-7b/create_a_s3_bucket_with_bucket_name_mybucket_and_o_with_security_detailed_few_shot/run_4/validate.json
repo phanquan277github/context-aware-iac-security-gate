@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -7,7 +7,7 @@\n   acl    = \"private\"\n \n   lifecycle_rule {\n-    enabled                 = true\n+    enabled                                = true\n     abort_incomplete_multipart_upload_days = 3\n \n     transition {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.myBucket,\n  on main.tf line 5, in resource \"aws_s3_bucket\" \"myBucket\":\n   5: resource \"aws_s3_bucket\" \"myBucket\" {\n\nlifecycle_rule is deprecated. Use the aws_s3_bucket_lifecycle_configuration\nresource instead.\n\n(and 4 more similar warnings elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

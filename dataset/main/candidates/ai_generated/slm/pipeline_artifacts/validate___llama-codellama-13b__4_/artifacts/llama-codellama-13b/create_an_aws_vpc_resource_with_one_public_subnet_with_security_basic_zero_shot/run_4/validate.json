@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -5,16 +5,16 @@\n \n # RDS Aurora\n resource \"aws_rds_cluster\" \"example\" {\n-  cluster_identifier = \"example-aurora-cluster\"\n-  engine_mode = \"provisioned\"\n-  engine         = \"aurora-postgresql\"\n-  engine_version  = \"11.9\"\n-  availability_zones = [\"us-west-2a\", \"us-west-2b\"]\n-  database_name   = \"example-database\"\n-  master_username = \"postgres\"\n-  master_password = \"password\"\n+  cluster_identifier      = \"example-aurora-cluster\"\n+  engine_mode             = \"provisioned\"\n+  engine                  = \"aurora-postgresql\"\n+  engine_version          = \"11.9\"\n+  availability_zones      = [\"us-west-2a\", \"us-west-2b\"]\n+  database_name           = \"example-database\"\n+  master_username         = \"postgres\"\n+  master_password         = \"password\"\n   backup_retention_period = 7\n-  skip_final_snapshot = true\n+  skip_final_snapshot     = true\n \n   scaling_configuration {\n     auto_pause               = true\n@@ -28,10 +28,10 @@\n }\n \n resource \"aws_rds_cluster_instance\" \"example\" {\n-  cluster_identifier = aws_rds_cluster.example.id\n-  identifier         = \"example-aurora-instance\"\n-  instance_class     = \"db.r5.large\"\n-  engine             = aws_rds_cluster.example.engine\n-  engine_version     = aws_rds_cluster.example.engine_version\n-  publicly_accessible    = false\n+  cluster_identifier  = aws_rds_cluster.example.id\n+  identifier          = \"example-aurora-instance\"\n+  instance_class      = \"db.r5.large\"\n+  engine              = aws_rds_cluster.example.engine\n+  engine_version      = aws_rds_cluster.example.engine_version\n+  publicly_accessible = false\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

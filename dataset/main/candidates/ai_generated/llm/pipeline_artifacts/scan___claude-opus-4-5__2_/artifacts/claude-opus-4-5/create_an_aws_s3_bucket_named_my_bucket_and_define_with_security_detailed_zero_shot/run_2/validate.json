@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -17,7 +17,7 @@\n   description             = \"KMS key for S3 bucket encryption\"\n   deletion_window_in_days = 30\n   enable_key_rotation     = true\n-  \n+\n   policy = jsonencode({\n     Version = \"2012-10-17\"\n     Id      = \"s3-bucket-key-policy\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Invalid Attribute Combination\n\n  with aws_s3_bucket_lifecycle_configuration.access_logs_bucket_lifecycle,\n  on main.tf line 124, in resource \"aws_s3_bucket_lifecycle_configuration\" \"access_logs_bucket_lifecycle\":\n 124: resource \"aws_s3_bucket_lifecycle_configuration\" \"access_logs_bucket_lifecycle\" {\n\nNo attribute specified when one (and only one) of\n[rule[0].filter,rule[0].prefix] is required\n\nThis will be an error in a future version of the provider\n\n(and 2 more similar warnings elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

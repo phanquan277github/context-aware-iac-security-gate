@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "frozen_sources": {
+    "checked": 1160,
+    "mismatch_count": 0
+  },
+  "protocol": {
+    "checked": 9,
+    "mismatch_count": 0,
+    "manifest_sha256": "cc0ed722b89a471808dac59416600693b261618c80ba2393a2560151c01b6395"
+  },
+  "checksum_verifications": [
+    {
+      "cwd": "/home/phanquan277/projects/context-aware-iac-security-gate",
+      "manifest": "experiments/m5_xgboost_v1/protocol.sha256",
+      "exit_code": 0,
+      "verified_entries": 9
+    },
+    {
+      "cwd": "/home/phanquan277/projects/context-aware-iac-security-gate/results/main_ml_extensions/m5_xgboost_v1/run_01",
+      "manifest": "artifacts.sha256",
+      "exit_code": 0,
+      "verified_entries": 27
+    },
+    {
+      "cwd": "/home/phanquan277/projects/context-aware-iac-security-gate/results/main_ml_extensions/m5_xgboost_v1/run_02",
+      "manifest": "artifacts.sha256",
+      "exit_code": 0,
+      "verified_entries": 27
+    },
+    {
+      "cwd": "/home/phanquan277/projects/context-aware-iac-security-gate/results/main_ml_extensions/m5_xgboost_v1/review_package",
+      "manifest": "artifacts.sha256",
+      "exit_code": 0,
+      "verified_entries": 8
+    },
+    {
+      "cwd": "/home/phanquan277/projects/context-aware-iac-security-gate",
+      "manifest": "results/prototype/model_v1/deployment_model_v1.sha256",
+      "exit_code": 0,
+      "verified_entries": 2
+    },
+    {
+      "cwd": "/home/phanquan277/projects/context-aware-iac-security-gate",
+      "manifest": "results/prototype/model_v1/deployment_model_v1_acceptance.sha256",
+      "exit_code": 0,
+      "verified_entries": 1
+    }
+  ],
+  "git_diff_check_exit_code": 0,
+  "git_status_before": " M docs/CURRENT_STATE.md\n M docs/DECISIONS.md\n M docs/THESIS_CONTEXT.md\n?? dataset/main/candidates/ai_generated/\n?? dataset/main/candidates/external/\n?? dataset/main/context/phase4_scenario_context_v1.csv\n?? dataset/main/sources/\n?? demo/\n?? docs/annotation_protocol_v1.md\n?? docs/annotation_workflow_v1.md\n?? docs/benchmark_statistics_v1.md\n?? docs/phase4_context_assignment_v1.md\n?? docs/phase4_contextual_baseline_v1.md\n?? docs/phase4_contextual_evaluation_v1.md\n?? docs/phase4_cross_method_comparison_v1.md\n?? docs/phase4_random_forest_protocol_v1.md\n?? docs/phase4_severity_baseline_v1.md\n?? docs/phase4_severity_evaluation_v1.md\n?? docs/phase4_target_derivation_v1.md\n?? docs/phase4_validation_split_v1.md\n?? docs/phase7_error_analysis_v1.md\n?? docs/phase8_d040_demo_plan_v1.md\n?? docs/phase8_d040_provider_readiness_v1.md\n?? docs/phase8_prototype_architecture_v1.md\n?? docs/phase8_prototype_corrections_d039b.md\n?? docs/phase8_thesis_evidence_matrix_v1.md\n?? docs/phase8_thesis_outline_v1.md\n?? docs/project_guide/\n?? experiments/\n?? results/context_feature_pilot/manual_review.csv\n?? results/main_analysis/\n?? results/main_annotation/\n?? results/main_baselines/\n?? results/main_benchmark/\n?? results/main_ml/\n?? results/prototype/\n?? results/seed_inventory.csv\n?? scripts/analyze_phase7_errors_v1.py\n?? scripts/build_phase4_annotation_packet.py\n?? scripts/build_phase4_annotation_template.py\n?? scripts/build_phase4_scenario_context.py\n?? scripts/compare_phase4_methods_v1.py\n?? scripts/evaluate_contextual_baseline_v1.py\n?? scripts/evaluate_random_forest_v1.py\n?? scripts/evaluate_severity_baseline_v1.py\n?? scripts/prototype_v1/\n?? scripts/run_prototype_gate_v1.py\n?? scripts/test_analyze_phase7_errors_v1.py\n?? scripts/test_compare_phase4_methods_v1.py\n?? scripts/test_contextual_baseline_policy_v1.py\n?? scripts/test_evaluate_contextual_baseline_v1.py\n?? scripts/test_evaluate_random_forest_v1.py\n?? scripts/test_evaluate_severity_baseline_v1.py\n?? scripts/test_phase4_annotation.py\n?? scripts/test_phase4_annotation_packet.py\n?? scripts/test_phase4_scenario_context.py\n?? scripts/test_prototype_gate_v1.py\n?? scripts/test_train_deployment_model_v1.py\n?? scripts/train_deployment_model_v1.py\n?? scripts/validate_phase4_annotation.py\n?? scripts/validate_phase4_annotation_packet.py\n?? scripts/validate_phase4_scenario_context.py\n?? tests/\n",
+  "git_status_after": " M docs/CURRENT_STATE.md\n M docs/DECISIONS.md\n M docs/THESIS_CONTEXT.md\n?? dataset/main/candidates/ai_generated/\n?? dataset/main/candidates/external/\n?? dataset/main/context/phase4_scenario_context_v1.csv\n?? dataset/main/sources/\n?? demo/\n?? docs/annotation_protocol_v1.md\n?? docs/annotation_workflow_v1.md\n?? docs/benchmark_statistics_v1.md\n?? docs/phase4_context_assignment_v1.md\n?? docs/phase4_contextual_baseline_v1.md\n?? docs/phase4_contextual_evaluation_v1.md\n?? docs/phase4_cross_method_comparison_v1.md\n?? docs/phase4_random_forest_protocol_v1.md\n?? docs/phase4_severity_baseline_v1.md\n?? docs/phase4_severity_evaluation_v1.md\n?? docs/phase4_target_derivation_v1.md\n?? docs/phase4_validation_split_v1.md\n?? docs/phase7_error_analysis_v1.md\n?? docs/phase8_d040_demo_plan_v1.md\n?? docs/phase8_d040_provider_readiness_v1.md\n?? docs/phase8_prototype_architecture_v1.md\n?? docs/phase8_prototype_corrections_d039b.md\n?? docs/phase8_thesis_evidence_matrix_v1.md\n?? docs/phase8_thesis_outline_v1.md\n?? docs/project_guide/\n?? experiments/\n?? results/context_feature_pilot/manual_review.csv\n?? results/main_analysis/\n?? results/main_annotation/\n?? results/main_baselines/\n?? results/main_benchmark/\n?? results/main_ml/\n?? results/main_ml_extensions/\n?? results/prototype/\n?? results/seed_inventory.csv\n?? scripts/analyze_phase7_errors_v1.py\n?? scripts/build_phase4_annotation_packet.py\n?? scripts/build_phase4_annotation_template.py\n?? scripts/build_phase4_scenario_context.py\n?? scripts/compare_phase4_methods_v1.py\n?? scripts/evaluate_contextual_baseline_v1.py\n?? scripts/evaluate_random_forest_v1.py\n?? scripts/evaluate_severity_baseline_v1.py\n?? scripts/evaluate_xgboost_v1.py\n?? scripts/prototype_v1/\n?? scripts/run_prototype_gate_v1.py\n?? scripts/test_analyze_phase7_errors_v1.py\n?? scripts/test_compare_phase4_methods_v1.py\n?? scripts/test_contextual_baseline_policy_v1.py\n?? scripts/test_evaluate_contextual_baseline_v1.py\n?? scripts/test_evaluate_random_forest_v1.py\n?? scripts/test_evaluate_severity_baseline_v1.py\n?? scripts/test_evaluate_xgboost_v1.py\n?? scripts/test_phase4_annotation.py\n?? scripts/test_phase4_annotation_packet.py\n?? scripts/test_phase4_scenario_context.py\n?? scripts/test_prototype_gate_v1.py\n?? scripts/test_train_deployment_model_v1.py\n?? scripts/train_deployment_model_v1.py\n?? scripts/validate_phase4_annotation.py\n?? scripts/validate_phase4_annotation_packet.py\n?? scripts/validate_phase4_scenario_context.py\n?? tests/\n",
+  "new_status_lines": [
+    "?? results/main_ml_extensions/",
+    "?? scripts/evaluate_xgboost_v1.py",
+    "?? scripts/test_evaluate_xgboost_v1.py"
+  ],
+  "removed_status_lines": [],
+  "new_branch_pycache_count": 0,
+  "scientific_RF_fits": 0,
+  "accepted_deployment_model_loads": 0,
+  "accepted_deployment_predictions": 0,
+  "baseline_reruns": 0,
+  "new_M5_OOF_runs": 2,
+  "new_M5_outer_fits": 10,
+  "old_files_modified": 0,
+  "old_governance_modified": false,
+  "git_stage_commit_push": false,
+  "researcher_acceptance": "pending"
+}

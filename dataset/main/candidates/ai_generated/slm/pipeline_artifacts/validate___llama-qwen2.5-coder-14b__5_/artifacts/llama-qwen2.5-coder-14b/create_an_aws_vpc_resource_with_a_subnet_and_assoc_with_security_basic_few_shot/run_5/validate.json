@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -31,8 +31,8 @@\n }\n \n resource \"aws_subnet\" \"main\" {\n-  vpc_id               = aws_vpc.main.id\n-  cidr_block           = var.subnet_cidr\n+  vpc_id                  = aws_vpc.main.id\n+  cidr_block              = var.subnet_cidr\n   map_public_ip_on_launch = false\n \n   tags = var.common_tags\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 61, in resource \"aws_network_acl_rule\" \"ingress_allow_https\":\n  61:   cidr_block     = var.internal_cidr\n\nAn input variable with the name \"internal_cidr\" has not been declared. This\nvariable can be declared with a variable \"internal_cidr\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 72, in resource \"aws_network_acl_rule\" \"ingress_allow_ssh\":\n  72:   cidr_block     = var.internal_cidr\n\nAn input variable with the name \"internal_cidr\" has not been declared. This\nvariable can be declared with a variable \"internal_cidr\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 83, in resource \"aws_network_acl_rule\" \"egress_allow_https\":\n  83:   cidr_block     = var.internal_cidr\n\nAn input variable with the name \"internal_cidr\" has not been declared. This\nvariable can be declared with a variable \"internal_cidr\" {} block.\n"
+  },
+  "plan": null
+}

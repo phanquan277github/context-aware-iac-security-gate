@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -5,7 +5,7 @@\n }\n \n resource \"aws_s3_bucket\" \"main_data\" {\n-  bucket = \"cloudgoat-data-bucket-${var.bucket_suffix}\"\n+  bucket        = \"cloudgoat-data-bucket-${var.bucket_suffix}\"\n   acl           = \"private\"\n   force_destroy = true\n \n@@ -15,7 +15,7 @@\n }\n \n resource \"aws_s3_bucket\" \"web_data\" {\n-  bucket = \"cloudgoat-web-bucket-${var.bucket_suffix}\"\n+  bucket        = \"cloudgoat-web-bucket-${var.bucket_suffix}\"\n   acl           = \"private\"\n   force_destroy = true\n \n@@ -46,9 +46,9 @@\n     Id      = \"PutObjectPolicy\"\n     Statement = [\n       {\n-        Action   = \"s3:PutObject\"\n-        Effect   = \"Allow\"\n-        Resource = \"arn:aws:s3:::${aws_s3_bucket.web_data.id}/*\"\n+        Action    = \"s3:PutObject\"\n+        Effect    = \"Allow\"\n+        Resource  = \"arn:aws:s3:::${aws_s3_bucket.web_data.id}/*\"\n         Principal = \"*\"\n       },\n     ]\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.main_data,\n  on main.tf line 9, in resource \"aws_s3_bucket\" \"main_data\":\n   9:   acl           = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n\n(and 2 more similar warnings elsewhere)\n\nWarning: Deprecated Resource\n\n  with aws_s3_bucket_object.web_data_object,\n  on main.tf line 27, in resource \"aws_s3_bucket_object\" \"web_data_object\":\n  27: resource \"aws_s3_bucket_object\" \"web_data_object\" {\n\nuse the aws_s3_object resource instead\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

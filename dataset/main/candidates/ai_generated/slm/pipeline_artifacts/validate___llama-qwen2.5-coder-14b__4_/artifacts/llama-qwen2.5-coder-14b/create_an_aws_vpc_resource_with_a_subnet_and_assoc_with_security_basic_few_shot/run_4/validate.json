@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -20,7 +20,7 @@\n variable \"common_tags\" {\n   description = \"Common tags to apply to all resources\"\n   type        = map(string)\n-  default     = {\n+  default = {\n     Environment = \"production\"\n     Owner       = \"security-team\"\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 58, in resource \"aws_network_acl_rule\" \"ingress_rule_http\":\n  58: resource \"aws_network_acl_rule\" \"ingress_rule_http\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 65, in resource \"aws_network_acl_rule\" \"ingress_rule_http\":\n  65:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 68, in resource \"aws_network_acl_rule\" \"ingress_rule_http\":\n  68:   tags = var.common_tags\n\nAn argument named \"tags\" is not expected here.\n\nError: Missing required argument\n\n  on main.tf line 71, in resource \"aws_network_acl_rule\" \"ingress_rule_https\":\n  71: resource \"aws_network_acl_rule\" \"ingress_rule_https\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 78, in resource \"aws_network_acl_rule\" \"ingress_rule_https\":\n  78:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 81, in resource \"aws_network_acl_rule\" \"ingress_rule_https\":\n  81:   tags = var.common_tags\n\nAn argument named \"tags\" is not expected here.\n\nError: Missing required argument\n\n  on main.tf line 84, in resource \"aws_network_acl_rule\" \"egress_rule_all\":\n  84: resource \"aws_network_acl_rule\" \"egress_rule_all\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 91, in resource \"aws_network_acl_rule\" \"egress_rule_all\":\n  91:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 94, in resource \"aws_network_acl_rule\" \"egress_rule_all\":\n  94:   tags = var.common_tags\n\nAn argument named \"tags\" is not expected here.\n"
+  },
+  "plan": null
+}

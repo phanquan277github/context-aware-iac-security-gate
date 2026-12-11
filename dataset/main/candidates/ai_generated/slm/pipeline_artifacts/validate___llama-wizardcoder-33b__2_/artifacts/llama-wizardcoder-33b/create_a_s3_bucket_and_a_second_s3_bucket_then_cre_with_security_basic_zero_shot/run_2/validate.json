@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -4,15 +4,15 @@\n \n resource \"aws_s3_bucket\" \"example_bucket\" {\n   bucket = \"example-bucket\"\n-  acl = \"private\"\n+  acl    = \"private\"\n   versioning {\n     enabled = true\n   }\n   server_side_encryption_configuration {\n     rule {\n       apply_server_side_encryption_by_default {\n-        kms_master_key_id = \"${aws_kms_key.log.arn}\"\n-        sse_algorithm = \"aws:kms\"\n+        kms_master_key_id = aws_kms_key.log.arn\n+        sse_algorithm     = \"aws:kms\"\n       }\n     }\n   }\n@@ -20,28 +20,28 @@\n \n resource \"aws_s3_bucket\" \"log_bucket\" {\n   bucket = \"log-bucket\"\n-  acl = \"private\"\n+  acl    = \"private\"\n   versioning {\n     enabled = true\n   }\n   server_side_encryption_configuration {\n     rule {\n       apply_server_side_encryption_by_default {\n-        kms_master_key_id = \"${aws_kms_key.log.arn}\"\n-        sse_algorithm = \"aws:kms\"\n+        kms_master_key_id = aws_kms_key.log.arn\n+        sse_algorithm     = \"aws:kms\"\n       }\n     }\n   }\n }\n \n resource \"aws_s3_bucket_logging\" \"example_log\" {\n-  bucket = aws_s3_bucket.example_bucket.id\n+  bucket        = aws_s3_bucket.example_bucket.id\n   target_bucket = aws_s3_bucket.log_bucket.id\n   target_prefix = \"log/\"\n }\n \n resource \"aws_kms_key\" \"log\" {\n-  description = \"KMS key for logging\"\n+  description             = \"KMS key for logging\"\n   deletion_window_in_days = 7\n-  enable_key_rotation = true\n+  enable_key_rotation     = true\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.example_bucket,\n  on main.tf line 5, in resource \"aws_s3_bucket\" \"example_bucket\":\n   5: resource \"aws_s3_bucket\" \"example_bucket\" {\n\nversioning is deprecated. Use the aws_s3_bucket_versioning resource instead.\n\n(and 3 more similar warnings elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

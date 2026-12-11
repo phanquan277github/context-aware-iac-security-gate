@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -25,23 +25,23 @@\n \n resource \"aws_s3_bucket\" \"bucket1\" {\n   bucket = \"bucket-${var.bucket_suffix}\"\n-  acl           = \"private\"\n+  acl    = \"private\"\n   versioning {\n     enabled = true\n   }\n   tags = {\n-    Name        = \"bucket1\"\n+    Name = \"bucket1\"\n   }\n }\n \n resource \"aws_s3_bucket\" \"bucket2\" {\n   bucket = \"bucket-${var.bucket_suffix}-web\"\n-  acl           = \"private\"\n+  acl    = \"private\"\n   versioning {\n     enabled = true\n   }\n   tags = {\n-    Name        = \"bucket2\"\n+    Name = \"bucket2\"\n   }\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.bucket1,\n  on main.tf line 26, in resource \"aws_s3_bucket\" \"bucket1\":\n  26: resource \"aws_s3_bucket\" \"bucket1\" {\n\nversioning is deprecated. Use the aws_s3_bucket_versioning resource instead.\n\n(and 4 more similar warnings elsewhere)\n\nWarning: Deprecated Resource\n\n  with aws_s3_bucket_object.object,\n  on main.tf line 48, in resource \"aws_s3_bucket_object\" \"object\":\n  48: resource \"aws_s3_bucket_object\" \"object\" {\n\nuse the aws_s3_object resource instead\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

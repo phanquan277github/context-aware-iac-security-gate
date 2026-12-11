@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -21,9 +21,9 @@\n locals {\n   # S3 bucket names must be globally unique.\n   # A random suffix is appended to the user-provided name to ensure uniqueness.\n-  bucket_name         = \"test-bucket\"\n-  log_bucket_name     = \"test-bucket-access-logs\"\n-  kms_key_alias_name  = \"alias/s3/test-bucket-key\"\n+  bucket_name          = \"test-bucket\"\n+  log_bucket_name      = \"test-bucket-access-logs\"\n+  kms_key_alias_name   = \"alias/s3/test-bucket-key\"\n   random_bucket_suffix = random_id.bucket_suffix.hex\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 15, in provider \"aws\":\n  15:   default_tags = {\n\nAn argument named \"default_tags\" is not expected here. Did you mean to define\na block of type \"default_tags\"?\n"
+  },
+  "plan": null
+}

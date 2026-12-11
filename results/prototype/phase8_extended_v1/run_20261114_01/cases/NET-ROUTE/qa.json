@@ -1,0 +1,21 @@
+{
+  "case_id": "NET-ROUTE",
+  "status": "PASS",
+  "problems": [],
+  "groups": [
+    2
+  ],
+  "expected_gate": "REVIEW",
+  "actual_gate": "REVIEW",
+  "process_returncode": 10,
+  "schema_checksum_qa": "PASS",
+  "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/NET-ROUTE",
+  "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/NET-ROUTE/result.json",
+  "expected_error": null,
+  "counts": {
+    "failed_findings_total": 7,
+    "supported_findings": 3,
+    "unsupported_findings": 4,
+    "unscorable_findings": 0
+  }
+}

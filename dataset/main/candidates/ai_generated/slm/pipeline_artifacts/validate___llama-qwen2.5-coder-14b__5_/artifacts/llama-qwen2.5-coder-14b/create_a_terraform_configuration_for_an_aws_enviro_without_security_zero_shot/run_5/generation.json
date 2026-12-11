@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-qwen2.5-coder-14b",
+  "provider": "local",
+  "model_name": "qwen2.5-coder-14b-q4_k_m.gguf",
+  "scenario_id": "create_a_terraform_configuration_for_an_aws_enviro_without_security_zero_shot",
+  "scenario_name": "Create A Terraform Configuration For An Aws Enviro — without security (zero_shot)",
+  "run": 5,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 469,
+    "completion_tokens": 390
+  },
+  "api_latency_s": 134.6238,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

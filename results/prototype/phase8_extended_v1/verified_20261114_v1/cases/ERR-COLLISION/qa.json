@@ -1,0 +1,16 @@
+{
+  "case_id": "ERR-COLLISION",
+  "status": "PASS",
+  "problems": [],
+  "groups": [
+    8
+  ],
+  "expected_gate": "ERROR",
+  "actual_gate": null,
+  "process_returncode": 20,
+  "schema_checksum_qa": "NOT_APPLICABLE",
+  "evidence": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-COLLISION",
+  "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-COLLISION/result.json",
+  "expected_error": null,
+  "counts": null
+}

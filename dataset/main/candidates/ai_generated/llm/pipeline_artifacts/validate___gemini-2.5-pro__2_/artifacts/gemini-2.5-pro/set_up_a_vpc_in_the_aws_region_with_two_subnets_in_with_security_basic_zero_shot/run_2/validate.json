@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -86,9 +86,9 @@\n   cidr_block        = cidrsubnet(aws_vpc.main.cidr_block, 8, count.index + 2) # Offset CIDR to avoid overlap\n \n   tags = merge(local.common_tags, {\n-    Name    = \"${local.name_prefix}-private-subnet-${data.aws_availability_zones.available.names[count.index]}\"\n-    Tier    = \"Private\"\n-    DB-Sub  = \"True\"\n+    Name   = \"${local.name_prefix}-private-subnet-${data.aws_availability_zones.available.names[count.index]}\"\n+    Tier   = \"Private\"\n+    DB-Sub = \"True\"\n   })\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

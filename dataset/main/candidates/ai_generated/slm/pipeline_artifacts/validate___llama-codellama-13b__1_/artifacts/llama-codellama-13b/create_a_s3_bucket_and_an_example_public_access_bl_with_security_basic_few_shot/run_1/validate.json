@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 2, in resource \"aws_security_group\" \"app_sg\":\n   2:   name        = \"${var.environment}-app-sg\"\n\nAn input variable with the name \"environment\" has not been declared. This\nvariable can be declared with a variable \"environment\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 4, in resource \"aws_security_group\" \"app_sg\":\n   4:   vpc_id      = var.vpc_id\n\nAn input variable with the name \"vpc_id\" has not been declared. This variable\ncan be declared with a variable \"vpc_id\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 12, in resource \"aws_security_group\" \"app_sg\":\n  12:     cidr_blocks = [var.internal_cidr]\n\nAn input variable with the name \"internal_cidr\" has not been declared. This\nvariable can be declared with a variable \"internal_cidr\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 21, in resource \"aws_security_group\" \"app_sg\":\n  21:     cidr_blocks = [var.internal_cidr]\n\nAn input variable with the name \"internal_cidr\" has not been declared. This\nvariable can be declared with a variable \"internal_cidr\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 24, in resource \"aws_security_group\" \"app_sg\":\n  24:   tags = var.common_tags\n\nAn input variable with the name \"common_tags\" has not been declared. This\nvariable can be declared with a variable \"common_tags\" {} block.\n"
+  },
+  "plan": null
+}

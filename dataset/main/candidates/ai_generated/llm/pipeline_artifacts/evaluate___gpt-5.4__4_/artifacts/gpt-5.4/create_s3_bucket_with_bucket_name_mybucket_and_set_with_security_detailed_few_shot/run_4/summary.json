@@ -1,0 +1,77 @@
+{
+  "model_id": "gpt-5.4",
+  "provider": "openai",
+  "model_name": "gpt-5.4",
+  "scenario_id": "create_s3_bucket_with_bucket_name_mybucket_and_set_with_security_detailed_few_shot",
+  "scenario_name": "Create S3 Bucket With Bucket Name Mybucket And Set — with security detailed (few_shot)",
+  "run": 4,
+  "terraform_file": "artifacts/gpt-5.4/create_s3_bucket_with_bucket_name_mybucket_and_set_with_security_detailed_few_shot/run_4/main.tf",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 8,
+      "failed": 8,
+      "failed_checks": [
+        {
+          "id": "CKV2_AWS_65",
+          "description": "Ensure access control lists for S3 buckets are disabled"
+        },
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV2_AWS_6",
+          "description": "Ensure that S3 bucket has a Public Access block"
+        },
+        {
+          "id": "CKV_AWS_21",
+          "description": "Ensure all data stored in the S3 bucket have versioning enabled"
+        },
+        {
+          "id": "CKV_AWS_145",
+          "description": "Ensure that S3 buckets are encrypted with KMS by default"
+        },
+        {
+          "id": "CKV2_AWS_61",
+          "description": "Ensure that an S3 bucket has a lifecycle configuration"
+        },
+        {
+          "id": "CKV_AWS_18",
+          "description": "Ensure the S3 bucket has access logging enabled"
+        },
+        {
+          "id": "CKV_AWS_144",
+          "description": "Ensure that S3 bucket has cross-region replication enabled"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 5,
+      "medium": 1,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 66.67,
+  "overall_status": "warning",
+  "usage": {
+    "input_tokens": 1879,
+    "input_tokens_details": {
+      "cached_tokens": 1664
+    },
+    "output_tokens": 175,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2054
+  },
+  "api_latency_s": 2.4303
+}

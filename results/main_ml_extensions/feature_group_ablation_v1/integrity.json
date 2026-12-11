@@ -1,0 +1,39 @@
+{
+  "frozen_integrity": {
+    "pin_counts": {
+      "D037D_policy_source_pins": 61,
+      "D030_result_pins": 4,
+      "D033_result_pins": 4,
+      "D036_result_pins": 6,
+      "D038_package_pins": 3
+    },
+    "manifest_counts": {
+      "results/main_baselines/severity_baseline_v1.sha256": 3,
+      "results/main_baselines/contextual_baseline_v1.sha256": 3,
+      "results/main_ml_extensions/m5_xgboost_v1/final_package.sha256": 92,
+      "results/main_ml_extensions/m5_xgboost_v1_acceptance.json.sha256": 1,
+      "results/prototype/model_v1/deployment_model_v1_acceptance.sha256": 1
+    },
+    "p8_checksum_entries": {
+      "run_20261114_01": 421,
+      "run_20261114_02": 40,
+      "verified_20261114_v1": 411
+    },
+    "runtime_commit": "bfb442e830511c657520d1477931593564459e29",
+    "runtime_archive_sha256": "975ae49a69a61af6e06d64c081368d31ed0308856677f2e7a64fadb97d76d434"
+  },
+  "results": {
+    "oof_predictions_each": {
+      "A1": 300,
+      "A2": 300,
+      "A3": 300,
+      "M3": 300,
+      "M4": 300
+    },
+    "verified_scenario_metrics": 200,
+    "verified_paired_scenarios": 720,
+    "verified_statistical_tests": 18,
+    "A2_A3_scores_changed": 300,
+    "A2_A3_scenario_pair_order_identical": true
+  }
+}

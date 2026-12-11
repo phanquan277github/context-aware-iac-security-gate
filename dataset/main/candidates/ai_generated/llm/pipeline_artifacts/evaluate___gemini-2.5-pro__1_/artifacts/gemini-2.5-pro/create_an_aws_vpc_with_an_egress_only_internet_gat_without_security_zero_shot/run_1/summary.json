@@ -1,0 +1,27 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "create_an_aws_vpc_with_an_egress_only_internet_gat_without_security_zero_shot",
+  "scenario_name": "Create An Aws Vpc With An Egress Only Internet Gat — without security (zero_shot)",
+  "run": 1,
+  "terraform_file": "artifacts/gemini-2.5-pro/create_an_aws_vpc_with_an_egress_only_internet_gat_without_security_zero_shot/run_1/main.tf",
+  "fmt_passed": false,
+  "validate_passed": false,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": null,
+    "trivy_exit_code": null
+  },
+  "overall_score": 20.0,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_token_count": 379,
+    "candidates_token_count": 1015,
+    "total_token_count": 2496
+  },
+  "api_latency_s": 16.2514
+}

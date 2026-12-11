@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -95,9 +95,9 @@\n   bucket = \"mybucket-access-logs\"\n \n   tags = {\n-    Name        = \"mybucket-access-logs\"\n-    Purpose     = \"S3 access logging\"\n-    ManagedBy   = \"terraform\"\n+    Name      = \"mybucket-access-logs\"\n+    Purpose   = \"S3 access logging\"\n+    ManagedBy = \"terraform\"\n   }\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

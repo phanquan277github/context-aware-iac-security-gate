@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 79, in resource \"aws_network_acl_rule\" \"ingress_allow_ssh\":\n  79: resource \"aws_network_acl_rule\" \"ingress_allow_ssh\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 86, in resource \"aws_network_acl_rule\" \"ingress_allow_ssh\":\n  86:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n\nError: Missing required argument\n\n  on main.tf line 90, in resource \"aws_network_acl_rule\" \"egress_allow_all\":\n  90: resource \"aws_network_acl_rule\" \"egress_allow_all\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 97, in resource \"aws_network_acl_rule\" \"egress_allow_all\":\n  97:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n"
+  },
+  "plan": null
+}

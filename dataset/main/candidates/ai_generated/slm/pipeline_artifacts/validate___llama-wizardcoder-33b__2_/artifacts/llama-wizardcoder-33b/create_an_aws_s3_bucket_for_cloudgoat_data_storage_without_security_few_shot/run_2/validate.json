@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -27,7 +27,7 @@\n resource \"aws_s3_bucket\" \"cloud_goat_data_storage\" {\n   bucket = \"cloud-goat-data-storage-${var.bucket_suffix}\"\n \n-  acl    = \"private\"\n+  acl = \"private\"\n \n   server_side_encryption_configuration {\n     rule {\n@@ -55,7 +55,7 @@\n resource \"aws_s3_bucket\" \"web_data_storage\" {\n   bucket = \"web-data-storage-${var.bucket_suffix}\"\n \n-  acl    = \"private\"\n+  acl = \"private\"\n \n   server_side_encryption_configuration {\n     rule {\n@@ -84,8 +84,8 @@\n   bucket = aws_s3_bucket.web_data_storage.id\n \n   block_public_acls       = true\n-  block_public_policy    = true\n-  ignore_public_acls     = true\n+  block_public_policy     = true\n+  ignore_public_acls      = true\n   restrict_public_buckets = true\n }\n \n@@ -109,7 +109,7 @@\n }\n \n resource \"aws_s3_object\" \"order_data\" {\n-  bucket  = aws_s3_bucket.web_data_storage.id\n-  key     = \"order_data2.csv\"\n-  source  = \"./order_data2.csv\"\n+  bucket = aws_s3_bucket.web_data_storage.id\n+  key    = \"order_data2.csv\"\n+  source = \"./order_data2.csv\"\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported block type\n\n  on main.tf line 44, in resource \"aws_s3_bucket\" \"cloud_goat_data_storage\":\n  44:   ownership_controls {\n\nBlocks of type \"ownership_controls\" are not expected here.\n\nError: Unsupported block type\n\n  on main.tf line 72, in resource \"aws_s3_bucket\" \"web_data_storage\":\n  72:   ownership_controls {\n\nBlocks of type \"ownership_controls\" are not expected here.\n"
+  },
+  "plan": null
+}

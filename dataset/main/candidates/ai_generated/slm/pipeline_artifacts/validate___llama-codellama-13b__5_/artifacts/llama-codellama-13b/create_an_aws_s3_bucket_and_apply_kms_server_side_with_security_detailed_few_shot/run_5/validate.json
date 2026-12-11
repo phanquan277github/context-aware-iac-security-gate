@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,7 +1,7 @@\n resource \"aws_s3_bucket_object\" \"example\" {\n-  bucket  = \"example\"\n-  key     = \"example\"\n-  content = \"example\"\n+  bucket     = \"example\"\n+  key        = \"example\"\n+  content    = \"example\"\n   kms_key_id = aws_kms_key_alias.example.arn\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Invalid resource type\n\n  on main.tf line 13, in resource \"aws_kms_key_alias\" \"example\":\n  13: resource \"aws_kms_key_alias\" \"example\" {\n\nThe provider hashicorp/aws does not support resource type\n\"aws_kms_key_alias\".\n"
+  },
+  "plan": null
+}

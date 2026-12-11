@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -26,8 +26,8 @@\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Sid      = \"EnableRootPermissions\"\n-        Effect   = \"Allow\"\n+        Sid    = \"EnableRootPermissions\"\n+        Effect = \"Allow\"\n         Principal = {\n           AWS = \"arn:aws:iam::${data.aws_caller_identity.current.account_id}:root\"\n         }\n@@ -35,8 +35,8 @@\n         Resource = \"*\"\n       },\n       {\n-        Sid      = \"AllowS3UseOfTheKey\"\n-        Effect   = \"Allow\"\n+        Sid    = \"AllowS3UseOfTheKey\"\n+        Effect = \"Allow\"\n         Principal = {\n           Service = \"s3.amazonaws.com\"\n         }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 56, in resource \"aws_kms_key\" \"s3\":\n  56:             \"kms:ViaService\"    = \"s3.${data.aws_region.current.name}.amazonaws.com\"\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

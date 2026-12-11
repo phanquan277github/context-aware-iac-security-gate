@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -17,7 +17,7 @@\n   server_side_encryption_configuration {\n     rule {\n       apply_server_side_encryption_by_default {\n-        kms_master_key_id = \"${aws_kms_key.my_key.arn}\"\n+        kms_master_key_id = aws_kms_key.my_key.arn\n         sse_algorithm     = \"aws:kms\"\n       }\n     }\n@@ -26,5 +26,5 @@\n \n # Outputs\n output \"bucket_arn\" {\n-  value = \"${aws_s3_bucket.my_bucket.arn}\"\n+  value = aws_s3_bucket.my_bucket.arn\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.my_bucket,\n  on main.tf line 15, in resource \"aws_s3_bucket\" \"my_bucket\":\n  15:   acl    = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

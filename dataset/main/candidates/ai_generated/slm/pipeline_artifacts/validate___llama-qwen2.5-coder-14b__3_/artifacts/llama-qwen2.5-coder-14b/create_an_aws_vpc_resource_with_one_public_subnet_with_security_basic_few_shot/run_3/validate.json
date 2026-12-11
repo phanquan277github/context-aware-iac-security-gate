@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -13,9 +13,9 @@\n }\n \n resource \"aws_subnet\" \"public_subnet\" {\n-  vpc_id            = aws_vpc.main_vpc.id\n-  cidr_block        = var.public_subnet_cidr\n-  availability_zone = var.public_subnet_az\n+  vpc_id                  = aws_vpc.main_vpc.id\n+  cidr_block              = var.public_subnet_cidr\n+  availability_zone       = var.public_subnet_az\n   map_public_ip_on_launch = true\n \n   tags = {\n@@ -60,10 +60,10 @@\n }\n \n resource \"aws_flow_log\" \"vpc_flow_log\" {\n-  resource_id = aws_vpc.main_vpc.id\n+  resource_id          = aws_vpc.main_vpc.id\n   log_destination_type = \"s3\"\n-  log_destination = var.flow_log_s3_bucket_arn\n-  traffic_type = \"ALL\"\n+  log_destination      = var.flow_log_s3_bucket_arn\n+  traffic_type         = \"ALL\"\n \n   tags = {\n     Name = \"${var.environment}-vpc-flow-log\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 2, in provider \"aws\":\n   2:   region = var.aws_region\n\nAn input variable with the name \"aws_region\" has not been declared. This\nvariable can be declared with a variable \"aws_region\" {} block.\n"
+  },
+  "plan": null
+}

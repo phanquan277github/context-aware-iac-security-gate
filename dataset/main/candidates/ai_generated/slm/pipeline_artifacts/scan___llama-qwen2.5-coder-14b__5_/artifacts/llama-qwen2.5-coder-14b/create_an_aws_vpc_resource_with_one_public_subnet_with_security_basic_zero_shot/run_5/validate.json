@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -92,7 +92,7 @@\n   vpc_id = aws_vpc.main.id\n \n   route {\n-    cidr_block = \"0.0.0.0/0\"\n+    cidr_block     = \"0.0.0.0/0\"\n     nat_gateway_id = aws_nat_gateway.main.id\n   }\n \n@@ -135,7 +135,7 @@\n     from_port   = 22\n     to_port     = 22\n     protocol    = \"tcp\"\n-    cidr_blocks = [\"10.0.1.0/24\"]  # Allow SSH from the public subnet\n+    cidr_blocks = [\"10.0.1.0/24\"] # Allow SSH from the public subnet\n   }\n \n   egress {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 84, in resource \"aws_eip\" \"nat\":\n  84:   vpc = true\n\nAn argument named \"vpc\" is not expected here.\n"
+  },
+  "plan": null
+}

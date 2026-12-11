@@ -1,0 +1,10 @@
+{
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "\nError: Unsupported argument\n\n  on main.tf line 3, in resource \"aws_vpc\" \"v\":\n   3:  unsupported_fixture_attribute = true\n\nAn argument named \"unsupported_fixture_attribute\" is not expected here.\n",
+  "command": [
+    "terraform",
+    "validate",
+    "-no-color"
+  ]
+}

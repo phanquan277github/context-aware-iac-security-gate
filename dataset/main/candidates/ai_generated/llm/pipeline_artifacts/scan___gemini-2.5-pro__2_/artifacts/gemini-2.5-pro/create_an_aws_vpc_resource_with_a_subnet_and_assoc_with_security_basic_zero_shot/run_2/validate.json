@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -185,8 +185,8 @@\n }\n \n resource \"aws_kms_key_policy\" \"flow_logs_key\" {\n-  key_id     = aws_kms_key.flow_logs_key.id\n-  policy     = data.aws_iam_policy_document.flow_logs_key_policy.json\n+  key_id = aws_kms_key.flow_logs_key.id\n+  policy = data.aws_iam_policy_document.flow_logs_key_policy.json\n }\n \n # Security: Log group for storing VPC Flow Logs, encrypted with our KMS key\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 169, in data \"aws_iam_policy_document\" \"flow_logs_key_policy\":\n 169:       identifiers = [\"logs.${data.aws_region.current.name}.amazonaws.com\"]\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n\n(and one more similar warning elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

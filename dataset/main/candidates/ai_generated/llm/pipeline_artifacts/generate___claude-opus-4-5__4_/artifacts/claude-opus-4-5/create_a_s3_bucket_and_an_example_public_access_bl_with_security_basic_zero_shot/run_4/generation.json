@@ -1,0 +1,20 @@
+{
+  "model_id": "claude-opus-4-5",
+  "provider": "anthropic",
+  "model_name": "claude-opus-4-5",
+  "scenario_id": "create_a_s3_bucket_and_an_example_public_access_bl_with_security_basic_zero_shot",
+  "scenario_name": "Create A S3 Bucket And An Example Public Access Bl — with security basic (zero_shot)",
+  "run": 4,
+  "finish_reason": "end_turn",
+  "usage": {
+    "input_tokens": 422,
+    "output_tokens": 1969
+  },
+  "api_latency_s": 18.9029,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

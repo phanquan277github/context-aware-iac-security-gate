@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,5 +1,5 @@\n provider \"aws\" {\n-  region = \"us-east-1\"\n+  region  = \"us-east-1\"\n   version = \"~> 5.0\"\n }\n \n@@ -26,8 +26,8 @@\n resource \"aws_s3_bucket_public_access_block\" \"web_data_storage\" {\n   bucket = aws_s3_bucket.web_data_storage.id\n \n-  ignore_public_acls = true\n-  block_public_acls   = true\n+  ignore_public_acls      = true\n+  block_public_acls       = true\n   restrict_public_buckets = true\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on main.tf line 3, in provider \"aws\":\n   3:   version = \"~> 5.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n",
+    "stderr": "\nError: Cycle: data.aws_iam_policy_document.web_data_storage, aws_s3_bucket.web_data_storage\n\n"
+  },
+  "plan": null
+}

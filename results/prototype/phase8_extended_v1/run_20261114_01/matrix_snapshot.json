@@ -1,0 +1,897 @@
+{
+  "matrix_id": "phase8-extended-functional-v1",
+  "role": "engineering_functional_validation_only",
+  "acceptance_criteria_frozen_before_execution": true,
+  "groups": {
+    "1": "Baseline regression",
+    "2": "Network",
+    "3": "IAM",
+    "4": "S3/Data protection",
+    "5": "Compute/mixed",
+    "6": "8-context sensitivity",
+    "7": "Unsupported/unscorable",
+    "8": "PASS/REVIEW/ERROR",
+    "9": "Stability"
+  },
+  "cases": [
+    {
+      "id": "REG-A",
+      "fixture": "@d040",
+      "groups": [
+        1
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [],
+      "expected_not_failed": [],
+      "reference": "dev"
+    },
+    {
+      "id": "REG-B",
+      "fixture": "@d040",
+      "groups": [
+        1
+      ],
+      "context": {
+        "environment": "prod",
+        "asset_criticality": "high",
+        "data_sensitivity": "high"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [],
+      "expected_not_failed": [],
+      "reference": "prod"
+    },
+    {
+      "id": "NET-ROUTE",
+      "fixture": "network/public_routed",
+      "groups": [
+        2
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [
+        {
+          "rule": "CKV_AWS_130",
+          "resource": "aws_subnet.s",
+          "features": {
+            "reachability": "internet",
+            "internet_exposure": "unknown",
+            "public_access": "unknown"
+          },
+          "disposition": "scored"
+        },
+        {
+          "rule": "CKV_AWS_38",
+          "resource": "aws_eks_cluster.e",
+          "features": {
+            "internet_exposure": "yes",
+            "reachability": "internet",
+            "public_access": "yes"
+          },
+          "disposition": "scored"
+        },
+        {
+          "rule": "CKV2_AWS_11",
+          "resource": "aws_vpc.v",
+          "features": {
+            "logging_missing": "yes"
+          },
+          "disposition": "scored"
+        }
+      ],
+      "expected_not_failed": []
+    },
+    {
+      "id": "NET-UNKNOWN",
+      "fixture": "network/indeterminate",
+      "groups": [
+        2
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [
+        {
+          "rule": "CKV_AWS_130",
+          "resource": "aws_subnet.s",
+          "features": {
+            "reachability": "unknown"
+          },
+          "disposition": "scored"
+        },
+        {
+          "rule": "CKV_AWS_38",
+          "resource": "aws_eks_cluster.e",
+          "features": {
+            "internet_exposure": "unknown",
+            "reachability": "unknown",
+            "public_access": "unknown"
+          },
+          "disposition": "scored"
+        }
+      ],
+      "expected_not_failed": []
+    },
+    {
+      "id": "NET-CONTROLS",
+      "fixture": "network/controls",
+      "groups": [
+        2
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [],
+      "expected_not_failed": [
+        {
+          "rule": "CKV_AWS_130",
+          "resource": "aws_subnet.s",
+          "features": {},
+          "disposition": "scored"
+        },
+        {
+          "rule": "CKV_AWS_38",
+          "resource": "aws_eks_cluster.e",
+          "features": {},
+          "disposition": "scored"
+        },
+        {
+          "rule": "CKV2_AWS_11",
+          "resource": "aws_vpc.v",
+          "features": {},
+          "disposition": "scored"
+        }
+      ]
+    },
+    {
+      "id": "IAM-STAR",
+      "fixture": "iam/wildcard",
+      "groups": [
+        3
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [
+        {
+          "rule": "CKV_AWS_290",
+          "resource": "aws_iam_policy.p",
+          "features": {
+            "privilege_impact": "3",
+            "wildcard_action": "yes",
+            "wildcard_resource": "yes"
+          },
+          "disposition": "scored"
+        },
+        {
+          "rule": "CKV_AWS_355",
+          "resource": "aws_iam_policy.p",
+          "features": {
+            "wildcard_action": "not_applicable",
+            "wildcard_resource": "yes"
+          },
+          "disposition": "scored"
+        }
+      ],
+      "expected_not_failed": []
+    },
+    {
+      "id": "IAM-MULTI",
+      "fixture": "iam/multistatement",
+      "groups": [
+        3
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [
+        {
+          "rule": "CKV_AWS_290",
+          "resource": "aws_iam_policy.p",
+          "features": {
+            "privilege_impact": "2",
+            "wildcard_action": "no",
+            "wildcard_resource": "yes"
+          },
+          "disposition": "scored"
+        }
+      ],
+      "expected_not_failed": []
+    },
+    {
+      "id": "IAM-REFERENCE",
+      "fixture": "iam/reference",
+      "groups": [
+        3
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [
+        {
+          "rule": "CKV_AWS_355",
+          "resource": "aws_iam_policy.p",
+          "features": {
+            "privilege_impact": "unknown"
+          },
+          "disposition": "scored"
+        }
+      ],
+      "expected_not_failed": []
+    },
+    {
+      "id": "IAM-RESTRICTED",
+      "fixture": "iam/restricted",
+      "groups": [
+        3
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [],
+      "expected_not_failed": [
+        {
+          "rule": "CKV_AWS_290",
+          "resource": "aws_iam_policy.p",
+          "features": {},
+          "disposition": "scored"
+        },
+        {
+          "rule": "CKV_AWS_355",
+          "resource": "aws_iam_policy.p",
+          "features": {},
+          "disposition": "scored"
+        }
+      ]
+    },
+    {
+      "id": "S3-ABSENT",
+      "fixture": "s3/absent",
+      "groups": [
+        4
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [
+        {
+          "rule": "CKV2_AWS_6",
+          "resource": "aws_s3_bucket.b",
+          "features": {
+            "public_access": "unknown",
+            "resource_role": "primary_data"
+          },
+          "disposition": "scored"
+        },
+        {
+          "rule": "CKV_AWS_145",
+          "resource": "aws_s3_bucket.b",
+          "features": {
+            "encryption_missing": "yes"
+          },
+          "disposition": "scored"
+        }
+      ],
+      "expected_not_failed": []
+    },
+    {
+      "id": "S3-PUBLIC",
+      "fixture": "s3/public_aes",
+      "groups": [
+        4
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [
+        {
+          "rule": "CKV2_AWS_6",
+          "resource": "aws_s3_bucket.b",
+          "features": {
+            "public_access": "yes"
+          },
+          "disposition": "scored"
+        },
+        {
+          "rule": "CKV_AWS_145",
+          "resource": "aws_s3_bucket.b",
+          "features": {
+            "encryption_missing": "yes"
+          },
+          "disposition": "scored"
+        }
+      ],
+      "expected_not_failed": []
+    },
+    {
+      "id": "S3-CONTROLS",
+      "fixture": "s3/controls",
+      "groups": [
+        4
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [],
+      "expected_not_failed": [
+        {
+          "rule": "CKV2_AWS_6",
+          "resource": "aws_s3_bucket.b",
+          "features": {},
+          "disposition": "scored"
+        },
+        {
+          "rule": "CKV_AWS_145",
+          "resource": "aws_s3_bucket.b",
+          "features": {},
+          "disposition": "scored"
+        }
+      ]
+    },
+    {
+      "id": "LAMBDA",
+      "fixture": "compute/lambda",
+      "groups": [
+        5
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [
+        {
+          "rule": "CKV_AWS_117",
+          "resource": "aws_lambda_function.f",
+          "features": {
+            "resource_role": "compute",
+            "internet_exposure": "not_applicable"
+          },
+          "disposition": "scored"
+        }
+      ],
+      "expected_not_failed": []
+    },
+    {
+      "id": "CTX-01",
+      "fixture": "mixed/security",
+      "groups": [
+        5,
+        6
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [
+        {
+          "rule": "CKV_AWS_260",
+          "resource": "aws_security_group_rule.http",
+          "features": {
+            "internet_exposure": "yes"
+          },
+          "disposition": "scored"
+        },
+        {
+          "rule": "CKV_AWS_382",
+          "resource": "aws_security_group_rule.egress",
+          "features": {
+            "internet_exposure": "not_applicable",
+            "reachability": "internet"
+          },
+          "disposition": "scored"
+        }
+      ],
+      "expected_not_failed": [],
+      "require_genuine_tie": true
+    },
+    {
+      "id": "CTX-02",
+      "fixture": "mixed/security",
+      "groups": [
+        5,
+        6
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "high"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [
+        {
+          "rule": "CKV_AWS_260",
+          "resource": "aws_security_group_rule.http",
+          "features": {
+            "internet_exposure": "yes"
+          },
+          "disposition": "scored"
+        },
+        {
+          "rule": "CKV_AWS_382",
+          "resource": "aws_security_group_rule.egress",
+          "features": {
+            "internet_exposure": "not_applicable",
+            "reachability": "internet"
+          },
+          "disposition": "scored"
+        }
+      ],
+      "expected_not_failed": [],
+      "require_genuine_tie": true
+    },
+    {
+      "id": "CTX-03",
+      "fixture": "mixed/security",
+      "groups": [
+        5,
+        6
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "high",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [
+        {
+          "rule": "CKV_AWS_260",
+          "resource": "aws_security_group_rule.http",
+          "features": {
+            "internet_exposure": "yes"
+          },
+          "disposition": "scored"
+        },
+        {
+          "rule": "CKV_AWS_382",
+          "resource": "aws_security_group_rule.egress",
+          "features": {
+            "internet_exposure": "not_applicable",
+            "reachability": "internet"
+          },
+          "disposition": "scored"
+        }
+      ],
+      "expected_not_failed": [],
+      "require_genuine_tie": true
+    },
+    {
+      "id": "CTX-04",
+      "fixture": "mixed/security",
+      "groups": [
+        5,
+        6
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "high",
+        "data_sensitivity": "high"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [
+        {
+          "rule": "CKV_AWS_260",
+          "resource": "aws_security_group_rule.http",
+          "features": {
+            "internet_exposure": "yes"
+          },
+          "disposition": "scored"
+        },
+        {
+          "rule": "CKV_AWS_382",
+          "resource": "aws_security_group_rule.egress",
+          "features": {
+            "internet_exposure": "not_applicable",
+            "reachability": "internet"
+          },
+          "disposition": "scored"
+        }
+      ],
+      "expected_not_failed": [],
+      "require_genuine_tie": true
+    },
+    {
+      "id": "CTX-05",
+      "fixture": "mixed/security",
+      "groups": [
+        5,
+        6
+      ],
+      "context": {
+        "environment": "prod",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [
+        {
+          "rule": "CKV_AWS_260",
+          "resource": "aws_security_group_rule.http",
+          "features": {
+            "internet_exposure": "yes"
+          },
+          "disposition": "scored"
+        },
+        {
+          "rule": "CKV_AWS_382",
+          "resource": "aws_security_group_rule.egress",
+          "features": {
+            "internet_exposure": "not_applicable",
+            "reachability": "internet"
+          },
+          "disposition": "scored"
+        }
+      ],
+      "expected_not_failed": [],
+      "require_genuine_tie": true
+    },
+    {
+      "id": "CTX-06",
+      "fixture": "mixed/security",
+      "groups": [
+        5,
+        6
+      ],
+      "context": {
+        "environment": "prod",
+        "asset_criticality": "low",
+        "data_sensitivity": "high"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [
+        {
+          "rule": "CKV_AWS_260",
+          "resource": "aws_security_group_rule.http",
+          "features": {
+            "internet_exposure": "yes"
+          },
+          "disposition": "scored"
+        },
+        {
+          "rule": "CKV_AWS_382",
+          "resource": "aws_security_group_rule.egress",
+          "features": {
+            "internet_exposure": "not_applicable",
+            "reachability": "internet"
+          },
+          "disposition": "scored"
+        }
+      ],
+      "expected_not_failed": [],
+      "require_genuine_tie": true
+    },
+    {
+      "id": "CTX-07",
+      "fixture": "mixed/security",
+      "groups": [
+        5,
+        6
+      ],
+      "context": {
+        "environment": "prod",
+        "asset_criticality": "high",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [
+        {
+          "rule": "CKV_AWS_260",
+          "resource": "aws_security_group_rule.http",
+          "features": {
+            "internet_exposure": "yes"
+          },
+          "disposition": "scored"
+        },
+        {
+          "rule": "CKV_AWS_382",
+          "resource": "aws_security_group_rule.egress",
+          "features": {
+            "internet_exposure": "not_applicable",
+            "reachability": "internet"
+          },
+          "disposition": "scored"
+        }
+      ],
+      "expected_not_failed": [],
+      "require_genuine_tie": true
+    },
+    {
+      "id": "CTX-08",
+      "fixture": "mixed/security",
+      "groups": [
+        5,
+        6
+      ],
+      "context": {
+        "environment": "prod",
+        "asset_criticality": "high",
+        "data_sensitivity": "high"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [
+        {
+          "rule": "CKV_AWS_260",
+          "resource": "aws_security_group_rule.http",
+          "features": {
+            "internet_exposure": "yes"
+          },
+          "disposition": "scored"
+        },
+        {
+          "rule": "CKV_AWS_382",
+          "resource": "aws_security_group_rule.egress",
+          "features": {
+            "internet_exposure": "not_applicable",
+            "reachability": "internet"
+          },
+          "disposition": "scored"
+        }
+      ],
+      "expected_not_failed": [],
+      "require_genuine_tie": true
+    },
+    {
+      "id": "MODULE-STATIC",
+      "fixture": "unsupported/local_static",
+      "groups": [
+        7
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [
+        {
+          "rule": "CKV2_AWS_6",
+          "resource": "module.child.aws_s3_bucket.b",
+          "features": {
+            "public_access": "unknown"
+          },
+          "disposition": "scored"
+        }
+      ],
+      "expected_not_failed": []
+    },
+    {
+      "id": "MODULE-INDEXED",
+      "fixture": "unsupported/local_indexed",
+      "groups": [
+        7
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [],
+      "expected_not_failed": [],
+      "minimum_unscorable": 1
+    },
+    {
+      "id": "IAM-UNSCORABLE",
+      "fixture": "unsupported/iam_resource_type",
+      "groups": [
+        7
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [
+        {
+          "rule": "CKV_AWS_290",
+          "resource": "aws_iam_user_policy.p",
+          "features": {},
+          "disposition": "unscorable"
+        }
+      ],
+      "expected_not_failed": []
+    },
+    {
+      "id": "GATE-PASS",
+      "fixture": "pass/empty",
+      "groups": [
+        8
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "PASS",
+      "expected_checks": [],
+      "expected_not_failed": []
+    },
+    {
+      "id": "ERR-SYNTAX",
+      "fixture": "invalid/syntax",
+      "groups": [
+        8
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "ERROR",
+      "expected_checks": [],
+      "expected_not_failed": [],
+      "expected_error": "TERRAFORM_INIT_ERROR"
+    },
+    {
+      "id": "ERR-VALIDATE",
+      "fixture": "invalid/validation",
+      "groups": [
+        8
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "ERROR",
+      "expected_checks": [],
+      "expected_not_failed": [],
+      "expected_error": "TERRAFORM_VALIDATE_ERROR"
+    },
+    {
+      "id": "ERR-PROVIDER",
+      "fixture": "invalid/provider",
+      "groups": [
+        8
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "ERROR",
+      "expected_checks": [],
+      "expected_not_failed": [],
+      "expected_error": "TERRAFORM_INIT_ERROR"
+    },
+    {
+      "id": "ERR-CONTEXT",
+      "fixture": "pass/empty",
+      "groups": [
+        8
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "ERROR",
+      "expected_checks": [],
+      "expected_not_failed": [],
+      "expected_error": "INVALID_CONTEXT",
+      "invalid_context": true
+    },
+    {
+      "id": "ERR-DESTINATION",
+      "fixture": "pass/empty",
+      "groups": [
+        8
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "ERROR",
+      "expected_checks": [],
+      "expected_not_failed": [],
+      "no_output_error": "OUTPUT_ERROR",
+      "output_mode": "missing_parent"
+    },
+    {
+      "id": "ERR-COLLISION",
+      "fixture": "pass/empty",
+      "groups": [
+        8
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "ERROR",
+      "expected_checks": [],
+      "expected_not_failed": [],
+      "no_output_error": "OUTPUT_ERROR",
+      "output_mode": "existing"
+    },
+    {
+      "id": "STABLE-MIXED",
+      "fixture": "mixed/security",
+      "groups": [
+        9
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [],
+      "expected_not_failed": [],
+      "repeat_of": "CTX-01",
+      "require_genuine_tie": true
+    },
+    {
+      "id": "STABLE-REG",
+      "fixture": "@d040",
+      "groups": [
+        9
+      ],
+      "context": {
+        "environment": "dev",
+        "asset_criticality": "low",
+        "data_sensitivity": "low"
+      },
+      "expected_gate": "REVIEW",
+      "expected_checks": [],
+      "expected_not_failed": [],
+      "reference": "dev",
+      "repeat_of": "REG-A"
+    }
+  ],
+  "all_supported_rules": [
+    "CKV2_AWS_11",
+    "CKV2_AWS_6",
+    "CKV_AWS_117",
+    "CKV_AWS_130",
+    "CKV_AWS_145",
+    "CKV_AWS_260",
+    "CKV_AWS_290",
+    "CKV_AWS_355",
+    "CKV_AWS_38",
+    "CKV_AWS_382"
+  ],
+  "negative_control_semantics": "Expected target rule must appear in raw passed_checks, not merely be absent from failed rows; no feature inferred for passed finding.",
+  "assertion_policy": "No expectation revisions based on scores; fixture/harness corrections require retained revision history and fresh evidence."
+}

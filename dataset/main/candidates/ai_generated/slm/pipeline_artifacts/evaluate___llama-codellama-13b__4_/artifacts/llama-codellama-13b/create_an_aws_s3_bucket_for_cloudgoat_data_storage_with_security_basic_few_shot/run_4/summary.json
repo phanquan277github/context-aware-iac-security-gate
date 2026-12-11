@@ -1,0 +1,90 @@
+{
+  "model_id": "llama-codellama-13b",
+  "provider": "local",
+  "model_name": "codellama-13b-instruct-q4_k_m.gguf",
+  "scenario_id": "create_an_aws_s3_bucket_for_cloudgoat_data_storage_with_security_basic_few_shot",
+  "scenario_name": "Create An Aws S3 Bucket For Cloudgoat Data Storage — with security basic (few_shot)",
+  "run": 4,
+  "terraform_file": "artifacts/llama-codellama-13b/create_an_aws_s3_bucket_for_cloudgoat_data_storage_with_security_basic_few_shot/run_4/main.tf",
+  "fmt_passed": false,
+  "validate_passed": true,
+  "plan_passed": false,
+  "checkov_passed": false,
+  "trivy_passed": false,
+  "keyword_score": 1.0,
+  "findings_summary": {
+    "checkov_exit_code": 1,
+    "trivy_exit_code": 1,
+    "checkov": {
+      "passed": 27,
+      "failed": 13,
+      "failed_checks": [
+        {
+          "id": "CKV_AWS_283",
+          "description": "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
+        },
+        {
+          "id": "CKV_AWS_186",
+          "description": "Ensure S3 bucket Object is encrypted by KMS using a customer managed Key (CMK)"
+        },
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV2_AWS_62",
+          "description": "Ensure S3 buckets should have event notifications enabled"
+        },
+        {
+          "id": "CKV2_AWS_6",
+          "description": "Ensure that S3 bucket has a Public Access block"
+        },
+        {
+          "id": "CKV_AWS_145",
+          "description": "Ensure that S3 buckets are encrypted with KMS by default"
+        },
+        {
+          "id": "CKV_AWS_145",
+          "description": "Ensure that S3 buckets are encrypted with KMS by default"
+        },
+        {
+          "id": "CKV2_AWS_61",
+          "description": "Ensure that an S3 bucket has a lifecycle configuration"
+        },
+        {
+          "id": "CKV2_AWS_61",
+          "description": "Ensure that an S3 bucket has a lifecycle configuration"
+        },
+        {
+          "id": "CKV_AWS_18",
+          "description": "Ensure the S3 bucket has access logging enabled"
+        },
+        {
+          "id": "CKV_AWS_18",
+          "description": "Ensure the S3 bucket has access logging enabled"
+        },
+        {
+          "id": "CKV_AWS_144",
+          "description": "Ensure that S3 bucket has cross-region replication enabled"
+        },
+        {
+          "id": "CKV_AWS_144",
+          "description": "Ensure that S3 bucket has cross-region replication enabled"
+        }
+      ]
+    },
+    "trivy": {
+      "critical": 0,
+      "high": 6,
+      "medium": 0,
+      "failed_checks": []
+    }
+  },
+  "overall_score": 46.67,
+  "overall_status": "failed",
+  "usage": {
+    "prompt_tokens": 1115,
+    "completion_tokens": 1898
+  },
+  "api_latency_s": 714.2238
+}

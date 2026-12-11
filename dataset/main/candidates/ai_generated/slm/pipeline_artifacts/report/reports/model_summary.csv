@@ -1,0 +1,5 @@
+model_id,total_runs,avg_score,approved,warnings,failed,fmt_ok,validate_ok,checkov_ok,trivy_ok
+llama-wizardcoder-33b,510,49.1071568627451,0,187,323,203,397,0,2
+llama-qwen2.5-coder-14b,510,45.64209803921569,0,133,377,253,249,0,8
+llama-codellama-13b,510,32.71978431372549,2,86,422,122,132,4,5
+llama-magicoder-s-cl-7b,510,30.948411764705885,0,64,446,111,108,0,1

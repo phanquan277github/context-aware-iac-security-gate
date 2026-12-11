@@ -1,0 +1,21 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "create_a_s3_bucket_with_bucket_name_mybucket_and_o_without_security_zero_shot",
+  "scenario_name": "Create A S3 Bucket With Bucket Name Mybucket And O — without security (zero_shot)",
+  "run": 2,
+  "finish_reason": null,
+  "usage": {
+    "prompt_token_count": 395,
+    "candidates_token_count": 793,
+    "total_token_count": 2723
+  },
+  "api_latency_s": 18.7831,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

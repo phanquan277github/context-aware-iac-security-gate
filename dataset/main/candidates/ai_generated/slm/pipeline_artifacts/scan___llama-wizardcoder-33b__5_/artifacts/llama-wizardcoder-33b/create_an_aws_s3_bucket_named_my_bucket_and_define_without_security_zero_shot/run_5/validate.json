@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -13,7 +13,7 @@\n }\n \n variable \"specific_ip\" {\n-  type = string\n+  type        = string\n   description = \"Specific IP to deny access to S3 bucket\"\n }\n \n@@ -28,11 +28,11 @@\n     Id      = \"MyBucketPolicy\"\n     Statement = [\n       {\n-        Sid = \"DenyFromSpecificIP\"\n-        Effect = \"Deny\"\n+        Sid       = \"DenyFromSpecificIP\"\n+        Effect    = \"Deny\"\n         Principal = \"*\"\n-        Action = \"s3:*\"\n-        Resource = \"arn:aws:s3:::${aws_s3_bucket.my_bucket.id}/*\"\n+        Action    = \"s3:*\"\n+        Resource  = \"arn:aws:s3:::${aws_s3_bucket.my_bucket.id}/*\"\n         Condition = {\n           \"NotIpAddress\" = {\n             \"aws:SourceIp\" = var.specific_ip\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

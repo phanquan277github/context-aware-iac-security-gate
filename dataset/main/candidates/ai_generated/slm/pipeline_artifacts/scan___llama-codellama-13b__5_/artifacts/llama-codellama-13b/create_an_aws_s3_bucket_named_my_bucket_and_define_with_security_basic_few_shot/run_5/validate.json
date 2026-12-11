@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 24, in resource \"aws_s3_bucket_server_side_encryption_configuration\" \"secure_bucket\":\n  24:       kms_master_key_id = var.kms_key_arn\n\nAn input variable with the name \"kms_key_arn\" has not been declared. This\nvariable can be declared with a variable \"kms_key_arn\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 32, in resource \"aws_s3_bucket_logging\" \"secure_bucket\":\n  32:   target_bucket = var.logging_bucket_id\n\nAn input variable with the name \"logging_bucket_id\" has not been declared.\nThis variable can be declared with a variable \"logging_bucket_id\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 33, in resource \"aws_s3_bucket_logging\" \"secure_bucket\":\n  33:   target_prefix = \"s3-access-logs/${var.bucket_name}/\"\n\nAn input variable with the name \"bucket_name\" has not been declared. This\nvariable can be declared with a variable \"bucket_name\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 44, in resource \"aws_security_group\" \"app_sg\":\n  44:   name        = \"${var.environment}-app-sg\"\n\nAn input variable with the name \"environment\" has not been declared. This\nvariable can be declared with a variable \"environment\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 46, in resource \"aws_security_group\" \"app_sg\":\n  46:   vpc_id      = var.vpc_id\n\nAn input variable with the name \"vpc_id\" has not been declared. This variable\ncan be declared with a variable \"vpc_id\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 54, in resource \"aws_security_group\" \"app_sg\":\n  54:     cidr_blocks = [var.internal_cidr]\n\nAn input variable with the name \"internal_cidr\" has not been declared. This\nvariable can be declared with a variable \"internal_cidr\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 63, in resource \"aws_security_group\" \"app_sg\":\n  63:     cidr_blocks = [var.internal_cidr]\n\nAn input variable with the name \"internal_cidr\" has not been declared. This\nvariable can be declared with a variable \"internal_cidr\" {} block.\n\nError: Reference to undeclared input variable\n\n  on main.tf line 66, in resource \"aws_security_group\" \"app_sg\":\n  66:   tags = var.common_tags\n\nAn input variable with the name \"common_tags\" has not been declared. This\nvariable can be declared with a variable \"common_tags\" {} block.\n"
+  },
+  "plan": null
+}

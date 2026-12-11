@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -14,7 +14,7 @@\n }\n \n locals {\n-  project_name = \"secure-db-vpc\"\n+  project_name   = \"secure-db-vpc\"\n   aws_account_id = data.aws_caller_identity.current.account_id\n   aws_region     = data.aws_region.current.name\n }\n@@ -149,7 +149,7 @@\n }\n \n resource \"aws_s3_bucket_logging\" \"cloudtrail_logs\" {\n-  bucket = aws_s3_bucket.cloudtrail_logs.id\n+  bucket        = aws_s3_bucket.cloudtrail_logs.id\n   target_bucket = aws_s3_bucket.access_logs.id\n   target_prefix = \"log/\"\n }\n@@ -345,11 +345,11 @@\n }\n \n resource \"aws_flow_log\" \"main\" {\n-  iam_role_arn         = aws_iam_role.flow_logs_role.arn\n-  log_destination_type = \"cloud-watch-logs\"\n-  log_group_name       = aws_cloudwatch_log_group.flow_logs.name\n-  traffic_type         = \"ALL\"\n-  vpc_id               = aws_vpc.main.id\n+  iam_role_arn             = aws_iam_role.flow_logs_role.arn\n+  log_destination_type     = \"cloud-watch-logs\"\n+  log_group_name           = aws_cloudwatch_log_group.flow_logs.name\n+  traffic_type             = \"ALL\"\n+  vpc_id                   = aws_vpc.main.id\n   max_aggregation_interval = 60\n \n   tags = {\n@@ -472,7 +472,7 @@\n     from_port  = 80\n     to_port    = 80\n   }\n-  \n+\n   # Allow inbound return traffic for established connections\n   ingress {\n     protocol   = \"tcp\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 19, in locals:\n  19:   aws_region     = data.aws_region.current.name\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 350, in resource \"aws_flow_log\" \"main\":\n 350:   log_group_name       = aws_cloudwatch_log_group.flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n"
+  },
+  "plan": null
+}

@@ -1,0 +1,20 @@
+{
+  "model_id": "llama-wizardcoder-33b",
+  "provider": "local",
+  "model_name": "wizardcoder-33b-v1.1-q4_k_m.gguf",
+  "scenario_id": "create_a_s3_bucket_and_an_example_public_access_bl_without_security_few_shot",
+  "scenario_name": "Create A S3 Bucket And An Example Public Access Bl — without security (few_shot)",
+  "run": 4,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1139,
+    "completion_tokens": 419
+  },
+  "api_latency_s": 220.0474,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

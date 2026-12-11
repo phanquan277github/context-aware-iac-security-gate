@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -47,7 +47,7 @@\n         Resource = \"*\"\n       },\n       {\n-        Sid = \"Allow S3 to use the key for bucket encryption and replication\",\n+        Sid    = \"Allow S3 to use the key for bucket encryption and replication\",\n         Effect = \"Allow\",\n         Principal = {\n           Service = \"s3.amazonaws.com\"\n@@ -293,11 +293,11 @@\n     Version = \"2012-10-17\",\n     Statement = [\n       {\n-        Sid    = \"DenyIncorrectEncryptionHeader\",\n-        Effect = \"Deny\",\n+        Sid       = \"DenyIncorrectEncryptionHeader\",\n+        Effect    = \"Deny\",\n         Principal = \"*\",\n-        Action = \"s3:PutObject\",\n-        Resource = \"${aws_s3_bucket.main.arn}/*\",\n+        Action    = \"s3:PutObject\",\n+        Resource  = \"${aws_s3_bucket.main.arn}/*\",\n         Condition = {\n           StringNotEquals = {\n             \"s3:x-amz-server-side-encryption\" = \"aws:kms\"\n@@ -305,11 +305,11 @@\n         }\n       },\n       {\n-        Sid    = \"DenyUnEncryptedObjectUploads\",\n-        Effect = \"Deny\",\n+        Sid       = \"DenyUnEncryptedObjectUploads\",\n+        Effect    = \"Deny\",\n         Principal = \"*\",\n-        Action = \"s3:PutObject\",\n-        Resource = \"${aws_s3_bucket.main.arn}/*\",\n+        Action    = \"s3:PutObject\",\n+        Resource  = \"${aws_s3_bucket.main.arn}/*\",\n         Condition = {\n           Null = {\n             \"s3:x-amz-server-side-encryption\" = \"true\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

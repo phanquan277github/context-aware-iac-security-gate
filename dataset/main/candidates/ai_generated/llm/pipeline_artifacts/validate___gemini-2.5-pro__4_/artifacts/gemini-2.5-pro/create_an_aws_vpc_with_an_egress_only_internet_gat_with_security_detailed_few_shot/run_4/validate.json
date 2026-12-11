@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -23,7 +23,7 @@\n   description             = \"KMS key for encrypting VPC flow logs\"\n   deletion_window_in_days = 7\n   enable_key_rotation     = true\n-  policy = data.aws_iam_policy_document.flow_logs_key_policy.json\n+  policy                  = data.aws_iam_policy_document.flow_logs_key_policy.json\n \n   tags = {\n     Name = \"flow-logs-encryption-key\"\n@@ -136,10 +136,10 @@\n # CKV2_AWS_12: Ensure default security group does not have wide open rules (achieved by not modifying it)\n #------------------------------------------------------------------------------\n resource \"aws_vpc\" \"main\" {\n-  cidr_block                   = \"10.0.0.0/16\"\n+  cidr_block                       = \"10.0.0.0/16\"\n   assign_generated_ipv6_cidr_block = true\n-  enable_dns_support           = true\n-  enable_dns_hostnames         = true\n+  enable_dns_support               = true\n+  enable_dns_hostnames             = true\n \n   tags = {\n     Name = \"secure-main-vpc\"\n@@ -147,11 +147,11 @@\n }\n \n resource \"aws_flow_log\" \"main\" {\n-  log_destination_type   = \"cloud-watch-logs\"\n-  log_group_name         = aws_cloudwatch_log_group.vpc_flow_logs.name\n-  iam_role_arn           = aws_iam_role.flow_logs_role.arn\n-  traffic_type           = \"ALL\"\n-  vpc_id                 = aws_vpc.main.id\n+  log_destination_type     = \"cloud-watch-logs\"\n+  log_group_name           = aws_cloudwatch_log_group.vpc_flow_logs.name\n+  iam_role_arn             = aws_iam_role.flow_logs_role.arn\n+  traffic_type             = \"ALL\"\n+  vpc_id                   = aws_vpc.main.id\n   max_aggregation_interval = 60\n \n   tags = {\n@@ -247,12 +247,12 @@\n   }\n \n   egress {\n-    protocol         = \"-1\"\n-    rule_no          = 110\n-    action           = \"allow\"\n-    ipv6_cidr_block  = \"::/0\"\n-    from_port        = 0\n-    to_port          = 0\n+    protocol        = \"-1\"\n+    rule_no         = 110\n+    action          = \"allow\"\n+    ipv6_cidr_block = \"::/0\"\n+    from_port       = 0\n+    to_port         = 0\n   }\n \n   ingress {\n@@ -281,7 +281,7 @@\n     from_port  = 22\n     to_port    = 22\n   }\n-  \n+\n   ingress {\n     protocol        = \"tcp\"\n     rule_no         = 210\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Deprecated attribute\n\n  on main.tf line 50, in data \"aws_iam_policy_document\" \"flow_logs_key_policy\":\n  50:       identifiers = [\"logs.${data.aws_region.current.name}.amazonaws.com\"]\n\nThe attribute \"name\" is deprecated. Refer to the provider documentation for\ndetails.\n\n(and one more similar warning elsewhere)\n",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 151, in resource \"aws_flow_log\" \"main\":\n 151:   log_group_name         = aws_cloudwatch_log_group.vpc_flow_logs.name\n\nAn argument named \"log_group_name\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 191, in resource \"aws_route_table\" \"private_egress\":\n 191:     destination_ipv6_cidr_block = \"::/0\"\n\nAn argument named \"destination_ipv6_cidr_block\" is not expected here.\n"
+  },
+  "plan": null
+}

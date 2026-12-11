@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -7,8 +7,8 @@\n   max_allocated_storage = 100\n   storage_encrypted     = true\n \n-  multi_az               = true\n-  publicly_accessible    = false\n+  multi_az            = true\n+  publicly_accessible = false\n \n   username = \"myuser\"\n   password = \"mypassword\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

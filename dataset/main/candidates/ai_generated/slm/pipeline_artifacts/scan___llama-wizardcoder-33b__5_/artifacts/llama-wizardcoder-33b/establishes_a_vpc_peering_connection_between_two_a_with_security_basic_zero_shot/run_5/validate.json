@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -20,7 +20,7 @@\n \n resource \"aws_vpc_peering_connection\" \"pike\" {\n   peer_vpc_id = aws_vpc.base.id\n-  vpc_id     = aws_vpc.peer.id\n+  vpc_id      = aws_vpc.peer.id\n   tags = {\n     Pike = \"permissions\"\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,5 +1,5 @@\n provider \"aws\" {\n-  region = \"us-west-2\"  # Specify your desired AWS region\n+  region = \"us-west-2\" # Specify your desired AWS region\n }\n \n # Define a KMS key with a specific description and a set deletion window in days\n@@ -12,7 +12,7 @@\n # Define an S3 bucket with a specified name\n resource \"aws_s3_bucket\" \"my_s3_bucket\" {\n   bucket = \"my-unique-s3-bucket-name\"\n-  acl    = \"private\"  # Ensure the bucket is not publicly accessible\n+  acl    = \"private\" # Ensure the bucket is not publicly accessible\n \n   # Enable versioning\n   versioning {\n@@ -32,7 +32,7 @@\n \n   rule {\n     apply_server_side_encryption_by_default {\n-      sse_algorithm = \"aws:kms\"\n+      sse_algorithm     = \"aws:kms\"\n       kms_master_key_id = aws_kms_key.my_kms_key.arn\n     }\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.my_s3_bucket,\n  on main.tf line 13, in resource \"aws_s3_bucket\" \"my_s3_bucket\":\n  13: resource \"aws_s3_bucket\" \"my_s3_bucket\" {\n\nlogging is deprecated. Use the aws_s3_bucket_logging resource instead.\n\n(and 2 more similar warnings elsewhere)\nSuccess! The configuration is valid, but there were some validation warnings\nas shown above.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

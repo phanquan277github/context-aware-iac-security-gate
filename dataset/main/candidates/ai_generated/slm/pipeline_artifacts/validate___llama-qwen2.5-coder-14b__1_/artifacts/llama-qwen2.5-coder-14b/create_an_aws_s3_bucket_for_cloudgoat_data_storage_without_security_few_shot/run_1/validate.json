@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -37,7 +37,7 @@\n resource \"aws_s3_bucket\" \"cloudgoat_data\" {\n   bucket = \"${var.cloudgoat_bucket_name}-${var.bucket_suffix}\"\n \n-  acl    = \"private\"\n+  acl                 = \"private\"\n   object_lock_enabled = true\n \n   tags = {\n@@ -56,7 +56,7 @@\n resource \"aws_s3_bucket\" \"web_data\" {\n   bucket = \"${var.web_bucket_name}-${var.bucket_suffix}\"\n \n-  acl    = \"private\"\n+  acl                 = \"private\"\n   object_lock_enabled = true\n \n   tags = {\n@@ -67,9 +67,9 @@\n resource \"aws_s3_bucket_public_access_block\" \"web_data\" {\n   bucket = aws_s3_bucket.web_data.id\n \n-  ignore_public_acls   = true\n-  block_public_acls    = true\n-  block_public_policy  = true\n+  ignore_public_acls      = true\n+  block_public_acls       = true\n+  block_public_policy     = true\n   restrict_public_buckets = true\n }\n \n@@ -87,10 +87,10 @@\n     Version = \"2012-10-17\",\n     Statement = [\n       {\n-        Effect   = \"Allow\",\n-        Action   = \"s3:PutObject\",\n+        Effect    = \"Allow\",\n+        Action    = \"s3:PutObject\",\n         Principal = \"*\",\n-        Resource = \"${aws_s3_bucket.web_data.arn}/*\"\n+        Resource  = \"${aws_s3_bucket.web_data.arn}/*\"\n       }\n     ]\n   })\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "\nWarning: Argument is deprecated\n\n  with aws_s3_bucket.cloudgoat_data,\n  on main.tf line 40, in resource \"aws_s3_bucket\" \"cloudgoat_data\":\n  40:   acl    = \"private\"\n\nacl is deprecated. Use the aws_s3_bucket_acl resource instead.\n\n(and one more similar warning elsewhere)\n",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 79, in resource \"aws_s3_bucket_object\" \"order_data2\":\n  79:   source = var.order_data2_csv_file_path\n\nAn input variable with the name \"order_data2_csv_file_path\" has not been\ndeclared. This variable can be declared with a variable\n\"order_data2_csv_file_path\" {} block.\n"
+  },
+  "plan": null
+}

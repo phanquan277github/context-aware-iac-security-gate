@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -28,7 +28,7 @@\n   # Per the request, a specific bucket name is required.\n   # NOTE: S3 bucket names must be globally unique. This appends a random suffix to avoid collisions.\n   # Replace \"my-secure-data-bucket\" with your desired base name.\n-  s3_bucket_name         = \"my-secure-data-bucket-${random_pet.suffix.id}\"\n+  s3_bucket_name            = \"my-secure-data-bucket-${random_pet.suffix.id}\"\n   s3_access_log_bucket_name = \"my-secure-access-logs-${random_pet.suffix.id}\"\n   common_tags = {\n     \"ManagedBy\"   = \"Terraform\"\n@@ -147,7 +147,7 @@\n   rule {\n     apply_server_side_encryption_by_default {\n       # Use the AWS Key Management Service algorithm.\n-      sse_algorithm     = \"aws:kms\"\n+      sse_algorithm = \"aws:kms\"\n       # Reference the ARN of the previously defined KMS key.\n       kms_master_key_id = aws_kms_key.s3_key.arn\n     }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

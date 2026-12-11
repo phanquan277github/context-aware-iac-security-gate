@@ -1,0 +1,21 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "create_an_aws_s3_bucket_and_apply_kms_server_side_with_security_basic_zero_shot",
+  "scenario_name": "Create An Aws S3 Bucket And Apply Kms Server Side — with security basic (zero_shot)",
+  "run": 3,
+  "finish_reason": null,
+  "usage": {
+    "prompt_token_count": 371,
+    "candidates_token_count": 1378,
+    "total_token_count": 3109
+  },
+  "api_latency_s": 22.2293,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

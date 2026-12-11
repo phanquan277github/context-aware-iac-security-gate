@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": true,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Missing required argument\n\n  on main.tf line 35, in resource \"aws_network_acl_rule\" \"ingress_http\":\n  35: resource \"aws_network_acl_rule\" \"ingress_http\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 42, in resource \"aws_network_acl_rule\" \"ingress_http\":\n  42:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 45, in resource \"aws_network_acl_rule\" \"ingress_http\":\n  45:   tags = {\n\nAn argument named \"tags\" is not expected here.\n\nError: Missing required argument\n\n  on main.tf line 50, in resource \"aws_network_acl_rule\" \"egress_https\":\n  50: resource \"aws_network_acl_rule\" \"egress_https\" {\n\nThe argument \"rule_action\" is required, but no definition was found.\n\nError: Unsupported argument\n\n  on main.tf line 57, in resource \"aws_network_acl_rule\" \"egress_https\":\n  57:   action         = \"allow\"\n\nAn argument named \"action\" is not expected here.\n\nError: Unsupported argument\n\n  on main.tf line 60, in resource \"aws_network_acl_rule\" \"egress_https\":\n  60:   tags = {\n\nAn argument named \"tags\" is not expected here.\n"
+  },
+  "plan": null
+}

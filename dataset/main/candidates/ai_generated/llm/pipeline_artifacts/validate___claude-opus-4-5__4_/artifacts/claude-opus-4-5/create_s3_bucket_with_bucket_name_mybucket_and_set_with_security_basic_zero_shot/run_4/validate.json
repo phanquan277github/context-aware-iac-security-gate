@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -95,9 +95,9 @@\n   bucket = \"mybucket-access-logs\"\n \n   tags = {\n-    Name        = \"mybucket-access-logs\"\n-    Purpose     = \"S3 access logging\"\n-    ManagedBy   = \"terraform\"\n+    Name      = \"mybucket-access-logs\"\n+    Purpose   = \"S3 access logging\"\n+    ManagedBy = \"terraform\"\n   }\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "\nInitializing provider plugins...\n- Finding hashicorp/aws versions matching \">= 5.0.0\"...\n- Installing hashicorp/aws v6.44.0...\n",
+    "stderr": "\nError: Failed to install provider\n\nError while installing hashicorp/aws v6.44.0: write\n/tmp/terraform-provider1175091734: no space left on device\n\n"
+  },
+  "plan": null
+}

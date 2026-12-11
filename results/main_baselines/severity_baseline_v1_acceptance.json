@@ -1,0 +1,155 @@
+{
+  "acceptance_date": "2026-10-06",
+  "approval_basis": "Researcher reviewed and approved the first real D-024 severity-only result after post-run QA PASS.",
+  "baseline_name": "study-defined severity-only baseline",
+  "checkpoint": "D-024",
+  "evaluation_contract": {
+    "constant_score_spearman": "undefined/NA, not zero",
+    "equal_severity_equal_score": true,
+    "fold_means": "diagnostic only",
+    "ndcg_ties": "tie-aware expected DCG over equal-score groups",
+    "overall_aggregation": "unweighted scenario macro mean over eligible scenarios",
+    "post_result_severity_mapping_tuning": "prohibited",
+    "prediction_score": "severity_numeric from frozen D-022 mapping only",
+    "relevance_cutoff_limitation": "D-018 rank-3/rank-4 limitation remains applicable",
+    "tie_breaker": null
+  },
+  "execution": {
+    "command": "python -B scripts/evaluate_severity_baseline_v1.py",
+    "evaluator": {
+      "path": "scripts/evaluate_severity_baseline_v1.py",
+      "sha256": "27577a413833c679f92c8592bc28b75c9debedd90d939150aac540d0822a5b9f"
+    },
+    "exit_code": 0
+  },
+  "experiment_status": {
+    "contextual_baseline_run": false,
+    "ml_evaluation_run": false,
+    "ml_training_run": false
+  },
+  "first_real_benchmark_execution": true,
+  "fold_diagnostics": [
+    {
+      "evaluation_fold": 1,
+      "ndcg_at_3_macro": 0.3275416648158468,
+      "ndcg_at_5_eligible": 4,
+      "ndcg_at_5_macro": 0.45320274252148685,
+      "scenario_count": 4,
+      "spearman_defined": 4,
+      "spearman_macro_defined": 0.6620688883972984
+    },
+    {
+      "evaluation_fold": 2,
+      "ndcg_at_3_macro": 0.49920562398338497,
+      "ndcg_at_5_eligible": 4,
+      "ndcg_at_5_macro": 0.6115201331635399,
+      "scenario_count": 4,
+      "spearman_defined": 4,
+      "spearman_macro_defined": 0.2686161279277494
+    },
+    {
+      "evaluation_fold": 3,
+      "ndcg_at_3_macro": 0.7640015546482486,
+      "ndcg_at_5_eligible": 7,
+      "ndcg_at_5_macro": 0.8368265114535546,
+      "scenario_count": 9,
+      "spearman_defined": 7,
+      "spearman_macro_defined": 0.6486646888495187
+    },
+    {
+      "evaluation_fold": 4,
+      "ndcg_at_3_macro": 0.7130158689868773,
+      "ndcg_at_5_eligible": 0,
+      "ndcg_at_5_macro": null,
+      "scenario_count": 14,
+      "spearman_defined": 0,
+      "spearman_macro_defined": null
+    },
+    {
+      "evaluation_fold": 5,
+      "ndcg_at_3_macro": 0.8119285457864867,
+      "ndcg_at_5_eligible": 5,
+      "ndcg_at_5_macro": 0.8242892387198927,
+      "scenario_count": 9,
+      "spearman_defined": 9,
+      "spearman_macro_defined": 0.6785952932289282
+    }
+  ],
+  "frozen_sources": {
+    "annotation": {
+      "path": "results/main_annotation/annotation_v1.csv",
+      "sha256": "ef9fcd3de2d1c639bf3622f0f385887a86351e86680298672c27b30dc3f9fd4d"
+    },
+    "benchmark": {
+      "path": "results/main_benchmark/benchmark_v1.csv",
+      "sha256": "17dbbc2ac1b909f580b2b1a8a9f5bbf258f1b3ae5cb241227738a110aedcc29a"
+    },
+    "derived_targets": {
+      "path": "results/main_annotation/phase4_derived_targets_v1.csv",
+      "sha256": "74204c64b2cf4fbda2c130d6afa5ae76248cc6740b075c1ba51f658374c9fbde"
+    },
+    "evaluation_specification": {
+      "path": "docs/phase4_severity_evaluation_v1.md",
+      "sha256": "8c84e6cd0aab705deffb585221627e9a71623a8151f57486d063e73e40e6926a"
+    },
+    "family_fold_manifest": {
+      "path": "results/main_benchmark/family_fold_manifest_v1.csv",
+      "sha256": "b426135b519add4ec80b339cab77ce191c5506d39e7932b043b9dddaf1b9788a"
+    },
+    "severity_mapping": {
+      "path": "results/main_benchmark/severity_mapping_v1.csv",
+      "sha256": "6d765ab79b58c11ea1d65eef85f3429d74fef5f7a2ebcec3ff3fcaca160e4b9f"
+    }
+  },
+  "integrity": {
+    "frozen_sources_unchanged": true,
+    "post_run_qa": "PASS",
+    "result_artifact_hashes_verified": true
+  },
+  "next_methodology_task": "define and freeze deterministic context-aware baseline independently of observed D-024 results and human labels",
+  "overall_metrics": {
+    "ndcg_at_3": {
+      "eligible_scenarios": 40,
+      "macro_mean": 0.6868145556231458
+    },
+    "ndcg_at_5": {
+      "eligible_scenarios": 20,
+      "macro_mean": 0.7119061638257226
+    },
+    "primary": "NDCG@3",
+    "secondary": [
+      "NDCG@5",
+      "Spearman priority correlation"
+    ],
+    "spearman_priority": {
+      "constant_prediction_policy": "undefined/NA; never imputed to zero",
+      "defined_scenarios": 24,
+      "macro_mean_defined_only": 0.5987812719294657,
+      "undefined_scenarios": 16
+    }
+  },
+  "population": {
+    "families": 10,
+    "findings": 300,
+    "scenarios": 40
+  },
+  "result_artifacts": {
+    "severity_baseline_v1.sha256": {
+      "path": "results/main_baselines/severity_baseline_v1.sha256",
+      "sha256": "45e031adb8e707121b3a04ff4538c2a061bdea473ac6de3dd2805b632aadd955"
+    },
+    "severity_baseline_v1_scenario_metrics.csv": {
+      "path": "results/main_baselines/severity_baseline_v1_scenario_metrics.csv",
+      "sha256": "939f9bf79741ea4b65ff954e2ea925c7ad2a76a62df52f84591c6208b33d5db7"
+    },
+    "severity_baseline_v1_scores.csv": {
+      "path": "results/main_baselines/severity_baseline_v1_scores.csv",
+      "sha256": "46accf0cba87af9b352c00d03581ba38659ddb2c6b27128b18523e91432cb2f1"
+    },
+    "severity_baseline_v1_summary.json": {
+      "path": "results/main_baselines/severity_baseline_v1_summary.json",
+      "sha256": "bfe825b903cb0531679f04735f3abd98a4fc548b865f508b52213f80d4139586"
+    }
+  },
+  "status": "accepted"
+}

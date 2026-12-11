@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -62,12 +62,12 @@\n \n # IAM Role for VPC Flow Logs service to publish logs to CloudWatch\n resource \"aws_iam_role\" \"vpc_flow_logs\" {\n-  name               = \"${var.environment}-vpc-flow-logs-role\"\n+  name = \"${var.environment}-vpc-flow-logs-role\"\n   assume_role_policy = jsonencode({\n-    Version   = \"2012-10-17\",\n+    Version = \"2012-10-17\",\n     Statement = [\n       {\n-        Effect    = \"Allow\",\n+        Effect = \"Allow\",\n         Principal = {\n           Service = \"vpc-flow-logs.amazonaws.com\"\n         },\n@@ -82,8 +82,8 @@\n resource \"aws_iam_policy\" \"vpc_flow_logs\" {\n   name        = \"${var.environment}-vpc-flow-logs-policy\"\n   description = \"Allows VPC Flow Logs to publish to a specific CloudWatch Log Group\"\n-  policy      = jsonencode({\n-    Version   = \"2012-10-17\",\n+  policy = jsonencode({\n+    Version = \"2012-10-17\",\n     Statement = [\n       {\n         Action = [\n@@ -91,7 +91,7 @@\n           \"logs:PutLogEvents\",\n           \"logs:DescribeLogGroups\"\n         ],\n-        Effect   = \"Allow\",\n+        Effect = \"Allow\",\n         # Security: Resource is scoped to the specific log group, not a wildcard\n         Resource = aws_cloudwatch_log_group.vpc_flow_logs.arn\n       }\n@@ -106,11 +106,11 @@\n \n # VPC with both IPv4 and IPv6 CIDR blocks enabled\n resource \"aws_vpc\" \"main\" {\n-  cidr_block                           = var.vpc_cidr_block\n-  assign_generated_ipv6_cidr_block     = true\n-  enable_dns_support                   = true\n-  enable_dns_hostnames                 = true\n-  instance_tenancy                     = \"default\"\n+  cidr_block                       = var.vpc_cidr_block\n+  assign_generated_ipv6_cidr_block = true\n+  enable_dns_support               = true\n+  enable_dns_hostnames             = true\n+  instance_tenancy                 = \"default\"\n \n   tags = merge(\n     var.common_tags,\n@@ -152,11 +152,11 @@\n \n # Private subnet for resources that need outbound-only internet access\n resource \"aws_subnet\" \"private\" {\n-  vpc_id                  = aws_vpc.main.id\n-  cidr_block              = var.private_subnet_ipv4_cidr_block\n-  availability_zone       = \"${var.aws_region}a\"\n+  vpc_id                          = aws_vpc.main.id\n+  cidr_block                      = var.private_subnet_ipv4_cidr_block\n+  availability_zone               = \"${var.aws_region}a\"\n   assign_ipv6_address_on_creation = true\n-  ipv6_cidr_block         = cidrsubnet(aws_vpc.main.ipv6_cidr_block, 8, 1)\n+  ipv6_cidr_block                 = cidrsubnet(aws_vpc.main.ipv6_cidr_block, 8, 1)\n \n   # Security: No public IP addresses assigned in private subnets\n   map_public_ip_on_launch = false\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 135, in resource \"aws_flow_log\" \"main_vpc\":\n 135:     transit_encryption_enabled = true\n\nAn argument named \"transit_encryption_enabled\" is not expected here.\n"
+  },
+  "plan": null
+}

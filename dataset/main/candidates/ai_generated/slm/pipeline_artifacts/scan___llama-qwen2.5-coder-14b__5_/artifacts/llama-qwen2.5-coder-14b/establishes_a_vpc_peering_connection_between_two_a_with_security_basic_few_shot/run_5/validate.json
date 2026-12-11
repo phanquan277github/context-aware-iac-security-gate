@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -19,10 +19,10 @@\n }\n \n resource \"aws_vpc_peering_connection\" \"pike\" {\n-  vpc_id         = aws_vpc.peer.id\n-  peer_vpc_id    = aws_vpc.base.id\n-  auto_accept    = true\n-  peer_owner_id  = data.aws_caller_identity.current.account_id\n+  vpc_id        = aws_vpc.peer.id\n+  peer_vpc_id   = aws_vpc.base.id\n+  auto_accept   = true\n+  peer_owner_id = data.aws_caller_identity.current.account_id\n   tags = {\n     Name = \"pike\"\n     pike = \"permissions\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 2, in provider \"aws\":\n   2:   region = var.region\n\nAn input variable with the name \"region\" has not been declared. This variable\ncan be declared with a variable \"region\" {} block.\n"
+  },
+  "plan": null
+}

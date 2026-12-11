@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -3,10 +3,10 @@\n }\n \n resource \"aws_s3_bucket_logging\" \"example_bucket_logging\" {\n-  bucket              = aws_s3_bucket.example_bucket.id\n-  target_bucket       = \"example_bucket_logs\"\n-  target_prefix       = \"log/\"\n-  target_grant        = {\n+  bucket        = aws_s3_bucket.example_bucket.id\n+  target_bucket = \"example_bucket_logs\"\n+  target_prefix = \"log/\"\n+  target_grant = {\n     type        = \"AmazonS3BucketGrant\"\n     permissions = [\"FULL_CONTROL\"]\n   }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 9, in resource \"aws_s3_bucket_logging\" \"example_bucket_logging\":\n   9:   target_grant        = {\n\nAn argument named \"target_grant\" is not expected here. Did you mean to define\na block of type \"target_grant\"?\n"
+  },
+  "plan": null
+}

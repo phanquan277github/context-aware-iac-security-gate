@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -35,12 +35,12 @@\n \n resource \"aws_route\" \"peer_route_to_base\" {\n   vpc_peering_connection_id = aws_vpc_peering_connection.pike.id\n-  destination_cidr_block     = aws_vpc.base.cidr_block\n-  route_table_id             = aws_vpc.peer.main_route_table_id\n+  destination_cidr_block    = aws_vpc.base.cidr_block\n+  route_table_id            = aws_vpc.peer.main_route_table_id\n }\n \n resource \"aws_route\" \"base_route_to_peer\" {\n   vpc_peering_connection_id = aws_vpc_peering_connection.pike.id\n-  destination_cidr_block     = aws_vpc.peer.cidr_block\n-  route_table_id             = aws_vpc.base.main_route_table_id\n+  destination_cidr_block    = aws_vpc.peer.cidr_block\n+  route_table_id            = aws_vpc.base.main_route_table_id\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared input variable\n\n  on main.tf line 2, in provider \"aws\":\n   2:   region = var.region\n\nAn input variable with the name \"region\" has not been declared. This variable\ncan be declared with a variable \"region\" {} block.\n"
+  },
+  "plan": null
+}

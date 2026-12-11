@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,17 +1,17 @@\n resource \"aws_security_group\" \"bastion_sg\" {\n-  name = \"bastion_sg\"\n+  name        = \"bastion_sg\"\n   description = \"Bastion Security Group\"\n-  vpc_id = aws_vpc.my_vpc.id\n+  vpc_id      = aws_vpc.my_vpc.id\n   ingress {\n-    from_port = 22\n-    to_port = 22\n-    protocol = \"tcp\"\n+    from_port   = 22\n+    to_port     = 22\n+    protocol    = \"tcp\"\n     cidr_blocks = [\"0.0.0.0/0\"]\n   }\n   egress {\n-    from_port = 0\n-    to_port = 0\n-    protocol = \"-1\"\n+    from_port   = 0\n+    to_port     = 0\n+    protocol    = \"-1\"\n     cidr_blocks = [\"0.0.0.0/0\"]\n   }\n   tags = {\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Reference to undeclared resource\n\n  on main.tf line 4, in resource \"aws_security_group\" \"bastion_sg\":\n   4:   vpc_id = aws_vpc.my_vpc.id\n\nA managed resource \"aws_vpc\" \"my_vpc\" has not been declared in the root\nmodule.\n"
+  },
+  "plan": null
+}

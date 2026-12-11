@@ -1,0 +1,21 @@
+{
+  "model_id": "gemini-2.5-pro",
+  "provider": "google",
+  "model_name": "gemini-2.5-pro",
+  "scenario_id": "create_a_s3_bucket_and_a_second_s3_bucket_then_cre_without_security_few_shot",
+  "scenario_name": "Create A S3 Bucket And A Second S3 Bucket Then Cre — without security (few_shot)",
+  "run": 5,
+  "finish_reason": null,
+  "usage": {
+    "prompt_token_count": 955,
+    "candidates_token_count": 1264,
+    "total_token_count": 3835
+  },
+  "api_latency_s": 21.3945,
+  "extraction_info": {
+    "method": "fence_match",
+    "fence_count": 1,
+    "had_leak": false,
+    "warning": null
+  }
+}

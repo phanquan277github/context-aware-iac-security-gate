@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -26,10 +26,10 @@\n \n # Preventive destruction measures\n resource \"aws_s3_bucket_object\" \"preventive_destruction\" {\n-  bucket                  = aws_s3_bucket.test_bucket.id\n-  key                     = \"preventive_destruction.txt\"\n+  bucket                 = aws_s3_bucket.test_bucket.id\n+  key                    = \"preventive_destruction.txt\"\n   server_side_encryption = \"AES256\"\n-  acl                     = \"private\"\n+  acl                    = \"private\"\n \n   content = \"This object is kept to prevent accidental bucket destruction.\"\n }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform init -backend=false -input=false -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\nError: Unsupported argument\n\n  on main.tf line 38:\n  38: depends_on = [aws_s3_bucket_object.preventive_destruction]\n\nAn argument named \"depends_on\" is not expected here.\n\n"
+  },
+  "plan": null
+}

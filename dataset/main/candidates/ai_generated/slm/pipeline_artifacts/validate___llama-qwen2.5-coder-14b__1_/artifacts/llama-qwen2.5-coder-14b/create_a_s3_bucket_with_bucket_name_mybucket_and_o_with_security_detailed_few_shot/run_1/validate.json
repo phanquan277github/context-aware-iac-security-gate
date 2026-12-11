@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -3,8 +3,8 @@\n }\n \n resource \"aws_s3_bucket\" \"mybucket\" {\n-  bucket = \"mybucket\"\n-  acl    = \"private\"\n+  bucket                         = \"mybucket\"\n+  acl                            = \"private\"\n   object_lock_enabled_for_bucket = true\n }\n \n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Unsupported argument\n\n  on main.tf line 8, in resource \"aws_s3_bucket\" \"mybucket\":\n   8:   object_lock_enabled_for_bucket = true\n\nAn argument named \"object_lock_enabled_for_bucket\" is not expected here.\n"
+  },
+  "plan": null
+}

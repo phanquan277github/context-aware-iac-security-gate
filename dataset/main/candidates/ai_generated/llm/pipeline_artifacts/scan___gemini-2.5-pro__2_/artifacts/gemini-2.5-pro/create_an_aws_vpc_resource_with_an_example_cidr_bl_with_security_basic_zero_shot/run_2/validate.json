@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -35,7 +35,7 @@\n #\n resource \"aws_cloudwatch_log_group\" \"vpc_flow_logs\" {\n   name              = \"example-vpc-flow-logs\"\n-  retention_in_days = 90 # Security Best Practice: Retain logs for a defined period\n+  retention_in_days = 90                          # Security Best Practice: Retain logs for a defined period\n   kms_key_id        = aws_kms_key.logging_key.arn # Security Best Practice: Encrypt logs at rest with a CMK\n \n   tags = {\n@@ -58,7 +58,7 @@\n     Version = \"2012-10-17\"\n     Statement = [\n       {\n-        Effect    = \"Allow\"\n+        Effect = \"Allow\"\n         Principal = {\n           Service = \"vpc-flow-logs.amazonaws.com\"\n         }\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": true,
+    "command": "terraform validate -no-color",
+    "exit_code": 0,
+    "stdout": "Success! The configuration is valid.\n\n",
+    "stderr": ""
+  },
+  "plan": null
+}

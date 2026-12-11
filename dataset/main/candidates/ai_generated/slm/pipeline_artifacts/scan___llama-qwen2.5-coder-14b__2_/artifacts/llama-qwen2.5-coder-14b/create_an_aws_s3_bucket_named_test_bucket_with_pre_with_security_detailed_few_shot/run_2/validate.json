@@ -1,0 +1,17 @@
+{
+  "fmt": {
+    "passed": false,
+    "command": "terraform fmt -check -diff",
+    "exit_code": 3,
+    "stdout": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -27,8 +27,8 @@\n     role = aws_iam_role.replication_role.arn\n \n     rule {\n-      id         = \"replication-rule\"\n-      status     = \"Enabled\"\n+      id     = \"replication-rule\"\n+      status = \"Enabled\"\n       destination {\n         bucket = \"arn:aws:s3:::replicated-bucket\"\n       }\n@@ -79,7 +79,7 @@\n           \"s3:ListBucket\",\n           \"s3:ReplicateObject\"\n         ]\n-        Effect   = \"Allow\"\n+        Effect = \"Allow\"\n         Resource = [\n           aws_s3_bucket.test_bucket.arn,\n           \"arn:aws:s3:::replicated-bucket\"\n",
+    "stderr": ""
+  },
+  "validate": {
+    "passed": false,
+    "command": "terraform validate -no-color",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "\nError: Insufficient rules blocks\n\n  on main.tf line 26, in resource \"aws_s3_bucket\" \"test_bucket\":\n  26:   replication_configuration {\n\nAt least 1 \"rules\" blocks are required.\n\nError: Unsupported block type\n\n  on main.tf line 29, in resource \"aws_s3_bucket\" \"test_bucket\":\n  29:     rule {\n\nBlocks of type \"rule\" are not expected here. Did you mean \"rules\"?\n"
+  },
+  "plan": null
+}

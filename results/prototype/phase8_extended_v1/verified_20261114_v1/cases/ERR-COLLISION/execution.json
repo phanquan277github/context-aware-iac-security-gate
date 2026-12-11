@@ -1,0 +1,41 @@
+{
+  "case_id": "ERR-COLLISION",
+  "command": [
+    "/usr/bin/unshare",
+    "-Urn",
+    "--",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/.venv/bin/python",
+    "-B",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/tests/phase8_extended/observe_cli.py",
+    "--evidence-dir",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-COLLISION",
+    "--",
+    "--terraform",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/tests/phase8_extended/fixtures/pass/empty",
+    "--environment",
+    "dev",
+    "--asset-criticality",
+    "low",
+    "--data-sensitivity",
+    "low",
+    "--output",
+    "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-COLLISION/result.json"
+  ],
+  "cwd": "/home/phanquan277/projects/context-aware-iac-security-gate",
+  "context": {
+    "environment": "dev",
+    "asset_criticality": "low",
+    "data_sensitivity": "low"
+  },
+  "fixture": "/home/phanquan277/projects/context-aware-iac-security-gate/tests/phase8_extended/fixtures/pass/empty",
+  "fixture_source_sha256": {
+    "main.tf": "d41029be2bcd96ad3a9704ecc2cdddd64f517ba18cd6c10b9977c371a42709ab",
+    "versions.tf": "f05895ae4c46875079fb7782116d8d52e46b1fbafa7156a4e99d53b4b1b1c365"
+  },
+  "output_path": "/home/phanquan277/projects/context-aware-iac-security-gate/results/prototype/phase8_extended_v1/run_20261114_01/cases/ERR-COLLISION/result.json",
+  "started_at_utc": "2026-11-14T06:38:20.077431+00:00",
+  "returncode": 20,
+  "ended_at_utc": "2026-11-14T06:38:20.442374+00:00",
+  "fixture_source_unchanged": true,
+  "existing_file_preserved": true
+}
